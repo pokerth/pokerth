@@ -158,6 +158,7 @@ parts:
       - libegl-dev
       - libpulse-dev
       - gsfonts
+      - adwaita-icon-theme
     stage-packages:
       - libx11-6
       - libssl3t64
@@ -219,6 +220,15 @@ parts:
       # Copy icon for desktop file (usr/ prefix for snapcraft linter)
       mkdir -p ${CRAFT_PART_INSTALL}/usr/share/icons/hicolor/256x256/apps
       cp ${CRAFT_PART_SRC}/pokerth.png ${CRAFT_PART_INSTALL}/usr/share/icons/hicolor/256x256/apps/pokerth.png
+      # Title bar button icons for Qt's Adwaita client-side decoration (GNOME
+      # on Wayland): the plugin searches the icon dirs of XDG_DATA_DIRS for
+      # window-*-symbolic.svg, the core24 runtime has no icon themes, so the
+      # buttons showed up as empty grey circles
+      mkdir -p ${CRAFT_PART_INSTALL}/share/icons/Adwaita/symbolic/ui
+      for icon in close minimize maximize restore; do
+        cp /usr/share/icons/Adwaita/symbolic/ui/window-${icon}-symbolic.svg \
+          ${CRAFT_PART_INSTALL}/share/icons/Adwaita/symbolic/ui/
+      done
       # Copy only needed Qt runtime libs into snap
       mkdir -p ${CRAFT_PART_INSTALL}/lib
       # WaylandEglClientHwIntegration: required by the wayland-egl graphics
@@ -244,6 +254,12 @@ parts:
         mkdir -p ${CRAFT_PART_INSTALL}/plugins/${cat}
         cp -a ${QT_DIR}/plugins/${cat}/*.so ${CRAFT_PART_INSTALL}/plugins/${cat}/ 2>/dev/null || true
       done
+      # xdg-desktop-portal platform theme: reads the system colour scheme at
+      # startup. Qt's built-in gnome theme only follows later changes, so
+      # DarkMode "automatic" always started dark on a light desktop.
+      # (Not libqgtk3.so: it would need the GTK3 stack in the snap.)
+      mkdir -p ${CRAFT_PART_INSTALL}/plugins/platformthemes
+      cp -a ${QT_DIR}/plugins/platformthemes/libqxdgdesktopportal.so ${CRAFT_PART_INSTALL}/plugins/platformthemes/
       mkdir -p ${CRAFT_PART_INSTALL}/plugins/imageformats
       cp -a ${QT_DIR}/plugins/imageformats/*.so ${CRAFT_PART_INSTALL}/plugins/imageformats/
       mkdir -p ${CRAFT_PART_INSTALL}/plugins/sqldrivers
