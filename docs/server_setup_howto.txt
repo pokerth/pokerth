@@ -2,7 +2,7 @@
 How to run the PokerTH dedicated server
 ++++++++++++++++++++++++++++++++++++++++
 
-Applies to PokerTH 2.1.11 and later.
+Applies to PokerTH 2.1.12 and later.
 
 
 +++++++++++++++++++++++++++++++
@@ -583,4 +583,4 @@ AppDataDir points somewhere else after an update
 	somewhere else.
 
 
-2007-2012 by Lothar May, updated 2026 for PokerTH 2.1.11
+2007-2012 by Lothar May, updated 2026 for PokerTH 2.1.12
