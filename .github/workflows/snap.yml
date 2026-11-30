@@ -38,8 +38,9 @@ jobs:
       - name: Install snapcraft
         run: sudo snap install snapcraft --classic
 
-      # snapcraft only reports "Cannot install all requested build packages",
-      # a separate refresh shows the actual apt error in the job log
+      # Required: the runner ships without package lists and snapcraft does
+      # not refresh them in destructive mode ("Cannot install all requested
+      # build packages"). As a separate step it also shows apt errors.
       - name: Refresh package lists
         shell: bash
         run: |
