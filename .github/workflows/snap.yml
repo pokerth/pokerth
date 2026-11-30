@@ -38,6 +38,14 @@ jobs:
       - name: Install snapcraft
         run: sudo snap install snapcraft --classic
 
+      # snapcraft only reports "Cannot install all requested build packages",
+      # a separate refresh shows the actual apt error in the job log
+      - name: Refresh package lists
+        shell: bash
+        run: |
+          grep -rh '^\(URIs\|deb \)' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null || true
+          sudo apt-get update
+
       # Build directly on the runner instead of in an LXD container: since
       # 2026-11-30 the container can no longer reach archive.ubuntu.com from
       # GitHub's network (all IPv4 connects time out, the firewall was open),
@@ -49,6 +57,10 @@ jobs:
       - name: Build snap
         shell: bash
         run: sudo snapcraft pack --destructive-mode --verbose 2>&1 | tee snapcraft.log
+
+      - name: Show snapcraft execution log
+        if: failure()
+        run: sudo sh -c 'tail -n 150 /root/.local/state/snapcraft/log/snapcraft-*.log'
 
       - name: Upload build log
         if: always()
