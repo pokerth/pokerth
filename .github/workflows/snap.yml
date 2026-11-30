@@ -42,12 +42,13 @@ jobs:
       # 2026-11-30 the container can no longer reach archive.ubuntu.com from
       # GitHub's network (all IPv4 connects time out, the firewall was open),
       # the runner itself uses the Azure mirror. Requires a noble runner
-      # matching base core24.
+      # matching base core24. Runs as root, otherwise snapcraft refuses to
+      # install the build-packages in destructive mode.
       # Explicit bash enables pipefail: without it tee masked a failed
       # snapcraft run and the job only failed later at the artifact download
       - name: Build snap
         shell: bash
-        run: snapcraft --destructive-mode --verbose 2>&1 | tee snapcraft.log
+        run: sudo snapcraft pack --destructive-mode --verbose 2>&1 | tee snapcraft.log
 
       - name: Upload build log
         if: always()
