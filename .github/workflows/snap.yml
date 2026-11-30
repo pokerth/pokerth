@@ -41,7 +41,10 @@ jobs:
       - name: Install snapcraft
         run: sudo snap install snapcraft --classic
 
+      # Explicit bash enables pipefail: without it tee masked a failed
+      # snapcraft run and the job only failed later at the artifact download
       - name: Build snap
+        shell: bash
         run: snapcraft --verbose 2>&1 | tee snapcraft.log
 
       - name: Upload build log
@@ -57,6 +60,7 @@ jobs:
         with:
           name: pokerth-snap
           path: "*.snap"
+          if-no-files-found: error
           retention-days: 30
 
   # Publish to Snap Store after successful build
