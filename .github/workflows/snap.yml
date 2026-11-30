@@ -35,8 +35,28 @@ jobs:
           # Publish under the private test snap name if selected
           sed -i "s|^name: pokerth$|name: ${{ inputs.target }}|" snap/snapcraft.yaml
 
+      # LTS track instead of the action's default latest/candidate
       - name: Set up LXD
         uses: canonical/setup-lxd@main
+        with:
+          channel: 5.21/stable
+
+      # The build container must reach the Ubuntu archive: Docker on the
+      # runner drops forwarded traffic and setup-lxd only opens lxdbr0 when
+      # the iptables DOCKER-USER chain exists (2026-11-30: apt in the build
+      # container timed out on every archive.ubuntu.com address)
+      - name: Allow LXD bridge traffic
+        shell: bash
+        run: |
+          set -x
+          sudo sysctl -w net.ipv4.ip_forward=1
+          sudo iptables -P FORWARD ACCEPT
+          sudo iptables -I FORWARD -i lxdbr0 -j ACCEPT
+          sudo iptables -I FORWARD -o lxdbr0 -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT
+          # Diagnostics in case the container is still offline
+          ip -4 addr show lxdbr0 || true
+          sudo iptables -S FORWARD || true
+          sudo nft list ruleset | grep -E 'table|chain|policy|lxdbr0' || true
 
       - name: Install snapcraft
         run: sudo snap install snapcraft --classic
