@@ -86,9 +86,29 @@ ApplicationWindow {
     readonly property bool forumSectionActive:
         topBarSectionOpen(forumSectionPages)
 
+    // A section is open only if its overlay substack starts at its entry page
+    // (sectionPages[0]). A player page pushed directly onto the lobby/table
+    // ("show player stats") belongs to no section: otherwise the trophy would
+    // close it, remember it as the ranking substack and bring it back on every
+    // following click instead of the community/ranking page.
     function topBarSectionOpen(sectionPages) {
         var c = mainStackView.currentItem
-        return c && sectionPages.indexOf(c.objectName) !== -1
+        if (!c || sectionPages.indexOf(c.objectName) === -1)
+            return false
+        return overlayRootName() === sectionPages[0]
+    }
+
+    // The objectName of the lowest overlay page above the base page ("" if none).
+    function overlayRootName() {
+        var overlay = overlaySectionPages
+        var root = ""
+        for (var i = mainStackView.depth - 1; i >= 0; --i) {
+            var item = mainStackView.get(i)
+            if (!item || overlay.indexOf(item.objectName) === -1)
+                break
+            root = item.objectName
+        }
+        return root
     }
 
     // Pop all overlay pages (settings/ranking/forum) off the stack, so that the
