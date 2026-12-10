@@ -31,6 +31,7 @@
 #include <QSqlError>
 #include <QSqlQuery>
 #include <algorithm>
+#include <utility>
 
 // How many messages of a conversation are kept in memory/the dialog. The
 // SQLite file keeps everything, the dialog shows the most recent window.
@@ -648,6 +649,15 @@ LobbyHandler::LobbyHandler(QObject *parent)
 		connect(hints, &QStyleHints::colorSchemeChanged,
 				this, &LobbyHandler::notifyChatLogChanged);
 	}
+
+#ifdef Q_OS_ANDROID
+	// Deliver what deferNotify() held back while the app was in the background.
+	connect(qGuiApp, &QGuiApplication::applicationStateChanged,
+			this, [this](Qt::ApplicationState state) {
+		if (state == Qt::ApplicationActive)
+			flushDeferredNotify();
+	});
+#endif
 }
 
 QObject* LobbyHandler::chatTranslator() const
@@ -716,10 +726,8 @@ void LobbyHandler::setSession(boost::shared_ptr<Session> session)
 	setCurrentGameAdmin(false);
 
 	static_cast<GameListSortFilterProxyModel *>(m_gameListProxyModel)->setSession(m_session.get());
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpPlayerListRevision();
+	bumpGameListRevision();
 }
 
 void LobbyHandler::setConfig(ConfigFile *config)
@@ -767,10 +775,8 @@ void LobbyHandler::onLobbyPlayerJoined(unsigned playerId, const QString &playerN
 	// The newcomer may already sit at a table (e.g. a rejoin or the
 	// player list sent again after a resubscribe).
 	syncPlayerGameMembership();
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpPlayerListRevision();
+	bumpGameListRevision();
 
 	// Track admin status for our own player
 	if (m_session && playerId == m_session->getClientUniquePlayerId()) {
@@ -784,10 +790,8 @@ void LobbyHandler::onLobbyPlayerJoined(unsigned playerId, const QString &playerN
 void LobbyHandler::onLobbyPlayerLeft(unsigned playerId)
 {
 	m_playerListModel.removePlayer(playerId);
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpPlayerListRevision();
+	bumpGameListRevision();
 }
 
 void LobbyHandler::updatePlayerName(unsigned playerId, const QString &playerName, bool isAdmin)
@@ -812,10 +816,8 @@ void LobbyHandler::updatePlayerName(unsigned playerId, const QString &playerName
 	m_playerListModel.updatePlayerInfo(playerId, playerName, serverAdmin, countryCode, isGuest);
 	removeStalePlayerListDuplicates(playerId, playerName);
 	syncPlayerGameMembership();
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpPlayerListRevision();
+	bumpGameListRevision();
 
 	// Check if this is our own player by comparing with session's unique player ID
 	if (m_session) {
@@ -835,10 +837,9 @@ void LobbyHandler::onGameListNew(unsigned gameId, const QString &gameName)
 {
 	m_gameListModel.addGame(gameId, gameName.isEmpty() ? QString("Game #%1").arg(gameId) : gameName);
 	refreshGameInfo(gameId);
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpGameListRevision();
 	syncPlayerGameMembership();
-	emit gameContextChanged();
+	notifyGameContextChanged();
 }
 
 void LobbyHandler::onGameListRemove(unsigned gameId)
@@ -847,10 +848,9 @@ void LobbyHandler::onGameListRemove(unsigned gameId)
 		return it.value() == gameId;
 	});
 	m_gameListModel.removeGame(gameId);
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpGameListRevision();
 	syncPlayerGameMembership();
-	emit gameContextChanged();
+	notifyGameContextChanged();
 }
 
 void LobbyHandler::onGameListUpdateMode(unsigned gameId, int mode)
@@ -862,24 +862,21 @@ void LobbyHandler::onGameListUpdateMode(unsigned gameId, int mode)
 	});
 	m_gameListModel.updateGameMode(gameId, mode);
 	refreshGameInfo(gameId);
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpGameListRevision();
 	syncPlayerGameMembership();
-	emit gameContextChanged();
+	notifyGameContextChanged();
 }
 
 void LobbyHandler::onGameListChanged(unsigned gameId)
 {
 	refreshGameInfo(gameId);
-	++m_gameListRevision;
-	emit gameListRevisionChanged();
+	bumpGameListRevision();
 	// A player or a spectator has joined / left a game
 	// (SignalNetClientGameListPlayerJoined/Left and the spectator counterparts map
 	// onto this). Exactly here somebody leaves the idle list or returns into it.
 	syncPlayerGameMembership();
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
-	emit gameContextChanged();
+	bumpPlayerListRevision();
+	notifyGameContextChanged();
 }
 
 void LobbyHandler::setCurrentGameAdmin(bool isGameAdmin)
@@ -909,7 +906,7 @@ void LobbyHandler::setMyPlayerInfo(unsigned playerId, const QString &playerName)
 	// with the same nick would otherwise leave the inbox empty and unsaved.
 	setPrivateMessageOwner(playerName);
 
-	emit gameContextChanged();
+	notifyGameContextChanged();
 }
 
 bool LobbyHandler::canInviteFromCurrentGame() const
@@ -1103,8 +1100,7 @@ void LobbyHandler::setPlayerListFilterMode(int mode)
 
 	m_playerListFilterMode = mode;
 	static_cast<PlayerNickListSortFilterProxyModel *>(m_playerListProxyModel)->setFilterState(mode);
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
+	bumpPlayerListRevision();
 
 	if (m_config) {
 		m_config->writeConfigInt("DlgGameLobbyNickListSortFilterIndex", mode);
@@ -2475,8 +2471,59 @@ void LobbyHandler::notifyChatLogChanged()
 	m_chatLogNotifyPending = true;
 	QMetaObject::invokeMethod(this, [this]() {
 		m_chatLogNotifyPending = false;
+		if (deferNotify(NotifyChatLog))
+			return;
 		emit chatLogChanged();
 	}, Qt::QueuedConnection);
+}
+
+bool LobbyHandler::deferNotify(unsigned what)
+{
+#ifdef Q_OS_ANDROID
+	// Inactive counts as well: when Qt freezes this thread (onStop), the
+	// Suspended state change is still queued behind the backlog, so while the
+	// backlog is delivered the state still reads Inactive (from onPause).
+	if (QGuiApplication::applicationState() != Qt::ApplicationActive) {
+		m_deferredNotify |= what;
+		return true;
+	}
+#else
+	Q_UNUSED(what)
+#endif
+	return false;
+}
+
+void LobbyHandler::flushDeferredNotify()
+{
+	const unsigned pending = std::exchange(m_deferredNotify, 0u);
+	if (pending & NotifyPlayerList)
+		emit playerListRevisionChanged();
+	if (pending & NotifyGameList)
+		emit gameListRevisionChanged();
+	if (pending & NotifyGameContext)
+		emit gameContextChanged();
+	if (pending & NotifyChatLog)
+		emit chatLogChanged();
+}
+
+void LobbyHandler::bumpPlayerListRevision()
+{
+	++m_playerListRevision;
+	if (!deferNotify(NotifyPlayerList))
+		emit playerListRevisionChanged();
+}
+
+void LobbyHandler::bumpGameListRevision()
+{
+	++m_gameListRevision;
+	if (!deferNotify(NotifyGameList))
+		emit gameListRevisionChanged();
+}
+
+void LobbyHandler::notifyGameContextChanged()
+{
+	if (!deferNotify(NotifyGameContext))
+		emit gameContextChanged();
 }
 
 unsigned LobbyHandler::parsePrivateMessageTarget(QString &chatText) const
@@ -2629,8 +2676,7 @@ void LobbyHandler::onGameStarted()
 	// afterwards. It mirrors the behaviour of the widget client (clearing the nick list on
 	// MSG_NET_GAME_CLIENT_START).
 	m_playerListModel.clear();
-	++m_playerListRevision;
-	emit playerListRevisionChanged();
+	bumpPlayerListRevision();
 
 	setGameRunning(true);
 	// We sit at the table → a rejoin wait that may be running is finished.

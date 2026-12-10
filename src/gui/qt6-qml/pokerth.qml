@@ -226,7 +226,14 @@ ApplicationWindow {
 
     // Android hardware back button: intercept close and navigate back instead
     // of destroying the QML scene while background threads are still running.
+    //
+    // On Android only while the app is active: a close request in the
+    // background is not the player's but QtActivityBase.onDestroy() quitting
+    // Qt (terminateQt), which then waits on the UI thread until main()
+    // returns. Refusing that close (lobby, game) would hang the UI thread → ANR.
     onClosing: (close) => {
+        if (Qt.platform.os === "android" && Qt.application.state !== Qt.ApplicationActive)
+            return
         if (mainStackView.depth > 1) {
             close.accepted = false
             navigateBackFromTopBar()

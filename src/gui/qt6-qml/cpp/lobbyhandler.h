@@ -576,6 +576,27 @@ private:
 	// moving the translate symbol twice per line the mouse passes over – and
 	// each of these rebuilds gets more expensive as the history grows.
 	void notifyChatLogChanged();
+	// Android: Qt freezes this thread while the app is in the background, but
+	// the network thread keeps queueing lobby updates to it (the foreground
+	// service keeps the connection alive for hours). On return - and in
+	// QtActivityBase.onDestroy(), where the Android UI thread waits for it
+	// (ANR) - the whole backlog is delivered at once. The C++ state still
+	// follows every event; only the QML-facing notifications, after each of
+	// which QML rebuilds whole player/game lists or the chat document, are
+	// held back while the app is not active and sent once on return.
+	// Elsewhere deferNotify() never defers.
+	enum DeferredNotify : unsigned {
+		NotifyPlayerList = 1,
+		NotifyGameList = 2,
+		NotifyGameContext = 4,
+		NotifyChatLog = 8
+	};
+	unsigned m_deferredNotify = 0;
+	bool deferNotify(unsigned what);   // true = held back
+	void flushDeferredNotify();
+	void bumpPlayerListRevision();
+	void bumpGameListRevision();
+	void notifyGameContextChanged();
 	// The current display mode for the chat colours (config "DarkMode", 0 = light).
 	bool chatDarkMode() const;
 	// The confirmation of a SENT private message in your own chat history –

@@ -62,6 +62,9 @@
 #include <memory>
 #include <core/loghelper.h>
 #include <cstdio>
+#ifdef Q_OS_ANDROID
+#include <QJniObject>
+#endif
 
 // Routes every Qt/QML diagnostic message (qDebug, qWarning, and crucially the
 // QML console.log "[NAV]" navigation traces) into the persistent client debug
@@ -223,6 +226,18 @@ int main(int argc, char *argv[])
 	QGuiApplication::setOrganizationDomain("pokerth.net");
 
 	QApplication app(argc, argv);
+
+#ifdef Q_OS_ANDROID
+	// Ends the process if QtActivityBase.onDestroy() hangs in terminateQt()
+	// (ANR in the Play Console, see ExitWatchdog.java).
+	{
+		const QJniObject context = QNativeInterface::QAndroidApplication::context();
+		if (context.isValid())
+			QJniObject::callStaticMethod<void>(
+				"org/pokerth/qml/ExitWatchdog", "install", "(Landroid/content/Context;)V",
+				context.object());
+	}
+#endif
 
 	// single instance check using QLockFile
 	QString lockPath = QDir::temp().absoluteFilePath("pokerth_qml-client.lock");
