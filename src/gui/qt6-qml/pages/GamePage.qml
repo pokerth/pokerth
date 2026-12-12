@@ -1470,9 +1470,17 @@ Rectangle {
                 return Math.max(dockedChatMinH, maxH - gamePage.resizeGrabOverhang)
             }
             // The height set by the user via the drag handle; -1 = the default.
-            property real dockedChatUserH: -1
-            // Folded in (hidden via the toggle)? The default: folded in (the toggle off).
-            property bool dockedChatCollapsed: true
+            // Kept for the next game (config key "QmlGameChatHeight", stored when
+            // the handle is released); it is clamped to the room available there.
+            property real dockedChatUserH: SettingsManager
+                ? SettingsManager.readConfigInt("QmlGameChatHeight") : -1
+            // Folded in (hidden via the toggle)? It starts the way the last game was
+            // left (config key "QmlGameChatShown"); the default: folded in (the toggle off).
+            // Only the user toggles change it, so every change is stored.
+            property bool dockedChatCollapsed: SettingsManager
+                ? SettingsManager.readConfigInt("QmlGameChatShown") === 0 : true
+            onDockedChatCollapsedChanged: if (SettingsManager)
+                SettingsManager.writeConfigInt("QmlGameChatShown", dockedChatCollapsed ? 0 : 1)
 
             // ── The permanent info panel at the bottom RIGHT – the mirror image of the docked chat ──
             // The same layout as the chat (at the bottom left): it floats ABOVE the table,
@@ -1486,8 +1494,12 @@ Rectangle {
             readonly property bool dockedInfoFits: dockedInfoW >= 170
             // If the panel is docked, the overlay is superfluous.
             onDockedInfoFitsChanged: if (dockedInfoFits) showInfo = false
-            // Folded in (hidden via the toggle)? The default: folded in (the toggle off).
-            property bool dockedInfoCollapsed: true
+            // Folded in (hidden via the toggle)? Restored and stored like the chat
+            // (config key "QmlGameInfoShown"); the default: folded in (the toggle off).
+            property bool dockedInfoCollapsed: SettingsManager
+                ? SettingsManager.readConfigInt("QmlGameInfoShown") === 0 : true
+            onDockedInfoCollapsedChanged: if (SettingsManager)
+                SettingsManager.writeConfigInt("QmlGameInfoShown", dockedInfoCollapsed ? 0 : 1)
 
             readonly property real dockedInfoMinH: actionBar.height - 8
             // The maximum height: up to the lower edge of the lowest opponent box that
@@ -1549,7 +1561,9 @@ Rectangle {
                 return Math.max(dockedInfoMinH, maxH - gamePage.resizeGrabOverhang)
             }
             // The height set by the user via the drag handle; -1 = the default.
-            property real dockedInfoUserH: -1
+            // Kept like the chat height (config key "QmlGameInfoHeight").
+            property real dockedInfoUserH: SettingsManager
+                ? SettingsManager.readConfigInt("QmlGameInfoHeight") : -1
 
             // Unread chat messages: everything above chatReadCount counts as
             // unread. It is marked as read as soon as the chat has been open for 2 s
@@ -1809,6 +1823,15 @@ Rectangle {
                                                 pressH + delta))
                     tableZone.dockedChatUserH = newH
                 }
+                // Stored once at the end of the drag, not on every move
+                // (each write saves the whole config file).
+                function storeHeight() {
+                    if (SettingsManager)
+                        SettingsManager.writeConfigInt("QmlGameChatHeight",
+                                                       Math.round(tableZone.dockedChatUserH))
+                }
+                onReleased: storeHeight()
+                onCanceled: storeHeight()
             }
         }
 
@@ -1874,6 +1897,11 @@ Rectangle {
             anchors.topMargin: 12   // Room for the resize handle
             // The same font size as the docked chat.
             messageFontSize: 11
+            // The tab of the last game (config key "QmlGameInfoTab": 0 history, 1 odds).
+            currentIndex: SettingsManager
+                ? Math.max(0, Math.min(1, SettingsManager.readConfigInt("QmlGameInfoTab"))) : 0
+            onCurrentIndexChanged: if (SettingsManager)
+                SettingsManager.writeConfigInt("QmlGameInfoTab", currentIndex)
         }
 
         // ── The resize handle (drag upwards) – as with the chat ─────────
@@ -1918,6 +1946,14 @@ Rectangle {
                         tableZone.dockedInfoMinH,
                         Math.min(tableZone.dockedInfoMaxH, pressH + delta))
                 }
+                // Stored once at the end of the drag, as with the chat.
+                function storeHeight() {
+                    if (SettingsManager)
+                        SettingsManager.writeConfigInt("QmlGameInfoHeight",
+                                                       Math.round(tableZone.dockedInfoUserH))
+                }
+                onReleased: storeHeight()
+                onCanceled: storeHeight()
             }
         }
     }

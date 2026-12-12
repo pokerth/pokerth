@@ -304,6 +304,17 @@ ConfigFile::ConfigFile(char *argv0, bool readonly) : noWriteAccess(readonly)
 	// switched off globally for weak/passively cooled systems or software rendering.
 	// 0 = effects on (default), 1 = reduced. See config/Theme.qml.
 	configList.push_back(ConfigInfo("QmlReduceEffects", CONFIG_TYPE_INT, "0"));
+	// QML client: whether the docked game chat / info panel (history/odds) was
+	// shown when the last game was left. The next game starts the same way.
+	// 0 = folded in (default), 1 = shown.
+	configList.push_back(ConfigInfo("QmlGameChatShown", CONFIG_TYPE_INT, "0"));
+	configList.push_back(ConfigInfo("QmlGameInfoShown", CONFIG_TYPE_INT, "0"));
+	// QML client: the height of the docked chat / info panel set via the drag
+	// handle (in px, -1 = the default height) and the active info panel tab
+	// (0 = history, 1 = odds), likewise kept for the next game.
+	configList.push_back(ConfigInfo("QmlGameChatHeight", CONFIG_TYPE_INT, "-1"));
+	configList.push_back(ConfigInfo("QmlGameInfoHeight", CONFIG_TYPE_INT, "-1"));
+	configList.push_back(ConfigInfo("QmlGameInfoTab", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("PlaySoundEffects", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("SoundVolume", CONFIG_TYPE_INT, "8"));
 	configList.push_back(ConfigInfo("PlayGameActions", CONFIG_TYPE_INT, "1"));
