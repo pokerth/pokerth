@@ -47,6 +47,7 @@
 #include <dbofficial/asyncdbsessionstart.h>
 #include <dbofficial/asyncdbsessionend.h>
 #include <dbofficial/asyncdblivestats.h>
+#include <dbofficial/asyncdblobbychat.h>
 #include <dbofficial/compositeasyncdbquery.h>
 #include <dbofficial/db_table_defs.h>
 #include <dbofficial/serverlogfields.h>
@@ -111,6 +112,10 @@
 #define QUERY_PENDING_PM_DELETE_PREPARE	"pending_pm_delete_template"
 #define QUERY_PENDING_PM_EXPIRE_PREPARE	"pending_pm_expire_template"
 #define QUERY_PLAYER_ID_BY_NAME_PREPARE	"player_id_by_name_template"
+#define QUERY_LOBBY_CHAT_PREPARE		"lobby_chat_template"
+// Column sizes of lobby_chat_log, in characters.
+#define DB_LOBBY_CHAT_MAX_NAME_CHARS	64
+#define DB_LOBBY_CHAT_MAX_MESSAGE_CHARS	128
 // Must match SERVER_PENDING_PM_MAX_AGE_SEC of the lobby. A string, because
 // mysqlpp::quote only covers the very next piece of the statement.
 #define PENDING_PM_MAX_AGE_DAYS			"30"
@@ -375,6 +380,28 @@ ServerDBThread::UpdateLiveStats(unsigned playersOnline, unsigned tablesRunning, 
 			params));
 
 	EnqueueQuery(asyncQuery);
+}
+
+void
+ServerDBThread::LogLobbyChat(unsigned sessionNo, DB_id playerId, const string &playerName,
+							 const string &message, bool shadowMuted)
+{
+	if (!IsLobbyChatLogEnabled())
+		return;
+
+	// The run id is prepended in AsyncDBLobbyChat::Init().
+	list<string> params;
+	params.push_back(std::to_string(sessionNo));
+	// Server-local wall clock, the same time base as server_log.logged_at.
+	params.push_back(mysqlpp::DateTime(time(NULL)));
+	params.push_back(std::to_string(playerId));
+	// The chat text is not checked for valid UTF-8 on the way in, and a
+	// utf8mb4 column rejects invalid bytes - which would lose the line.
+	params.push_back(SanitizeServerLogText(playerName, DB_LOBBY_CHAT_MAX_NAME_CHARS));
+	params.push_back(SanitizeServerLogText(message, DB_LOBBY_CHAT_MAX_MESSAGE_CHARS));
+	params.push_back(shadowMuted ? "1" : "0");
+
+	EnqueueQuery(boost::shared_ptr<AsyncDBQuery>(new AsyncDBLobbyChat(QUERY_LOBBY_CHAT_PREPARE, params)));
 }
 
 void
@@ -878,6 +905,38 @@ ServerDBThread::PreparePendingPmStatements()
 }
 
 bool
+ServerDBThread::PrepareLobbyChatStatement()
+{
+	// The parameter mechanism turns the string "NULL" into SQL NULL - for a
+	// chat line or a name that says just that, COALESCE puts the word back.
+	mysqlpp::Query prepareLobbyChat = m_connData->conn.query();
+	prepareLobbyChat
+			<< "PREPARE " QUERY_LOBBY_CHAT_PREPARE " FROM " << mysqlpp::quote
+			<< "INSERT INTO " DB_TABLE_LOBBY_CHAT " (" DB_TABLE_LOBBY_CHAT_COL_RUNID ", " DB_TABLE_LOBBY_CHAT_COL_SESSIONNO ", " DB_TABLE_LOBBY_CHAT_COL_SENT ", " DB_TABLE_LOBBY_CHAT_COL_PLAYERID ", " DB_TABLE_LOBBY_CHAT_COL_PLAYERNAME ", " DB_TABLE_LOBBY_CHAT_COL_MESSAGE ", " DB_TABLE_LOBBY_CHAT_COL_SHADOWMUTED ") VALUES (?, ?, ?, ?, COALESCE(?, 'NULL'), COALESCE(?, 'NULL'), ?)";
+
+	if (!prepareLobbyChat.exec()) {
+		LOG_ERROR("Lobby chat log disabled: cannot prepare statement, is "
+				  DB_TABLE_LOBBY_CHAT " missing? (" << prepareLobbyChat.error() << ")");
+		return false;
+	}
+	return true;
+}
+
+bool
+ServerDBThread::IsLobbyChatLogEnabled() const
+{
+	boost::mutex::scoped_lock lock(m_activityLoggingMutex);
+	return m_lobbyChatLog;
+}
+
+void
+ServerDBThread::SetLobbyChatLogEnabled(bool enabled)
+{
+	boost::mutex::scoped_lock lock(m_activityLoggingMutex);
+	m_lobbyChatLog = enabled;
+}
+
+bool
 ServerDBThread::IsPendingPmEnabled() const
 {
 	boost::mutex::scoped_lock lock(m_activityLoggingMutex);
@@ -1170,6 +1229,9 @@ ServerDBThread::EstablishDBConnection()
 				DeleteExpiredPendingPrivateMessages();
 				EnqueueQuery(boost::shared_ptr<AsyncDBQuery>(new AsyncDBPendingPmLoad(QUERY_PENDING_PM_LOAD_PREPARE)));
 			}
+			// The lobby chat log as well: without the table chat goes on,
+			// it is just not recorded.
+			SetLobbyChatLogEnabled(PrepareLobbyChatStatement());
 			// And once more: the server log copy is the least important of all.
 			PrepareServerLog();
 			const size_t pending = GetQueueSize();

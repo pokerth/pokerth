@@ -71,6 +71,8 @@ public:
 								 const std::string &/*ip*/) {}
 	virtual void LogSessionEnd(unsigned /*sessionNo*/, unsigned /*gameId*/, const std::string &/*closeReason*/) {}
 	virtual void UpdateLiveStats(unsigned /*playersOnline*/, unsigned /*tablesRunning*/, unsigned /*playersWaiting*/) {}
+	virtual void LogLobbyChat(unsigned /*sessionNo*/, DB_id /*playerId*/, const std::string &/*playerName*/,
+							  const std::string &/*message*/, bool /*shadowMuted*/) {}
 	virtual void StorePendingPrivateMessage(unsigned long long /*messageId*/, DB_id /*recipientId*/, DB_id /*senderId*/, const std::string &/*text*/) {}
 	virtual void DeletePendingPrivateMessages(DB_id /*recipientId*/, unsigned long long /*upToMessageId*/) {}
 	virtual void DeleteExpiredPendingPrivateMessages() {}

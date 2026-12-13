@@ -89,6 +89,11 @@ public:
 	// website show a snapshot which is one tick older.
 	virtual void UpdateLiveStats(unsigned playersOnline, unsigned tablesRunning, unsigned playersWaiting) = 0;
 
+	// Lobby chat log for moderation (docs/server_lobby_chat_log_schema.sql),
+	// one row per line. Fire and forget like the session logging above.
+	virtual void LogLobbyChat(unsigned sessionNo, DB_id playerId, const std::string &playerName,
+							  const std::string &message, bool shadowMuted) = 0;
+
 	// Held back private messages (docs/server_pending_pm_schema.sql). The
 	// server keeps them in memory and writes every change through; the ids
 	// are assigned by the server, so that a delete can name exactly what was

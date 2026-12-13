@@ -121,6 +121,17 @@
 #define DB_TABLE_PENDING_PM_COL_TEXT				"text"
 #define DB_TABLE_PENDING_PM_COL_CREATED				"created_at"
 
+// Lobby chat for moderation, see docs/server_lobby_chat_log_schema.sql.
+#define DB_TABLE_LOBBY_CHAT							"lobby_chat_log"
+#define DB_TABLE_LOBBY_CHAT_COL_ID					"chat_id"
+#define DB_TABLE_LOBBY_CHAT_COL_RUNID				"run_id"
+#define DB_TABLE_LOBBY_CHAT_COL_SESSIONNO			"session_no"
+#define DB_TABLE_LOBBY_CHAT_COL_SENT				"sent_at"
+#define DB_TABLE_LOBBY_CHAT_COL_PLAYERID			"player_id"
+#define DB_TABLE_LOBBY_CHAT_COL_PLAYERNAME			"player_name"
+#define DB_TABLE_LOBBY_CHAT_COL_MESSAGE				"message"
+#define DB_TABLE_LOBBY_CHAT_COL_SHADOWMUTED			"shadow_muted"
+
 // Copy of server_messages.log, see docs/server_log_schema.sql.
 #define DB_TABLE_SERVER_LOG							"server_log"
 #define DB_TABLE_SERVER_LOG_COL_RUNID				"run_id"

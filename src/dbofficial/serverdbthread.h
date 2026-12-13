@@ -85,6 +85,8 @@ public:
 	virtual void LogSessionEnd(unsigned sessionNo, unsigned gameId, const std::string &closeReason);
 
 	virtual void UpdateLiveStats(unsigned playersOnline, unsigned tablesRunning, unsigned playersWaiting);
+	virtual void LogLobbyChat(unsigned sessionNo, DB_id playerId, const std::string &playerName,
+							  const std::string &message, bool shadowMuted);
 
 	virtual void StorePendingPrivateMessage(unsigned long long messageId, DB_id recipientId, DB_id senderId, const std::string &text);
 	virtual void DeletePendingPrivateMessages(DB_id recipientId, unsigned long long upToMessageId);
@@ -112,6 +114,9 @@ protected:
 	void SetLiveStatsEnabled(bool enabled);
 	bool PrepareShadowMuteStatement();
 	bool PreparePendingPmStatements();
+	bool PrepareLobbyChatStatement();
+	bool IsLobbyChatLogEnabled() const;
+	void SetLobbyChatLogEnabled(bool enabled);
 	bool IsPendingPmEnabled() const;
 	void SetPendingPmEnabled(bool enabled);
 	bool IsShadowMuteEnabled() const;
@@ -161,6 +166,9 @@ private:
 	bool m_pendingPm{false};
 	// Only touched by the database thread.
 	bool m_pendingPmLoaded{false};
+	// Pessimistic as well: lobby chat needs a logged in account, so nothing
+	// is lost before the first connect prepared the statement.
+	bool m_lobbyChatLog{false};
 	// Only touched by the database thread: server_log exists and is written.
 	bool m_serverLog{false};
 	bool m_serverLogChecked{false};

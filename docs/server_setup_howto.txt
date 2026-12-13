@@ -321,15 +321,13 @@ every client that still has the old pin.
 <DiscordChatWebhookUrl value=""/>
 	If set, lobby chat is mirrored into a Discord channel through this webhook.
 
-<ServerChatLogRotateHours value="72"/>
-	Lobby chat is also written to <CacheDir>/chatlog/lobby-chat.log, so that
-	it reaches the web server together with the avatars. One JSON object per
-	line: ts (unix time), time (UTC), ch ("lobby"), pid (player_id), name, msg,
-	and "muted":true for lines of shadow-muted players, which nobody else saw.
-	Once the first line is older than this many hours, the file is renamed to
-	lobby-chat.log.1 (replacing the previous one), so one to two periods are
-	kept. Readers should skip lines that do not parse, a sync may catch a line
-	half written. 0 switches the log off.
+<ServerLobbyChatLogDb value="0"/>
+	1 writes every lobby chat line to the database table lobby_chat_log
+	(docs/server_lobby_chat_log_schema.sql) for moderation: time, account,
+	name, text, and whether the sender was shadow-muted, so that nobody else
+	saw the line. 0 keeps no record of the lobby chat. The JSON lines file
+	<CacheDir>/chatlog/lobby-chat.log of earlier versions is no longer
+	written, and ServerChatLogRotateHours is ignored.
 
 5.5 Avatars
 ------------
@@ -523,13 +521,14 @@ Additional options in config.xml:
 	How many ranking games a player may join or create within the given number
 	of minutes.
 
-The schema for the activity, live statistics and server log tables is in this
-directory:
+The schema for the activity, live statistics, server log and lobby chat tables
+is in this directory:
 
 	docs/server_activity_schema.sql
 	docs/server_activity_add_client_platform.sql
 	docs/server_live_stats_schema.sql
 	docs/server_log_schema.sql
+	docs/server_lobby_chat_log_schema.sql
 
 With server_log present, every line of server_messages.log is also written to
 the database, with the session, game, player and IP address of the line in

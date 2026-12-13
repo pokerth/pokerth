@@ -383,15 +383,11 @@ ServerLobbyThread::ServerLobbyThread(GuiInterface &gui, ServerMode mode, ConfigF
 	if (m_discordWebhook->IsEnabled()) {
 		LOG_MSG("Discord chat webhook enabled.");
 	}
-	// Lobby chat log for moderation, in the avatar cache dir which is synced
-	// to the web server. Dedicated servers only - clients host LAN games.
-	boost::filesystem::path chatLogDir;
-	const std::string cacheDir = m_serverConfig.readConfigString("CacheDir");
-	if (mode != SERVER_MODE_LAN && !cacheDir.empty())
-		chatLogDir = boost::filesystem::path(cacheDir) / "chatlog";
-	m_lobbyChatLog.reset(new ChatLogWriter(chatLogDir.string(), "lobby-chat", m_serverConfig.readConfigInt("ServerChatLogRotateHours")));
-	if (m_lobbyChatLog->IsEnabled()) {
-		LOG_MSG("Lobby chat log: " << m_lobbyChatLog->GetFileName());
+	// Lobby chat log for moderation in the database. Dedicated servers only -
+	// clients host LAN games and have no database anyway.
+	m_lobbyChatLogDb = mode != SERVER_MODE_LAN && m_serverConfig.readConfigInt("ServerLobbyChatLogDb") != 0;
+	if (m_lobbyChatLogDb) {
+		LOG_MSG("Lobby chat log to the database enabled.");
 	}
 	DBFactory dbFactory;
 	m_database = dbFactory.CreateServerDBObject(*m_internalServerCallback, m_ioService);
@@ -1868,11 +1864,14 @@ ServerLobbyThread::HandleNetPacketChatRequest(boost::shared_ptr<SessionData> ses
 			netChat->set_chattext(chatMsg);
 
 			const bool shadowMuted = GetBanManager().IsShadowMuted(session->GetPlayerData()->GetDBId());
-			m_lobbyChatLog->WriteChatMessage(
-				session->GetPlayerData()->GetDBId(),
-				session->GetPlayerData()->GetName(),
-				chatMsg,
-				shadowMuted);
+			if (m_lobbyChatLogDb) {
+				m_database->LogLobbyChat(
+					session->GetId(),
+					session->GetPlayerData()->GetDBId(),
+					session->GetPlayerData()->GetName(),
+					chatMsg,
+					shadowMuted);
+			}
 
 			if (shadowMuted) {
 				// Shadow mute: echo to the sender only, exactly the packet

@@ -24,6 +24,7 @@ set(POKERTH_OFFICIAL_SERVER_SRC
     asyncdbplayerlastgames.cpp
     asyncdbsessionstart.cpp
     asyncdblivestats.cpp
+    asyncdblobbychat.cpp
     asyncdbsessionend.cpp
     serverlogfields.cpp
     dbidmanager.cpp

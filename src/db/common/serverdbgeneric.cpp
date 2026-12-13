@@ -154,6 +154,12 @@ ServerDBGeneric::UpdateLiveStats(unsigned /*playersOnline*/, unsigned /*tablesRu
 }
 
 void
+ServerDBGeneric::LogLobbyChat(unsigned /*sessionNo*/, DB_id /*playerId*/, const std::string &/*playerName*/,
+							  const std::string &/*message*/, bool /*shadowMuted*/)
+{
+}
+
+void
 ServerDBGeneric::StorePendingPrivateMessage(unsigned long long /*messageId*/, DB_id /*recipientId*/, DB_id /*senderId*/, const std::string &/*text*/)
 {
 }
