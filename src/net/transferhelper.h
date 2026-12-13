@@ -61,6 +61,9 @@ public:
 	// Get and reset the last (error) message.
 	std::string ResetLastMessage();
 
+	// Why the last transfer failed, for the log. Kept until the next Init().
+	std::string GetLastErrorText() const;
+
 protected:
 	boost::shared_ptr<TransferData> GetData();
 

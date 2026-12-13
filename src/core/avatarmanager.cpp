@@ -43,8 +43,14 @@
 
 #include <fstream>
 #include <cstring>
+#include <list>
 #include <set>
 #include <vector>
+
+// Avatars not yet uploaded to the external server, in the cache directory.
+// Not a hash as name, so the cache scan ignores it.
+#define AVATAR_UPLOAD_JOURNAL "avatar-upload-pending.txt"
+
 
 #define MAX_NUMBER_OF_FILES			NetHelper::GetMaxNumberOfAvatarFiles()
 #define MAX_AVATAR_CACHE_AGE		NetHelper::GetMaxAvatarCacheAgeSec()
@@ -131,7 +137,11 @@ bool IsJpegWithSafeDimensions(const unsigned char *data, size_t size)
 
 AvatarManager::AvatarManager(bool useExternalServer, const std::string &externalServerAddress,
 							 const string &externalServerUser, const string &externalServerPassword)
-	: m_useExternalServer(useExternalServer), m_externalServerAddress(externalServerAddress),
+	// Without an address there is nowhere to upload to.
+	: m_useExternalServer(useExternalServer && !externalServerAddress.empty()),
+	  // The file name is appended to the address, so it has to name a directory.
+	  m_externalServerAddress(externalServerAddress.empty() || externalServerAddress[externalServerAddress.size() - 1] == '/'
+							  ? externalServerAddress : externalServerAddress + "/"),
 	  m_externalServerUser(externalServerUser), m_externalServerPassword(externalServerPassword)
 {
 	m_uploader.reset(new UploaderThread());
@@ -167,6 +177,25 @@ AvatarManager::Init(const string &dataDir, const string &cacheDir)
 		boost::mutex::scoped_lock lock(m_cachedAvatarsMutex);
 		tmpRet = InternalReadDirectory(tmpCachePath.string(), m_cachedAvatars);
 		retVal = retVal && tmpRet;
+	}
+
+	if (m_useExternalServer && !cacheDir.empty() && !tmpCachePath.empty()) {
+		// Keep failed uploads and retry them, also across a restart: the web
+		// server shows the avatars from what arrives here.
+		const string journalFile((tmpCachePath / AVATAR_UPLOAD_JOURNAL).string());
+		const list<string> pending(UploaderThread::ReadJournal(journalFile));
+		m_uploader->EnableRetry(journalFile);
+		for (list<string>::const_iterator i = pending.begin(); i != pending.end(); ++i) {
+			path avatarPath(tmpCachePath / path(*i).filename());
+			MD5Buf md5buf;
+			boost::system::error_code ec;
+			const uintmax_t size = file_size(avatarPath, ec);
+			if (!ec && size > 0 && md5buf.FromString(avatarPath.stem().string()))
+				m_uploader->QueueUpload(m_externalServerAddress, m_externalServerUser, m_externalServerPassword,
+										avatarPath.string(), (size_t)size);
+		}
+		LOG_MSG("Avatar upload to " << m_externalServerAddress << " enabled"
+				<< (pending.empty() ? string(".") : ", " + std::to_string(pending.size()) + " left from the last run."));
 	}
 
 	m_uploader->Run();

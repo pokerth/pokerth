@@ -34,7 +34,10 @@
 #define _UPLOADERTHREAD_H_
 
 #include <boost/shared_ptr.hpp>
-#include <queue>
+#include <chrono>
+#include <deque>
+#include <list>
+#include <string>
 #include <core/thread.h>
 
 
@@ -51,6 +54,18 @@ public:
 
 	void QueueUpload(const std::string &url, const std::string &user, const std::string &pwd, const std::string &filename, size_t filesize, const std::string &httpPost = "");
 
+	// Server avatar uploads, call before Run().
+	//
+	// With retry, a failed upload stays at the head of the queue and is tried
+	// again after a pause which grows up to UPLOADER_RETRY_MAX_SEC, so that an
+	// unreachable web server holds the queue instead of losing it. The queue
+	// is mirrored into journalFile (one file name per line, without the
+	// directory), so that it survives a restart; see ReadJournal().
+	void EnableRetry(const std::string &journalFile);
+
+	// File names a previous run left in the journal.
+	static std::list<std::string> ReadJournal(const std::string &journalFile);
+
 protected:
 	struct UploadData {
 		UploadData() : filesize(0) {}
@@ -65,10 +80,15 @@ protected:
 		std::string httpPost;
 	};
 
-	typedef std::queue<UploadData> UploadDataQueue;
+	typedef std::deque<UploadData> UploadDataQueue;
 
 	// Main function of the thread.
 	virtual void Main();
+
+	// Retry mode only; the queue mutex must be held.
+	void WriteJournal() const;
+	void UploadSucceeded(const std::string &filename);
+	void UploadFailed(const std::string &filename, const std::string &reason);
 
 private:
 
@@ -78,6 +98,11 @@ private:
 	boost::shared_ptr<UploadHelper> m_uploadHelper;
 	bool m_uploadInProgress;
 	UploadCallback *m_callback;
+
+	bool m_retry;
+	std::string m_journalFile;
+	unsigned m_retryDelaySec;
+	std::chrono::steady_clock::time_point m_nextAttempt;
 };
 
 #endif

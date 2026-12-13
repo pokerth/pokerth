@@ -62,6 +62,7 @@ TransferHelper::Init(const string &url, const string &targetFileName, const stri
 	// Cleanup data.
 	Cleanup();
 	m_data->returnMessage.clear();
+	m_data->errorText.clear();
 	m_data->finished = false;
 	m_data->errorCode = 0;
 
@@ -140,6 +141,12 @@ TransferHelper::ResetLastMessage()
 	string retVal(m_data->returnMessage);
 	m_data->returnMessage.clear();
 	return retVal;
+}
+
+string
+TransferHelper::GetLastErrorText() const
+{
+	return m_data->errorText;
 }
 
 boost::shared_ptr<TransferData>

@@ -42,6 +42,12 @@ public:
 	UploadHelper();
 	virtual ~UploadHelper();
 
+	// Abort a transfer which has not moved for this long. 0 = Qt default.
+	void SetTransferTimeout(int msec);
+
+private:
+	int m_transferTimeoutMsec;
+
 protected:
 	virtual void InternalInit(const std::string &url, const std::string &targetFileName,
 							  const std::string &user, const std::string &password,

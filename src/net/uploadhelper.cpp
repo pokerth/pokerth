@@ -42,13 +42,19 @@
 #include <QHttpMultiPart>
 #include <QFile>
 #include <QFileInfo>
-
 #include <cstdio>
 
 using namespace std;
 
 UploadHelper::UploadHelper()
+	: m_transferTimeoutMsec(0)
 {
+}
+
+void
+UploadHelper::SetTransferTimeout(int msec)
+{
+	m_transferTimeoutMsec = msec;
 }
 
 UploadHelper::~UploadHelper()
@@ -69,6 +75,8 @@ UploadHelper::InternalInit(const string &/*url*/, const string &targetFileName, 
 	request.setRawHeader("User-Agent", "PokerTH/2.0 (Qt Network)");
 
 	TlsTrust::ConfigureRequest(request);
+	if (m_transferTimeoutMsec > 0)
+		request.setTransferTimeout(m_transferTimeoutMsec);
 
 	// Set authentication if provided
 	if (!user.empty() || !password.empty()) {
@@ -119,6 +127,10 @@ UploadHelper::InternalInit(const string &/*url*/, const string &targetFileName, 
 			GetData()->errorCode = 0;
 		} else {
 			GetData()->errorCode = GetData()->networkReply->error();
+			GetData()->errorText = GetData()->networkReply->errorString().toStdString();
+			const QVariant httpStatus = GetData()->networkReply->attribute(QNetworkRequest::HttpStatusCodeAttribute);
+			if (httpStatus.isValid())
+				GetData()->errorText += " (HTTP " + std::to_string(httpStatus.toInt()) + ")";
 		}
 		GetData()->finished = true;
 	});

@@ -336,10 +336,27 @@ every client that still has the old pin.
 <ServerPutAvatarsAddress value=""/>
 <ServerPutAvatarsUser value=""/>
 <ServerPutAvatarsPassword value=""/>
-	Uploads avatars that players send to the server on to a web server, so that
-	other clients can download them over HTTP instead of through the game
-	protocol. Only useful with such a web server; leave the address empty
-	otherwise, then the server keeps the avatars in its cache directory only.
+	Hands every new avatar a player sends to the server on to a web server,
+	e.g. the one which shows the avatars on the player profiles. The server
+	sends an HTTP PUT of <address><md5>.<png|jpg|gif> with Basic auth; the
+	address is a directory (a missing trailing slash is added), http:// or
+	https://, without a scheme https:// is used. HTTPS needs a certificate
+	valid for the host name in the address.
+	Every 2xx answer counts as delivered. A failed upload is kept and tried
+	again, first after a minute, then with a doubling pause of up to 30
+	minutes; the uploads behind it wait meanwhile, so nothing is lost while
+	the web server is down. The waiting uploads are listed in
+	<CacheDir>/avatar-upload-pending.txt and survive a restart.
+	Only avatars which are new to the server are uploaded - to fill a new web
+	server, copy the existing CacheDir over once.
+	Empty address or ServerUsePutAvatars 0: no upload, the avatars stay in
+	the cache directory only.
+
+	The receiving web server needs a directory which accepts PUT, nothing
+	else of WebDAV (no MKCOL, no PROPFIND). Restrict it to the address of the
+	game server, require the Basic auth user, and accept file names of the
+	form <32 hex digits>.png/.jpg/.gif only. Over plain http, make sure the
+	upload location is not redirected to https.
 
 5.6 Directories
 ----------------

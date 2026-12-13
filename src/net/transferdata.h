@@ -49,6 +49,8 @@ struct TransferData {
 	std::string userCredentials;
 	QHttpMultiPart *multiPart;
 	std::string returnMessage;
+	// Readable reason of the last failure, with the HTTP status if there was one.
+	std::string errorText;
 	bool finished;
 	int errorCode;
 };
