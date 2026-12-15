@@ -137,6 +137,41 @@ ValidateAndNegotiate(ConPtr con, const std::string &resource, const std::string 
 	}
 	return ok;
 }
+
+// A trusted reverse proxy (e.g. nginx in front of the websocket port) announces
+// the real client address in the X-Real-IP header of the handshake. The header
+// of any other peer is ignored, so the address cannot be spoofed. Returns an
+// empty string if the address of the peer itself is to be used.
+template<typename ConPtr>
+std::string
+GetProxiedClientAddr(ConPtr con, const ServerLobbyThread &lobbyThread)
+{
+	if (!con) {
+		return std::string();
+	}
+	boost::system::error_code ec;
+	const boost::asio::ip::address peer = con->get_raw_socket().remote_endpoint(ec).address();
+	if (ec || !lobbyThread.IsProxyProtocolTrusted(peer.to_string())) {
+		return std::string();
+	}
+	const std::string header(con->get_request_header("X-Real-IP"));
+	if (header.empty()) {
+		// Direct connection from the proxy host.
+		return std::string();
+	}
+	const boost::asio::ip::address client = boost::asio::ip::make_address(header, ec);
+	if (ec) {
+		LOG_MSG("X-Real-IP header from " << peer.to_string() << " without usable client address (\"" << header << "\").");
+		return std::string();
+	}
+	// A dual stack listener reports IPv4 peers as "::ffff:a.b.c.d". Use the same
+	// notation, otherwise a proxied and a directly connected player sharing one
+	// address would not compare equal (same address check, ban list).
+	if (client.is_v4() && peer.is_v6()) {
+		return "::ffff:" + client.to_string();
+	}
+	return client.to_string();
+}
 }
 
 bool
@@ -153,18 +188,24 @@ ServerAcceptWebHelper::on_open(websocketpp::connection_hdl hdl)
 {
 	boost::shared_ptr<WebSocketData> webData(new WebSocketData);
 	webData->webHandle = hdl;
+	std::string proxyClientAddr;
 	// Use the matching endpoint type and pick up the framing negotiated in
 	// validate() (see ValidateAndNegotiate).
 	if (m_tls) {
 		webData->endpoint = boost::make_shared<WebSocketEndpointImpl<tls_server> >(m_webSocketTlsServer);
 		tls_server::connection_ptr con = m_webSocketTlsServer->get_con_from_hdl(hdl);
 		webData->lengthPrefixed = con && con->get_subprotocol() == POKERTH_WS_SUBPROTOCOL_LEN;
+		proxyClientAddr = GetProxiedClientAddr(con, *m_lobbyThread);
 	} else {
 		webData->endpoint = boost::make_shared<WebSocketEndpointImpl<server> >(m_webSocketServer);
 		server::connection_ptr con = m_webSocketServer->get_con_from_hdl(hdl);
 		webData->lengthPrefixed = con && con->get_subprotocol() == POKERTH_WS_SUBPROTOCOL_LEN;
+		proxyClientAddr = GetProxiedClientAddr(con, *m_lobbyThread);
 	}
 	boost::shared_ptr<SessionData> sessionData(new SessionData(webData, m_lobbyThread->GetNextSessionId(), m_lobbyThread->GetSessionDataCallback(), *m_ioService, 0));
+	if (!proxyClientAddr.empty()) {
+		sessionData->SetProxyClientAddr(proxyClientAddr);
+	}
 	m_sessionMap.insert(make_pair(hdl, sessionData));
 	m_lobbyThread->AddConnection(sessionData);
 }

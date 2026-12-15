@@ -141,8 +141,9 @@ public:
 	SessionDataCallback &GetSessionDataCallback();
 
 	// True for addresses which are allowed to announce the real client address
-	// in a PROXY protocol v1 header, configured via
-	// "ServerProxyProtocolTrustedIPs" (the web client proxy).
+	// in a PROXY protocol v1 header or, on the websocket port, in an X-Real-IP
+	// header, configured via "ServerProxyProtocolTrustedIPs" (the web client
+	// proxy and the web server).
 	bool IsProxyProtocolTrusted(const std::string &peerAddr) const;
 
 protected:

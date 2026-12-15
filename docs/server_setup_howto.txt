@@ -284,10 +284,13 @@ every client that still has the old pin.
 
 <ServerProxyProtocolTrustedIPs value=""/>
 	Comma-separated list of IP addresses that are allowed to announce the real
-	client address with a PROXY protocol v1 header (for a reverse proxy in front
-	of the server). Only list hosts you control: an entry here lets that host
-	choose which IP address appears in the log and in the rate limiting. Leave
-	empty if there is no proxy.
+	client address (for a reverse proxy in front of the server): on the game port
+	with a PROXY protocol v1 header, on the WebSocket port with an X-Real-IP
+	header in the handshake (nginx: proxy_set_header X-Real-IP $remote_addr;).
+	The proxy has to set X-Real-IP itself, so that a value sent by the client is
+	overwritten. Only list hosts you control: an entry here lets that host choose
+	which IP address appears in the log, in the ban list and in the rate
+	limiting. Leave empty if there is no proxy.
 
 5.4 Abuse protection
 ---------------------

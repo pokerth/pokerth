@@ -389,7 +389,9 @@ ConfigFile::ConfigFile(char *argv0, bool readonly) : noWriteAccess(readonly)
 	// Comma separated addresses which are allowed to announce the real client
 	// address in a PROXY protocol v1 header (web client proxy). Connections from
 	// any other address are never inspected, their header would just be an
-	// invalid TLS record. Empty by default - only set this for hosts you control.
+	// invalid TLS record. On the websocket port the same addresses may announce
+	// it in an X-Real-IP header (web server as reverse proxy), which is ignored
+	// from anyone else. Empty by default - only set this for hosts you control.
 	configList.push_back(ConfigInfo("ServerProxyProtocolTrustedIPs", CONFIG_TYPE_STRING, ""));
 	configList.push_back(ConfigInfo("InternetServerConfigMode", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("InternetServerListAddress", CONFIG_TYPE_STRING, "pokerth.net/serverlist.xml.z"));
