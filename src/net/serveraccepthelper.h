@@ -536,7 +536,7 @@ protected:
 				socket->close(closeEc);
 				return;
 			}
-			const std::string clientAddr = NormalizeToListenerFamily(ParseProxyProtocolV1(header));
+			const std::string clientAddr = ParseProxyProtocolV1(header);
 			if (clientAddr.empty()) {
 				// "PROXY UNKNOWN" or an address we cannot parse: fall back
 				// to the peer address, which is the proxy itself.
@@ -546,21 +546,6 @@ protected:
 			}
 			ContinueAccept(socket, clientAddr);
 		});
-	}
-
-	// A dual stack listener reports IPv4 peers as "::ffff:a.b.c.d". Announce a
-	// proxied IPv4 client the same way, otherwise a proxied and a directly
-	// connected player sharing one address would not compare equal in the
-	// ranking same address check or in the ban list.
-	std::string NormalizeToListenerFamily(const std::string &addr) const
-	{
-		if (addr.empty() || !m_endpoint || !m_endpoint->address().is_v6())
-			return addr;
-		boost::system::error_code ec;
-		boost::asio::ip::address parsed = boost::asio::ip::make_address(addr, ec);
-		if (ec || !parsed.is_v4())
-			return addr;
-		return "::ffff:" + addr;
 	}
 
 	// Returns the client address of a PROXY protocol v1 header, or an empty

@@ -513,6 +513,24 @@ SessionData::GetPlayerData()
 	return m_playerData;
 }
 
+namespace
+{
+// A dual stack listener (websocket port) reports IPv4 peers as
+// "::ffff:a.b.c.d", an IPv4 listener as "a.b.c.d". Always use the plain IPv4
+// form: the ban list, the same address check of ranking games and the one guest
+// per address rule compare the text, so one client has to have one spelling no
+// matter which port it came in on.
+std::string
+PlainClientAddr(const std::string &addr)
+{
+	boost::system::error_code ec;
+	const boost::asio::ip::address parsed = boost::asio::ip::make_address(addr, ec);
+	if (ec || !parsed.is_v6() || !parsed.to_v6().is_v4_mapped())
+		return addr;
+	return boost::asio::ip::make_address_v4(boost::asio::ip::v4_mapped, parsed.to_v6()).to_string();
+}
+}
+
 std::string
 SessionData::GetRemoteIPAddressFromSocket() const
 {
@@ -521,13 +539,13 @@ SessionData::GetRemoteIPAddressFromSocket() const
 
 	// A trusted proxy announced the real client address before the handshake.
 	if (!m_proxyClientAddr.empty())
-		return m_proxyClientAddr;
+		return PlainClientAddr(m_proxyClientAddr);
 
 	if (m_sslStream) {
 		try {
 			auto &lowest = m_sslStream->lowest_layer();
 			auto ep = lowest.remote_endpoint(ec);
-			if (!ec) return ep.address().to_string();
+			if (!ec) return PlainClientAddr(ep.address().to_string());
 		} catch (...) {
 		}
 	}
@@ -536,14 +554,14 @@ SessionData::GetRemoteIPAddressFromSocket() const
 		try {
 			auto sock = m_socket;
 			auto ep = sock->remote_endpoint(ec);
-			if (!ec) return ep.address().to_string();
+			if (!ec) return PlainClientAddr(ep.address().to_string());
 		} catch (...) {
 		}
 	}
 
 	if (m_webData && m_webData->endpoint) {
 		std::string addr = m_webData->endpoint->RemoteAddress(m_webData->webHandle);
-		if (!addr.empty()) return addr;
+		if (!addr.empty()) return PlainClientAddr(addr);
 	}
 
 	return std::string();

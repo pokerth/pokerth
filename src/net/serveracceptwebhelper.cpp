@@ -164,12 +164,6 @@ GetProxiedClientAddr(ConPtr con, const ServerLobbyThread &lobbyThread)
 		LOG_MSG("X-Real-IP header from " << peer.to_string() << " without usable client address (\"" << header << "\").");
 		return std::string();
 	}
-	// A dual stack listener reports IPv4 peers as "::ffff:a.b.c.d". Use the same
-	// notation, otherwise a proxied and a directly connected player sharing one
-	// address would not compare equal (same address check, ban list).
-	if (client.is_v4() && peer.is_v6()) {
-		return "::ffff:" + client.to_string();
-	}
 	return client.to_string();
 }
 }
