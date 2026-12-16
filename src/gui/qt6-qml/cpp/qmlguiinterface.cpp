@@ -723,6 +723,11 @@ void QmlGuiInterface::refreshAll() const
 	}
 }
 
+void QmlGuiInterface::dealHoleCards()
+{
+	if (m_gameHandler) QMetaObject::invokeMethod(m_gameHandler, "onDealHoleCards", Qt::QueuedConnection);
+}
+
 void QmlGuiInterface::dealFlopCards()
 {
 	if (m_gameHandler) QMetaObject::invokeMethod(m_gameHandler, "onDealFlopCards", Qt::QueuedConnection);

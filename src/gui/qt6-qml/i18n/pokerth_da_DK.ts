@@ -4995,6 +4995,11 @@ Undersøg venligst dit brugernavn og din adgangskode.</translation>
         <translation>Spilhandlinger (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Notifikation når der deles nye kort</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Notifikation ved forhøjelse af blinds</translation>

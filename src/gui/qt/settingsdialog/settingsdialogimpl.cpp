@@ -735,6 +735,7 @@ void settingsDialogImpl::prepareDialog()
 	groupBox_playSoundEffects->setChecked(myConfig->readConfigInt("PlaySoundEffects"));
 	horizontalSlider_soundVolume->setValue(myConfig->readConfigInt("SoundVolume"));
 	checkBox_playGameActions->setChecked(myConfig->readConfigInt("PlayGameActions"));
+	checkBox_playDealCardsSound->setChecked(myConfig->readConfigInt("PlayDealCardsNotification"));
 	checkBox_playLobbyChatNotification->setChecked(myConfig->readConfigInt("PlayLobbyChatNotification"));
 	checkBox_playNetworkGameNotification->setChecked(myConfig->readConfigInt("PlayNetworkGameNotification"));
 	checkBox_playBlindRaiseSound->setChecked(myConfig->readConfigInt("PlayBlindRaiseNotification"));
@@ -1035,6 +1036,7 @@ void settingsDialogImpl::isAccepted()
 	myConfig->writeConfigInt("PlaySoundEffects", groupBox_playSoundEffects->isChecked());
 	myConfig->writeConfigInt("SoundVolume", horizontalSlider_soundVolume->value());
 	myConfig->writeConfigInt("PlayGameActions", checkBox_playGameActions->isChecked());
+	myConfig->writeConfigInt("PlayDealCardsNotification", checkBox_playDealCardsSound->isChecked());
 	myConfig->writeConfigInt("PlayLobbyChatNotification", checkBox_playLobbyChatNotification->isChecked());
 	myConfig->writeConfigInt("PlayNetworkGameNotification", checkBox_playNetworkGameNotification->isChecked());
 	myConfig->writeConfigInt("PlayBlindRaiseNotification", checkBox_playBlindRaiseSound->isChecked());

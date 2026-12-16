@@ -4761,6 +4761,12 @@ Vælg et mindre billede!</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Notifikation når der deles nye kort</translation>
+    </message>
+    <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="298"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="325"/>
         <source>Network / Internet Game</source>

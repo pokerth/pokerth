@@ -4995,6 +4995,11 @@ Please check your username and password.</source>
         <translation>游戏动作（Check、Call、Raise ...）</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>发新牌提示音</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>盲注提升提示音</translation>

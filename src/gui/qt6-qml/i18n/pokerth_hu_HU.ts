@@ -4995,6 +4995,11 @@ Ellenőrizd a felhasználónevet és a jelszót.</translation>
         <translation>Játéklépések (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Értesítés új lapok osztásakor</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Vakemelési értesítés</translation>

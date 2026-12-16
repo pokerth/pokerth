@@ -4995,6 +4995,11 @@ Controlla username e password.</translation>
         <translation>Azioni di gioco (Check, Call, Raise...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Notifica quando vengono distribuite nuove carte</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Notifica aumento buio</translation>

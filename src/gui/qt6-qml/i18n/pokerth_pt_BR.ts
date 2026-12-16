@@ -4993,6 +4993,11 @@ Por favor cheque seu usuário e senha.</translation>
         <translation>Ações do jogo (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Notificação ao distribuir novas cartas</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Notificação de aumento dos blinds</translation>

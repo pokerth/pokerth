@@ -4995,6 +4995,11 @@ Prosím, zkontrolujte své uživatelské jméno a heslo.</translation>
         <translation>Herní akce (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Upozornění na rozdání nových karet</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Upozornění na zvýšení blindů</translation>

@@ -4995,6 +4995,11 @@ Controleer de gebruikersnaam en het wachtwoord.</translation>
         <translation>Spelacties (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Melding bij het delen van nieuwe kaarten</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Melding bij blindverhoging</translation>

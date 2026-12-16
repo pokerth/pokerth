@@ -1031,14 +1031,21 @@ p, li { white-space: pre-wrap; }
                  </property>
                 </widget>
                </item>
-               <item row="2" column="0">
+               <item row="1" column="0">
+                <widget class="QCheckBox" name="checkBox_playDealCardsSound">
+                 <property name="text">
+                  <string>Play new cards notification</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
                 <widget class="QCheckBox" name="checkBox_playLobbyChatNotification">
                  <property name="text">
                   <string>Play lobby chat notifications</string>
                  </property>
                 </widget>
                </item>
-               <item row="3" column="0">
+               <item row="4" column="0">
                 <widget class="QCheckBox" name="checkBox_playNetworkGameNotification">
                  <property name="text">
                   <string>Play network/internet game notifications like &quot;player joined the game&quot;</string>
@@ -1048,7 +1055,7 @@ p, li { white-space: pre-wrap; }
                  </property>
                 </widget>
                </item>
-               <item row="1" column="0">
+               <item row="2" column="0">
                 <widget class="QCheckBox" name="checkBox_playBlindRaiseSound">
                  <property name="text">
                   <string>Play blind raise notification</string>
@@ -4000,6 +4007,7 @@ p, li { white-space: pre-wrap; }
   <tabstop>groupBox_playSoundEffects</tabstop>
   <tabstop>horizontalSlider_soundVolume</tabstop>
   <tabstop>checkBox_playGameActions</tabstop>
+  <tabstop>checkBox_playDealCardsSound</tabstop>
   <tabstop>checkBox_playLobbyChatNotification</tabstop>
   <tabstop>checkBox_playNetworkGameNotification</tabstop>
   <tabstop>spinBox_quantityPlayers</tabstop>

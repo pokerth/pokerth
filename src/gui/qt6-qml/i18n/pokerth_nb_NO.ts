@@ -4995,6 +4995,11 @@ Kontroller brukernavnet og passordet ditt.</translation>
         <translation>Spillhandlinger (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Varsel når nye kort deles ut</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Varsel ved økning av blinds</translation>

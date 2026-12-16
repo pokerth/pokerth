@@ -4995,6 +4995,11 @@ Feuch an dearbhaich thu an t-ainm cleachdaiche is am facal-faire agad.</translat
         <translation>Gnìomhan a&apos; gheama (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Brath nuair a thèid cairtean ùra a thoirt seachad</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Brath nuair a dh&apos;àrdaicheas na blinds</translation>

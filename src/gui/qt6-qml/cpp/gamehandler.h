@@ -450,6 +450,8 @@ public:
 	// the next hand – or, with PauseBetweenHands, waits for continueToNextHand().
 	Q_INVOKABLE void onLocalHandFinished();
 	Q_INVOKABLE void onNextRoundCleanGui();
+	// A new hand has been dealt: plays the (optional) deal sound.
+	Q_INVOKABLE void onDealHoleCards();
 	Q_INVOKABLE void onDealFlopCards();
 	Q_INVOKABLE void onDealTurnCard();
 	Q_INVOKABLE void onDealRiverCard();

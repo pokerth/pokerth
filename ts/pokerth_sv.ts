@@ -5426,6 +5426,12 @@ p, li { white-space: pre-wrap; }
         <translation>Spela upp avisering vid höjning av mörkar</translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Avisering när nya kort delas ut</translation>
+    </message>
+    <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1847"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="1842"/>
         <source>Automatic Server Configuration URL</source>

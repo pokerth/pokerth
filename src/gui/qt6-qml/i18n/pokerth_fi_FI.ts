@@ -4995,6 +4995,11 @@ Tarkista käyttäjänimesi ja salasanasi.</translation>
         <translation>Pelitoiminnot (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Ilmoitus uusien korttien jaosta</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Ilmoitus sokkopanosten korotuksesta</translation>

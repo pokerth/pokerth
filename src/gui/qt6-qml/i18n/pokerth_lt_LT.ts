@@ -4995,6 +4995,11 @@ Prašome patikrinti vartotojo vardą ir slaptažodį.</translation>
         <translation>Žaidimo veiksmai (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Pranešimas apie naujų kortų dalijimą</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Pranešimas apie blaindų didinimą</translation>

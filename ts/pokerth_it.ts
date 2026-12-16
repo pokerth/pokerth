@@ -7114,6 +7114,12 @@ p, li { white-space: pre-wrap; }
         <translation>Emetti un suono all&apos;aumento dei blind</translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Notifica quando vengono distribuite nuove carte</translation>
+    </message>
+    <message>
         <location filename="../src/gui/qt/settingsdialog.ui" line="379"/>
         <source>Show network state color in the corner of the avatar</source>
         <translation type="unfinished"></translation>

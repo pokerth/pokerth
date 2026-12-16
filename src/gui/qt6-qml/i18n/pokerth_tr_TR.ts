@@ -4995,6 +4995,11 @@ Lütfen kullanıcı adınızı ve parolanızı denetleyin.</translation>
         <translation>Oyun hamleleri (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Yeni kartlar dağıtıldığında bildirim</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Kör artırma bildirimi</translation>

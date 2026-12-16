@@ -5359,6 +5359,12 @@ p, li { white-space: pre-wrap; }
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Notificação ao distribuir novas cartas</translation>
+    </message>
+    <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1847"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="1842"/>
         <source>Automatic Server Configuration URL</source>

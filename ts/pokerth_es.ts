@@ -7107,6 +7107,12 @@ p, li { white-space: pre-wrap; }
         <translation>Notificar incremento de ciegas</translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Notificación al repartir cartas nuevas</translation>
+    </message>
+    <message>
         <source>Show statusbar messages</source>
         <translation type="obsolete">Mostrar mensaje de la barra de estado</translation>
     </message>

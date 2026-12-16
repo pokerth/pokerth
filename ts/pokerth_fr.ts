@@ -7068,6 +7068,12 @@ p, li { white-space: pre-wrap; }
         <translation>Lire le son de notification d&apos;augmentation de blind</translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Notification lors de la distribution de nouvelles cartes</translation>
+    </message>
+    <message>
         <source>Show statusbar messages</source>
         <translation type="obsolete">Afficher les messages dans la barre de status</translation>
     </message>

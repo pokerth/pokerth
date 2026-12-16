@@ -4995,6 +4995,11 @@ Please check your username and password.</source>
         <translation>விளையாட்டு நகர்வுகள் (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>புதிய சீட்டுகள் வழங்கப்படும்போது அறிவிப்பு</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>பந்தயத்தொகை உயர்வு அறிவிப்பு</translation>

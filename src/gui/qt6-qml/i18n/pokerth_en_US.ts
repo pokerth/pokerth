@@ -4995,6 +4995,11 @@ Please check your username and password.</translation>
         <translation>Game Actions (Check, Call, Raise...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>New Cards Notification</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Blind Raise Notification</translation>

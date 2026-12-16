@@ -4995,6 +4995,11 @@ Please check your username and password.</source>
         <translation>Ігрові дії (чек, колл, рейз…)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Сповіщення про роздачу нових карт</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Сповіщення про підвищення блайндів</translation>

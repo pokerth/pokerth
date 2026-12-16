@@ -74,7 +74,7 @@ public:
 
 	// Card functions
 	virtual void dealBeRoCards(int beRoID) override;
-	virtual void dealHoleCards() override {}
+	virtual void dealHoleCards() override;
 	virtual void dealFlopCards() override;
 	virtual void dealTurnCard() override;
 	virtual void dealRiverCard() override;

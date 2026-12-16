@@ -4995,6 +4995,11 @@ Please check your username and password.</source>
         <translation>Ενέργειες παιχνιδιού (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Ειδοποίηση όταν μοιράζονται νέα φύλλα</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Ειδοποίηση αύξησης τυφλών</translation>

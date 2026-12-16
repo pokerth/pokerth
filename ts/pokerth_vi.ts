@@ -5173,6 +5173,12 @@ p, li { white-space: pre-wrap; }
         <translation>Bật tính năng thông báo mỗi khi tăng tiền cược</translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Thông báo khi chia bài mới</translation>
+    </message>
+    <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1847"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="1842"/>
         <source>Automatic Server Configuration URL</source>

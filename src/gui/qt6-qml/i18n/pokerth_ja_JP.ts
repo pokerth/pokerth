@@ -4995,6 +4995,11 @@ Please check your username and password.</source>
         <translation>ゲームのアクション (Check、Call、Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>新しいカードが配られたときの通知</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>ブラインド上昇の通知</translation>

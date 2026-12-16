@@ -4995,6 +4995,11 @@ Kontrollera ditt användarnamn och lösenord.</translation>
         <translation>Spelhandlingar (passa, syna, höja ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Avisering när nya kort delas ut</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Avisering vid höjning av mörkar</translation>

@@ -4995,6 +4995,11 @@ Comprobe o seu nome de usuario e o contrasinal.</translation>
         <translation>Accións da partida (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Aviso ao repartir cartas novas</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Aviso de subida das apostas obrigatorias</translation>

@@ -4995,6 +4995,11 @@ Compruebe el nombre de usuario y contraseña.</translation>
         <translation>Acciones de juego (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Notificación al repartir cartas nuevas</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Notificación de subida de ciegas</translation>

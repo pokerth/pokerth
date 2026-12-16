@@ -4995,6 +4995,11 @@ Vui lòng kiểm tra tên đăng nhập và mật khẩu lần nữa.</translati
         <translation>Thao tác trong màn chơi (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Thông báo khi chia bài mới</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Thông báo khi tăng tiền mù</translation>

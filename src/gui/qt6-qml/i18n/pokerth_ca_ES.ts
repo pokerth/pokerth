@@ -4995,6 +4995,11 @@ Comproveu el vostre nom d&apos;usuari i la contrasenya.</translation>
         <translation>Accions de joc (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Notificació quan es reparteixen cartes noves</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Notificació de pujada de cegues</translation>

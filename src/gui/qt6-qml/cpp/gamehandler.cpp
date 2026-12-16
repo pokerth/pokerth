@@ -1895,6 +1895,20 @@ void GameHandler::onNextRoundCleanGui()
 	computeCallAndRaiseAmounts();
 }
 
+void GameHandler::onDealHoleCards()
+{
+	if (localGameCallbacksBlocked()) return;
+	if (!m_game || !m_soundEventHandler) return;
+	if (!m_config || m_config->readConfigInt("PlayDealCardsNotification") == 0)
+		return;
+	// Only when the local player is dealt in: not while spectating (a foreign
+	// player sits on seat 0 then) and not after being knocked out.
+	if (m_spectating) return;
+	const PlayerList seats = m_game->getSeatsList();
+	if (seats && !seats->empty() && seats->front()->getMyActiveStatus())
+		m_soundEventHandler->playSound("dealtwocards", 0);
+}
+
 void GameHandler::onDealFlopCards()
 {
 	if (localGameCallbacksBlocked()) return;

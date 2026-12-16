@@ -1701,6 +1701,14 @@ void gameTableImpl::dealHoleCards()
 		}
 	}
 
+	// Only when the local player is dealt in: not while spectating (a foreign
+	// player sits on seat 0 then) and not after being knocked out.
+	if (myConfig->readConfigInt("PlayDealCardsNotification")
+			&& !myStartWindow->getSession()->isClientSpectating()
+			&& !seatsList->empty() && seatsList->front()->getMyActiveStatus()) {
+		mySoundEventHandler->playSound("dealtwocards", 0);
+	}
+
 	//fix press mouse button during bankrupt with anti-peek-mode
 	this->mouseOverFlipCards(false);
 

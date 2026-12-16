@@ -4995,6 +4995,11 @@ Kontroleer asseblief jou gebruikernaam en wagwoord.</translation>
         <translation>Spelaksies (Check, Call, Raise ...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Kennisgewing wanneer nuwe kaarte gedeel word</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Kennisgewing by verhoging van blindes</translation>

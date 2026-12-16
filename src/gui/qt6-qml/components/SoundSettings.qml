@@ -100,6 +100,11 @@ Rectangle {
                         }
 
                         ConfigCheckBox {
+                            text: qsTr("New Cards Notification")
+                            configKey: "PlayDealCardsNotification"
+                        }
+
+                        ConfigCheckBox {
                             text: qsTr("Lobby Chat Notifications")
                             configKey: "PlayLobbyChatNotification"
                         }

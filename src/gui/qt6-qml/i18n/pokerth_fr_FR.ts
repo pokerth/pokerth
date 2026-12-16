@@ -4995,6 +4995,11 @@ Veuillez vérifier votre nom d&apos;utilisateur et mot de passe.</translation>
         <translation>Actions de jeu (Check, Call, Raise...)</translation>
     </message>
     <message>
+        <location line="+5"/>
+        <source>New Cards Notification</source>
+        <translation>Notification lors de la distribution de nouvelles cartes</translation>
+    </message>
+    <message>
         <location line="+15"/>
         <source>Blind Raise Notification</source>
         <translation>Notification d&apos;augmentation des blindes</translation>

@@ -6402,6 +6402,12 @@ p, li { white-space: pre-wrap; }
         <translation>Přehrávat zvuk zvýšení blindu</translation>
     </message>
     <message>
+        <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1037"/>
+        <location filename="../src/gui/qt/settingsdialog.ui" line="1010"/>
+        <source>Play new cards notification</source>
+        <translation>Upozornění na rozdání nových karet</translation>
+    </message>
+    <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="796"/>
         <source>Note: Best quality with image ratio like width=48, height=76.</source>
         <translation>Poznámka: Nejlepší kvality obrázku dosáhnete s poměrem stran šířky=76, výšky=48.</translation>
