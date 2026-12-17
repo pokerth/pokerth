@@ -244,23 +244,6 @@ void GuiWrapper::stopTimeoutAnimation(int playerNum)
 	myW->signalStopTimeoutAnimation(playerNum);
 }
 
-void GuiWrapper::startVoteOnKick(unsigned playerId, unsigned voteStarterPlayerId, int timeoutSec, int numVotesNeededToKick)
-{
-	myW->signalStartVoteOnKick(playerId, voteStarterPlayerId, timeoutSec, numVotesNeededToKick);
-}
-void GuiWrapper::changeVoteOnKickButtonsState(bool showHide)
-{
-	myW->signalChangeVoteOnKickButtonsState(showHide);
-}
-void GuiWrapper::refreshVotesMonitor(int currentVotes, int numVotesNeededToKick)
-{
-	myW->refreshVotesMonitor(currentVotes, numVotesNeededToKick);
-}
-void GuiWrapper::endVoteOnKick()
-{
-	myW->signalEndVoteOnKick();
-}
-
 void GuiWrapper::logPlayerActionMsg(string playerName, int action, int setValue)
 {
 	myGuiLog->signalLogPlayerActionMsg(QString::fromUtf8(playerName.c_str()), action, setValue);

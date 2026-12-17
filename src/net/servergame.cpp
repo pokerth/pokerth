@@ -50,8 +50,6 @@
 #include <random>
 
 
-#define SERVER_CHECK_VOTE_KICK_INTERVAL_MSEC	500
-#define SERVER_KICK_TIMEOUT_ADD_DELAY_SEC		2
 #define SERVER_OFFLINE_RECONNECT_TIMEOUT_SEC	300		// 5 min - max time an offline player may reconnect
 
 using namespace std;
@@ -73,7 +71,7 @@ ServerGame::ServerGame(boost::shared_ptr<ServerLobbyThread> lobbyThread, u_int32
 	: m_adminPlayerId(adminPlayerId), m_lobbyThread(lobbyThread), m_gui(gui),
 	  m_gameData(gameData), m_curState(NULL), m_id(id), m_name(name),
 	  m_password(pwd), m_creatorPlayerDBId(creatorPlayerDBId), m_playerConfig(playerConfig),
-	  m_gameNum(1), m_curPetitionId(1), m_voteKickTimer(lobbyThread->GetIOService()),
+	  m_gameNum(1),
 	  m_stateTimer1(lobbyThread->GetIOService()), m_stateTimer2(lobbyThread->GetIOService()),
 	  m_isNameReported(false)
 {
@@ -94,7 +92,6 @@ ServerGame::Init()
 void
 ServerGame::Exit()
 {
-	m_voteKickTimer.cancel();
 	SetState(ServerGameStateFinal::Instance());
 }
 
@@ -287,80 +284,6 @@ ServerGame::MoveAllSessionsToLobby()
 	for (auto &session : sessions) {
 		if (session)
 			MoveSessionToLobby(session, NTF_NET_REMOVED_GAME_CLOSED);
-	}
-}
-
-void
-ServerGame::TimerVoteKick(const boost::system::error_code &ec)
-{
-	if (!ec && m_curState != &ServerGameStateFinal::Instance()) {
-		// Check whether someone should be kicked, or whether a vote kick should be aborted.
-		// Only one vote kick can be active at a time.
-		if (m_voteKickData) {
-			// Prepare some values.
-			const PlayerIdList playerIds(GetPlayerIdList());
-			int votesRequiredToKick = m_voteKickData->numVotesToKick - m_voteKickData->numVotesInFavourOfKicking;
-			int playersAllowedToVote = 0;
-			// We need to count the number of players which are still allowed to vote.
-			PlayerIdList::const_iterator player_i = playerIds.begin();
-			PlayerIdList::const_iterator player_end = playerIds.end();
-			while (player_i != player_end) {
-				if (find(m_voteKickData->votedPlayerIds.begin(), m_voteKickData->votedPlayerIds.end(), *player_i) == m_voteKickData->votedPlayerIds.end())
-					playersAllowedToVote++;
-				++player_i;
-			}
-			bool abortPetition = false;
-			bool doKick = false;
-			EndPetitionReason reason;
-
-			// 1. Enough votes to kick the player.
-			if (m_voteKickData->numVotesInFavourOfKicking >= m_voteKickData->numVotesToKick) {
-				reason = PETITION_END_ENOUGH_VOTES;
-				abortPetition = true;
-				doKick = true;
-			}
-			// 2. Several players left the game, so a kick is no longer possible.
-			else if (votesRequiredToKick > playersAllowedToVote) {
-				reason = PETITION_END_NOT_ENOUGH_PLAYERS;
-				abortPetition = true;
-			}
-			// 3. The kick has become invalid because the player to be kicked left.
-			else if (!IsValidPlayer(m_voteKickData->kickPlayerId)) {
-				reason = PETITION_END_PLAYER_LEFT;
-				abortPetition = true;
-			}
-			// 4. A kick request timed out (because not everyone voted).
-			else if (m_voteKickData->voteTimer.elapsed().total_seconds() >= m_voteKickData->timeLimitSec) {
-				reason = PETITION_END_TIMEOUT;
-				abortPetition = true;
-			}
-			if (abortPetition) {
-				boost::shared_ptr<NetPacket> packet(new NetPacket);
-				packet->GetMsg()->set_messagetype(PokerTHMessage::Type_EndKickPetitionMessage);
-				EndKickPetitionMessage *netEndPetition = packet->GetMsg()->mutable_endkickpetitionmessage();
-				netEndPetition->set_gameid(GetId());
-				netEndPetition->set_petitionid(m_voteKickData->petitionId);
-				netEndPetition->set_numvotesagainstkicking(m_voteKickData->numVotesAgainstKicking);
-				netEndPetition->set_numvotesinfavourofkicking(m_voteKickData->numVotesInFavourOfKicking);
-				netEndPetition->set_resultplayerkicked(doKick);
-				netEndPetition->set_petitionendreason(static_cast<EndKickPetitionMessage::PetitionEndReason>(reason));
-				SendToAllPlayers(packet, SessionData::Game);
-
-				// Perform kick.
-				if (doKick) {
-					LOG_MSG("Game " << GetId() << " - vote kick of player id " << m_voteKickData->kickPlayerId << " passed ("
-							<< m_voteKickData->numVotesInFavourOfKicking << " in favour, "
-							<< m_voteKickData->numVotesAgainstKicking << " against).");
-					KickPlayer(m_voteKickData->kickPlayerId);
-				}
-				// This petition has ended.
-				m_voteKickData.reset();
-			}
-			m_voteKickTimer.expires_after(milliseconds(SERVER_CHECK_VOTE_KICK_INTERVAL_MSEC));
-			m_voteKickTimer.async_wait(
-				boost::bind(
-					&ServerGame::TimerVoteKick, shared_from_this(), boost::asio::placeholders::error));
-		}
 	}
 }
 
@@ -598,55 +521,6 @@ ServerGame::KickPlayer(unsigned playerId)
 }
 
 void
-ServerGame::InternalAskVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned playerIdWho, unsigned timeoutSec)
-{
-	if (IsRunning() && byWhom->GetPlayerData()
-			&& byWhom->GetState() == SessionData::Game) {
-		// Retrieve only the number of human players.
-		size_t numPlayers = GetSessionManager().GetPlayerIdList(SessionData::Game).size();
-		if (numPlayers > 2) {
-			// Check whether the player to be kicked exists.
-			if (IsValidPlayer(playerIdWho)) {
-				// Lock the vote kick data.
-				if (!m_voteKickData) {
-					// Initiate a vote kick.
-					unsigned playerIdByWhom = byWhom->GetPlayerData()->GetUniqueId();
-					m_voteKickData.reset(new VoteKickData);
-					m_voteKickData->petitionId = m_curPetitionId++;
-					m_voteKickData->kickPlayerId = playerIdWho;
-					m_voteKickData->numVotesToKick = static_cast<int>(ceil(numPlayers / 3. * 2.));
-					m_voteKickData->timeLimitSec = timeoutSec + SERVER_KICK_TIMEOUT_ADD_DELAY_SEC;
-					// Consider first vote.
-					m_voteKickData->numVotesInFavourOfKicking = 1;
-					m_voteKickData->votedPlayerIds.push_back(playerIdByWhom);
-
-					boost::shared_ptr<NetPacket> packet(new NetPacket);
-					packet->GetMsg()->set_messagetype(PokerTHMessage::Type_StartKickPetitionMessage);
-					StartKickPetitionMessage *netStartPetition = packet->GetMsg()->mutable_startkickpetitionmessage();
-					netStartPetition->set_gameid(GetId());
-					netStartPetition->set_petitionid(m_voteKickData->petitionId);
-					netStartPetition->set_proposingplayerid(playerIdByWhom);
-					netStartPetition->set_kickplayerid(m_voteKickData->kickPlayerId);
-					netStartPetition->set_kicktimeoutsec(timeoutSec);
-					netStartPetition->set_numvotesneededtokick(m_voteKickData->numVotesToKick);
-					SendToAllPlayers(packet, SessionData::Game);
-
-					m_voteKickTimer.expires_after(milliseconds(SERVER_CHECK_VOTE_KICK_INTERVAL_MSEC));
-					m_voteKickTimer.async_wait(
-						boost::bind(
-							&ServerGame::TimerVoteKick, shared_from_this(), boost::asio::placeholders::error));
-
-				} else
-					InternalDenyAskVoteKick(byWhom, playerIdWho, KICK_DENIED_OTHER_IN_PROGRESS);
-			} else
-				InternalDenyAskVoteKick(byWhom, playerIdWho, KICK_DENIED_INVALID_PLAYER_ID);
-		} else
-			InternalDenyAskVoteKick(byWhom, playerIdWho, KICK_DENIED_TOO_FEW_PLAYERS);
-	} else
-		InternalDenyAskVoteKick(byWhom, playerIdWho, KICK_DENIED_INVALID_STATE);
-}
-
-void
 ServerGame::InternalDenyAskVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned playerIdWho, DenyKickPlayerReason reason)
 {
 	boost::shared_ptr<NetPacket> packet(new NetPacket);
@@ -655,58 +529,6 @@ ServerGame::InternalDenyAskVoteKick(boost::shared_ptr<SessionData> byWhom, unsig
 	netKickDenied->set_gameid(GetId());
 	netKickDenied->set_playerid(playerIdWho);
 	netKickDenied->set_kickdeniedreason(static_cast<AskKickDeniedMessage::KickDeniedReason>(reason));
-	GetLobbyThread().GetSender().Send(byWhom, packet);
-}
-
-void
-ServerGame::InternalVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned petitionId, KickVote vote)
-{
-	if (IsRunning() && byWhom->GetPlayerData()
-			&& byWhom->GetState() == SessionData::Game) {
-		// Check whether this is the valid petition id.
-		if (m_voteKickData && m_voteKickData->petitionId == petitionId) {
-			// Check whether the player already voted.
-			unsigned playerId = byWhom->GetPlayerData()->GetUniqueId();
-			if (find(m_voteKickData->votedPlayerIds.begin(), m_voteKickData->votedPlayerIds.end(), playerId) == m_voteKickData->votedPlayerIds.end()) {
-				m_voteKickData->votedPlayerIds.push_back(playerId);
-				if (vote == KICK_VOTE_IN_FAVOUR)
-					m_voteKickData->numVotesInFavourOfKicking++;
-				else
-					m_voteKickData->numVotesAgainstKicking++;
-				// Send update notification.
-				boost::shared_ptr<NetPacket> packet(new NetPacket);
-				packet->GetMsg()->set_messagetype(PokerTHMessage::Type_KickPetitionUpdateMessage);
-				KickPetitionUpdateMessage *netKickUpdate = packet->GetMsg()->mutable_kickpetitionupdatemessage();
-				netKickUpdate->set_gameid(GetId());
-				netKickUpdate->set_petitionid(m_voteKickData->petitionId);
-				netKickUpdate->set_numvotesagainstkicking(m_voteKickData->numVotesAgainstKicking);
-				netKickUpdate->set_numvotesinfavourofkicking(m_voteKickData->numVotesInFavourOfKicking);
-				netKickUpdate->set_numvotesneededtokick(m_voteKickData->numVotesToKick);
-				SendToAllPlayers(packet, SessionData::Game);
-			} else
-				InternalDenyVoteKick(byWhom, petitionId, VOTE_DENIED_ALREADY_VOTED);
-		} else
-			InternalDenyVoteKick(byWhom, petitionId, VOTE_DENIED_INVALID_PETITION);
-	} else
-		InternalDenyVoteKick(byWhom, petitionId, VOTE_DENIED_INVALID_PETITION);
-}
-
-void
-ServerGame::InternalDenyVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned petitionId, DenyVoteReason reason)
-{
-	boost::shared_ptr<NetPacket> packet(new NetPacket);
-	packet->GetMsg()->set_messagetype(PokerTHMessage::Type_VoteKickReplyMessage);
-	VoteKickReplyMessage *netVoteReply = packet->GetMsg()->mutable_votekickreplymessage();
-	netVoteReply->set_gameid(GetId());
-	netVoteReply->set_petitionid(petitionId);
-	switch(reason) {
-	case VOTE_DENIED_ALREADY_VOTED :
-		netVoteReply->set_votekickreplytype(VoteKickReplyMessage::voteKickDeniedAlreadyVoted);
-		break;
-	default:
-		netVoteReply->set_votekickreplytype(VoteKickReplyMessage::voteKickDeniedInvalid);
-		break;
-	}
 	GetLobbyThread().GetSender().Send(byWhom, packet);
 }
 
@@ -1209,16 +1031,6 @@ ServerGame::AssignPlayerNumbers(PlayerDataList &playerList)
 		++playerNumber;
 		++player_i;
 	}
-}
-
-bool
-ServerGame::IsValidPlayer(unsigned playerId) const
-{
-	bool retVal = false;
-	const PlayerIdList list(GetPlayerIdList());
-	if (find(list.begin(), list.end(), playerId) != list.end())
-		retVal = true;
-	return retVal;
 }
 
 void

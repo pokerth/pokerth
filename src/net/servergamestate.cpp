@@ -88,7 +88,6 @@ using namespace boost::chrono;
 #define SERVER_GAME_ADMIN_TIMEOUT_SEC				1800	// 30 min, MUST be > SERVER_GAME_ADMIN_WARNING_REMAINING_SEC
 #define SERVER_GAME_AFK_WARNING_SEC					1200	// 20 min - warn player after this idle time
 #define SERVER_GAME_AFK_KICK_SEC					1260	// 21 min - kick player (60s after warning)
-#define SERVER_VOTE_KICK_TIMEOUT_SEC				30
 #define SERVER_LOOP_DELAY_MSEC						50
 #define SERVER_MAX_NUM_SPECTATORS_PER_GAME			100
 
@@ -270,7 +269,7 @@ AbstractServerGameStateReceiving::ProcessPacket(boost::shared_ptr<ServerGame> se
 		server->MoveSessionToLobby(session, NTF_NET_REMOVED_ON_REQUEST);
 	} else if (packet->GetMsg()->messagetype() == PokerTHMessage::Type_KickPlayerRequestMessage) {
 		// Only admins are allowed to kick, and only in the lobby.
-		// After leaving the lobby, a vote needs to be initiated to kick.
+		// Kicking during a running game is not possible.
 		const KickPlayerRequestMessage &netKickRequest = packet->GetMsg()->kickplayerrequestmessage();
 		if (session->GetPlayerData()->IsGameAdmin() && !server->IsRunning()
 				&& netKickRequest.gameid() == server->GetId() && server->GetGameData().gameType != GAME_TYPE_RANKING) {
@@ -279,13 +278,10 @@ AbstractServerGameStateReceiving::ProcessPacket(boost::shared_ptr<ServerGame> se
 			server->KickPlayer(netKickRequest.playerid());
 		}
 	} else if (packet->GetMsg()->messagetype() == PokerTHMessage::Type_AskKickPlayerMessage) {
-		if (server->GetGameData().gameType != GAME_TYPE_RANKING) {
-			const AskKickPlayerMessage &netAskKick = packet->GetMsg()->askkickplayermessage();
-			server->InternalAskVoteKick(session, netAskKick.playerid(), SERVER_VOTE_KICK_TIMEOUT_SEC);
-		}
+		// Vote-kick was removed, requests of older clients are always denied.
+		server->InternalDenyAskVoteKick(session, packet->GetMsg()->askkickplayermessage().playerid(), KICK_DENIED_INVALID_STATE);
 	} else if (packet->GetMsg()->messagetype() == PokerTHMessage::Type_VoteKickRequestMessage) {
-		const VoteKickRequestMessage &netVoteKick = packet->GetMsg()->votekickrequestmessage();
-		server->InternalVoteKick(session, netVoteKick.petitionid(), netVoteKick.votekick() ? KICK_VOTE_IN_FAVOUR : KICK_VOTE_AGAINST);
+		// Vote-kick was removed, there is never a petition to vote on.
 	}
 	// Handle chat text.
 	else if (packet->GetMsg()->messagetype() == PokerTHMessage::Type_ChatRequestMessage) {

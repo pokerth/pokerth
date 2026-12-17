@@ -98,10 +98,6 @@ public:
 	virtual void startTimeoutAnimation(int playerNum, int timeoutSec) override;
 	virtual void stopTimeoutAnimation(int playerNum) override;
 
-	virtual void startVoteOnKick(unsigned playerId, unsigned voteStarterPlayerId, int timeoutSec, int numVotesNeededToKick) override {}
-	virtual void changeVoteOnKickButtonsState(bool showHide) override {}
-	virtual void refreshVotesMonitor(int currentVotes, int numVotesNeededToKick) override {}
-	virtual void endVoteOnKick() override {}
 
 	// Log functions
 	virtual void logPlayerActionMsg(std::string playName, int action, int setValue) override;

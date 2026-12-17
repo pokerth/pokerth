@@ -485,7 +485,8 @@ Keep in mind what a server without a database can and cannot do:
 * There are no server admins, and therefore none of the admin functions of the
   protocol (remove game, ban player, global notice) are available. The tool
   pokerth_globalnotice only works against a server with accounts (chapter 9).
-* Inside a game, the players themselves can vote-kick a seated player.
+* Nobody can be kicked from a running game. The creator of a game can only
+  remove players before it starts.
 * The access control you do have: ServerPassword, GameNameBadWordList, the
   login rate limit, and the chat cleaner.
 * Game results are not stored anywhere.

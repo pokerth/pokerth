@@ -154,8 +154,6 @@ public:
 	void SendRejoinGame(unsigned gameId, bool autoLeave);
 	void SendCreateGame(const GameData &gameData, const std::string &name, const std::string &password, bool autoLeave);
 	void SendResetTimeout();
-	void SendAskKickPlayer(unsigned playerId);
-	void SendVoteKick(bool doKick);
 	void SendShowMyCards();
 	void SendInvitePlayerToCurrentGame(unsigned playerId);
 	void SendRejectGameInvitation(unsigned gameId, DenyGameInvitationReason reason);
@@ -305,9 +303,6 @@ protected:
 	void ModifyGameInfoRemoveSpectatorDuringGame(unsigned playerId, int removeReason);
 	void ClearGameInfoMap();
 
-	void StartPetition(unsigned petitionId, unsigned proposingPlayerId, unsigned kickPlayerId, int timeoutSec, int numVotesToKick);
-	void UpdatePetition(unsigned petitionId, int numVotesAgainstKicking, int numVotesInFavourOfKicking, int numVotesToKick);
-	void EndPetition(unsigned petitionId);
 
 	void UpdateStatData(const ServerStats &stats);
 	void EndPing();
@@ -372,8 +367,6 @@ private:
 	unsigned m_curGameId;
 	mutable boost::mutex m_curGameIdMutex;
 
-	unsigned m_curPetitionId;
-	mutable boost::mutex m_curPetitionIdMutex;
 
 	AvatarFileMap m_tempAvatarMap;
 

@@ -262,8 +262,6 @@ public:
 	void setMenuBarStyle(QMenuBar*);
 	void setBreakButtonStyle(QPushButton*, int);
 	void setSpeedStringStyle(QLabel*);
-	void setVoteButtonStyle(QPushButton*);
-	void setVoteStringsStyle(QLabel*);
 	void setBetValueInputStyle(QSpinBox*);
 	void setSliderStyle(QSlider*);
 	void setTabWidgetStyle(QTabWidget*, QTabBar*);

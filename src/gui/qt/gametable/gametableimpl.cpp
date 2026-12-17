@@ -238,7 +238,6 @@ gameTableImpl::gameTableImpl(ConfigFile *c, QMainWindow *parent)
 	postRiverRunAnimation6Timer = new QTimer(this);
 
 	blinkingStartButtonAnimationTimer = new QTimer(this);
-	voteOnKickTimeoutTimer = new QTimer(this);
 	enableCallCheckPushButtonTimer = new QTimer(this);
 
 	dealFlopCards0Timer->setSingleShot(true);
@@ -551,8 +550,7 @@ gameTableImpl::gameTableImpl(ConfigFile *c, QMainWindow *parent)
 	if (QStyle *fusionStyle = QStyleFactory::create("Fusion")) {
 		fusionStyle->setParent(this);
 		const QList<QPushButton*> tableStyledButtons = {
-			pushButton_break, pushButton_tipSave,
-			pushButton_voteOnKickYes, pushButton_voteOnKickNo
+			pushButton_break, pushButton_tipSave
 		};
 		for (QPushButton *btn : tableStyledButtons) {
 			btn->setStyle(fusionStyle);
@@ -696,7 +694,6 @@ gameTableImpl::gameTableImpl(ConfigFile *c, QMainWindow *parent)
 	connect(postRiverRunAnimation6Timer, SIGNAL(timeout()), this, SLOT( startNewHand() ));
 
 	connect(blinkingStartButtonAnimationTimer, SIGNAL(timeout()), this, SLOT( blinkingStartButtonAnimationAction()));
-	connect(voteOnKickTimeoutTimer, SIGNAL(timeout()), this, SLOT(nextVoteOnKickTimeoutAnimationFrame()));
 	connect(enableCallCheckPushButtonTimer, SIGNAL(timeout()), this, SLOT(enableCallCheckPushButton()));
 
 #ifdef ANDROID
@@ -745,8 +742,6 @@ gameTableImpl::gameTableImpl(ConfigFile *c, QMainWindow *parent)
 	connect( tabs.radioButton_autoCheckFold, SIGNAL( clicked() ), this, SLOT( changePlayingMode() ) );
 	connect( tabs.radioButton_autoCheckCallAny, SIGNAL( clicked() ), this, SLOT( changePlayingMode() ) );
 
-	connect( tabs.pushButton_voteOnKickYes, SIGNAL( clicked() ), this, SLOT( voteOnKickYes() ) );
-	connect( tabs.pushButton_voteOnKickNo, SIGNAL( clicked() ), this, SLOT( voteOnKickNo() ) );
 #else
 	connect( horizontalSlider_speed, SIGNAL( valueChanged(int)), this, SLOT ( setGameSpeed(int) ) );
 	connect( pushButton_break, SIGNAL( clicked()), this, SLOT ( breakButtonClicked() ) ); // start it again as well!!!!
@@ -760,8 +755,6 @@ gameTableImpl::gameTableImpl(ConfigFile *c, QMainWindow *parent)
 	connect( radioButton_autoCheckFold, SIGNAL( clicked() ), this, SLOT( changePlayingMode() ) );
 	connect( radioButton_autoCheckCallAny, SIGNAL( clicked() ), this, SLOT( changePlayingMode() ) );
 
-	connect( pushButton_voteOnKickYes, SIGNAL( clicked() ), this, SLOT( voteOnKickYes() ) );
-	connect( pushButton_voteOnKickNo, SIGNAL( clicked() ), this, SLOT( voteOnKickNo() ) );
 #endif
 
 	connect( pushButton_showMyCards, SIGNAL( clicked() ), this, SLOT( sendShowMyCardsSignal() ) );
@@ -812,9 +805,6 @@ gameTableImpl::gameTableImpl(ConfigFile *c, QMainWindow *parent)
 	connect(this, SIGNAL(signalFlipHolecardsAllIn()), this, SLOT(flipHolecardsAllIn()));
 	connect(this, SIGNAL(signalNextRoundCleanGui()), this, SLOT(nextRoundCleanGui()));
 	connect(this, SIGNAL(signalPrepareForNewHand()), this, SLOT(prepareForNewHand()));
-	connect(this, SIGNAL(signalStartVoteOnKick(unsigned, unsigned, int, int)), this, SLOT(startVoteOnKick(unsigned, unsigned, int, int)));
-	connect(this, SIGNAL(signalChangeVoteOnKickButtonsState(bool)), this, SLOT(changeVoteOnKickButtonsState(bool)));
-	connect(this, SIGNAL(signalEndVoteOnKick()), this, SLOT(endVoteOnKick()));
 	connect(this, SIGNAL(signalNetClientPlayerLeft(unsigned)), this, SLOT(netClientPlayerLeft(unsigned)));
 	connect(this, SIGNAL(signalNetClientSpectatorLeft(unsigned)), this, SLOT(netClientSpectatorLeft(unsigned)));
 	connect(this, SIGNAL(signalNetClientSpectatorJoined(unsigned)), this, SLOT(netClientSpectatorJoined(unsigned)));
@@ -4024,10 +4014,8 @@ void gameTableImpl::localGameModification()
 	tabs.tabWidget_Left->setCurrentIndex(0);
 	tabs.tabWidget_Left->removeTab(1);
 	tabs.tabWidget_Left->removeTab(1);
-	tabs.tabWidget_Left->removeTab(1);
 #else
 	tabWidget_Left->setCurrentIndex(0);
-	tabWidget_Left->removeTab(1);
 	tabWidget_Left->removeTab(1);
 	tabWidget_Left->removeTab(1);
 #endif
@@ -4078,7 +4066,7 @@ void gameTableImpl::networkGameModification()
 	if(tabs.tabWidget_Left->widget(1) != tabs.tab_Chat)
 		tabs.tabWidget_Left->insertTab(1, tabs.tab_Chat, QString(tr("Chat"))); /*TODO text abgeschnitten --> stylesheets*/
 
-	// Remove all tabs beyond Hands and Chat (Kick, Player info, etc.)
+	// Remove all tabs beyond Hands and Chat (Player info, etc.)
 	while(tabs.tabWidget_Left->count() > 2)
 		tabs.tabWidget_Left->removeTab(2);
 
@@ -4087,7 +4075,7 @@ void gameTableImpl::networkGameModification()
 	if(tabWidget_Left->widget(1) != tab_Chat)
 		tabWidget_Left->insertTab(1, tab_Chat, QString(tr("Chat"))); /*TODO text abgeschnitten --> stylesheets*/
 
-	// Remove all tabs beyond Hands and Chat (Kick, Player info, etc.)
+	// Remove all tabs beyond Hands and Chat (Player info, etc.)
 	while(tabWidget_Left->count() > 2)
 		tabWidget_Left->removeTab(2);
 
@@ -4411,143 +4399,6 @@ void gameTableImpl::leaveCurrentNetworkGame()
 	}
 }
 
-void gameTableImpl::startVoteOnKick(unsigned playerId, unsigned voteStarterPlayerId, int timeoutSec, int numVotesNeededToKick)
-{
-#ifdef GUI_800x480
-	if(tabs.tabWidget_Left->widget(2) != tabs.tab_Kick)
-		tabs.tabWidget_Left->insertTab(2, tabs.tab_Kick, QString(tr("Kick")));
-
-	tabs.tabWidget_Left->setCurrentIndex(2);
-	tabs.pushButton_voteOnKickNo->hide();
-	tabs.pushButton_voteOnKickYes->hide();
-	tabs.label_kickUser->clear();
-	tabs.label_kickVoteTimeout->clear();
-#else
-	if(tabWidget_Left->widget(2) != tab_Kick)
-		tabWidget_Left->insertTab(2, tab_Kick, QString(tr("Kick")));
-
-	tabWidget_Left->setCurrentIndex(2);
-	pushButton_voteOnKickNo->hide();
-	pushButton_voteOnKickYes->hide();
-	label_kickUser->clear();
-	label_kickVoteTimeout->clear();
-#endif
-
-	voteOnKickTimeoutSecs = timeoutSec;
-
-	playerAboutToBeKickedId = playerId;
-	refreshVotesMonitor(1, numVotesNeededToKick);
-
-	PlayerInfo info(myStartWindow->getSession()->getClientPlayerInfo(voteStarterPlayerId));
-#ifdef GUI_800x480
-	tabs.label_voteStarterNick->setText("<b>"+QString::fromUtf8(info.playerName.c_str())+"</b>");
-#else
-	label_voteStarterNick->setText("<b>"+QString::fromUtf8(info.playerName.c_str())+"</b>");
-#endif
-
-	startVoteOnKickTimeout();
-}
-
-void gameTableImpl::changeVoteOnKickButtonsState(bool showHide)
-{
-	if(showHide) {
-
-		PlayerInfo info(myStartWindow->getSession()->getClientPlayerInfo(playerAboutToBeKickedId));
-#ifdef GUI_800x480
-		tabs.label_kickUser->setText(tr("Do you want to kick <b>%1</b><br>from this game?").arg(QString::fromUtf8(info.playerName.c_str())));
-		tabs.pushButton_voteOnKickNo->show();
-		tabs.pushButton_voteOnKickYes->show();
-#else
-		label_kickUser->setText(tr("Do you want to kick <b>%1</b><br>from this game?").arg(QString::fromUtf8(info.playerName.c_str())));
-		pushButton_voteOnKickNo->show();
-		pushButton_voteOnKickYes->show();
-#endif
-	} else {
-#ifdef GUI_800x480
-		tabs.label_kickUser->clear();
-		tabs.pushButton_voteOnKickNo->hide();
-		tabs.pushButton_voteOnKickYes->hide();
-#else
-		label_kickUser->clear();
-		pushButton_voteOnKickNo->hide();
-		pushButton_voteOnKickYes->hide();
-#endif
-	}
-}
-
-void gameTableImpl::endVoteOnKick()
-{
-	stopVoteOnKickTimeout();
-#ifdef GUI_800x480
-	tabs.tabWidget_Left->removeTab(2);
-#else
-	tabWidget_Left->removeTab(2);
-#endif
-}
-
-void gameTableImpl::voteOnKickYes()
-{
-	changeVoteOnKickButtonsState(false);
-	myStartWindow->getSession()->voteKick(true);
-}
-
-void gameTableImpl::voteOnKickNo()
-{
-	changeVoteOnKickButtonsState(false);
-	myStartWindow->getSession()->voteKick(false);
-}
-
-void gameTableImpl::startVoteOnKickTimeout()
-{
-	voteOnKickRealTimer.reset();
-	voteOnKickRealTimer.start();
-	voteOnKickTimeoutTimer->start(1000);
-}
-
-void gameTableImpl::stopVoteOnKickTimeout()
-{
-	voteOnKickRealTimer.reset();
-	voteOnKickTimeoutTimer->stop();
-}
-
-void gameTableImpl::nextVoteOnKickTimeoutAnimationFrame()
-{
-	if(voteOnKickTimeoutSecs-voteOnKickRealTimer.elapsed().total_seconds() > 0)
-#ifdef GUI_800x480
-		tabs.label_kickVoteTimeout->setText(tr("<b>%1</b> secs left").arg(voteOnKickTimeoutSecs-voteOnKickRealTimer.elapsed().total_seconds()));
-#else
-		label_kickVoteTimeout->setText(tr("<b>%1</b> secs left").arg(voteOnKickTimeoutSecs-voteOnKickRealTimer.elapsed().total_seconds()));
-#endif
-	else
-#ifdef GUI_800x480
-		tabs.label_kickVoteTimeout->setText(tr("<b>%1</b> secs left").arg(0));
-#else
-		label_kickVoteTimeout->setText(tr("<b>%1</b> secs left").arg(0));
-#endif
-}
-
-void gameTableImpl::refreshVotesMonitor(int currentVotes, int numVotesNeededToKick)
-{
-	QString currentVotesString;
-	if(currentVotes == 1) currentVotesString = tr("vote");
-	else currentVotesString = tr("votes");
-
-	if((*myStartWindow->getSession()->getCurrentGame()->getSeatsList()->begin())->getMyUniqueID() != playerAboutToBeKickedId) {
-		PlayerInfo info(myStartWindow->getSession()->getClientPlayerInfo(playerAboutToBeKickedId));
-#ifdef GUI_800x480
-		tabs.label_votesMonitor->setText(tr("Player <b>%1</b> has <b>%2</b> %3<br>against him. <b>%4</b> vote(s) needed to kick.").arg(QString::fromUtf8(info.playerName.c_str())).arg(currentVotes).arg(currentVotesString).arg(numVotesNeededToKick-currentVotes));
-#else
-		label_votesMonitor->setText(tr("Player <b>%1</b> has <b>%2</b> %3<br>against him. <b>%4</b> vote(s) needed to kick.").arg(QString::fromUtf8(info.playerName.c_str())).arg(currentVotes).arg(currentVotesString).arg(numVotesNeededToKick-currentVotes));
-#endif
-	} else {
-#ifdef GUI_800x480
-		tabs.label_votesMonitor->setText(tr("You have <b>%1</b> %2 against you.<br><b>%3</b> vote(s) needed to kick.").arg(currentVotes).arg(currentVotesString).arg(numVotesNeededToKick-currentVotes));
-#else
-		label_votesMonitor->setText(tr("You have <b>%1</b> %2 against you.<br><b>%3</b> vote(s) needed to kick.").arg(currentVotes).arg(currentVotesString).arg(numVotesNeededToKick-currentVotes));
-#endif
-	}
-}
-
 void gameTableImpl::refreshCardsChance(GameState bero)
 {
 	if(myConfig->readConfigInt("ShowCardsChanceMonitor")) {
@@ -4665,28 +4516,12 @@ void gameTableImpl::refreshGameTableStyle()
 	myGameTableStyle->setBreakButtonStyle(tabs.pushButton_tipSave,0);
 	myGameTableStyle->setSpeedStringStyle(tabs.label_speedString);
 	myGameTableStyle->setSpeedStringStyle(tabs.label_speedValue);
-	myGameTableStyle->setVoteButtonStyle(tabs.pushButton_voteOnKickYes);
-	myGameTableStyle->setVoteButtonStyle(tabs.pushButton_voteOnKickNo);
-	myGameTableStyle->setVoteStringsStyle(tabs.label_timeout);
-	myGameTableStyle->setVoteStringsStyle(tabs.label_kickVoteTimeout);
-	myGameTableStyle->setVoteStringsStyle(tabs.label_kickUser);
-	myGameTableStyle->setVoteStringsStyle(tabs.label_votesMonitor);
-	myGameTableStyle->setVoteStringsStyle(tabs.label_voteStarterNick);
-	myGameTableStyle->setVoteStringsStyle(tabs.label_votestartedby);
 #else
 	myGameTableStyle->setMenuBarStyle(menubar);
 	myGameTableStyle->setBreakButtonStyle(pushButton_break,0);
 	myGameTableStyle->setBreakButtonStyle(pushButton_tipSave,0);
 	myGameTableStyle->setSpeedStringStyle(label_speedString);
 	myGameTableStyle->setSpeedStringStyle(label_speedValue);
-	myGameTableStyle->setVoteButtonStyle(pushButton_voteOnKickYes);
-	myGameTableStyle->setVoteButtonStyle(pushButton_voteOnKickNo);
-	myGameTableStyle->setVoteStringsStyle(label_timeout);
-	myGameTableStyle->setVoteStringsStyle(label_kickVoteTimeout);
-	myGameTableStyle->setVoteStringsStyle(label_kickUser);
-	myGameTableStyle->setVoteStringsStyle(label_votesMonitor);
-	myGameTableStyle->setVoteStringsStyle(label_voteStarterNick);
-	myGameTableStyle->setVoteStringsStyle(label_votestartedby);
 #endif
 
 	for (i=0; i<MAX_NUMBER_OF_PLAYERS; i++) {

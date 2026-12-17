@@ -1466,16 +1466,6 @@ void GameTableStyleReader::setSpeedStringStyle(QLabel *l)
 #endif
 }
 
-void GameTableStyleReader::setVoteButtonStyle(QPushButton *b)
-{
-	b->setStyleSheet("QPushButton:enabled { background-color: #"+VoteButtonBgColor+"; color: #"+VoteButtonTextColor+";} ");
-}
-
-void GameTableStyleReader::setVoteStringsStyle(QLabel *l)
-{
-	l->setStyleSheet("QLabel { color: #"+TabWidgetTextColor+"; font-size: 11px;}");
-}
-
 void GameTableStyleReader::setPlayerSeatInactiveStyle(QGroupBox *ps)
 {
 	// 	check if seat is on top or bottom line

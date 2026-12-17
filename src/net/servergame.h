@@ -142,7 +142,6 @@ protected:
 
 	typedef std::map<unsigned, RankingData> RankingMap;
 
-	void TimerVoteKick(const boost::system::error_code &ec);
 
 	PlayerDataList InternalStartGame();
 	void InitRankingMap(const PlayerDataList &playerDataList);
@@ -154,10 +153,7 @@ protected:
 	void RemoveAutoLeavePlayers();
 	void InternalEndGame();
 
-	void InternalAskVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned playerIdWho, unsigned timeoutSec);
 	void InternalDenyAskVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned playerIdWho, DenyKickPlayerReason reason);
-	void InternalVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned petitionId, KickVote vote);
-	void InternalDenyVoteKick(boost::shared_ptr<SessionData> byWhom, unsigned petitionId, DenyVoteReason reason);
 
 	PlayerDataList GetFullPlayerDataList() const;
 
@@ -177,7 +173,6 @@ protected:
 	void RemoveDisconnectedPlayers();
 	int GetCurNumberOfPlayers() const;
 	void AssignPlayerNumbers(PlayerDataList &playerList);
-	bool IsValidPlayer(unsigned playerId) const;
 
 	void AddReportedAvatar(unsigned playerId);
 	bool IsAvatarReported(unsigned playerId) const;
@@ -231,7 +226,6 @@ private:
 
 	unsigned m_adminPlayerId;
 
-	boost::shared_ptr<VoteKickData> m_voteKickData;
 
 	boost::shared_ptr<ServerLobbyThread> m_lobbyThread;
 	boost::shared_ptr<ServerDBInterface> m_database;
@@ -248,8 +242,6 @@ private:
 	const unsigned		m_creatorPlayerDBId;
 	ConfigFile		   &m_playerConfig;
 	unsigned			m_gameNum;
-	unsigned			m_curPetitionId;
-	boost::asio::steady_timer m_voteKickTimer;
 	boost::asio::steady_timer m_stateTimer1;
 	boost::asio::steady_timer m_stateTimer2;
 	bool				m_isNameReported;

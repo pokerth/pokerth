@@ -178,9 +178,6 @@ signals:
 	void signalFlipHolecardsAllIn();
 	void signalNextRoundCleanGui();
 	void signalPrepareForNewHand();
-	void signalStartVoteOnKick(unsigned playerId, unsigned voteStarterPlayerId, int timeoutSec, int numVotesNeededToKick);
-	void signalChangeVoteOnKickButtonsState(bool showHide);
-	void signalEndVoteOnKick();
 	void signalNetClientPlayerLeft(unsigned playerId);
 	void signalNetClientSpectatorLeft(unsigned playerId);
 	void signalNetClientSpectatorJoined(unsigned playerId);
@@ -356,15 +353,6 @@ public slots:
 	void showMaximized ();
 	void closeGameTable();
 
-	void startVoteOnKick(unsigned playerId, unsigned voteStarterPlayerId, int timeoutSec, int numVotesNeededToKick);
-	void changeVoteOnKickButtonsState(bool showHide);
-	void endVoteOnKick();
-	void voteOnKickYes();
-	void voteOnKickNo();
-	void startVoteOnKickTimeout();
-	void stopVoteOnKickTimeout();
-	void nextVoteOnKickTimeoutAnimationFrame();
-	void refreshVotesMonitor(int currentVotes, int numVotesNeededToKick);
 
 	void refreshGameTableStyle();
 	void saveGameTableGeometry();
@@ -468,8 +456,6 @@ private:
 	QTimer *postRiverRunAnimation6Timer;
 
 	QTimer *blinkingStartButtonAnimationTimer;
-	QTimer *voteOnKickTimeoutTimer;
-	boost::timers::portable::microsec_timer voteOnKickRealTimer;
 	QTimer *enableCallCheckPushButtonTimer;
 
 	static const int UserWidgetCount = 9;
@@ -544,8 +530,6 @@ private:
 	int keyUpDownChatCounter;
 	int myLastPreActionBetValue;
 
-	int voteOnKickTimeoutSecs;
-	unsigned playerAboutToBeKickedId;
 
 	GameTableStyleReader *myGameTableStyle;
 	CardDeckStyleReader *myCardDeckStyle;

@@ -415,32 +415,6 @@ ClientThread::SendResetTimeout()
 }
 
 void
-ClientThread::SendAskKickPlayer(unsigned playerId)
-{
-	boost::shared_ptr<NetPacket> packet(new NetPacket);
-	packet->GetMsg()->set_messagetype(PokerTHMessage::Type_AskKickPlayerMessage);
-	AskKickPlayerMessage *netAsk = packet->GetMsg()->mutable_askkickplayermessage();
-	netAsk->set_gameid(GetGameId());
-	netAsk->set_playerid(playerId);
-	boost::asio::post(*m_ioService, boost::bind(&ClientThread::SendSessionPacket, shared_from_this(), packet));
-}
-
-void
-ClientThread::SendVoteKick(bool doKick)
-{
-	boost::shared_ptr<NetPacket> packet(new NetPacket);
-	packet->GetMsg()->set_messagetype(PokerTHMessage::Type_VoteKickRequestMessage);
-	VoteKickRequestMessage *netVote = packet->GetMsg()->mutable_votekickrequestmessage();
-	netVote->set_gameid(GetGameId());
-	{
-		boost::mutex::scoped_lock lock(m_curPetitionIdMutex);
-		netVote->set_petitionid(m_curPetitionId);
-	}
-	netVote->set_votekick(doKick);
-	boost::asio::post(*m_ioService, boost::bind(&ClientThread::SendSessionPacket, shared_from_this(), packet));
-}
-
-void
 ClientThread::SendShowMyCards()
 {
 	boost::shared_ptr<NetPacket> packet(new NetPacket);
@@ -1845,45 +1819,6 @@ ClientThread::ClearGameInfoMap()
 	for (size_t i = 0; i < removedGameIds.size(); ++i) {
 		GetCallback().SignalNetClientGameListRemove(removedGameIds[i]);
 	}
-}
-
-void
-ClientThread::StartPetition(unsigned petitionId, unsigned proposingPlayerId, unsigned kickPlayerId, int timeoutSec, int numVotesToKick)
-{
-	{
-		boost::mutex::scoped_lock lock(m_curPetitionIdMutex);
-		m_curPetitionId = petitionId;
-	}
-	GetGui().startVoteOnKick(kickPlayerId, proposingPlayerId, timeoutSec, numVotesToKick);
-	if (GetGuiPlayerId() != kickPlayerId
-			&& GetGuiPlayerId() != proposingPlayerId) {
-		GetGui().changeVoteOnKickButtonsState(true);
-	}
-}
-
-void
-ClientThread::UpdatePetition(unsigned petitionId, int /*numVotesAgainstKicking*/, int numVotesInFavourOfKicking, int numVotesToKick)
-{
-	bool isCurPetition;
-	{
-		boost::mutex::scoped_lock lock(m_curPetitionIdMutex);
-		isCurPetition = m_curPetitionId == petitionId;
-	}
-	if (isCurPetition) {
-		GetGui().refreshVotesMonitor(numVotesInFavourOfKicking, numVotesToKick);
-	}
-}
-
-void
-ClientThread::EndPetition(unsigned petitionId)
-{
-	bool isCurPetition;
-	{
-		boost::mutex::scoped_lock lock(m_curPetitionIdMutex);
-		isCurPetition = m_curPetitionId == petitionId;
-	}
-	if (isCurPetition)
-		GetGui().endVoteOnKick();
 }
 
 void

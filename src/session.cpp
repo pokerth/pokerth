@@ -511,13 +511,6 @@ void Session::kickPlayer(const string &playerName)
 		kickPlayer(playerId);
 }
 
-void Session::startVoteKickPlayer(unsigned playerId)
-{
-	if (!myNetClient)
-		return; // only act if client is running.
-	myNetClient->SendAskKickPlayer(playerId);
-}
-
 void Session::selectServer(unsigned serverId)
 {
 	if (!myNetClient)
@@ -573,13 +566,6 @@ void Session::reportBadGameName(unsigned gameId)
 	if (!myNetClient)
 		return; // only act if client is running.
 	myNetClient->SendReportGameName(gameId);
-}
-
-void Session::voteKick(bool doKick)
-{
-	if (!myNetClient)
-		return; // only act if client is running.
-	myNetClient->SendVoteKick(doKick);
 }
 
 void Session::showMyCards()
