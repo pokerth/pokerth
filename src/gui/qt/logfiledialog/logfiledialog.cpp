@@ -46,6 +46,13 @@
 #include <net/uploaderthread.h>
 #include "mobileinputhelper.h"
 
+// Keep Qt 6's standard button translations in the catalog even if the
+// bundled Qt translation only covers the old QDialogButtonBox context.
+[[maybe_unused]] static constexpr const char *standardButtonTexts[] = {
+	QT_TRANSLATE_NOOP("QPlatformTheme", "Cancel"),
+	QT_TRANSLATE_NOOP("QGnomeTheme", "&Cancel")
+};
+
 LogFileDialog::LogFileDialog(QWidget *parent, ConfigFile *c) :
 	QDialog(parent), myConfig(c),
 	ui(new Ui::LogFileDialog)

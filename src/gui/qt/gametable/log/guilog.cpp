@@ -29,6 +29,8 @@
  * as that of the covered work.                                              *
  *****************************************************************************/
 #include "guilog.h"
+#include "gui/gamelogtext.h"
+#include "gui/handdescription.h"
 
 #include "gametableimpl.h"
 #include <handinterface.h>
@@ -46,6 +48,15 @@ using namespace std;
 
 namespace
 {
+
+QTextBrowser *gameLog(gameTableImpl *table)
+{
+#ifdef GUI_800x480
+	return table->tabs.textBrowser_Log;
+#else
+	return table->textBrowser_Log;
+#endif
+}
 
 // QTextBrowser renders the log as rich text.
 QString escapeHtml(const QString &text)
@@ -291,59 +302,43 @@ guiLog::~guiLog()
 
 }
 
-void guiLog::logPlayerActionMsg(QString msg, int action, int setValue)
+void guiLog::logPlayerActionMsg(QString playerName, int action, int setValue)
 {
+	const QString message = GameLogText::action(playerName, action, setValue);
+	if (!message.isEmpty())
+		gameLog(myW)->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapeHtml(message)+"</span>");
 
-	switch (action) {
-
-	case 1:
-		msg += " folds.";
-		break;
-	case 2:
-		msg += " checks.";
-		break;
-	case 3:
-		msg += " calls ";
-		break;
-	case 4:
-		msg += " bets ";
-		break;
-	case 5:
-		msg += " bets ";
-		break;
-	case 6:
-		msg += " is all in with ";
-		break;
-	default:
-		msg += "ERROR";
-	}
-
-	if (action >= 3) {
-		msg += "$"+QString::number(setValue,10)+".";
-	}
-	const QString escapedMsg = escapeHtml(msg);
-
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedMsg+"</span>");
-#else
-	myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedMsg+"</span>");
-#endif
-
-
-	if(HTML_LOG) {
-
-		if(myConfig->readConfigInt("LogOnOff")) {
-			//if write logfiles is enabled
-
-			logFileStreamString += escapedMsg+"</br>\n";
-
-			if(myConfig->readConfigInt("LogInterval") == 0) {
-				writeLogFileStream(logFileStreamString);
-				logFileStreamString = "";
-			}
-
+	if(HTML_LOG && myConfig->readConfigInt("LogOnOff")) {
+		// Preserve the original English HTML log independently of the display.
+		QString msg = playerName;
+		switch (action) {
+		case PLAYER_ACTION_FOLD:
+			msg += " folds.";
+			break;
+		case PLAYER_ACTION_CHECK:
+			msg += " checks.";
+			break;
+		case PLAYER_ACTION_CALL:
+			msg += " calls ";
+			break;
+		case PLAYER_ACTION_BET:
+		case PLAYER_ACTION_RAISE:
+			msg += " bets ";
+			break;
+		case PLAYER_ACTION_ALLIN:
+			msg += " is all in with ";
+			break;
+		default:
+			msg += "ERROR";
 		}
+		if (action >= PLAYER_ACTION_CALL)
+			msg += "$"+QString::number(setValue,10)+".";
+		logFileStreamString += escapeHtml(msg)+"</br>\n";
 
+		if(myConfig->readConfigInt("LogInterval") == 0) {
+			writeLogFileStream(logFileStreamString);
+			logFileStreamString = "";
+		}
 	}
 }
 
@@ -355,11 +350,8 @@ void guiLog::logNewGameHandMsg(int gameID, int handID)
 
 	PlayerList activePlayerList = currentHand->getActivePlayerList();
 
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+"; font-size:large; font-weight:bold\">## Game: "+QString::number(gameID,10)+" | Hand: "+QString::number(handID,10)+" ##</span>");
-#else
-	myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+"; font-size:large; font-weight:bold\">## Game: "+QString::number(gameID,10)+" | Hand: "+QString::number(handID,10)+" ##</span>");
-#endif
+	gameLog(myW)->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+"; font-size:large; font-weight:bold\">## "
+						+escapeHtml(GameLogText::header(gameID, handID))+" ##</span>");
 
 	if(HTML_LOG) {
 
@@ -388,13 +380,9 @@ void guiLog::logNewBlindsSetsMsg(int sbSet, int bbSet, QString sbName, QString b
 	const QString escapedBbName = escapeHtml(bbName);
 
 	// log blinds
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedSbName+" posts small blind ($"+QString::number(sbSet,10)+")</span>");
-	myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedBbName+" posts big blind ($"+QString::number(bbSet,10)+")</span>");
-#else
-	myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedSbName+" posts small blind ($"+QString::number(sbSet,10)+")</span>");
-	myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedBbName+" posts big blind ($"+QString::number(bbSet,10)+")</span>");
-#endif
+	const QString start = "<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">";
+	gameLog(myW)->append(start+escapeHtml(GameLogText::postsSmallBlind(sbName, sbSet))+"</span>");
+	gameLog(myW)->append(start+escapeHtml(GameLogText::postsBigBlind(bbName, bbSet))+"</span>");
 
 	if(HTML_LOG) {
 
@@ -440,19 +428,8 @@ void guiLog::logPlayerWinsMsg(QString playerName, int pot, bool main)
 {
 	const QString escapedPlayerName = escapeHtml(playerName);
 
-#ifdef GUI_800x480
-	if(main) {
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogWinnerMainPotColor()+";\">"+escapedPlayerName+" wins $"+QString::number(pot,10)+"</span>");
-	} else {
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogWinnerSidePotColor()+";\">"+escapedPlayerName+" wins $"+QString::number(pot,10)+" (side pot)</span>");
-	}
-#else
-	if(main) {
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogWinnerMainPotColor()+";\">"+escapedPlayerName+" wins $"+QString::number(pot,10)+"</span>");
-	} else {
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogWinnerSidePotColor()+";\">"+escapedPlayerName+" wins $"+QString::number(pot,10)+" (side pot)</span>");
-	}
-#endif
+	const QString color = main ? myStyle->getLogWinnerMainPotColor() : myStyle->getLogWinnerSidePotColor();
+	gameLog(myW)->append("<span style=\"color:#"+color+";\">"+escapeHtml(GameLogText::wins(playerName, pot, main))+"</span>");
 
 	if(HTML_LOG) {
 
@@ -478,11 +455,8 @@ void guiLog::logPlayerSitsOut(QString playerName)
 {
 	const QString escapedPlayerName = escapeHtml(playerName);
 
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append("<i><span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">"+escapedPlayerName+" sits out</span></i>");
-#else
-	myW->textBrowser_Log->append("<i><span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">"+escapedPlayerName+" sits out</span></i>");
-#endif
+	gameLog(myW)->append("<i><span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">"
+						+escapeHtml(GameLogText::sitsOut(playerName))+"</span></i>");
 
 	if(HTML_LOG) {
 
@@ -502,36 +476,14 @@ void guiLog::logPlayerSitsOut(QString playerName)
 void guiLog::logDealBoardCardsMsg(int roundID, int card1, int card2, int card3, int card4, int card5)
 {
 
-	QString round;
-
-	switch (roundID) {
-
-	case 1:
-		round = "Flop";
-#ifdef GUI_800x480
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "+round+" --- "+"["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+","+translateCardCode(card3).at(0)+translateCardCode(card3).at(1)+"]</span>");
-#else
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "+round+" --- "+"["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+","+translateCardCode(card3).at(0)+translateCardCode(card3).at(1)+"]</span>");
-#endif
-		break;
-	case 2:
-		round = "Turn";
-#ifdef GUI_800x480
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "+round+" --- "+"["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+","+translateCardCode(card3).at(0)+translateCardCode(card3).at(1)+","+translateCardCode(card4).at(0)+translateCardCode(card4).at(1)+"]</span>");
-#else
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "+round+" --- "+"["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+","+translateCardCode(card3).at(0)+translateCardCode(card3).at(1)+","+translateCardCode(card4).at(0)+translateCardCode(card4).at(1)+"]</span>");
-#endif
-		break;
-	case 3:
-		round = "River";
-#ifdef GUI_800x480
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "+round+" --- "+"["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+","+translateCardCode(card3).at(0)+translateCardCode(card3).at(1)+","+translateCardCode(card4).at(0)+translateCardCode(card4).at(1)+","+translateCardCode(card5).at(0)+translateCardCode(card5).at(1)+"]</span>");
-#else
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "+round+" --- "+"["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+","+translateCardCode(card3).at(0)+translateCardCode(card3).at(1)+","+translateCardCode(card4).at(0)+translateCardCode(card4).at(1)+","+translateCardCode(card5).at(0)+translateCardCode(card5).at(1)+"]</span>");
-#endif
-		break;
-	default:
-		round = "ERROR";
+	const QString roundName = GameLogText::round(roundID);
+	if (!roundName.isEmpty()) {
+		const int cards[] = {card1, card2, card3, card4, card5};
+		QStringList board;
+		for (int i = 0; i < roundID + 2; ++i)
+			board << translateCardCode(cards[i]).join("");
+		gameLog(myW)->append("<span style=\"color:#"+myStyle->getLogPlayerSitsOutColor()+";\">--- "
+							+escapeHtml(roundName)+" --- ["+board.join(",")+"]</span>");
 	}
 
 	if(HTML_LOG) {
@@ -539,6 +491,7 @@ void guiLog::logDealBoardCardsMsg(int roundID, int card1, int card2, int card3, 
 		if(myConfig->readConfigInt("LogOnOff")) {
 			//if write logfiles is enabled
 
+			QString round;
 			switch (roundID) {
 
 			case 1:
@@ -571,25 +524,14 @@ void guiLog::logFlipHoleCardsMsg(QString playerName, int card1, int card2, int c
 {
 	const QString escapedPlayerName = escapeHtml(playerName);
 
+	const QString cards = translateCardCode(card1).join("") + "," + translateCardCode(card2).join("");
+	QString message = GameLogText::cards(escapedPlayerName, cards, showHas == "shows");
 	QString tempHandName;
-
 	if (cardsValueInt != -1) {
-
-		tempHandName = CardsValue::determineHandName(cardsValueInt,myW->getSession()->getCurrentGame()->getActivePlayerList()).c_str();
-
-#ifdef GUI_800x480
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedPlayerName+" "+showHas+" ["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+"] - \""+tempHandName+"\"</span>");
-#else
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedPlayerName+" "+showHas+" ["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+"] - \""+tempHandName+"\"</span>");
-#endif
-
-	} else {
-#ifdef GUI_800x480
-		myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedPlayerName+" "+showHas+" ["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+"]</span>");
-#else
-		myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+escapedPlayerName+" "+showHas+" ["+translateCardCode(card1).at(0)+translateCardCode(card1).at(1)+","+translateCardCode(card2).at(0)+translateCardCode(card2).at(1)+"]</span>");
-#endif
+		tempHandName = QString::fromStdString(CardsValue::determineHandName(cardsValueInt, myW->getSession()->getCurrentGame()->getActivePlayerList()));
+		message += " - \"" + escapeHtml(HandDescription::format(cardsValueInt, tempHandName)) + "\"";
 	}
+	gameLog(myW)->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\">"+message+"</span>");
 
 	if(HTML_LOG) {
 
@@ -597,8 +539,6 @@ void guiLog::logFlipHoleCardsMsg(QString playerName, int card1, int card2, int c
 			//if write logfiles is enabled
 
 			if (cardsValueInt != -1) {
-
-				tempHandName.fromStdString(CardsValue::determineHandName(cardsValueInt,myW->getSession()->getCurrentGame()->getActivePlayerList()));
 
 				logFileStreamString += escapedPlayerName+" "+showHas+" [ <b>"+translateCardCode(card1).at(0)+"</b>"+translateCardCode(card1).at(1)+",<b>"+translateCardCode(card2).at(0)+"</b>"+translateCardCode(card2).at(1)+"] - "+tempHandName+"</br>\n";
 
@@ -638,11 +578,8 @@ void guiLog::logPlayerLeftMsg(QString playerName, int removeReason)
 		break; // NTF_NET_REMOVED_ON_REQUEST
 	}
 
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append( "<span style=\"color:#"+myStyle->getChatLogTextColor()+";\"><i>"+escapedPlayerName+" "+action+" the game!</i></span>");
-#else
-	myW->textBrowser_Log->append( "<span style=\"color:#"+myStyle->getChatLogTextColor()+";\"><i>"+escapedPlayerName+" "+action+" the game!</i></span>");
-#endif
+	gameLog(myW)->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\"><i>"
+						+escapeHtml(GameLogText::playerLeft(playerName, removeReason))+"!</i></span>");
 
 	if(HTML_LOG) {
 
@@ -663,11 +600,8 @@ void guiLog::logNewGameAdminMsg(QString playerName)
 {
 	const QString escapedPlayerName = escapeHtml(playerName);
 
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append( "<i><span style=\"color:#"+myStyle->getLogNewGameAdminColor()+";\">"+escapedPlayerName+" is game admin now!</span></i>");
-#else
-	myW->textBrowser_Log->append( "<i><span style=\"color:#"+myStyle->getLogNewGameAdminColor()+";\">"+escapedPlayerName+" is game admin now!</span></i>");
-#endif
+	gameLog(myW)->append("<i><span style=\"color:#"+myStyle->getLogNewGameAdminColor()+";\">"
+						+escapeHtml(tr("%1 is game admin now!").arg(playerName))+"</span></i>");
 
 	if(HTML_LOG) {
 
@@ -686,12 +620,8 @@ void guiLog::logNewGameAdminMsg(QString playerName)
 
 void guiLog::logPlayerJoinedMsg(QString playerName)
 {
-	const QString escapedPlayerName = escapeHtml(playerName);
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\"><i>"+escapedPlayerName+" has joined the game!</i></span>");
-#else
-	myW->textBrowser_Log->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\"><i>"+escapedPlayerName+" has joined the game!</i></span>");
-#endif
+	gameLog(myW)->append("<span style=\"color:#"+myStyle->getChatLogTextColor()+";\"><i>"
+						+escapeHtml(tr("%1 has joined the game!").arg(playerName))+"</i></span>");
 }
 
 void guiLog::logSpectatorLeftMsg(QString playerName, int wasKicked)
@@ -708,11 +638,7 @@ void guiLog::logPlayerWinGame(QString playerName, int gameID)
 {
 	const QString escapedPlayerName = escapeHtml(playerName);
 
-#ifdef GUI_800x480
-	myW->tabs.textBrowser_Log->append( "<i><b>"+escapedPlayerName+" wins game " + QString::number(gameID,10)  +"!</i></b><br>");
-#else
-	myW->textBrowser_Log->append( "<i><b>"+escapedPlayerName+" wins game " + QString::number(gameID,10)  +"!</i></b><br>");
-#endif
+	gameLog(myW)->append("<i><b>"+escapeHtml(GameLogText::winsGame(playerName, gameID))+"</b></i><br>");
 
 	if(HTML_LOG) {
 
@@ -926,6 +852,7 @@ void guiLog::showLog(QString fileStringPdb, QTextBrowser *tb_tmp, int uniqueGame
 int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 {
 	bool neu = false;
+	const bool preview = modus == 3;
 
 	result_struct results;
 	results.result_Session = 0;
@@ -971,13 +898,13 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 			return 1;
 		}
 
-		log_string += "Log-File for PokerTH ";
+		string version, date, time;
 
 		// pokerth version
 		data_found = false;
 		for(i=0; i<nCol_Session; i++) {
 			if(boost::lexical_cast<std::string>(results.result_Session[i]) == "PokerTH_Version") {
-				log_string += boost::lexical_cast<std::string>(results.result_Session[i+nCol_Session]);
+				version = boost::lexical_cast<std::string>(results.result_Session[i+nCol_Session]);
 				data_found = true;
 			}
 		}
@@ -987,13 +914,11 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 			return 1;
 		}
 
-		log_string += " Session started on ";
-
 		// logging date
 		data_found = false;
 		for(i=0; i<nCol_Session; i++) {
 			if(boost::lexical_cast<std::string>(results.result_Session[i]) == "Date") {
-				log_string += boost::lexical_cast<std::string>(results.result_Session[i+nCol_Session]);
+				date = boost::lexical_cast<std::string>(results.result_Session[i+nCol_Session]);
 				data_found = true;
 			}
 		}
@@ -1003,13 +928,11 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 			return 1;
 		}
 
-		log_string += " at ";
-
 		// logging time
 		data_found = false;
 		for(i=0; i<nCol_Session; i++) {
 			if(boost::lexical_cast<std::string>(results.result_Session[i]) == "Time") {
-				log_string += boost::lexical_cast<std::string>(results.result_Session[i+nCol_Session]);
+				time = boost::lexical_cast<std::string>(results.result_Session[i+nCol_Session]);
 				data_found = true;
 			}
 		}
@@ -1017,6 +940,14 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 			cout << "Missing time information!" << endl;
 			cleanUp(results, mySqliteLogDb);
 			return 1;
+		}
+
+		if (preview) {
+			log_string = GameLogText::tr("Log-File for PokerTH %1 Session started on %2 at %3")
+						 .arg(QString::fromStdString(version), QString::fromStdString(date), QString::fromStdString(time))
+						 .toHtmlEscaped().toStdString();
+		} else {
+			log_string = "Log-File for PokerTH " + version + " Session started on " + date + " at " + time;
 		}
 
 		switch(modus) {
@@ -1089,7 +1020,8 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 				return 1;
 			}
 			for(i=1; i<=nRow_Player; i++) {
-				player[i-1] = boost::lexical_cast<std::string>(results.result_Player[nCol_Player*i]);
+				player[i-1] = preview ? QString::fromUtf8(results.result_Player[nCol_Player*i]).toHtmlEscaped().toStdString()
+										: boost::lexical_cast<std::string>(results.result_Player[nCol_Player*i]);
 			}
 
 			// read all hand id
@@ -1105,10 +1037,9 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 			for(hand_ctr=1; hand_ctr<=nRow_Hand_ID; hand_ctr++) {
 
 				// log game and hand id
-				log_string += "Game: ";
-				log_string += boost::lexical_cast<std::string>(gameID);
-				log_string += " | Hand: ";
-				log_string += boost::lexical_cast<std::string>(results.result_Hand_ID[hand_ctr]);
+				const int handId = boost::lexical_cast<int>(results.result_Hand_ID[hand_ctr]);
+				log_string = preview ? GameLogText::header(gameID, handId).toStdString()
+									 : "Game: " + std::to_string(gameID) + " | Hand: " + std::to_string(handId);
 
 				switch(modus) {
 				case 1:
@@ -1141,7 +1072,7 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 
 
 				// log blind level
-				log_string += "BLIND LEVEL: $";
+				log_string += preview ? GameLogText::tr("BLIND LEVEL: $").toStdString() : "BLIND LEVEL: $";
 
 				// read small blind amount
 				data_found = false;
@@ -1198,9 +1129,7 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 						cmpString+= "_Cash";
 						if(boost::lexical_cast<std::string>(results.result_Hand[j]) == cmpString) { // seat found
 							if(results.result_Hand[j+nCol_Hand]) { // player has cash > 0
-								log_string += "Seat ";
-								log_string += boost::lexical_cast<std::string>(i);
-								log_string += ": ";
+								log_string += preview ? GameLogText::tr("Seat %1: ").arg(i).toStdString() : "Seat " + std::to_string(i) + ": ";
 								if(modus == 1 || modus == 3) {
 									log_string += "<b>";
 								}
@@ -1261,15 +1190,21 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 					}
 					// log dealer and blind setting
 					for(i=1; i<=nRow_Action; i++) {
-						log_string += player[boost::lexical_cast<int>(results.result_Action[3*i])-1];
-						log_string += " ";
-						log_string += boost::lexical_cast<std::string>(results.result_Action[3*i+1]);
-						if(results.result_Action[3*i+2]) {
-							// with amount
-							log_string +=  " $";
-							log_string += boost::lexical_cast<std::string>(results.result_Action[3*i+2]);
+						if (preview) {
+							log_string += GameLogText::previewAction(QString::fromStdString(player[boost::lexical_cast<int>(results.result_Action[3*i])-1]),
+									QString::fromUtf8(results.result_Action[3 * i + 1]),
+									QString::fromUtf8(results.result_Action[3 * i + 2]), gameID).toStdString();
+						} else {
+							log_string += player[boost::lexical_cast<int>(results.result_Action[3*i])-1];
+							log_string += " ";
+							log_string += boost::lexical_cast<std::string>(results.result_Action[3*i+1]);
+							if(results.result_Action[3*i+2]) {
+								// with amount
+								log_string +=  " $";
+								log_string += boost::lexical_cast<std::string>(results.result_Action[3*i+2]);
+							}
+							log_string += ".";
 						}
-						log_string += ".";
 						switch(modus) {
 						case 1:
 							log_string += "<br />";
@@ -1287,7 +1222,7 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 
 				} else {
 
-					log_string += "BLINDS: ";
+					log_string += preview ? GameLogText::tr("BLINDS: ").toStdString() : "BLINDS: ";
 
 					// read small blind
 					sql = "SELECT Player,Amount FROM Action WHERE UniqueGameID=";
@@ -1370,8 +1305,9 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 						default:
 							;
 						}
-						log_string += player[boost::lexical_cast<int>(results.result_Action[2])-1];
-						log_string += " starts as dealer.";
+						const string &dealer = player[boost::lexical_cast<int>(results.result_Action[2]) - 1];
+						log_string += preview ? GameLogText::tr("%1 starts as dealer.").arg(QString::fromStdString(dealer)).toStdString()
+											  : dealer + " starts as dealer.";
 					}
 
 				}
@@ -1388,16 +1324,16 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 					if(round_ctr<=GAME_STATE_RIVER) {
 						switch(round_ctr) {
 						case GAME_STATE_PREFLOP:
-							round_string += "PREFLOP";
+							round_string += preview ? GameLogText::tr("PREFLOP").toStdString() : "PREFLOP";
 							break;
 						case GAME_STATE_FLOP:
-							round_string += "FLOP";
+							round_string += preview ? GameLogText::tr("FLOP").toStdString() : "FLOP";
 							break;
 						case GAME_STATE_TURN:
-							round_string += "TURN";
+							round_string += preview ? GameLogText::tr("TURN").toStdString() : "TURN";
 							break;
 						case GAME_STATE_RIVER:
-							round_string += "RIVER";
+							round_string += preview ? GameLogText::tr("RIVER").toStdString() : "RIVER";
 							break;
 						default:
 							;
@@ -1424,7 +1360,7 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 							;
 						}
 						if(round_ctr >= GAME_STATE_FLOP) {
-							round_string += " [board cards ";
+							round_string += preview ? " [" + GameLogText::tr("board cards").toStdString() + " " : " [board cards ";
 							for(i=1; i<=round_ctr+2; i++) {
 								data_found = false;
 								for(j=0; j<nCol_Hand; j++) {
@@ -1492,7 +1428,12 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 						default:
 							;
 						}
-						if(!neu && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) == "wins (side pot)") {
+						if (preview) {
+							const int seat = boost::lexical_cast<int>(results.result_Action[3 * action_ctr]);
+							action_string = GameLogText::previewAction(QString::fromStdString(player[seat - 1]),
+											QString::fromUtf8(results.result_Action[3 * action_ctr + 1]),
+											QString::fromUtf8(results.result_Action[3 * action_ctr + 2]), gameID).toStdString();
+						} else if(!neu && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) == "wins (side pot)") {
 							action_string += player[boost::lexical_cast<int>(results.result_Action[3*action_ctr])-1];
 							action_string += " wins $";
 							action_string += boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+2]);
@@ -1519,7 +1460,7 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 								action_string += action_string + " " + boost::lexical_cast<std::string>(gameID) + "!";
 								break;
 							case 3:
-								action_string = "<i><b>" + action_string + " " + boost::lexical_cast<std::string>(gameID) + "!</b></i>";
+								action_string = "<i><b>" + action_string + "</b></i>";
 								break;
 							default:
 								;
@@ -1641,13 +1582,17 @@ int guiLog::exportLog(QString fileStringPdb,int modus,int uniqueGameID_req)
 									cmpString += boost::lexical_cast<std::string>(results.result_Action[3*action_ctr]);
 									cmpString += "_Hand_text";
 									if(boost::lexical_cast<std::string>(results.result_Hand[i]) == cmpString && results.result_Hand[i+nCol_Hand]) {
-										log_string += " - " + boost::lexical_cast<std::string>(results.result_Hand[i+nCol_Hand]);
+										log_string += " - ";
+										log_string += preview ? HandDescription::fromLog(results.result_Hand, nCol_Hand, i).toHtmlEscaped().toStdString()
+															  : boost::lexical_cast<std::string>(results.result_Hand[i + nCol_Hand]);
 									}
 								}
 							}
 
 						}
 
+						if (preview)
+							continue;
 						if(!neu && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "wins" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "shows" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "has" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "sits out" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "wins (side pot)" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "wins game" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "has left the game" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "was kicked from the game" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "is game admin now" && boost::lexical_cast<std::string>(results.result_Action[3*action_ctr+1]) != "has joined the game") {
 							log_string += ".";
 						}

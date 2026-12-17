@@ -3180,7 +3180,7 @@ p, li { white-space: pre-wrap; }
           </rect>
          </property>
          <property name="text">
-          <string notr="true">Show!</string>
+          <string extracomment="Button to reveal your cards to the other players.">Show!</string>
          </property>
         </widget>
         <widget class="QLabel" name="label_playerTip0">

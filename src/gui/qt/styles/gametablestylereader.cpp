@@ -29,6 +29,7 @@
  * as that of the covered work.                                              *
  *****************************************************************************/
 #include "gametablestylereader.h"
+#include "mychancelabel.h"
 #include <cstdlib>
 #include <QDomDocument>
 #include <QDomElement>
@@ -210,6 +211,7 @@ void GameTableStyleReader::readStyleFile(QString file)
 			PlayerBottomSeatActive.clear();
 			Table.clear();
 			HandRanking.clear();
+			translateHandRanking = false;
 			ToolBoxBackground.clear();
 			ShowMyCardsButtonDefault.clear();
 			ShowMyCardsButtonHover.clear();
@@ -406,6 +408,7 @@ void GameTableStyleReader::readStyleFile(QString file)
 						Table = currentDir+QString::fromUtf8(tempString1.c_str());
 					} else if (n.tagName() == "HandRanking") {
 						HandRanking = currentDir+QString::fromUtf8(tempString1.c_str());
+						translateHandRanking = n.attribute("translate") == "true";
 					} else if (n.tagName() == "ToolBoxBackground") {
 						ToolBoxBackground = currentDir+QString::fromUtf8(tempString1.c_str());
 					} else if (n.tagName() == "ShowMyCardsButtonDefault") {
@@ -1513,66 +1516,96 @@ void GameTableStyleReader::setAwayRadioButtonsStyle(QRadioButton *rb)
 
 }
 
-QString GameTableStyleReader::getActionPic(int action)
+QPixmap GameTableStyleReader::getHandRanking() const
 {
-	QString myAppDataPath = QString::fromUtf8(myConfig->readConfigString("AppDataDir").c_str());
+	QPixmap original(HandRanking);
+	// Only styles that opt in use the stock card examples. Preserve custom artwork.
+	if (!translateHandRanking || original.isNull())
+		return original;
+#ifndef GUI_800x480
+	// The desktop tab has a fixed size even if the style uses the larger mobile image.
+	if (original.width() > 240)
+		original = original.scaledToWidth(240, Qt::SmoothTransformation);
+#endif
+	if (myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle"))
+		return original;
 
-	// 	1 = fold, 2 = check, 3 = call, 4 = bet, 5 = raise, 6 = allin, 7 = winner
-	switch(action) {
-	case 1: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionFoldI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_fold.png";
-		else
-			return ActionFoldI18NPic;
+	const auto names = MyChanceLabel::handNames();
+	if (names == MyChanceLabel::handNames(false))
+		return original;
+
+	// Background layer of data/gfx/gui/table/default/handranking_template.xcf.
+	// Each row contains two hands, with ranks 1–5 on the left and 6–10 on the right.
+	const QPixmap cards(":/gfx/handranking_cards.png");
+	if (cards.isNull())
+		return original;
+	QPixmap ranking(original.size());
+	ranking.fill(Qt::transparent);
+	QPainter painter(&ranking);
+	painter.setRenderHint(QPainter::SmoothPixmapTransform);
+	painter.scale(ranking.width() / 240.0, ranking.height() / 153.0);
+	QFont font = painter.font();
+	font.setPixelSize(10);
+	font.setBold(true);
+	painter.setFont(font);
+	painter.setPen(Qt::white);
+	const QFontMetricsF metrics(font);
+	for (int row = 0; row < 5; ++row) {
+		const int y = row * 31;
+		painter.drawPixmap(0, y, cards, 0, 5 + row * 29, 240, 19);
+		for (int column = 0; column < 2; ++column) {
+			const int index = row + column * 5;
+			//: Number and name of a poker hand in the ranking illustration.
+			const QString label = tr("%1. %2").arg(index + 1).arg(names[index]);
+			const qreal width = metrics.horizontalAdvance(label);
+			painter.save();
+			painter.translate(62 + column * 115, y + 24.5);
+			painter.scale(qMin(1.0, 110.0 / qMax(1.0, width)), 1.0);
+			painter.drawText(QRectF(-width / 2 - 1, -8, width + 2, 16), Qt::AlignCenter | Qt::TextSingleLine, label);
+			painter.restore();
+		}
 	}
-	break;
-	case 2: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionCheckI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_check.png";
-		else
-			return ActionCheckI18NPic;
-	}
-	break;
-	case 3: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionCallI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_call.png";
-		else
-			return ActionCallI18NPic;
-	}
-	break;
-	case 4: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionBetI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_bet.png";
-		else
-			return ActionBetI18NPic;
-	}
-	break;
-	case 5: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionRaiseI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_raise.png";
-		else
-			return ActionRaiseI18NPic;
-	}
-	break;
-	case 6: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionAllInI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_allin.png";
-		else
-			return ActionAllInI18NPic;
-	}
-	break;
-	case 7: {
-		if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || ActionWinnerI18NPic.endsWith("NULL"))
-			return myAppDataPath+"gfx/gui/misc/actionpics/action_winner.png";
-		else
-			return ActionWinnerI18NPic;
-	}
-	break;
-	}
-	return QString("");
+	return ranking;
 }
 
-QPixmap GameTableStyleReader::renderActionStyleText(const QString &text)
+QPixmap GameTableStyleReader::getActionPic(int action)
+{
+	const QString dir = QString::fromUtf8(myConfig->readConfigString("AppDataDir").c_str()) + "gfx/gui/misc/actionpics/";
+	const bool english = myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle");
+	auto picture = [&](const QString &styled, const QString &file, const char *source) {
+		if (!english && !styled.endsWith("NULL"))
+			return QPixmap(styled);
+		// The stock PNGs contain English words. Keep them if no translation is available.
+		const QString label = tr(source);
+		if (english || label == QLatin1String(source))
+			return QPixmap(dir + file);
+		QPixmap pixmap = renderActionStyleText(label, action == 7 ? Qt::yellow : Qt::white);
+		if (pixmap.width() > 100 || pixmap.height() > 40)
+			pixmap = pixmap.scaled(100, 40, Qt::KeepAspectRatio, Qt::SmoothTransformation);
+		return pixmap;
+	};
+
+	switch (action) {
+	case 1:
+		return picture(ActionFoldI18NPic, "action_fold.png", QT_TR_NOOP("Fold"));
+	case 2:
+		return picture(ActionCheckI18NPic, "action_check.png", QT_TR_NOOP("Check"));
+	case 3:
+		return picture(ActionCallI18NPic, "action_call.png", QT_TR_NOOP("Call"));
+	case 4:
+		return picture(ActionBetI18NPic, "action_bet.png", QT_TR_NOOP("Bet"));
+	case 5:
+		return picture(ActionRaiseI18NPic, "action_raise.png", QT_TR_NOOP("Raise"));
+	case 6:
+		return picture(ActionAllInI18NPic, "action_allin.png", QT_TR_NOOP("All-In"));
+	case 7:
+		return picture(ActionWinnerI18NPic, "action_winner.png", QT_TR_NOOP("Winner"));
+	default:
+		return {};
+	}
+}
+
+QPixmap GameTableStyleReader::renderActionStyleText(const QString &text, const QColor &outline)
 {
 	if (text.isEmpty())
 		return QPixmap();
@@ -1593,7 +1626,7 @@ QPixmap GameTableStyleReader::renderActionStyleText(const QString &text)
 	painter.setRenderHint(QPainter::TextAntialiasing);
 	QPainterPath path;
 	path.addText(padding + outlineWidth, padding + outlineWidth + fm.ascent(), font, text);
-	painter.setPen(QPen(Qt::yellow, outlineWidth, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+	painter.setPen(QPen(outline, outlineWidth, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
 	painter.setBrush(Qt::NoBrush);
 	painter.drawPath(path);
 	painter.setPen(Qt::NoPen);

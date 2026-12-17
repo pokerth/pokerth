@@ -59,6 +59,7 @@ public:
 	void paintEvent(QPaintEvent * event) override;
 	void refreshChance(std::vector< std::vector<int> >, bool);
 	void resetChance();
+	static QStringList handNames(bool translated = true);
 
 private:
 

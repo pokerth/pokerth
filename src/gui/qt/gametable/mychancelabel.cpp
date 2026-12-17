@@ -93,6 +93,22 @@ void MyChanceLabel::refreshChance(vector< vector<int> > chance, bool fold)
 	update();
 }
 
+// The reference illustration and probability chart use the same order.
+QStringList MyChanceLabel::handNames(bool translated)
+{
+	static const char *const names[] = {
+		QT_TR_NOOP("Royal Flush"), QT_TR_NOOP("Straight Flush"),
+		QT_TR_NOOP("Four of a Kind"), QT_TR_NOOP("Full House"),
+		QT_TR_NOOP("Flush"), QT_TR_NOOP("Straight"),
+		QT_TR_NOOP("Three of a Kind"), QT_TR_NOOP("Two Pair"),
+		QT_TR_NOOP("One Pair"), QT_TR_NOOP("Highest Card")
+	};
+	QStringList result;
+	for (const char *name : names)
+		result << (translated ? tr(name) : QString::fromLatin1(name));
+	return result;
+}
+
 void MyChanceLabel::paintEvent(QPaintEvent * /*event*/)
 {
 
@@ -139,76 +155,15 @@ void MyChanceLabel::paintEvent(QPaintEvent * /*event*/)
 	int bar_width = 108;
 #endif
 
-	if(RFChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
+	const auto names = handNames();
+	const int *const chances[] = { RFChance, SFChance, FOAKChance, FHChance, FLChance,
+								   STRChance, TOAKChance, TPChance, OPChance, HCChance };
+	for (int i = 0; i < names.size(); ++i) {
+		const int y = start_y + i * height;
+		painter.setPen(chances[i][1] == 0 || myFoldState ? impossible : possible);
+		painter.drawText(QRectF(2, y, text_width - 2, height), Qt::AlignRight, names[i]);
+		painter.drawText(QRectF(percent_start, y, percent_width, height), Qt::AlignRight, QString("%1%").arg(chances[i][0]));
 	}
-	painter.drawText(QRectF(QPointF(2,start_y), QPointF(text_width,start_y+height)),Qt::AlignRight,"Royal Flush");
-	painter.drawText(QRectF(QPointF(percent_start,start_y), QPointF(percent_start+percent_width,start_y+height)),Qt::AlignRight,QString("%1%").arg(RFChance[0]));
-	if(SFChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+height), QPointF(text_width,start_y+2*height)),Qt::AlignRight,"Straight Flush");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+height), QPointF(percent_start+percent_width,start_y+2*height)),Qt::AlignRight,QString("%1%").arg(SFChance[0]));
-	if(FOAKChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+2*height), QPointF(text_width,start_y+3*height)),Qt::AlignRight,"Four of a Kind");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+2*height), QPointF(percent_start+percent_width,start_y+3*height)),Qt::AlignRight,QString("%1%").arg(FOAKChance[0]));
-	if(FHChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+3*height), QPointF(text_width,start_y+4*height)),Qt::AlignRight,"Full House");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+3*height), QPointF(percent_start+percent_width,start_y+4*height)),Qt::AlignRight,QString("%1%").arg(FHChance[0]));
-	if(FLChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+4*height), QPointF(text_width,start_y+5*height)),Qt::AlignRight,"Flush");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+4*height), QPointF(percent_start+percent_width,start_y+5*height)),Qt::AlignRight,QString("%1%").arg(FLChance[0]));
-	if(STRChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+5*height), QPointF(text_width,start_y+6*height)),Qt::AlignRight,"Straight");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+5*height), QPointF(percent_start+percent_width,start_y+6*height)),Qt::AlignRight,QString("%1%").arg(STRChance[0]));
-	if(TOAKChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+6*height), QPointF(text_width,start_y+7*height)),Qt::AlignRight,"Three of a Kind");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+6*height), QPointF(percent_start+percent_width,start_y+7*height)),Qt::AlignRight,QString("%1%").arg(TOAKChance[0]));
-	if(TPChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+7*height), QPointF(text_width,start_y+8*height)),Qt::AlignRight,"Two Pair");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+7*height), QPointF(percent_start+percent_width,start_y+8*height)),Qt::AlignRight,QString("%1%").arg(TPChance[0]));
-	if(OPChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+8*height), QPointF(text_width,start_y+9*height)),Qt::AlignRight,"One Pair");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+8*height), QPointF(percent_start+percent_width,start_y+9*height)),Qt::AlignRight,QString("%1%").arg(OPChance[0]));
-	if(HCChance[1] == 0 || myFoldState) {
-		painter.setPen(impossible);
-	} else {
-		painter.setPen(possible);
-	}
-	painter.drawText(QRectF(QPointF(2,start_y+9*height), QPointF(text_width,start_y+10*height)),Qt::AlignRight,"Highest Card");
-	painter.drawText(QRectF(QPointF(percent_start,start_y+9*height), QPointF(percent_start+percent_width,start_y+10*height)),Qt::AlignRight,QString("%1%").arg(HCChance[0]));
 
 	//Draw gfx
 	painter.setPen(QColor(0,0,0));
@@ -225,16 +180,10 @@ void MyChanceLabel::paintEvent(QPaintEvent * /*event*/)
 		painter.setOpacity(1.0);
 	}
 
-	if(RFChance[1] != 0) painter.drawRect(text_width+4,start_y+0*height+3,(bar_width*RFChance[0])/100,bar_height);
-	if(SFChance[1] != 0) painter.drawRect(text_width+4,start_y+1*height+3,(bar_width*SFChance[0])/100,bar_height);
-	if(FOAKChance[1] != 0) painter.drawRect(text_width+4,start_y+2*height+3,(bar_width*FOAKChance[0])/100,bar_height);
-	if(FHChance[1] != 0) painter.drawRect(text_width+4,start_y+3*height+3,(bar_width*FHChance[0])/100,bar_height);
-	if(FLChance[1] != 0) painter.drawRect(text_width+4,start_y+4*height+3,(bar_width*FLChance[0])/100,bar_height);
-	if(STRChance[1] != 0) painter.drawRect(text_width+4,start_y+5*height+3,(bar_width*STRChance[0])/100,bar_height);
-	if(TOAKChance[1] != 0) painter.drawRect(text_width+4,start_y+6*height+3,(bar_width*TOAKChance[0])/100,bar_height);
-	if(TPChance[1] != 0) painter.drawRect(text_width+4,start_y+7*height+3,(bar_width*TPChance[0])/100,bar_height);
-	if(OPChance[1] != 0) painter.drawRect(text_width+4,start_y+8*height+3,(bar_width*OPChance[0])/100,bar_height);
-	if(HCChance[1] != 0) painter.drawRect(text_width+4,start_y+9*height+3,(bar_width*HCChance[0])/100,bar_height);
+	for (int i = 0; i < names.size(); ++i) {
+		if (chances[i][1] != 0)
+			painter.drawRect(text_width + 4, start_y + i * height + 3, (bar_width * chances[i][0]) / 100, bar_height);
+	}
 }
 
 

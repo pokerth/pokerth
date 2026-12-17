@@ -190,10 +190,12 @@ Rectangle {
 
                         // Inline blinds editor (only visible when "change" is selected)
                         GridLayout {
-                            Layout.leftMargin: 28
+                            id: blindsEditor
+                            readonly property bool narrow: localGamePagePage.width < 400
+                            Layout.leftMargin: narrow ? 0 : 28
                             Layout.fillWidth: true
                             visible: changeBlinds.checked
-                            columns: 2
+                            columns: localGamePagePage.width < 560 ? 1 : 2
                             columnSpacing: 12
                             rowSpacing: 8
 
@@ -224,8 +226,10 @@ Rectangle {
 
                                 ButtonGroup { id: raiseAtGroup }
 
-                                RowLayout {
+                                GridLayout {
+                                    columns: blindsEditor.narrow ? 2 : 3
                                     RadioButton {
+                                        Layout.columnSpan: blindsEditor.narrow ? 2 : 1
                                         id: raiseAtHands
                                         text: qsTr("every")
                                         ButtonGroup.group: raiseAtGroup
@@ -248,8 +252,10 @@ Rectangle {
                                     Label { text: qsTr("hands"); color: Config.StaticData.palette.secondary.col200; enabled: raiseAtHands.checked }
                                 }
 
-                                RowLayout {
+                                GridLayout {
+                                    columns: blindsEditor.narrow ? 2 : 3
                                     RadioButton {
+                                        Layout.columnSpan: blindsEditor.narrow ? 2 : 1
                                         id: raiseAtMinutes
                                         text: qsTr("every")
                                         ButtonGroup.group: raiseAtGroup

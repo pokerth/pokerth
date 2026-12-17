@@ -4,6 +4,8 @@
  *****************************************************************************/
 
 #include "qmlguiinterface.h"
+#include "gui/gamelogtext.h"
+#include "gui/handdescription.h"
 #include "serverconnectionhandler.h"
 #include "lobbyhandler.h"
 #include "gamehandler.h"
@@ -569,31 +571,7 @@ void QmlGuiInterface::logPlayerActionMsg(std::string playName, int action, int s
 		QMetaObject::invokeMethod(m_gameHandler, "onRefreshAction", Qt::QueuedConnection,
 								  Q_ARG(int, 0), Q_ARG(int, action));
 
-		// Spielverlauf-Text (analog guiLog::logPlayerActionMsg).
-		const QString name = QString::fromStdString(playName);
-		QString msg = name;
-		switch (action) {
-		case 1:
-			msg += QStringLiteral(" folds.");
-			break;
-		case 2:
-			msg += QStringLiteral(" checks.");
-			break;
-		case 3:
-			msg += QStringLiteral(" calls $") + QString::number(setValue) + ".";
-			break;
-		case 4:
-			msg += QStringLiteral(" bets $") + QString::number(setValue) + ".";
-			break;
-		case 5:
-			msg += QStringLiteral(" bets $") + QString::number(setValue) + ".";
-			break;
-		case 6:
-			msg += QStringLiteral(" is all in with $") + QString::number(setValue) + ".";
-			break;
-		default:
-			msg.clear();
-		}
+		const QString msg = GameLogText::action(QString::fromStdString(playName), action, setValue);
 		if (!msg.isEmpty())
 			QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 									  Q_ARG(QString, msg), Q_ARG(int, GameHandler::LogNormal));
@@ -606,8 +584,8 @@ void QmlGuiInterface::logNewBlindsSetsMsg(int sbSet, int bbSet, std::string sbNa
 		QMetaObject::invokeMethod(m_gameHandler, "onBlindsSet", Qt::QueuedConnection,
 								  Q_ARG(int, sbSet));
 
-		const QString sb = QString::fromStdString(sbName) + " posts small blind ($" + QString::number(sbSet) + ")";
-		const QString bb = QString::fromStdString(bbName) + " posts big blind ($" + QString::number(bbSet) + ")";
+		const QString sb = GameLogText::postsSmallBlind(QString::fromStdString(sbName), sbSet);
+		const QString bb = GameLogText::postsBigBlind(QString::fromStdString(bbName), bbSet);
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 								  Q_ARG(QString, sb), Q_ARG(int, GameHandler::LogNormal));
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
@@ -618,9 +596,7 @@ void QmlGuiInterface::logNewBlindsSetsMsg(int sbSet, int bbSet, std::string sbNa
 void QmlGuiInterface::logNewGameHandMsg(int gameID, int handID)
 {
 	if (m_gameHandler) {
-		// The wording 1:1 as in guiLog::logNewGameHandMsg in the Qt widgets client.
-		const QString msg = QStringLiteral("## Game: ") + QString::number(gameID)
-							+ QStringLiteral(" | Hand: ") + QString::number(handID) + QStringLiteral(" ##");
+		const QString msg = "## " + GameLogText::header(gameID, handID) + " ##";
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 								  Q_ARG(QString, msg), Q_ARG(int, GameHandler::LogHeader));
 	}
@@ -629,9 +605,7 @@ void QmlGuiInterface::logNewGameHandMsg(int gameID, int handID)
 void QmlGuiInterface::logPlayerWinsMsg(std::string playerName, int pot, bool main)
 {
 	if (m_gameHandler) {
-		QString msg = QString::fromStdString(playerName) + " wins $" + QString::number(pot);
-		if (!main)
-			msg += QStringLiteral(" (side pot)");
+		const QString msg = GameLogText::wins(QString::fromStdString(playerName), pot, main);
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 								  Q_ARG(QString, msg),
 								  Q_ARG(int, main ? GameHandler::LogWinnerMain : GameHandler::LogWinnerSide));
@@ -641,7 +615,7 @@ void QmlGuiInterface::logPlayerWinsMsg(std::string playerName, int pot, bool mai
 void QmlGuiInterface::logPlayerSitsOut(std::string playerName)
 {
 	if (m_gameHandler) {
-		const QString msg = QString::fromStdString(playerName) + " sits out";
+		const QString msg = GameLogText::sitsOut(QString::fromStdString(playerName));
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 								  Q_ARG(QString, msg), Q_ARG(int, GameHandler::LogSitOut));
 	}
@@ -655,26 +629,14 @@ void QmlGuiInterface::logDealBoardCardsMsg(int roundID, int card1, int card2, in
 	// determined exclusively by the round ID (flop=3, turn=4, river=5).
 	// Cards that have not been dealt come in as 0 (not -1), a value check
 	// would wrongly insert them as 2♦.
-	QString round;
-	QStringList cards;
-	switch (roundID) {
-	case 1:
-		round = QStringLiteral("Flop");
-		cards << fmtCard(card1) << fmtCard(card2) << fmtCard(card3);
-		break;
-	case 2:
-		round = QStringLiteral("Turn");
-		cards << fmtCard(card1) << fmtCard(card2) << fmtCard(card3) << fmtCard(card4);
-		break;
-	case 3:
-		round = QStringLiteral("River");
-		cards << fmtCard(card1) << fmtCard(card2) << fmtCard(card3) << fmtCard(card4) << fmtCard(card5);
-		break;
-	default:
-		// Other round IDs (post-river during an all-in runout) log the
-		// full board again – redundant with the river line → do not show it.
+	const QString round = GameLogText::round(roundID);
+	if (round.isEmpty())
 		return;
-	}
+	QStringList cards = {fmtCard(card1), fmtCard(card2), fmtCard(card3)};
+	if (roundID >= GAME_STATE_TURN)
+		cards << fmtCard(card4);
+	if (roundID == GAME_STATE_RIVER)
+		cards << fmtCard(card5);
 	const QString msg = "--- " + round + " --- [" + cards.join(", ") + "]";
 	QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 							  Q_ARG(QString, msg), Q_ARG(int, GameHandler::LogBoard));
@@ -683,14 +645,13 @@ void QmlGuiInterface::logDealBoardCardsMsg(int roundID, int card1, int card2, in
 void QmlGuiInterface::logFlipHoleCardsMsg(std::string playerName, int card1, int card2, int cardsValueInt, std::string showHas)
 {
 	if (m_gameHandler) {
-		QString msg = QString::fromStdString(playerName) + " " + QString::fromStdString(showHas)
-					  + " [" + fmtCard(card1) + ", " + fmtCard(card2) + "]";
+		QString msg = GameLogText::cards(QString::fromStdString(playerName), fmtCard(card1) + ", " + fmtCard(card2), showHas == "shows");
 		// Append the hand name (as in guiLog::logFlipHoleCardsMsg), e.g. - "Straight, six high".
 		if (cardsValueInt != -1 && m_session && m_session->getCurrentGame()) {
 			const std::string handName =
 				CardsValue::determineHandName(cardsValueInt, m_session->getCurrentGame()->getActivePlayerList());
 			if (!handName.empty())
-				msg += " - \"" + QString::fromStdString(handName) + "\"";
+				msg += " - \"" + HandDescription::format(cardsValueInt, QString::fromStdString(handName)) + "\"";
 		}
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 								  Q_ARG(QString, msg), Q_ARG(int, GameHandler::LogNormal));
@@ -700,7 +661,7 @@ void QmlGuiInterface::logFlipHoleCardsMsg(std::string playerName, int card1, int
 void QmlGuiInterface::logPlayerWinGame(std::string playerName, int gameID)
 {
 	if (m_gameHandler) {
-		const QString msg = QString::fromStdString(playerName) + " wins game " + QString::number(gameID) + "!";
+		const QString msg = GameLogText::winsGame(QString::fromStdString(playerName), gameID);
 		QMetaObject::invokeMethod(m_gameHandler, "appendGameLog", Qt::QueuedConnection,
 								  Q_ARG(QString, msg), Q_ARG(int, GameHandler::LogGameWin));
 	}

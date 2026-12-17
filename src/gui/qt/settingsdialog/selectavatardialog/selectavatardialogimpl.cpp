@@ -218,7 +218,7 @@ void selectAvatarDialogImpl::refreshAvatarView()
 		MyAvatarListItem *myItem = new MyAvatarListItem(listWidget);
 		myItem->setIcon(QIcon(QPixmap(currentViewList.at(i)).scaled(50,50,Qt::IgnoreAspectRatio,Qt::SmoothTransformation)));
 		myItem->setMyLink(currentViewList.at(i));
-		myItem->setText(QString("No. ")+QString::number(i+1,10));
+		myItem->setText(tr("No. %1").arg(i+1));
 		listWidget->addItem(myItem);
 	}
 }

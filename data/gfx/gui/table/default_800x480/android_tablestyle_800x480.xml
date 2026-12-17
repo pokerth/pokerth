@@ -52,7 +52,7 @@
      <PlayerBottomSeatActive value="playerSeatActiveBottom.png" />  <!-- optimal size width:height in px [190:142] -->
      <Table value="table.png" /> <!-- minimal size width:height in px [1024:600] -->
      <ToolBoxBackground value="NULL" />  <!-- minimal size width:height in px [260:188] -->
-     <HandRanking value="handranking.png" />  <!-- minimal size width:height in px [240:153] -->
+     <HandRanking value="handranking.png" translate="true" />  <!-- minimal size width:height in px [240:153] -->
      <ShowMyCardsButtonDefault value="playeraction_purple.png" /> <!-- optimal size width:height in px [100:25] -->
      <ShowMyCardsButtonHover value="playeraction_purple_hover.png" /> <!-- optimal size width:height in px [100:25] -->
      

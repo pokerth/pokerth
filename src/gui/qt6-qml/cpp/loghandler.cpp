@@ -4,6 +4,8 @@
  *****************************************************************************/
 
 #include "loghandler.h"
+#include "gui/gamelogtext.h"
+#include "gui/handdescription.h"
 
 #include <configfile.h>
 #include <log.h>
@@ -615,9 +617,11 @@ void LogHandler::onUploadError(const QString & /*filename*/, const QString &erro
 
 void LogHandler::emitChunk(const std::string &log_string)
 {
-	if (m_curModus == 3)
+	if (m_curModus == 3) {
+		if (!m_previewBuf.isEmpty())
+			m_previewBuf += QStringLiteral("<br />");
 		m_previewBuf += QString::fromUtf8(log_string.c_str());
-	else if (m_outStream)
+	} else if (m_outStream)
 		(*m_outStream) << QString::fromUtf8(log_string.c_str());
 }
 
@@ -627,6 +631,7 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 {
 	m_curModus = modus;
 	bool neu = false;
+	const bool preview = modus == 3;
 
 	result_struct results;
 	results.result_Session = 0;
@@ -669,12 +674,12 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 			return 1;
 		}
 
-		log_string += "Log-File for PokerTH ";
+		string version, date, time;
 
 		data_found = false;
 		for (i = 0; i < nCol_Session; i++) {
 			if (boost::lexical_cast<std::string>(results.result_Session[i]) == "PokerTH_Version") {
-				log_string += boost::lexical_cast<std::string>(results.result_Session[i + nCol_Session]);
+				version = boost::lexical_cast<std::string>(results.result_Session[i + nCol_Session]);
 				data_found = true;
 			}
 		}
@@ -682,13 +687,11 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 			cleanUp(results, mySqliteLogDb);
 			return 1;
 		}
-
-		log_string += " Session started on ";
 
 		data_found = false;
 		for (i = 0; i < nCol_Session; i++) {
 			if (boost::lexical_cast<std::string>(results.result_Session[i]) == "Date") {
-				log_string += boost::lexical_cast<std::string>(results.result_Session[i + nCol_Session]);
+				date = boost::lexical_cast<std::string>(results.result_Session[i + nCol_Session]);
 				data_found = true;
 			}
 		}
@@ -696,19 +699,25 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 			cleanUp(results, mySqliteLogDb);
 			return 1;
 		}
-
-		log_string += " at ";
 
 		data_found = false;
 		for (i = 0; i < nCol_Session; i++) {
 			if (boost::lexical_cast<std::string>(results.result_Session[i]) == "Time") {
-				log_string += boost::lexical_cast<std::string>(results.result_Session[i + nCol_Session]);
+				time = boost::lexical_cast<std::string>(results.result_Session[i + nCol_Session]);
 				data_found = true;
 			}
 		}
 		if (!data_found) {
 			cleanUp(results, mySqliteLogDb);
 			return 1;
+		}
+
+		if (preview) {
+			log_string = GameLogText::tr("Log-File for PokerTH %1 Session started on %2 at %3")
+						 .arg(QString::fromStdString(version), QString::fromStdString(date), QString::fromStdString(time))
+						 .toHtmlEscaped().toStdString();
+		} else {
+			log_string = "Log-File for PokerTH " + version + " Session started on " + date + " at " + time;
 		}
 
 		switch (modus) {
@@ -773,7 +782,8 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 				return 1;
 			}
 			for (i = 1; i <= nRow_Player; i++) {
-				player[i - 1] = boost::lexical_cast<std::string>(results.result_Player[nCol_Player * i]);
+				player[i - 1] = preview ? QString::fromUtf8(results.result_Player[nCol_Player * i]).toHtmlEscaped().toStdString()
+										: boost::lexical_cast<std::string>(results.result_Player[nCol_Player * i]);
 			}
 
 			// read all hand id
@@ -786,10 +796,9 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 
 			for (hand_ctr = 1; hand_ctr <= nRow_Hand_ID; hand_ctr++) {
 
-				log_string += "Game: ";
-				log_string += boost::lexical_cast<std::string>(gameID);
-				log_string += " | Hand: ";
-				log_string += boost::lexical_cast<std::string>(results.result_Hand_ID[hand_ctr]);
+				const int handId = boost::lexical_cast<int>(results.result_Hand_ID[hand_ctr]);
+				log_string = preview ? GameLogText::header(gameID, handId).toStdString()
+									 : "Game: " + std::to_string(gameID) + " | Hand: " + std::to_string(handId);
 
 				switch (modus) {
 				case 1:
@@ -819,7 +828,7 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 					return 1;
 				}
 
-				log_string += "BLIND LEVEL: $";
+				log_string += preview ? GameLogText::tr("BLIND LEVEL: $").toStdString() : "BLIND LEVEL: $";
 
 				data_found = false;
 				for (i = 0; i < nCol_Hand; i++) {
@@ -871,9 +880,7 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 						cmpString += "_Cash";
 						if (boost::lexical_cast<std::string>(results.result_Hand[j]) == cmpString) {
 							if (results.result_Hand[j + nCol_Hand]) {
-								log_string += "Seat ";
-								log_string += boost::lexical_cast<std::string>(i);
-								log_string += ": ";
+								log_string += preview ? GameLogText::tr("Seat %1: ").arg(i).toStdString() : "Seat " + std::to_string(i) + ": ";
 								if (modus == 1 || modus == 3) log_string += "<b>";
 								log_string += player[i - 1];
 								if (modus == 1 || modus == 3) log_string += "</b>";
@@ -925,14 +932,20 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 						return 1;
 					}
 					for (i = 1; i <= nRow_Action; i++) {
-						log_string += player[boost::lexical_cast<int>(results.result_Action[3 * i]) - 1];
-						log_string += " ";
-						log_string += boost::lexical_cast<std::string>(results.result_Action[3 * i + 1]);
-						if (results.result_Action[3 * i + 2]) {
-							log_string += " $";
-							log_string += boost::lexical_cast<std::string>(results.result_Action[3 * i + 2]);
+						if (preview) {
+							log_string += GameLogText::previewAction(QString::fromStdString(player[boost::lexical_cast<int>(results.result_Action[3 * i]) - 1]),
+									QString::fromUtf8(results.result_Action[3 * i + 1]),
+									QString::fromUtf8(results.result_Action[3 * i + 2]), gameID).toStdString();
+						} else {
+							log_string += player[boost::lexical_cast<int>(results.result_Action[3 * i]) - 1];
+							log_string += " ";
+							log_string += boost::lexical_cast<std::string>(results.result_Action[3 * i + 1]);
+							if (results.result_Action[3 * i + 2]) {
+								log_string += " $";
+								log_string += boost::lexical_cast<std::string>(results.result_Action[3 * i + 2]);
+							}
+							log_string += ".";
 						}
-						log_string += ".";
 						switch (modus) {
 						case 1:
 							log_string += "<br />";
@@ -950,7 +963,7 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 
 				} else {
 
-					log_string += "BLINDS: ";
+					log_string += preview ? GameLogText::tr("BLINDS: ").toStdString() : "BLINDS: ";
 
 					sql = "SELECT Player,Amount FROM Action WHERE UniqueGameID=";
 					sql += boost::lexical_cast<std::string>(uniqueGameID);
@@ -1022,8 +1035,9 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 						default:
 							;
 						}
-						log_string += player[boost::lexical_cast<int>(results.result_Action[2]) - 1];
-						log_string += " starts as dealer.";
+						const string &dealer = player[boost::lexical_cast<int>(results.result_Action[2]) - 1];
+						log_string += preview ? GameLogText::tr("%1 starts as dealer.").arg(QString::fromStdString(dealer)).toStdString()
+											  : dealer + " starts as dealer.";
 					}
 
 				}
@@ -1039,16 +1053,16 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 					if (round_ctr <= GAME_STATE_RIVER) {
 						switch (round_ctr) {
 						case GAME_STATE_PREFLOP:
-							round_string += "PREFLOP";
+							round_string += preview ? GameLogText::tr("PREFLOP").toStdString() : "PREFLOP";
 							break;
 						case GAME_STATE_FLOP:
-							round_string += "FLOP";
+							round_string += preview ? GameLogText::tr("FLOP").toStdString() : "FLOP";
 							break;
 						case GAME_STATE_TURN:
-							round_string += "TURN";
+							round_string += preview ? GameLogText::tr("TURN").toStdString() : "TURN";
 							break;
 						case GAME_STATE_RIVER:
-							round_string += "RIVER";
+							round_string += preview ? GameLogText::tr("RIVER").toStdString() : "RIVER";
 							break;
 						default:
 							;
@@ -1075,7 +1089,7 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 							;
 						}
 						if (round_ctr >= GAME_STATE_FLOP) {
-							round_string += " [board cards ";
+							round_string += preview ? " [" + GameLogText::tr("board cards").toStdString() + " " : " [board cards ";
 							for (i = 1; i <= round_ctr + 2; i++) {
 								data_found = false;
 								for (j = 0; j < nCol_Hand; j++) {
@@ -1140,7 +1154,12 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 						default:
 							;
 						}
-						if (!neu && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) == "wins (side pot)") {
+						if (preview) {
+							const int seat = boost::lexical_cast<int>(results.result_Action[3 * action_ctr]);
+							action_string = GameLogText::previewAction(QString::fromStdString(player[seat - 1]),
+											QString::fromUtf8(results.result_Action[3 * action_ctr + 1]),
+											QString::fromUtf8(results.result_Action[3 * action_ctr + 2]), gameID).toStdString();
+						} else if (!neu && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) == "wins (side pot)") {
 							action_string += player[boost::lexical_cast<int>(results.result_Action[3 * action_ctr]) - 1];
 							action_string += " wins $";
 							action_string += boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 2]);
@@ -1165,7 +1184,7 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 								action_string += action_string + " " + boost::lexical_cast<std::string>(gameID) + "!";
 								break;
 							case 3:
-								action_string = "<i><b>" + action_string + " " + boost::lexical_cast<std::string>(gameID) + "!</b></i>";
+								action_string = "<i><b>" + action_string + "</b></i>";
 								break;
 							default:
 								;
@@ -1275,13 +1294,17 @@ int LogHandler::buildLog(const QString &fileStringPdb, int modus, int uniqueGame
 									cmpString += boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr]);
 									cmpString += "_Hand_text";
 									if (boost::lexical_cast<std::string>(results.result_Hand[i]) == cmpString && results.result_Hand[i + nCol_Hand]) {
-										log_string += " - " + boost::lexical_cast<std::string>(results.result_Hand[i + nCol_Hand]);
+										log_string += " - ";
+										log_string += preview ? HandDescription::fromLog(results.result_Hand, nCol_Hand, i).toHtmlEscaped().toStdString()
+															  : boost::lexical_cast<std::string>(results.result_Hand[i + nCol_Hand]);
 									}
 								}
 							}
 
 						}
 
+						if (preview)
+							continue;
 						if (!neu && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "wins" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "shows" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "has" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "sits out" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "wins (side pot)" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "wins game" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "has left the game" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "was kicked from the game" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "is game admin now" && boost::lexical_cast<std::string>(results.result_Action[3 * action_ctr + 1]) != "has joined the game") {
 							log_string += ".";
 						}

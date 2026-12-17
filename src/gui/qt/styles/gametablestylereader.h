@@ -106,17 +106,14 @@ public:
 	{
 		return BigBlindPuck;
 	}
-	QString getHandRanking() const
-	{
-		return HandRanking;
-	}
+	QPixmap getHandRanking() const;
 	QString getTable() const
 	{
 		return Table;
 	}
 
-	QString getActionPic(int);
-	QPixmap renderActionStyleText(const QString &text);
+	QPixmap getActionPic(int);
+	QPixmap renderActionStyleText(const QString &text, const QColor &outline = Qt::yellow);
 
 	QString getFKeyIndicatorColor() const
 	{
@@ -396,6 +393,7 @@ private:
 	QString PlayerBottomSeatActive;
 	QString Table;
 	QString HandRanking;
+	bool translateHandRanking = false;
 	QString ToolBoxBackground;
 	QString ShowMyCardsButtonDefault;
 	QString ShowMyCardsButtonHover;

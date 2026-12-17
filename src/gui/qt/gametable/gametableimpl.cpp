@@ -61,6 +61,7 @@
 #include "game.h"
 #include "session.h"
 #include "cardsvalue.h"
+#include "gui/handdescription.h"
 
 #include "configfile.h"
 #include "soundevents.h"
@@ -1093,7 +1094,7 @@ void gameTableImpl::initGui(int speed)
 	myChat->setSession(this->getSession());
 
 #ifdef GUI_800x480
-	tabsDiag->setWindowTitle("Tabs");
+	tabsDiag->setWindowTitle(tr("Tabs"));
 	this->setWindowTitle(QString(titleString + tr("PokerTH %1").arg(WIDGET_RELEASE_STRING)));
 
 	label_Sets->setText(BetsString);
@@ -1367,7 +1368,7 @@ void gameTableImpl::refreshAction(int playerID, int playerAction)
 				actionLabelArray[(*it_c)->getMyID()]->setPixmap(onePix);
 			} else {
 				//paint action pixmap
-				actionLabelArray[(*it_c)->getMyID()]->setPixmap(QPixmap::fromImage(QImage(myGameTableStyle->getActionPic((*it_c)->getMyAction()))));
+				actionLabelArray[(*it_c)->getMyID()]->setPixmap(myGameTableStyle->getActionPic((*it_c)->getMyAction()));
 			}
 
 			if ((*it_c)->getMyAction()==1) {
@@ -1397,7 +1398,7 @@ void gameTableImpl::refreshAction(int playerID, int playerAction)
 		} else {
 
 			// 		paint action pixmap and raise
-			actionLabelArray[playerID]->setPixmap(QPixmap::fromImage(QImage(myGameTableStyle->getActionPic(playerAction))));
+			actionLabelArray[playerID]->setPixmap(myGameTableStyle->getActionPic(playerAction));
 
 			//play sounds if exist
 			if(myConfig->readConfigInt("PlayGameActions"))
@@ -1580,7 +1581,7 @@ void gameTableImpl::refreshGameLabels(int gameState)
 	}
 	break;
 	default: {
-		textLabel_handLabel->setText("!!! ERROR !!!");
+		textLabel_handLabel->setText(tr("!!! ERROR !!!"));
 	}
 	}
 
@@ -2825,7 +2826,9 @@ void gameTableImpl::postRiverRunAnimation2()
 
 	if(nonfoldPlayersCounter!=1) {
 
-		label_WinningCombination->setPixmap(myGameTableStyle->renderActionStyleText(QString::fromUtf8(CardsValue::determineHandName(currentGame->getCurrentHand()->getCurrentBeRo()->getHighestCardsValue(), activePlayerList).c_str())));
+		const int value = currentGame->getCurrentHand()->getCurrentBeRo()->getHighestCardsValue();
+		const QString name = QString::fromStdString(CardsValue::determineHandName(value, activePlayerList));
+		label_WinningCombination->setPixmap(myGameTableStyle->renderActionStyleText(HandDescription::format(value, name)));
 		if(!flipHolecardsAllInAlreadyDone) {
 
 			for (it_c=activePlayerList->begin(); it_c!=activePlayerList->end(); ++it_c) {
@@ -2930,7 +2933,7 @@ void gameTableImpl::postRiverRunAnimation3()
 		if((*it_c)->getMyAction() != PLAYER_ACTION_FOLD && hasActuallyWon && isMainPot) {
 
 			//Show "Winner" label
-			actionLabelArray[(*it_c)->getMyID()]->setPixmap(QPixmap::fromImage(QImage(myGameTableStyle->getActionPic(7))));
+			actionLabelArray[(*it_c)->getMyID()]->setPixmap(myGameTableStyle->getActionPic(7));
 
 			//show winnercards if more than one player is active TODO
 			if ( nonfoldPlayerCounter != 1 && myConfig->readConfigInt("ShowFadeOutCardsAnimation")) {
@@ -4600,81 +4603,28 @@ void gameTableImpl::refreshGameTableStyle()
 	label_Handranking->setPixmap(myGameTableStyle->getHandRanking());
 #endif
 
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getActionCallI18NString() == "NULL") {
-		CallString = "Call";
-	} else {
-		CallString = myGameTableStyle->getActionCallI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getActionCheckI18NString() == "NULL") {
-		CheckString = "Check";
-	} else {
-		CheckString = myGameTableStyle->getActionCheckI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getActionBetI18NString() == "NULL") {
-		BetString = "Bet";
-	} else {
-		BetString = myGameTableStyle->getActionBetI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getActionRaiseI18NString() == "NULL") {
-		RaiseString = "Raise";
-	} else {
-		RaiseString = myGameTableStyle->getActionRaiseI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getActionFoldI18NString() == "NULL") {
-		FoldString = "Fold";
-	} else {
-		FoldString = myGameTableStyle->getActionFoldI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getActionAllInI18NString() == "NULL") {
-		AllInString = "All-In";
-	} else {
-		AllInString = myGameTableStyle->getActionAllInI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getPotI18NString() == "NULL") {
-		PotString = "Pot";
-	} else {
-		PotString = myGameTableStyle->getPotI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getTotalI18NString() == "NULL") {
-		TotalString = "Total";
-	} else {
-		TotalString = myGameTableStyle->getTotalI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getBetsI18NString() == "NULL") {
-		BetsString = "Bets";
-	} else {
-		BetsString = myGameTableStyle->getBetsI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getGameI18NString() == "NULL") {
-		GameString = "Game";
-	} else {
-		GameString = myGameTableStyle->getGameI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getHandI18NString() == "NULL") {
-		HandString = "Hand";
-	} else {
-		HandString = myGameTableStyle->getHandI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getPreflopI18NString() == "NULL") {
-		PreflopString = "Preflop";
-	} else {
-		PreflopString = myGameTableStyle->getPreflopI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getFlopI18NString() == "NULL") {
-		FlopString = "Flop";
-	} else {
-		FlopString = myGameTableStyle->getFlopI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getTurnI18NString() == "NULL") {
-		TurnString = "Turn";
-	} else {
-		TurnString = myGameTableStyle->getTurnI18NString();
-	}
-	if(myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle") || myGameTableStyle->getRiverI18NString() == "NULL") {
-		RiverString = "River";
-	} else {
-		RiverString = myGameTableStyle->getRiverI18NString();
-	}
+	// Custom table styles can supply their own wording. Localize only the defaults.
+	const bool english = myConfig->readConfigInt("DontTranslateInternationalPokerStringsFromStyle");
+	auto tableText = [english](const QString &styled, const char *source) {
+		if (english)
+			return QString::fromLatin1(source);
+		return styled == "NULL" ? tr(source) : styled;
+	};
+	CallString = tableText(myGameTableStyle->getActionCallI18NString(), QT_TR_NOOP("Call"));
+	CheckString = tableText(myGameTableStyle->getActionCheckI18NString(), QT_TR_NOOP("Check"));
+	BetString = tableText(myGameTableStyle->getActionBetI18NString(), QT_TR_NOOP("Bet"));
+	RaiseString = tableText(myGameTableStyle->getActionRaiseI18NString(), QT_TR_NOOP("Raise"));
+	FoldString = tableText(myGameTableStyle->getActionFoldI18NString(), QT_TR_NOOP("Fold"));
+	AllInString = tableText(myGameTableStyle->getActionAllInI18NString(), QT_TR_NOOP("All-In"));
+	PotString = tableText(myGameTableStyle->getPotI18NString(), QT_TR_NOOP("Pot"));
+	TotalString = tableText(myGameTableStyle->getTotalI18NString(), QT_TR_NOOP("Total"));
+	BetsString = tableText(myGameTableStyle->getBetsI18NString(), QT_TR_NOOP("Bets"));
+	GameString = tableText(myGameTableStyle->getGameI18NString(), QT_TR_NOOP("Game"));
+	HandString = tableText(myGameTableStyle->getHandI18NString(), QT_TR_NOOP("Hand"));
+	PreflopString = tableText(myGameTableStyle->getPreflopI18NString(), QT_TR_NOOP("Preflop"));
+	FlopString = tableText(myGameTableStyle->getFlopI18NString(), QT_TR_NOOP("Flop"));
+	TurnString = tableText(myGameTableStyle->getTurnI18NString(), QT_TR_NOOP("Turn"));
+	RiverString = tableText(myGameTableStyle->getRiverI18NString(), QT_TR_NOOP("River"));
 
 #ifndef GUI_800x480
 	label_Pot->setText(PotString);

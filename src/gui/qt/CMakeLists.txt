@@ -10,6 +10,8 @@ set(POKERTH_CLIENT_SRC ../../pokerth.cpp
     chattools/chattools.cpp
     chattools/emojipicker.cpp
     ../chattranslator/chattranslatorcore.cpp
+    ../gamelogtext.h
+    ../handdescription.h
     guiwrapper.cpp
     qttools/qttoolswrapper.cpp
     qttools/qthelper/qthelper.cpp

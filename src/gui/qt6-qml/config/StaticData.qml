@@ -254,15 +254,19 @@ QtObject {
         }
     }
 
+    function gameDisplayName(gameName, gameId) {
+        return gameName || qsTr("Game #%1").arg(gameId)
+    }
+
     readonly property var progressMessages: [
-        "Shuffling the Decks ...",
-        "Bribing the Dealer ...",
-        "Manipulating the RNG ...",
-        "Taking a break at the Bar ...",
-        "Practicing Poker-Faces ...",
-        "Going All-In ...",
-        "Folding AAAA ...",
-        "Raising Big Blind ...",
-        "Stacking Chips ..."
+        qsTr("Shuffling the Decks ..."),
+        qsTr("Bribing the Dealer ..."),
+        qsTr("Manipulating the RNG ..."),
+        qsTr("Taking a break at the Bar ..."),
+        qsTr("Practicing Poker-Faces ..."),
+        qsTr("Going All-In ..."),
+        qsTr("Folding AAAA ..."),
+        qsTr("Raising Big Blind ..."),
+        qsTr("Stacking Chips ...")
     ]
 }

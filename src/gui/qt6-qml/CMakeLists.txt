@@ -28,6 +28,8 @@ set(POKERTH_QML_CLIENT_SRC ../../pokerth.cpp
     cpp/chattranslator.cpp
     cpp/texttranslator.cpp
     ../chattranslator/chattranslatorcore.cpp
+    ../gamelogtext.h
+    ../handdescription.h
     cpp/loghandler.cpp
     cpp/networkgamehandler.cpp
     cpp/qmlguiinterface.cpp

@@ -178,6 +178,186 @@ Välj ett kortlekstema och försök igen!</translation>
     </message>
 </context>
 <context>
+    <name>GameLogText</name>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="19"/>
+        <source>%1 folds.</source>
+        <translation>%1 lägger sig.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="21"/>
+        <source>%1 checks.</source>
+        <translation>%1 passar.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="23"/>
+        <source>%1 calls $%2.</source>
+        <translation>%1 synar med $%2.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="25"/>
+        <source>%1 bets $%2.</source>
+        <translation>%1 satsar $%2.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="28"/>
+        <source>%1 raises (adds $%2 to the pot).</source>
+        <extracomment>%2 includes the call. It is the amount put in on this turn, not the raise or the total bet.</extracomment>
+        <translation>%1 höjer (lägger $%2 i potten).</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="30"/>
+        <source>%1 is all in with $%2.</source>
+        <translation>%1 går all-in med $%2.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="38"/>
+        <source>%1 posts small blind ($%2)</source>
+        <translation>%1 lägger lilla mörken ($%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="43"/>
+        <source>%1 posts big blind ($%2)</source>
+        <translation>%1 lägger stora mörken ($%2)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="48"/>
+        <source>Game: %1 | Hand: %2</source>
+        <translation>Spel: %1 | Hand: %2</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="53"/>
+        <source>%1 wins $%2</source>
+        <translation>%1 vinner $%2</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="53"/>
+        <source>%1 wins $%2 (side pot)</source>
+        <translation>%1 vinner $%2 (sidopott)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="58"/>
+        <source>%1 wins game %2!</source>
+        <translation>%1 vinner spel %2!</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="63"/>
+        <source>%1 sits out</source>
+        <translation>%1 står över</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="68"/>
+        <source>%1 shows [%2]</source>
+        <translation>%1 visar [%2]</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="68"/>
+        <source>%1 has [%2]</source>
+        <translation>%1 har [%2]</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="75"/>
+        <source>Flop</source>
+        <translation>Flopp</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="77"/>
+        <source>Turn</source>
+        <translation>Turn</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="79"/>
+        <source>River</source>
+        <translation>River</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="89"/>
+        <source>%1 was kicked from the game</source>
+        <translation>%1 kastades ut ur spelet</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="91"/>
+        <source>%1 was disconnected</source>
+        <translation>%1 förlorade anslutningen</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="93"/>
+        <source>%1 has left the game</source>
+        <translation>%1 har lämnat spelet</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="118"/>
+        <source>%1 shows</source>
+        <translation>%1 visar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="120"/>
+        <source>%1 has</source>
+        <translation>%1 har</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="126"/>
+        <source>%1 is game admin now!</source>
+        <translation>%1 är nu speladministratör!</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="128"/>
+        <source>%1 has joined the game!</source>
+        <translation>%1 har anslutit till spelet!</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/gamelogtext.h" line="130"/>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1309"/>
+        <source>%1 starts as dealer.</source>
+        <translation>%1 börjar som givare.</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="946"/>
+        <source>Log-File for PokerTH %1 Session started on %2 at %3</source>
+        <translation>Loggfil för PokerTH %1 – sessionen startade %2 kl. %3</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1075"/>
+        <source>BLIND LEVEL: $</source>
+        <translation>MÖRKNIVÅ: $</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1132"/>
+        <source>Seat %1: </source>
+        <translation>Plats %1: </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1225"/>
+        <source>BLINDS: </source>
+        <translation>MÖRKAR: </translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1327"/>
+        <source>PREFLOP</source>
+        <translation>FÖRE FLOPPEN</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1330"/>
+        <source>FLOP</source>
+        <translation>FLOPP</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1333"/>
+        <source>TURN</source>
+        <translation>TURN</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1336"/>
+        <source>RIVER</source>
+        <translation>RIVER</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="1363"/>
+        <source>board cards</source>
+        <translation>gemensamma kort</translation>
+    </message>
+</context>
+<context>
     <name>GameTableStyleReader</name>
     <message>
         <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="154"/>
@@ -289,6 +469,100 @@ Please select a game table style and try again!</source>
         <translation>Du har valt ett kortlekstema i stället för ett spelbordstema.
 Välj ett spelbordstema och försök igen!</translation>
     </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1590"/>
+        <source>Fold</source>
+        <translation>Lägger sig</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1592"/>
+        <source>Check</source>
+        <translation>Passar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1594"/>
+        <source>Call</source>
+        <translation>Synar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1596"/>
+        <source>Bet</source>
+        <translation>Satsar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1598"/>
+        <source>Raise</source>
+        <translation>Höjer</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1600"/>
+        <source>All-In</source>
+        <translation>All-in</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1602"/>
+        <source>Winner</source>
+        <translation>Vinnare</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/styles/gametablestylereader.cpp" line="1559"/>
+        <source>%1. %2</source>
+        <extracomment>Number and name of a poker hand in the ranking illustration.</extracomment>
+        <translation>%1. %2</translation>
+    </message>
+</context>
+<context>
+    <name>HandDescription</name>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="34"/>
+        <source>High card: %1 %2 %3 %4 %5</source>
+        <translation>Högt kort: %1 %2 %3 %4 %5</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="35"/>
+        <source>Pair: %1-%1, %2 %3 %4</source>
+        <translation>Par: %1-%1, %2 %3 %4</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="36"/>
+        <source>Two pair: %1-%1, %2-%2, %3</source>
+        <translation>Två par: %1-%1, %2-%2, %3</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="37"/>
+        <source>Three of a kind: %1-%1-%1, %2 %3</source>
+        <translation>Triss: %1-%1-%1, %2 %3</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="38"/>
+        <source>Straight (%1 high)</source>
+        <translation>Stege (%1 högst)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="39"/>
+        <source>Flush: %1 %2 %3 %4 %5</source>
+        <translation>Färg: %1 %2 %3 %4 %5</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="40"/>
+        <source>Full house: %1-%1-%1, %2-%2</source>
+        <translation>Kåk: %1-%1-%1, %2-%2</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="41"/>
+        <source>Four of a kind: %1-%1-%1-%1, %2</source>
+        <translation>Fyrtal: %1-%1-%1-%1, %2</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="42"/>
+        <source>Straight flush (%1 high)</source>
+        <translation>Färgstege (%1 högst)</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/handdescription.h" line="43"/>
+        <source>Royal Flush</source>
+        <translation>Royal flush</translation>
+    </message>
 </context>
 <context>
     <name>LobbyChat</name>
@@ -345,13 +619,13 @@ Välj ett spelbordstema och försök igen!</translation>
         <location filename="../src/gui/qt/gui_800x480/logfiledialog_800x480.ui" line="114"/>
         <location filename="../src/gui/qt/logfiledialog.ui" line="107"/>
         <source>Export as HTML</source>
-        <translation>Exportera som HTML</translation>
+        <translation>Spara HTML</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/logfiledialog_800x480.ui" line="131"/>
         <location filename="../src/gui/qt/logfiledialog.ui" line="118"/>
         <source>Export as txt</source>
-        <translation>Exportera som txt</translation>
+        <translation>Spara text</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/logfiledialog_800x480.ui" line="148"/>
@@ -571,6 +845,75 @@ Kontrollera att du laddar upp en giltig PokerTH-loggfil.</translation>
         <location filename="../src/gui/qt/gametable/myavatarlabel.cpp" line="547"/>
         <source>Are you sure you want to report the avatar of &quot;%1&quot; as inappropriate?</source>
         <translation>Vill du verkligen anmäla avataren för "%1" som olämplig?</translation>
+    </message>
+</context>
+<context>
+    <name>MyChanceLabel</name>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="100"/>
+        <source>Royal Flush</source>
+        <translation>Royal flush</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="100"/>
+        <source>Straight Flush</source>
+        <translation>Färgstege</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="101"/>
+        <source>Four of a Kind</source>
+        <translation>Fyrtal</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="101"/>
+        <source>Full House</source>
+        <translation>Kåk</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="102"/>
+        <source>Flush</source>
+        <translation>Färg</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="102"/>
+        <source>Straight</source>
+        <translation>Stege</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="103"/>
+        <source>Three of a Kind</source>
+        <translation>Triss</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="103"/>
+        <source>Two Pair</source>
+        <translation>Två par</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="104"/>
+        <source>One Pair</source>
+        <translation>Par</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/mychancelabel.cpp" line="104"/>
+        <source>Highest Card</source>
+        <translation>Högt kort</translation>
+    </message>
+</context>
+<context>
+    <name>QGnomeTheme</name>
+    <message>
+        <location filename="../src/gui/qt/logfiledialog/logfiledialog.cpp" line="53"/>
+        <source>&amp;Cancel</source>
+        <translation>&amp;Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>QPlatformTheme</name>
+    <message>
+        <location filename="../src/gui/qt/logfiledialog/logfiledialog.cpp" line="52"/>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
     </message>
 </context>
 <context>
@@ -3736,6 +4079,13 @@ Välj en annan avatar i inställningarna!</translation>
         <source>Shortcut: &lt;Shift&gt;</source>
         <translation>Tangentgenväg: &lt;Shift&gt;</translation>
     </message>
+    <message>
+        <location filename="../src/gui/qt/gametable.ui" line="3183"/>
+        <location filename="../src/gui/qt/gui_800x480/gametable_800x480.ui" line="3813"/>
+        <source>Show!</source>
+        <extracomment>Button to reveal your cards to the other players.</extracomment>
+        <translation>Visa korten</translation>
+    </message>
 </context>
 <context>
     <name>gameTableImpl</name>
@@ -4123,6 +4473,104 @@ Vill du verkligen lämna spelet?</translation>
         <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="5177"/>
         <source>Spectators</source>
         <translation>Åskådare</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="1097"/>
+        <source>Tabs</source>
+        <translation>Flikar</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="1584"/>
+        <source>!!! ERROR !!!</source>
+        <translation>!!! FEL !!!</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4613"/>
+        <source>Call</source>
+        <translation>Syna</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4614"/>
+        <source>Check</source>
+        <translation>Passa</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4615"/>
+        <source>Bet</source>
+        <translation>Satsa</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4616"/>
+        <source>Raise</source>
+        <translation>Höj</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4617"/>
+        <source>Fold</source>
+        <translation>Lägg dig</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4618"/>
+        <source>All-In</source>
+        <translation>All-in</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4619"/>
+        <source>Pot</source>
+        <translation>Pott</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4620"/>
+        <source>Total</source>
+        <translation>Totalt</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4621"/>
+        <source>Bets</source>
+        <translation>Insatser</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4622"/>
+        <source>Game</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4623"/>
+        <source>Hand</source>
+        <translation>Hand</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4624"/>
+        <source>Preflop</source>
+        <translation>Preflop</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4625"/>
+        <source>Flop</source>
+        <translation>Flopp</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4626"/>
+        <source>Turn</source>
+        <translation>Turn</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/gametableimpl.cpp" line="4627"/>
+        <source>River</source>
+        <translation>River</translation>
+    </message>
+</context>
+<context>
+    <name>guiLog</name>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="604"/>
+        <source>%1 is game admin now!</source>
+        <translation>%1 är nu speladministratör!</translation>
+    </message>
+    <message>
+        <location filename="../src/gui/qt/gametable/log/guilog.cpp" line="624"/>
+        <source>%1 has joined the game!</source>
+        <translation>%1 har anslutit till spelet!</translation>
     </message>
 </context>
 <context>
@@ -4638,6 +5086,11 @@ Please choose a smaller picture!</source>
         <translation>Bilden kunde inte konverteras.
 Välj en mindre bild!</translation>
     </message>
+    <message>
+        <location filename="../src/gui/qt/settingsdialog/selectavatardialog/selectavatardialogimpl.cpp" line="221"/>
+        <source>No. %1</source>
+        <translation>Nr %1</translation>
+    </message>
 </context>
 <context>
     <name>settingsDialog</name>
@@ -4896,7 +5349,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="1044"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="1017"/>
         <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
-        <translation>Spela upp aviseringar från nätverks-/internetspel, t.ex. ”spelare anslöt till spelet”</translation>
+        <translation>Ljud i nätspel, t.ex. när någon går med i spelet</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="2196"/>
@@ -5236,37 +5689,37 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="3162"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="3325"/>
         <source>Opponent 6:</source>
-        <translation>Motståndare 6:</translation>
+        <translation>Dator 6:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="2927"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="3066"/>
         <source>Opponent 5:</source>
-        <translation>Motståndare 5:</translation>
+        <translation>Dator 5:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="2813"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="2940"/>
         <source>Opponent 4:</source>
-        <translation>Motståndare 4:</translation>
+        <translation>Dator 4:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="2655"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="2764"/>
         <source>Opponent 3:</source>
-        <translation>Motståndare 3:</translation>
+        <translation>Dator 3:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="2541"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="2638"/>
         <source>Opponent 2:</source>
-        <translation>Motståndare 2:</translation>
+        <translation>Dator 2:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="2405"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="2487"/>
         <source>Opponent 1:</source>
-        <translation>Motståndare 1:</translation>
+        <translation>Dator 1:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/settingsdialog.ui" line="3795"/>
@@ -5534,7 +5987,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="247"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="267"/>
         <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
-        <translation>Översätt inte pokertermer som ”check”, ”call” och ”raise” i spelbordets tema</translation>
+        <translation>Översätt inte bordets pokertermer (check, call, raise)</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="404"/>
@@ -5685,13 +6138,13 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="3298"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="3476"/>
         <source>Opponent 7:</source>
-        <translation>Motståndare 7:</translation>
+        <translation>Dator 7:</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="3434"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="3627"/>
         <source>Opponent 8:</source>
-        <translation>Motståndare 8:</translation>
+        <translation>Dator 8:</translation>
     </message>
     <message>
         <source>Opponent 10:</source>
@@ -5701,7 +6154,7 @@ p, li { white-space: pre-wrap; }
         <location filename="../src/gui/qt/gui_800x480/settingsdialog_800x480.ui" line="3570"/>
         <location filename="../src/gui/qt/settingsdialog.ui" line="3778"/>
         <source>Opponent 9:</source>
-        <translation>Motståndare 9:</translation>
+        <translation>Dator 9:</translation>
     </message>
 </context>
 <context>
@@ -6823,7 +7276,7 @@ eftersom spelarnamnet inte kunde hittas i databasen</translation>
     <message>
         <location filename="../src/gui/qt/gui_800x480/tabs_800x480.ui" line="492"/>
         <source>Away</source>
-        <translation>Frånvarande</translation>
+        <translation>Borta</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/gui_800x480/tabs_800x480.ui" line="501"/>

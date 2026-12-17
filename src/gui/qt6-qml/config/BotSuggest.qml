@@ -435,8 +435,13 @@ QtObject {
         var parts = []
         for (var i = 0; i < idleScored.length && i < limit; ++i)
             parts.push(idleScored[i].dbName)
-        for (var j = 0; j < busyScored.length && j < limit; ++j)
-            parts.push(busyScored[j].dbName + " (playing in game " + busyScored[j].game + ")")
+        for (var j = 0; j < busyScored.length && j < limit; ++j) {
+            // Replace both arguments in one pass so names containing %1 or %2 stay intact.
+            var player = busyScored[j]
+            parts.push(qsTr("%1 (playing in game %2)").replace(/%[12]/g, function(key) {
+                return key === "%1" ? player.dbName : player.game
+            }))
+        }
         return headline + "\n" + parts.join("\n")
     }
 
@@ -446,19 +451,19 @@ QtObject {
         // otherwise the list gets too long (only show them from step 2 on).
         var busy = step === 1 ? [] : _scoreStep(playingPlayers, step)
         return _buildMessage(
-            "I suggest the following players for step " + step + ":",
+            qsTr("I suggest the following players for step %1:").arg(step),
             _scoreStep(_asCandidates(idleNames), step),
             busy,
             12,
-            "Sorry, no player found to suggest")
+            qsTr("Sorry, no player found to suggest"))
     }
 
     function _suggestWec(idleNames, playingPlayers) {
         return _buildMessage(
-            "I suggest the following players for wec:",
+            qsTr("I suggest the following players for WEC:"),
             _scoreWec(_asCandidates(idleNames)),
             _scoreWec(playingPlayers),
             10,
-            "Sorry, no wec player found to suggest")
+            qsTr("Sorry, no WEC player found to suggest"))
     }
 }

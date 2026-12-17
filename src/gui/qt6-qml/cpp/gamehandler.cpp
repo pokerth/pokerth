@@ -4,6 +4,8 @@
  *****************************************************************************/
 
 #include "gamehandler.h"
+#include "gui/gamelogtext.h"
+#include "gui/handdescription.h"
 #include "chattranslator.h"
 #include "chatemotes.h"
 #include "gui/chat_emote_shortcuts.h"
@@ -1541,21 +1543,8 @@ void GameHandler::onNetClientPlayerLeft(unsigned uniquePlayerId, const QString &
 {
 	// Note in the game history whether the player left voluntarily, was kicked
 	// or lost the connection (removeReason from clientstate.cpp).
-	if (!playerName.isEmpty()) {
-		QString line;
-		switch (removeReason) {
-		case NTF_NET_REMOVED_KICKED:
-			line = playerName + QStringLiteral(" was kicked from the game");
-			break;
-		case NTF_NET_INTERNAL:
-			line = playerName + QStringLiteral(" was disconnected");
-			break;
-		default: // NTF_NET_REMOVED_ON_REQUEST
-			line = playerName + QStringLiteral(" has left the game");
-			break;
-		}
-		appendGameLog(line, LogSitOut);
-	}
+	if (!playerName.isEmpty())
+		appendGameLog(GameLogText::playerLeft(playerName, removeReason), LogSitOut);
 
 	m_leftPlayers.insert(uniquePlayerId);
 	refreshPlayerData();
@@ -1673,11 +1662,7 @@ bool GameHandler::checkLocalGameOver()
 
 	// A log entry as in the widgets client ("<name> wins game <n>!").
 	if (winner)
-		appendGameLog(QString::fromStdString(winner->getMyName())
-					  + QStringLiteral(" wins game ")
-					  + QString::number(game->getMyGameID())
-					  + QStringLiteral("!"),
-					  LogGameWin);
+		appendGameLog(GameLogText::winsGame(QString::fromStdString(winner->getMyName()), game->getMyGameID()), LogGameWin);
 
 	// No turn is possible any more – shut the action bar down.
 	closeMyTurnWindow();
@@ -2484,7 +2469,7 @@ void GameHandler::onShowdown()
 	}
 	if (activeList && bero && nonFold > 1) {
 		std::string name = CardsValue::determineHandName(bero->getHighestCardsValue(), activeList);
-		newHandText = QString::fromStdString(name);
+		newHandText = HandDescription::format(bero->getHighestCardsValue(), QString::fromStdString(name));
 	}
 
 	if (newHandText != m_winningHandText) {
@@ -2568,8 +2553,7 @@ void GameHandler::onShowdown()
 			(*it)->getMyCards(cards);
 			if (cards[0] < 0 || cards[1] < 0)
 				continue;
-			QString line = QString::fromStdString((*it)->getMyName())
-						   + " shows [" + logCard(cards[0]) + ", " + logCard(cards[1]) + "]";
+			QString line = GameLogText::cards(QString::fromStdString((*it)->getMyName()), logCard(cards[0]) + ", " + logCard(cards[1]), true);
 			// 0 = "no hand value" (clientstate.cpp/ClientHand set it to 0 at the start of a
 			// hand, the server only sends it along in the showdown). Otherwise determineHandName(0)
 			// invents a hand ("High Card, Deuces") – the engine checks for > 0 at
@@ -2578,7 +2562,7 @@ void GameHandler::onShowdown()
 			if (cardsValueInt > 0) {
 				std::string handName = CardsValue::determineHandName(cardsValueInt, activeList);
 				if (!handName.empty())
-					line += " - \"" + QString::fromStdString(handName) + "\"";
+					line += " - \"" + HandDescription::format(cardsValueInt, QString::fromStdString(handName)) + "\"";
 			}
 			appendGameLog(line);
 			if (!m_spectating && holeCardSeats && !holeCardSeats->empty()
@@ -2598,10 +2582,7 @@ void GameHandler::onShowdown()
 			continue;
 		// With an all-in with several winners: the best hand = the main pot, the rest a side pot.
 		const bool isMainPot = isMainPotWinner(*it);
-		QString msg = QString::fromStdString((*it)->getMyName())
-					  + " wins $" + QString::number((*it)->getLastMoneyWon());
-		if (!isMainPot)
-			msg += QStringLiteral(" (side pot)");
+		const QString msg = GameLogText::wins(QString::fromStdString((*it)->getMyName()), (*it)->getLastMoneyWon(), isMainPot);
 		appendGameLog(msg, isMainPot ? LogWinnerMain : LogWinnerSide);
 	}
 
@@ -2612,9 +2593,7 @@ void GameHandler::onShowdown()
 			int cards[2] = {-1, -1};
 			human->getMyCards(cards);
 			if (cards[0] >= 0 && cards[0] < 52 && cards[1] >= 0 && cards[1] < 52) {
-				const QString line = QString::fromStdString(human->getMyName())
-									 + QStringLiteral(" has [") + logCard(cards[0])
-									 + QStringLiteral(", ") + logCard(cards[1]) + "]";
+				const QString line = GameLogText::cards(QString::fromStdString(human->getMyName()), logCard(cards[0]) + ", " + logCard(cards[1]), false);
 				appendGameLog(line);
 			}
 		}
@@ -2623,7 +2602,7 @@ void GameHandler::onShowdown()
 	// 3) A sit-out for players without cash (as gameTableImpl does after the pot distribution).
 	for (auto it = activeList->begin(); it != activeList->end(); ++it) {
 		if ((*it)->getMyCash() == 0)
-			appendGameLog(QString::fromStdString((*it)->getMyName()) + " sits out", LogSitOut);
+			appendGameLog(GameLogText::sitsOut(QString::fromStdString((*it)->getMyName())), LogSitOut);
 	}
 
 	// 4) The "show" button: the human player (seat 0) can show their cards voluntarily
@@ -2721,8 +2700,7 @@ void GameHandler::onPlayerShowCards(unsigned playerId)
 		m_postRiverShownPlayers.insert(playerId);
 		// Log it in the game history: "name shows [c0, c1] - \"hand name\""
 		// (like logFlipHoleCardsMsg with state=1 in the widgets client).
-		QString line = QString::fromStdString((*it)->getMyName())
-					   + " shows [" + logCard(cards[0]) + ", " + logCard(cards[1]) + "]";
+		QString line = GameLogText::cards(QString::fromStdString((*it)->getMyName()), logCard(cards[0]) + ", " + logCard(cards[1]), true);
 		// Only append the hand name if the server has delivered a value
 		// (AfterHandShowCardsMessage: "if (r.cardsvalue())"). 0 means "no value" –
 		// determineHandName(0) would invent a hand ("High Card, Deuces").
@@ -2740,7 +2718,7 @@ void GameHandler::onPlayerShowCards(unsigned playerId)
 		if (cardsValueInt > 0 && hand->getCurrentRound() >= GAME_STATE_RIVER) {
 			std::string handName = CardsValue::determineHandName(cardsValueInt, activeList);
 			if (!handName.empty())
-				line += " - \"" + QString::fromStdString(handName) + "\"";
+				line += " - \"" + HandDescription::format(cardsValueInt, QString::fromStdString(handName)) + "\"";
 		}
 		appendGameLog(line);
 		refreshPlayerData();

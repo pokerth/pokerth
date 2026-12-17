@@ -48,7 +48,7 @@
      <PlayerBottomSeatActive value="playerBottomSeatActive.png" />
      <Table value="table.png" />
      <ToolBoxBackground value="toolboxbg.png" />
-     <HandRanking value="handranking.png" />
+     <HandRanking value="handranking.png" translate="true" />
      <ShowMyCardsButtonDefault value="playeraction_purple.png" />
      <ShowMyCardsButtonHover value="playeraction_purple_hover.png" />
      <ActionAllInI18NPic value="NULL" />
