@@ -42,14 +42,12 @@
 using namespace std;
 
 MyAvatarLabel::MyAvatarLabel(QGroupBox* parent)
-	: QLabel(parent), voteRunning(false), transparent(false), myUniqueId(0), myPingState(0), myAvgPing(-1), myMinPing(-1), myMaxPing(-1)
+	: QLabel(parent), transparent(false), myUniqueId(0), myPingState(0), myAvgPing(-1), myMinPing(-1), myMaxPing(-1)
 {
 
 	myContextMenu = new QMenu;
 	action_EditTip = new QAction(QIcon(":/gfx/user_properties.png"), tr("Add/Edit/Remove tooltip"), myContextMenu);
 	myContextMenu->addAction(action_EditTip);
-	action_VoteForKick = new QAction(QIcon(":/gfx/list_remove_user.png"), tr("Start vote to kick this player"), myContextMenu);
-	myContextMenu->addAction(action_VoteForKick);
 	action_IgnorePlayer = new QAction(QIcon(":/gfx/im-ban-user.png"), tr("Ignore Player"), myContextMenu);
 	myContextMenu->addAction(action_IgnorePlayer);
 	action_UnignorePlayer = new QAction(QIcon(":/gfx/dialog_ok_apply.png"), tr("Unignore Player"), myContextMenu);
@@ -57,7 +55,6 @@ MyAvatarLabel::MyAvatarLabel(QGroupBox* parent)
 	action_ReportBadAvatar = new QAction(QIcon(":/gfx/emblem-important.png"), tr("Report inappropriate avatar"), myContextMenu);
 	myContextMenu->addAction(action_ReportBadAvatar);
 
-	connect( action_VoteForKick, SIGNAL ( triggered() ), this, SLOT ( sendTriggerVoteOnKickSignal() ) );
 	connect( action_IgnorePlayer, SIGNAL ( triggered() ), this, SLOT ( putPlayerOnIgnoreList() ) );
 	connect( action_UnignorePlayer, SIGNAL ( triggered() ), this, SLOT ( removePlayerFromIgnoreList() ) );
 	connect( action_ReportBadAvatar, SIGNAL ( triggered() ), this, SLOT ( reportBadAvatar() ) );
@@ -76,23 +73,12 @@ void MyAvatarLabel::contextMenuEvent ( QContextMenuEvent *event )
 	if (myW->getSession()->isNetworkClientRunning()) {
 
 		boost::shared_ptr<PlayerInterface> humanPlayer = myW->getSession()->getCurrentGame()->getSeatsList()->front();
-		//only active players are allowed to start a vote
+		//only active players get the context menu
 		if(humanPlayer->getMyActiveStatus()) {
 
 			boost::shared_ptr<Game> currentGame = myW->getSession()->getCurrentGame();
 			PlayerListConstIterator it_c;
-			int activePlayerCounter=0;
 			PlayerList seatList = currentGame->getSeatsList();
-			for (it_c=seatList->begin(); it_c!=seatList->end(); ++it_c) {
-				if((*it_c)->getMyActiveStatus()) activePlayerCounter++;
-			}
-			GameInfo info(myW->getSession()->getClientGameInfo(myW->getSession()->getClientCurrentGameId()));
-
-			if(activePlayerCounter > 2 && !voteRunning && info.data.gameType != GAME_TYPE_RANKING && !myW->getGuestMode()) {
-				setVoteOnKickContextMenuEnabled(true);
-			} else {
-				setVoteOnKickContextMenuEnabled(false);
-			}
 
 			action_IgnorePlayer->setEnabled(true);
 			action_UnignorePlayer->setDisabled(true);
@@ -132,7 +118,7 @@ void MyAvatarLabel::contextMenuEvent ( QContextMenuEvent *event )
 			int i=0;
 			for (it_c=seatList->begin(); it_c!=seatList->end(); ++it_c) {
 
-				//also inactive player which stays on table can be voted to kick
+				//also available for inactive players who stay on the table
 				if(myContextMenuEnabled && myId != 0 && myId == i && (*it_c)->getMyType() != PLAYER_TYPE_COMPUTER && ( (*it_c)->getMyActiveStatus() || (*it_c)->getMyStayOnTableStatus() ) )
 					showContextMenu(event->globalPos());
 
@@ -358,19 +344,9 @@ void MyAvatarLabel::setPlayerTip()
 }
 
 
-void MyAvatarLabel::sendTriggerVoteOnKickSignal()
-{
-	myW->triggerVoteOnKick(myId);
-}
-
 void MyAvatarLabel::setEnabledContextMenu(bool b)
 {
 	myContextMenuEnabled = b;
-}
-
-void MyAvatarLabel::setVoteOnKickContextMenuEnabled(bool b)
-{
-	action_VoteForKick->setEnabled(b);
 }
 
 void MyAvatarLabel::setPixmap ( const QPixmap &pix, const bool trans)

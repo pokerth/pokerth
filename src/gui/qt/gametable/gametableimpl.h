@@ -309,7 +309,6 @@ public slots:
 	void blinkingStartButtonAnimationAction();
 
 	void flipHolecardsAllIn();
-	void triggerVoteOnKick(int id);
 
 	void handSwitchRounds();
 

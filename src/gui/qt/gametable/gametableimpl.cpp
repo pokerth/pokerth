@@ -4098,8 +4098,6 @@ void gameTableImpl::networkGameModification()
 	int i;
 	for (i=0; i<MAX_NUMBER_OF_PLAYERS; i++ ) {
 		playerAvatarLabelArray[i]->setEnabledContextMenu(true);
-		playerAvatarLabelArray[i]->setVoteOnKickContextMenuEnabled(true);
-		playerAvatarLabelArray[i]->setVoteRunning(false);
 	}
 
 	if(myStartWindow->getSession()->getGameType() == Session::GAME_TYPE_INTERNET) {
@@ -4413,19 +4411,6 @@ void gameTableImpl::leaveCurrentNetworkGame()
 	}
 }
 
-void gameTableImpl::triggerVoteOnKick(int id)
-{
-
-	assert(myStartWindow->getSession()->getCurrentGame());
-	PlayerList seatList = myStartWindow->getSession()->getCurrentGame()->getSeatsList();
-	int playerCount = static_cast<int>(seatList->size());
-	if (id < playerCount) {
-		PlayerListIterator pos = seatList->begin();
-		std::advance(pos, id);
-		myStartWindow->getSession()->startVoteKickPlayer((*pos)->getMyUniqueID());
-	}
-}
-
 void gameTableImpl::startVoteOnKick(unsigned playerId, unsigned voteStarterPlayerId, int timeoutSec, int numVotesNeededToKick)
 {
 #ifdef GUI_800x480
@@ -4461,11 +4446,6 @@ void gameTableImpl::startVoteOnKick(unsigned playerId, unsigned voteStarterPlaye
 #endif
 
 	startVoteOnKickTimeout();
-
-	int i;
-	for (i=0; i<MAX_NUMBER_OF_PLAYERS; i++ ) {
-		playerAvatarLabelArray[i]->setVoteRunning(true);
-	}
 }
 
 void gameTableImpl::changeVoteOnKickButtonsState(bool showHide)
@@ -4503,11 +4483,6 @@ void gameTableImpl::endVoteOnKick()
 #else
 	tabWidget_Left->removeTab(2);
 #endif
-
-	int i;
-	for (i=0; i<MAX_NUMBER_OF_PLAYERS; i++ ) {
-		playerAvatarLabelArray[i]->setVoteRunning(false);
-	}
 }
 
 void gameTableImpl::voteOnKickYes()

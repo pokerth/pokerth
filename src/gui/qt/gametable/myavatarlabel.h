@@ -66,13 +66,7 @@ public:
 public slots:
 
 	void showContextMenu(const QPoint &pos);
-	void sendTriggerVoteOnKickSignal();
 	void setEnabledContextMenu(bool);
-	void setVoteOnKickContextMenuEnabled(bool);
-	void setVoteRunning ( bool theValue )
-	{
-		voteRunning = theValue;
-	}
 	void setPixmap ( const QPixmap &, const bool = false);
 	void setPixmapAndCountry ( const QPixmap &, QString country, int seatPlace, const bool = false);
 	void setPixmapPath ( const QString theValue)
@@ -96,7 +90,6 @@ private:
 
 	gameTableImpl *myW;
 	QMenu *myContextMenu;
-	QAction *action_VoteForKick;
 	QAction *action_IgnorePlayer;
 	QAction *action_UnignorePlayer;
 	QAction *action_ReportBadAvatar;
@@ -106,7 +99,6 @@ private:
 	QString myPath;
 
 	bool myContextMenuEnabled;
-	bool voteRunning;
 	bool transparent;
 	int myId;
 	int myUniqueId;
