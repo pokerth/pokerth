@@ -2405,14 +2405,11 @@ void gameTableImpl::mySet()
 		boost::shared_ptr<HandInterface> currentHand = myStartWindow->getSession()->getCurrentGame()->getCurrentHand();
 		boost::shared_ptr<PlayerInterface> humanPlayer = currentHand->getSeatsList()->front();
 
-		int tempCash = humanPlayer->getMyCash();
+		const int tempCash = humanPlayer->getMyCash();
+		const int amount = std::min(getBetRaisePushButtonValue(), tempCash);
+		humanPlayer->setMySet(amount);
 
-		// 		cout << "Set-Value " << getBetRaisePushButtonValue() << endl;
-		humanPlayer->setMySet(getBetRaisePushButtonValue());
-
-		if (getBetRaisePushButtonValue() >= tempCash ) {
-
-			humanPlayer->setMySet(humanPlayer->getMyCash());
+		if (amount == tempCash) {
 			humanPlayer->setMyCash(0);
 			humanPlayer->setMyAction(PLAYER_ACTION_ALLIN,true);
 
