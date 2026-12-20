@@ -432,9 +432,10 @@ Rectangle {
                 }
 
                 // Spieltyp
-                RowLayout {
+                GridLayout {
                     Layout.fillWidth: true
-                    spacing: 8
+                    columns: width < 400 ? 1 : 2
+                    columnSpacing: 8
                     AppLabel {
                         text: qsTr("Game type")
                         color: Config.StaticData.palette.secondary.col200
@@ -479,9 +480,10 @@ Rectangle {
 
                 // Community template (only for invitation games with community
                 // content enabled)
-                RowLayout {
+                GridLayout {
                     Layout.fillWidth: true
-                    spacing: 8
+                    columns: width < 400 ? 1 : 2
+                    columnSpacing: 8
                     visible: Config.Parameters.showCommunityContent
                              && lobbyCreateGamePage.isInviteOnly
                     AppLabel {

@@ -76,7 +76,7 @@ Rectangle {
         reportGamePopup.openWith(
             qsTr("Report game name"),
             qsTr("Are you sure you want to report the game name:\n\"%1\" as inappropriate?")
-                .arg(selectedGame.gameName || ("Game #" + selectedGame.gameId)),
+                .arg(Config.StaticData.gameDisplayName(selectedGame.gameName, selectedGame.gameId)),
             qsTr("Report"))
     }
 
@@ -86,7 +86,7 @@ Rectangle {
         spectateGamePopup.openWith(
             qsTr("Spectate game"),
             qsTr("Are you sure you want to spectate the game:\n\"%1\"?")
-                .arg(gameName || ("Game #" + gameId)),
+                .arg(Config.StaticData.gameDisplayName(gameName, gameId)),
             qsTr("Spectate"))
     }
 
@@ -95,7 +95,7 @@ Rectangle {
         closeGamePopup.openWith(
             qsTr("Close game"),
             qsTr("Are you sure you want to close the game:\n\"%1\"?")
-                .arg(selectedGame.gameName || ("Game #" + selectedGame.gameId)),
+                .arg(Config.StaticData.gameDisplayName(selectedGame.gameName, selectedGame.gameId)),
             qsTr("Close"))
     }
 
@@ -400,7 +400,7 @@ Rectangle {
 
                     AppLabel {
                         text: lobbyPage.selectedGame
-                              ? (lobbyPage.selectedGame.gameName || ("Game #" + lobbyPage.selectedGame.gameId))
+                              ? Config.StaticData.gameDisplayName(lobbyPage.selectedGame.gameName, lobbyPage.selectedGame.gameId)
                               : ""
                         font.bold: true
                         font.pixelSize: 15
@@ -880,7 +880,7 @@ Rectangle {
                                     spacing: 3
 
                                     AppText {
-                                        text: model.gameName || ("Game #" + model.gameId)
+                                        text: Config.StaticData.gameDisplayName(model.gameName, model.gameId)
                                         font.bold: true
                                         font.pixelSize: 13
                                         color: Config.StaticData.palette.secondary.col200
@@ -1437,7 +1437,7 @@ Rectangle {
                             && Lobby.gameListModel
                             && Lobby.gameListModel.rowCount() > 0)
                     ? Lobby.gameListModel.get(0)
-                    : ({ gameName: "My Online Game", gameId: 1,
+                    : ({ gameName: qsTr("My Online Game"), gameId: 1,
                          playerCount: 3, maxPlayers: 10 })
                 lobbyPage.selectedGame = game
                 lobbyPage.showingGameInfo  = true

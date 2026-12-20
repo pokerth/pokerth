@@ -281,6 +281,34 @@
     </message>
 </context>
 <context>
+    <name>BotSuggest</name>
+    <message>
+        <location filename="../config/BotSuggest.qml" line="+441"/>
+        <source>%1 (playing in game %2)</source>
+        <translation>%1 (playing in game %2)</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>I suggest the following players for step %1:</source>
+        <translation>I suggest the following players for step %1:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no player found to suggest</source>
+        <translation>Sorry, no player found to suggest</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>I suggest the following players for WEC:</source>
+        <translation>I suggest the following players for WEC:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no WEC player found to suggest</source>
+        <translation>Sorry, no WEC player found to suggest</translation>
+    </message>
+</context>
+<context>
     <name>ChatBox</name>
     <message>
         <location filename="../components/ChatBox.qml" line="+31"/>
@@ -658,12 +686,17 @@
 <context>
     <name>GameActionBar</name>
     <message>
-        <location filename="../components/GameActionBar.qml" line="+1014"/>
+        <location filename="../components/GameActionBar.qml" line="+909"/>
+        <source>Pot</source>
+        <translation>Pot</translation>
+    </message>
+    <message>
+        <location line="+107"/>
         <source>Show</source>
         <translation>Show</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>Manual</translation>
     </message>
@@ -678,7 +711,7 @@
         <translation>Auto Check/Fold</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+198"/>
         <source>Next Hand</source>
         <translation>Next Hand</translation>
     </message>
@@ -1366,7 +1399,7 @@
         <translation>Dark Mode:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Automatic</source>
         <translation>Automatic</translation>
     </message>
@@ -1386,7 +1419,7 @@
         <translation>Language:</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+72"/>
         <source>Fade-out animation for losing cards</source>
         <translation>Fade-out animation for losing cards</translation>
     </message>
@@ -2011,12 +2044,12 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+455"/>
+        <location line="+459"/>
         <source>Create Game</source>
         <translation>Create Game</translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-430"/>
         <source>Game name</source>
         <translation>Game name</translation>
     </message>
@@ -2026,12 +2059,12 @@
         <translation>%1&apos;s game</translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+248"/>
         <source>Enter game name …</source>
         <translation>Enter game name …</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Game type</source>
         <translation>Game type</translation>
     </message>
@@ -2056,7 +2089,7 @@
         <translation>Ranking game</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>Community template</source>
         <translation>Community template</translation>
     </message>
@@ -2448,7 +2481,8 @@ Please reenter the password and try again.</translation>
         <translation>Decline</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-71"/>
+        <location line="+76"/>
         <source>Join</source>
         <translation>Join</translation>
     </message>
@@ -2549,12 +2583,11 @@ Please reenter the password and try again.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+3"/>
         <source>Close game</source>
         <translation>Close game</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
         <translation>Are you sure you want to close the game:
@@ -2724,7 +2757,12 @@ PokerTH can scale it down for you. The new avatar becomes active the next time y
         <translation>SB: %1 | Start cash: %2</translation>
     </message>
     <message>
-        <location line="+257"/>
+        <location line="+191"/>
+        <source>My Online Game</source>
+        <translation>My Online Game</translation>
+    </message>
+    <message>
+        <location line="+66"/>
         <source>Avatar adjusted</source>
         <translation>Avatar adjusted</translation>
     </message>
@@ -2770,7 +2808,7 @@ PokerTH can scale it down for you. The new avatar becomes active the next time y
         <translation>Cancel</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+156"/>
         <source>Rejoin possible</source>
         <translation>Rejoin possible</translation>
     </message>
@@ -2806,6 +2844,7 @@ PokerTH can scale it down for you. The new avatar becomes active the next time y
         <translation>search for player ...</translation>
     </message>
     <message>
+        <location line="-596"/>
         <source>Close</source>
         <translation>Close</translation>
     </message>
@@ -2911,7 +2950,7 @@ PokerTH can scale it down for you. The new avatar becomes active the next time y
         <translation>Change blinds settings …</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>First small blind:</source>
         <translation>First small blind:</translation>
     </message>
@@ -2921,18 +2960,18 @@ PokerTH can scale it down for you. The new avatar becomes active the next time y
         <translation>Raise small blind:</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <location line="+24"/>
+        <location line="+15"/>
+        <location line="+26"/>
         <source>every</source>
         <translation>every</translation>
     </message>
     <message>
-        <location line="-6"/>
+        <location line="-8"/>
         <source>hands</source>
         <translation>hands</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+26"/>
         <source>minutes</source>
         <translation>minutes</translation>
     </message>
@@ -3982,7 +4021,7 @@ Please restart PokerTH so that the log files are stored there.</translation>
 <context>
     <name>PreLoader</name>
     <message>
-        <location filename="../pages/PreLoader.qml" line="+143"/>
+        <location filename="../pages/PreLoader.qml" line="+144"/>
         <source>PokerTH - v2.1.12</source>
         <translation>PokerTH - v2.1.12</translation>
     </message>
@@ -5064,7 +5103,7 @@ Please check your username and password.</translation>
 <context>
     <name>StaticData</name>
     <message>
-        <location filename="../config/StaticData.qml" line="+124"/>
+        <location filename="../config/StaticData.qml" line="+125"/>
         <source>Fold</source>
         <translation>Fold</translation>
     </message>
@@ -5092,6 +5131,56 @@ Please check your username and password.</translation>
         <location line="+1"/>
         <source>All-In</source>
         <translation>All-In</translation>
+    </message>
+    <message>
+        <location line="+128"/>
+        <source>Game #%1</source>
+        <translation>Game #%1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Shuffling the Decks ...</source>
+        <translation>Shuffling the Decks ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bribing the Dealer ...</source>
+        <translation>Bribing the Dealer ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manipulating the RNG ...</source>
+        <translation>Manipulating the RNG ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Taking a break at the Bar ...</source>
+        <translation>Taking a break at the Bar ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Practicing Poker-Faces ...</source>
+        <translation>Practicing Poker-Faces ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Going All-In ...</source>
+        <translation>Going All-In ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding AAAA ...</source>
+        <translation>Folding AAAA ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raising Big Blind ...</source>
+        <translation>Raising Big Blind ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stacking Chips ...</source>
+        <translation>Stacking Chips ...</translation>
     </message>
 </context>
 <context>

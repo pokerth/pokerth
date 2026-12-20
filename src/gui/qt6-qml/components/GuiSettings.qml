@@ -59,6 +59,8 @@ Rectangle {
 
                         ComboBox {
                             id: darkModeSelector
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: 250
                             model: [qsTr("Automatic"), qsTr("Light"), qsTr("Dark")]
                             // Config: 0=Hell, 1=Dunkel, 2=Auto → Index: 0=Auto, 1=Hell, 2=Dunkel
                             Component.onCompleted: {
@@ -102,6 +104,8 @@ Rectangle {
 
                         ComboBox {
                             id: languageSelector
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: 250
                             model: Config.StaticData.languages
                             textRole: "langName"
                             Component.onCompleted: {
@@ -285,7 +289,7 @@ Rectangle {
                     RowLayout {
                         id: defaultCommunityRow
                         Layout.fillWidth: true
-                        Layout.leftMargin: 24
+                        Layout.leftMargin: parent.width < 320 ? 0 : 24
                         visible: Config.Parameters.showCommunityContent
                         Layout.preferredHeight: visible ? implicitHeight : 0
 

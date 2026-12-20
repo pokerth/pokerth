@@ -281,6 +281,34 @@
     </message>
 </context>
 <context>
+    <name>BotSuggest</name>
+    <message>
+        <location filename="../config/BotSuggest.qml" line="+441"/>
+        <source>%1 (playing in game %2)</source>
+        <translation type="unfinished">%1 (playing in game %2)</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>I suggest the following players for step %1:</source>
+        <translation type="unfinished">I suggest the following players for step %1:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no player found to suggest</source>
+        <translation type="unfinished">Sorry, no player found to suggest</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>I suggest the following players for WEC:</source>
+        <translation type="unfinished">I suggest the following players for WEC:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no WEC player found to suggest</source>
+        <translation type="unfinished">Sorry, no WEC player found to suggest</translation>
+    </message>
+</context>
+<context>
     <name>ChatBox</name>
     <message>
         <location filename="../components/ChatBox.qml" line="+31"/>
@@ -658,12 +686,17 @@
 <context>
     <name>GameActionBar</name>
     <message>
-        <location filename="../components/GameActionBar.qml" line="+1014"/>
+        <location filename="../components/GameActionBar.qml" line="+909"/>
+        <source>Pot</source>
+        <translation type="unfinished">Pot</translation>
+    </message>
+    <message>
+        <location line="+107"/>
         <source>Show</source>
         <translation>Göster</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>El ile</translation>
     </message>
@@ -678,7 +711,7 @@
         <translation>Otomatik çek/pas</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+198"/>
         <source>Next Hand</source>
         <translation>Sonraki el</translation>
     </message>
@@ -1366,7 +1399,7 @@
         <translation>Koyu tema:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Automatic</source>
         <translation>Otomatik</translation>
     </message>
@@ -1386,7 +1419,7 @@
         <translation>Dil:</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+72"/>
         <source>Fade-out animation for losing cards</source>
         <translation>Kaybeden kartlar için kaybolma animasyonu</translation>
     </message>
@@ -2011,12 +2044,12 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+455"/>
+        <location line="+459"/>
         <source>Create Game</source>
         <translation>Oyun oluştur</translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-430"/>
         <source>Game name</source>
         <translation>Oyun adı</translation>
     </message>
@@ -2026,12 +2059,12 @@
         <translation>%1 oyunu</translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+248"/>
         <source>Enter game name …</source>
         <translation>Oyun adını girin …</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Game type</source>
         <translation>Oyun türü</translation>
     </message>
@@ -2056,7 +2089,7 @@
         <translation>Sıralama oyunu</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>Community template</source>
         <translation>Topluluk şablonu</translation>
     </message>
@@ -2448,7 +2481,8 @@ Lütfen parolayı yeniden girip tekrar deneyin.</translation>
         <translation>Reddet</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-71"/>
+        <location line="+76"/>
         <source>Join</source>
         <translation>Gir</translation>
     </message>
@@ -2549,12 +2583,11 @@ Lütfen parolayı yeniden girip tekrar deneyin.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+3"/>
         <source>Close game</source>
         <translation>Oyunu kapat</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
         <translation>Şu oyunu kapatmak istediğinize emin misiniz:
@@ -2724,7 +2757,12 @@ PokerTH görseli senin için küçültebilir. Yeni avatar bir sonraki girişinde
         <translation>KK: %1 | Başlangıç parası: %2</translation>
     </message>
     <message>
-        <location line="+257"/>
+        <location line="+191"/>
+        <source>My Online Game</source>
+        <translation type="unfinished">My Online Game</translation>
+    </message>
+    <message>
+        <location line="+66"/>
         <source>Avatar adjusted</source>
         <translation>Avatar düzenlendi</translation>
     </message>
@@ -2770,7 +2808,7 @@ PokerTH görseli senin için küçültebilir. Yeni avatar bir sonraki girişinde
         <translation>İptal</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+156"/>
         <source>Rejoin possible</source>
         <translation>Yeniden girmek mümkün</translation>
     </message>
@@ -2806,6 +2844,7 @@ PokerTH görseli senin için küçültebilir. Yeni avatar bir sonraki girişinde
         <translation>oyuncu ara ...</translation>
     </message>
     <message>
+        <location line="-596"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
@@ -2911,7 +2950,7 @@ PokerTH görseli senin için küçültebilir. Yeni avatar bir sonraki girişinde
         <translation>Kör ayarlarını değiştir …</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>First small blind:</source>
         <translation>İlk küçük kör:</translation>
     </message>
@@ -2921,18 +2960,18 @@ PokerTH görseli senin için küçültebilir. Yeni avatar bir sonraki girişinde
         <translation>Küçük körü artır:</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <location line="+24"/>
+        <location line="+15"/>
+        <location line="+26"/>
         <source>every</source>
         <translation>her</translation>
     </message>
     <message>
-        <location line="-6"/>
+        <location line="-8"/>
         <source>hands</source>
         <translation>el</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+26"/>
         <source>minutes</source>
         <translation>dakika</translation>
     </message>
@@ -3982,7 +4021,7 @@ Günlük dosyalarının oraya kaydedilmesi için lütfen PokerTH&apos;yi yeniden
 <context>
     <name>PreLoader</name>
     <message>
-        <location filename="../pages/PreLoader.qml" line="+143"/>
+        <location filename="../pages/PreLoader.qml" line="+144"/>
         <source>PokerTH - v2.1.12</source>
         <translation>PokerTH - v2.1.12</translation>
     </message>
@@ -5064,7 +5103,7 @@ Lütfen kullanıcı adınızı ve parolanızı denetleyin.</translation>
 <context>
     <name>StaticData</name>
     <message>
-        <location filename="../config/StaticData.qml" line="+124"/>
+        <location filename="../config/StaticData.qml" line="+125"/>
         <source>Fold</source>
         <translation>Pas</translation>
     </message>
@@ -5092,6 +5131,56 @@ Lütfen kullanıcı adınızı ve parolanızı denetleyin.</translation>
         <location line="+1"/>
         <source>All-In</source>
         <translation>All-in</translation>
+    </message>
+    <message>
+        <location line="+128"/>
+        <source>Game #%1</source>
+        <translation type="unfinished">Game #%1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Shuffling the Decks ...</source>
+        <translation type="unfinished">Shuffling the Decks ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bribing the Dealer ...</source>
+        <translation type="unfinished">Bribing the Dealer ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manipulating the RNG ...</source>
+        <translation type="unfinished">Manipulating the RNG ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Taking a break at the Bar ...</source>
+        <translation type="unfinished">Taking a break at the Bar ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Practicing Poker-Faces ...</source>
+        <translation type="unfinished">Practicing Poker-Faces ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Going All-In ...</source>
+        <translation type="unfinished">Going All-In ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding AAAA ...</source>
+        <translation type="unfinished">Folding AAAA ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raising Big Blind ...</source>
+        <translation type="unfinished">Raising Big Blind ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stacking Chips ...</source>
+        <translation type="unfinished">Stacking Chips ...</translation>
     </message>
 </context>
 <context>
