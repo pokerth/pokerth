@@ -906,12 +906,14 @@ Item {
                     model: [
                         { label: "1/3", frac: 1.0 / 3.0 },
                         { label: "1/2", frac: 0.5 },
-                        { label: "Pot", frac: 1.0 }
+                        { label: actionBar.dontTranslatePokerTerms ? "Pot" : qsTr("Pot"), frac: 1.0 }
                     ]
                     delegate: Rectangle {
                         required property var modelData
                         visible: actionBar.showPotPercentButtons
                         Layout.preferredWidth: visible ? 38 : 0
+                        Layout.fillWidth: true
+                        Layout.maximumWidth: 38
                         Layout.preferredHeight: actionBar.raiseRowHeight
                         radius: 5
                         enabled: actionBar.raiseAvailable
@@ -1043,7 +1045,11 @@ Item {
                 // Spielmodus-Dropdown (rechts): Manuell / Auto Check/Call / Auto Check/Fold
                 ComboBox {
                     id: playingModeCombo
-                    Layout.preferredWidth: 132
+                    FontMetrics { id: modeMetrics; font: playingModeCombo.popup.font }
+                    popup.width: Math.max(playingModeCombo.width,
+                                          ...playingModeCombo.model.map(s => Math.ceil(modeMetrics.advanceWidth(s)) + 36))
+                    popup.x: playingModeCombo.width - popup.width
+                    Layout.preferredWidth: 148
                     Layout.preferredHeight: actionBar.raiseRowHeight
                     font.family: Config.StaticData.loadedFont.font.family
                     font.pixelSize: 11
@@ -1064,8 +1070,7 @@ Item {
                     popup.y: -popup.height
 
                     contentItem: Text {
-                        leftPadding: 8
-                        rightPadding: playingModeCombo.indicator.width + 4
+                        leftPadding: 6
                         text: playingModeCombo.displayText
                         font: playingModeCombo.font
                         color: "#FFFFFF"

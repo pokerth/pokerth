@@ -281,6 +281,34 @@
     </message>
 </context>
 <context>
+    <name>BotSuggest</name>
+    <message>
+        <location filename="../config/BotSuggest.qml" line="+441"/>
+        <source>%1 (playing in game %2)</source>
+        <translation>%1 (spelar i ”%2”)</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>I suggest the following players for step %1:</source>
+        <translation>Jag föreslår följande spelare för steg %1:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no player found to suggest</source>
+        <translation>Hittade ingen spelare att föreslå.</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>I suggest the following players for WEC:</source>
+        <translation>Jag föreslår följande spelare för WEC:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no WEC player found to suggest</source>
+        <translation>Hittade ingen WEC-spelare att föreslå.</translation>
+    </message>
+</context>
+<context>
     <name>ChatBox</name>
     <message>
         <location filename="../components/ChatBox.qml" line="+31"/>
@@ -658,27 +686,32 @@
 <context>
     <name>GameActionBar</name>
     <message>
-        <location filename="../components/GameActionBar.qml" line="+1014"/>
+        <location filename="../components/GameActionBar.qml" line="+909"/>
+        <source>Pot</source>
+        <translation>Pott</translation>
+    </message>
+    <message>
+        <location line="+107"/>
         <source>Show</source>
         <translation>Visa</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>Manuellt</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Auto Check/Call</source>
-        <translation>Passa/syna automatiskt</translation>
+        <translation>Auto: passa/syna</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>Auto Check/Fold</source>
-        <translation>Passa/lägg dig automatiskt</translation>
+        <translation>Auto: passa/lägg dig</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+198"/>
         <source>Next Hand</source>
         <translation>Nästa hand</translation>
     </message>
@@ -1366,7 +1399,7 @@
         <translation>Mörkt läge:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Automatic</source>
         <translation>Automatiskt</translation>
     </message>
@@ -1386,7 +1419,7 @@
         <translation>Språk:</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+72"/>
         <source>Fade-out animation for losing cards</source>
         <translation>Uttoningsanimation för förlorande kort</translation>
     </message>
@@ -2011,12 +2044,12 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+455"/>
+        <location line="+459"/>
         <source>Create Game</source>
         <translation>Skapa spel</translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-430"/>
         <source>Game name</source>
         <translation>Spelnamn</translation>
     </message>
@@ -2026,12 +2059,12 @@
         <translation>%1:s spel</translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+248"/>
         <source>Enter game name …</source>
         <translation>Ange ett spelnamn …</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Game type</source>
         <translation>Speltyp</translation>
     </message>
@@ -2056,7 +2089,7 @@
         <translation>Rankningsspel</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>Community template</source>
         <translation>Community-mall</translation>
     </message>
@@ -2448,7 +2481,8 @@ Ange lösenordet igen och försök på nytt.</translation>
         <translation>Avböj</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-71"/>
+        <location line="+76"/>
         <source>Join</source>
         <translation>Gå med</translation>
     </message>
@@ -2549,12 +2583,11 @@ Ange lösenordet igen och försök på nytt.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+3"/>
         <source>Close game</source>
         <translation>Stäng spelet</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
         <translation>Är du säker på att du vill stänga spelet:
@@ -2724,7 +2757,12 @@ PokerTH kan förminska den åt dig. Den nya avataren börjar gälla vid nästa i
         <translation>LM: %1 | Startkapital: %2</translation>
     </message>
     <message>
-        <location line="+257"/>
+        <location line="+191"/>
+        <source>My Online Game</source>
+        <translation>Mitt onlinespel</translation>
+    </message>
+    <message>
+        <location line="+66"/>
         <source>Avatar adjusted</source>
         <translation>Avatar justerad</translation>
     </message>
@@ -2770,7 +2808,7 @@ PokerTH kan förminska den åt dig. Den nya avataren börjar gälla vid nästa i
         <translation>Avbryt</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+156"/>
         <source>Rejoin possible</source>
         <translation>Återinträde möjligt</translation>
     </message>
@@ -2806,6 +2844,7 @@ PokerTH kan förminska den åt dig. Den nya avataren börjar gälla vid nästa i
         <translation>sök spelare ...</translation>
     </message>
     <message>
+        <location line="-596"/>
         <source>Close</source>
         <translation>Stäng</translation>
     </message>
@@ -2903,15 +2942,15 @@ PokerTH kan förminska den åt dig. Den nya avataren börjar gälla vid nästa i
     <message>
         <location line="+10"/>
         <source>Use saved blinds settings</source>
-        <translation>Använd sparade mörkinställningar</translation>
+        <translation>Använd sparade mörkar</translation>
     </message>
     <message>
         <location line="+18"/>
         <source>Change blinds settings …</source>
-        <translation>Ändra mörkinställningar …</translation>
+        <translation>Ändra mörkar …</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>First small blind:</source>
         <translation>Första lilla mörken:</translation>
     </message>
@@ -2921,18 +2960,18 @@ PokerTH kan förminska den åt dig. Den nya avataren börjar gälla vid nästa i
         <translation>Höj lilla mörken:</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <location line="+24"/>
+        <location line="+15"/>
+        <location line="+26"/>
         <source>every</source>
         <translation>Intervall:</translation>
     </message>
     <message>
-        <location line="-6"/>
+        <location line="-8"/>
         <source>hands</source>
         <translation>händer</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+26"/>
         <source>minutes</source>
         <translation>minuter</translation>
     </message>
@@ -2956,7 +2995,7 @@ PokerTH kan förminska den åt dig. Den nya avataren börjar gälla vid nästa i
         <source>Game speed
 (1=slow, 11=fast):</source>
         <translation>Spelhastighet
-(1 = långsamt, 11 = snabbt):</translation>
+(1 = låg, 11 = hög):</translation>
     </message>
     <message>
         <location line="+23"/>
@@ -3982,7 +4021,7 @@ Starta om PokerTH så att loggfilerna sparas där.</translation>
 <context>
     <name>PreLoader</name>
     <message>
-        <location filename="../pages/PreLoader.qml" line="+143"/>
+        <location filename="../pages/PreLoader.qml" line="+144"/>
         <source>PokerTH - v2.1.12</source>
         <translation>PokerTH - v2.1.12</translation>
     </message>
@@ -5064,7 +5103,7 @@ Kontrollera ditt användarnamn och lösenord.</translation>
 <context>
     <name>StaticData</name>
     <message>
-        <location filename="../config/StaticData.qml" line="+124"/>
+        <location filename="../config/StaticData.qml" line="+125"/>
         <source>Fold</source>
         <translation>Lägg dig</translation>
     </message>
@@ -5092,6 +5131,56 @@ Kontrollera ditt användarnamn och lösenord.</translation>
         <location line="+1"/>
         <source>All-In</source>
         <translation>All-in</translation>
+    </message>
+    <message>
+        <location line="+128"/>
+        <source>Game #%1</source>
+        <translation>Spel nr %1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Shuffling the Decks ...</source>
+        <translation>Blandar kortlekarna …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bribing the Dealer ...</source>
+        <translation>Mutar givaren …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manipulating the RNG ...</source>
+        <translation>Fifflar med slumpen …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Taking a break at the Bar ...</source>
+        <translation>Tar en paus i baren …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Practicing Poker-Faces ...</source>
+        <translation>Övar på pokerfejset …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Going All-In ...</source>
+        <translation>Går all-in …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding AAAA ...</source>
+        <translation>Lägger fyra ess …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raising Big Blind ...</source>
+        <translation>Höjer stora mörken …</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stacking Chips ...</source>
+        <translation>Staplar marker …</translation>
     </message>
 </context>
 <context>

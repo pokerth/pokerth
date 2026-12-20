@@ -281,6 +281,34 @@
     </message>
 </context>
 <context>
+    <name>BotSuggest</name>
+    <message>
+        <location filename="../config/BotSuggest.qml" line="+441"/>
+        <source>%1 (playing in game %2)</source>
+        <translation type="unfinished">%1 (playing in game %2)</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>I suggest the following players for step %1:</source>
+        <translation type="unfinished">I suggest the following players for step %1:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no player found to suggest</source>
+        <translation type="unfinished">Sorry, no player found to suggest</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>I suggest the following players for WEC:</source>
+        <translation type="unfinished">I suggest the following players for WEC:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no WEC player found to suggest</source>
+        <translation type="unfinished">Sorry, no WEC player found to suggest</translation>
+    </message>
+</context>
+<context>
     <name>ChatBox</name>
     <message>
         <location filename="../components/ChatBox.qml" line="+31"/>
@@ -658,12 +686,17 @@
 <context>
     <name>GameActionBar</name>
     <message>
-        <location filename="../components/GameActionBar.qml" line="+1014"/>
+        <location filename="../components/GameActionBar.qml" line="+909"/>
+        <source>Pot</source>
+        <translation type="unfinished">Pot</translation>
+    </message>
+    <message>
+        <location line="+107"/>
         <source>Show</source>
         <translation>Mostra</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>Manualment</translation>
     </message>
@@ -678,7 +711,7 @@
         <translation>Auto passa/retira</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+198"/>
         <source>Next Hand</source>
         <translation>Mà següent</translation>
     </message>
@@ -1366,7 +1399,7 @@
         <translation>Mode fosc:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Automatic</source>
         <translation>Automàtic</translation>
     </message>
@@ -1386,7 +1419,7 @@
         <translation>Idioma:</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+72"/>
         <source>Fade-out animation for losing cards</source>
         <translation>Animació d&apos;esvaïment per a les cartes perdedores</translation>
     </message>
@@ -2011,12 +2044,12 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+455"/>
+        <location line="+459"/>
         <source>Create Game</source>
         <translation>Crea una partida</translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-430"/>
         <source>Game name</source>
         <translation>Nom de la partida</translation>
     </message>
@@ -2026,12 +2059,12 @@
         <translation>Partida de %1</translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+248"/>
         <source>Enter game name …</source>
         <translation>Introduïu un nom de partida …</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Game type</source>
         <translation>Tipus de partida</translation>
     </message>
@@ -2056,7 +2089,7 @@
         <translation>Partida de rànquing</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>Community template</source>
         <translation>Plantilla de la comunitat</translation>
     </message>
@@ -2448,7 +2481,8 @@ Torneu a introduir la contrasenya i proveu-ho de nou.</translation>
         <translation>Rebutja</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-71"/>
+        <location line="+76"/>
         <source>Join</source>
         <translation>Uneix-t&apos;hi</translation>
     </message>
@@ -2549,12 +2583,11 @@ Torneu a introduir la contrasenya i proveu-ho de nou.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+3"/>
         <source>Close game</source>
         <translation>Tanca la partida</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
         <translation>Segur que voleu tancar la partida:
@@ -2724,7 +2757,12 @@ El PokerTH pot reduir-la per tu. El nou avatar s&apos;activarà en el proper ini
         <translation>CP: %1 | Capital inicial: %2</translation>
     </message>
     <message>
-        <location line="+257"/>
+        <location line="+191"/>
+        <source>My Online Game</source>
+        <translation type="unfinished">My Online Game</translation>
+    </message>
+    <message>
+        <location line="+66"/>
         <source>Avatar adjusted</source>
         <translation>Avatar ajustat</translation>
     </message>
@@ -2770,7 +2808,7 @@ El PokerTH pot reduir-la per tu. El nou avatar s&apos;activarà en el proper ini
         <translation>Cancel·la</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+156"/>
         <source>Rejoin possible</source>
         <translation>És possible tornar a la partida</translation>
     </message>
@@ -2806,6 +2844,7 @@ El PokerTH pot reduir-la per tu. El nou avatar s&apos;activarà en el proper ini
         <translation>cerca un jugador ...</translation>
     </message>
     <message>
+        <location line="-596"/>
         <source>Close</source>
         <translation>Tanca</translation>
     </message>
@@ -2911,7 +2950,7 @@ El PokerTH pot reduir-la per tu. El nou avatar s&apos;activarà en el proper ini
         <translation>Canvia la configuració de cegues …</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>First small blind:</source>
         <translation>Primera cega petita:</translation>
     </message>
@@ -2921,18 +2960,18 @@ El PokerTH pot reduir-la per tu. El nou avatar s&apos;activarà en el proper ini
         <translation>Puja la cega petita:</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <location line="+24"/>
+        <location line="+15"/>
+        <location line="+26"/>
         <source>every</source>
         <translation>cada</translation>
     </message>
     <message>
-        <location line="-6"/>
+        <location line="-8"/>
         <source>hands</source>
         <translation>mans</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+26"/>
         <source>minutes</source>
         <translation>minuts</translation>
     </message>
@@ -3982,7 +4021,7 @@ Reinicieu PokerTH perquè els fitxers de registre s&apos;hi desin.</translation>
 <context>
     <name>PreLoader</name>
     <message>
-        <location filename="../pages/PreLoader.qml" line="+143"/>
+        <location filename="../pages/PreLoader.qml" line="+144"/>
         <source>PokerTH - v2.1.12</source>
         <translation>PokerTH - v2.1.12</translation>
     </message>
@@ -5064,7 +5103,7 @@ Comproveu el vostre nom d&apos;usuari i la contrasenya.</translation>
 <context>
     <name>StaticData</name>
     <message>
-        <location filename="../config/StaticData.qml" line="+124"/>
+        <location filename="../config/StaticData.qml" line="+125"/>
         <source>Fold</source>
         <translation>Retira</translation>
     </message>
@@ -5092,6 +5131,56 @@ Comproveu el vostre nom d&apos;usuari i la contrasenya.</translation>
         <location line="+1"/>
         <source>All-In</source>
         <translation>All-in</translation>
+    </message>
+    <message>
+        <location line="+128"/>
+        <source>Game #%1</source>
+        <translation type="unfinished">Game #%1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Shuffling the Decks ...</source>
+        <translation type="unfinished">Shuffling the Decks ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bribing the Dealer ...</source>
+        <translation type="unfinished">Bribing the Dealer ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manipulating the RNG ...</source>
+        <translation type="unfinished">Manipulating the RNG ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Taking a break at the Bar ...</source>
+        <translation type="unfinished">Taking a break at the Bar ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Practicing Poker-Faces ...</source>
+        <translation type="unfinished">Practicing Poker-Faces ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Going All-In ...</source>
+        <translation type="unfinished">Going All-In ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding AAAA ...</source>
+        <translation type="unfinished">Folding AAAA ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raising Big Blind ...</source>
+        <translation type="unfinished">Raising Big Blind ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stacking Chips ...</source>
+        <translation type="unfinished">Stacking Chips ...</translation>
     </message>
 </context>
 <context>

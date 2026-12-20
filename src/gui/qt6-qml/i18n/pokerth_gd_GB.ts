@@ -281,6 +281,34 @@
     </message>
 </context>
 <context>
+    <name>BotSuggest</name>
+    <message>
+        <location filename="../config/BotSuggest.qml" line="+441"/>
+        <source>%1 (playing in game %2)</source>
+        <translation type="unfinished">%1 (playing in game %2)</translation>
+    </message>
+    <message>
+        <location line="+13"/>
+        <source>I suggest the following players for step %1:</source>
+        <translation type="unfinished">I suggest the following players for step %1:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no player found to suggest</source>
+        <translation type="unfinished">Sorry, no player found to suggest</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>I suggest the following players for WEC:</source>
+        <translation type="unfinished">I suggest the following players for WEC:</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Sorry, no WEC player found to suggest</source>
+        <translation type="unfinished">Sorry, no WEC player found to suggest</translation>
+    </message>
+</context>
+<context>
     <name>ChatBox</name>
     <message>
         <location filename="../components/ChatBox.qml" line="+31"/>
@@ -658,12 +686,17 @@
 <context>
     <name>GameActionBar</name>
     <message>
-        <location filename="../components/GameActionBar.qml" line="+1014"/>
+        <location filename="../components/GameActionBar.qml" line="+909"/>
+        <source>Pot</source>
+        <translation type="unfinished">Pot</translation>
+    </message>
+    <message>
+        <location line="+107"/>
         <source>Show</source>
         <translation>Seall</translation>
     </message>
     <message>
-        <location line="+36"/>
+        <location line="+40"/>
         <source>Manual</source>
         <translation>A làimh</translation>
     </message>
@@ -678,7 +711,7 @@
         <translation>Check/Fold fèin-obrachail</translation>
     </message>
     <message>
-        <location line="+199"/>
+        <location line="+198"/>
         <source>Next Hand</source>
         <translation>An ath làmh</translation>
     </message>
@@ -1366,7 +1399,7 @@
         <translation>Modh dorcha:</translation>
     </message>
     <message>
-        <location line="+7"/>
+        <location line="+9"/>
         <source>Automatic</source>
         <translation>Fèin-obrachail</translation>
     </message>
@@ -1386,7 +1419,7 @@
         <translation>Cànan:</translation>
     </message>
     <message>
-        <location line="+70"/>
+        <location line="+72"/>
         <source>Fade-out animation for losing cards</source>
         <translation>Beòthachadh crìonaidh dha na cairtean a chaill</translation>
     </message>
@@ -2011,12 +2044,12 @@
     </message>
     <message>
         <location line="+8"/>
-        <location line="+455"/>
+        <location line="+459"/>
         <source>Create Game</source>
         <translation>Cruthaich geama</translation>
     </message>
     <message>
-        <location line="-426"/>
+        <location line="-430"/>
         <source>Game name</source>
         <translation>Ainm a&apos; gheama</translation>
     </message>
@@ -2026,12 +2059,12 @@
         <translation>An geama aig %1</translation>
     </message>
     <message>
-        <location line="+246"/>
+        <location line="+248"/>
         <source>Enter game name …</source>
         <translation>Cuir a-steach ainm geama …</translation>
     </message>
     <message>
-        <location line="+29"/>
+        <location line="+30"/>
         <source>Game type</source>
         <translation>Seòrsa a&apos; gheama</translation>
     </message>
@@ -2056,7 +2089,7 @@
         <translation>Geama rangachaidh</translation>
     </message>
     <message>
-        <location line="+28"/>
+        <location line="+29"/>
         <source>Community template</source>
         <translation>Teamplaid na coimhearsnachd</translation>
     </message>
@@ -2448,7 +2481,8 @@ Cuir am facal-faire a-steach turas eile is feuch ris a-rithist.</translation>
         <translation>Diùlt</translation>
     </message>
     <message>
-        <location line="+5"/>
+        <location line="-71"/>
+        <location line="+76"/>
         <source>Join</source>
         <translation>Gabh pàirt</translation>
     </message>
@@ -2549,12 +2583,11 @@ Cuir am facal-faire a-steach turas eile is feuch ris a-rithist.</translation>
     </message>
     <message>
         <location line="+6"/>
-        <location line="+3"/>
         <source>Close game</source>
         <translation>Dùin an geama</translation>
     </message>
     <message>
-        <location line="-2"/>
+        <location line="+1"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
         <translation>A bheil thu cinnteach gu bheil thu airson an geama:
@@ -2724,7 +2757,12 @@ Is urrainn dha PokerTH a lughdachadh dhut. Bidh an t-avatar ùr an sàs an ath-t
         <translation>BB: %1 | Airgead tòiseachaidh: %2</translation>
     </message>
     <message>
-        <location line="+257"/>
+        <location line="+191"/>
+        <source>My Online Game</source>
+        <translation type="unfinished">My Online Game</translation>
+    </message>
+    <message>
+        <location line="+66"/>
         <source>Avatar adjusted</source>
         <translation>Chaidh an t-avatar atharrachadh</translation>
     </message>
@@ -2770,7 +2808,7 @@ Is urrainn dha PokerTH a lughdachadh dhut. Bidh an t-avatar ùr an sàs an ath-t
         <translation>Sguir dheth</translation>
     </message>
     <message>
-        <location line="+151"/>
+        <location line="+156"/>
         <source>Rejoin possible</source>
         <translation>Gabhaidh tilleadh dhan gheama</translation>
     </message>
@@ -2806,6 +2844,7 @@ Is urrainn dha PokerTH a lughdachadh dhut. Bidh an t-avatar ùr an sàs an ath-t
         <translation>lorg cluicheadair ...</translation>
     </message>
     <message>
+        <location line="-596"/>
         <source>Close</source>
         <translation>Dùin</translation>
     </message>
@@ -2911,7 +2950,7 @@ Is urrainn dha PokerTH a lughdachadh dhut. Bidh an t-avatar ùr an sàs an ath-t
         <translation>Atharraich roghainnean nam blinds …</translation>
     </message>
     <message>
-        <location line="+14"/>
+        <location line="+16"/>
         <source>First small blind:</source>
         <translation>A&apos; chiad bhlind beag:</translation>
     </message>
@@ -2921,18 +2960,18 @@ Is urrainn dha PokerTH a lughdachadh dhut. Bidh an t-avatar ùr an sàs an ath-t
         <translation>Àrdaich am blind beag:</translation>
     </message>
     <message>
-        <location line="+13"/>
-        <location line="+24"/>
+        <location line="+15"/>
+        <location line="+26"/>
         <source>every</source>
         <translation>gach</translation>
     </message>
     <message>
-        <location line="-6"/>
+        <location line="-8"/>
         <source>hands</source>
         <translation>làmhan</translation>
     </message>
     <message>
-        <location line="+24"/>
+        <location line="+26"/>
         <source>minutes</source>
         <translation>mionaidean</translation>
     </message>
@@ -3982,7 +4021,7 @@ Tòisich PokerTH às ùr ach an tèid na faidhlichean loga a shàbhaladh an-siud
 <context>
     <name>PreLoader</name>
     <message>
-        <location filename="../pages/PreLoader.qml" line="+143"/>
+        <location filename="../pages/PreLoader.qml" line="+144"/>
         <source>PokerTH - v2.1.12</source>
         <translation>PokerTH - v2.1.12</translation>
     </message>
@@ -5064,7 +5103,7 @@ Feuch an dearbhaich thu an t-ainm cleachdaiche is am facal-faire agad.</translat
 <context>
     <name>StaticData</name>
     <message>
-        <location filename="../config/StaticData.qml" line="+124"/>
+        <location filename="../config/StaticData.qml" line="+125"/>
         <source>Fold</source>
         <translation>Fold</translation>
     </message>
@@ -5092,6 +5131,56 @@ Feuch an dearbhaich thu an t-ainm cleachdaiche is am facal-faire agad.</translat
         <location line="+1"/>
         <source>All-In</source>
         <translation>All-in</translation>
+    </message>
+    <message>
+        <location line="+128"/>
+        <source>Game #%1</source>
+        <translation type="unfinished">Game #%1</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>Shuffling the Decks ...</source>
+        <translation type="unfinished">Shuffling the Decks ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Bribing the Dealer ...</source>
+        <translation type="unfinished">Bribing the Dealer ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Manipulating the RNG ...</source>
+        <translation type="unfinished">Manipulating the RNG ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Taking a break at the Bar ...</source>
+        <translation type="unfinished">Taking a break at the Bar ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Practicing Poker-Faces ...</source>
+        <translation type="unfinished">Practicing Poker-Faces ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Going All-In ...</source>
+        <translation type="unfinished">Going All-In ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Folding AAAA ...</source>
+        <translation type="unfinished">Folding AAAA ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Raising Big Blind ...</source>
+        <translation type="unfinished">Raising Big Blind ...</translation>
+    </message>
+    <message>
+        <location line="+1"/>
+        <source>Stacking Chips ...</source>
+        <translation type="unfinished">Stacking Chips ...</translation>
     </message>
 </context>
 <context>

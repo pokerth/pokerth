@@ -27,7 +27,7 @@ Item {
 
     // ── Convenience aliases ───────────────────────────────────────────────
     readonly property int    itemGameId:      gameId      || 0
-    readonly property string itemGameName:    gameName    || ""
+    readonly property string itemGameName:    Config.StaticData.gameDisplayName(gameName, itemGameId)
     readonly property int    itemPlayerCount: playerCount || 0
     readonly property int    itemMaxPlayers:  maxPlayers  || 10
     readonly property int    itemGameType:    gameType    || 1
@@ -112,7 +112,7 @@ Item {
                 spacing: 2
 
                 AppText {
-                    text: gameItem.itemGameName || ("Game #" + gameItem.itemGameId)
+                    text: gameItem.itemGameName
                     font.bold: true
                     font.pixelSize: 12
                     color: Config.StaticData.palette.secondary.col200

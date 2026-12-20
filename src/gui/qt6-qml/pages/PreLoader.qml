@@ -100,7 +100,8 @@ Rectangle {
 
                     AppText {
                         id: preLoaderProgressInfoText
-                        text: qsTr(Config.StaticData.progressMessages[Math.floor(Math.random() * Config.StaticData.progressMessages.length)])
+                        property int messageIndex: Math.floor(Math.random() * Config.StaticData.progressMessages.length)
+                        text: Config.StaticData.progressMessages[messageIndex]
                         color: Config.StaticData.palette.secondary.col200
                         font.pointSize: 12
 
@@ -109,7 +110,7 @@ Rectangle {
                             interval: 1500
                             running: true
                             repeat: true
-                            onTriggered: preLoaderProgressInfoText.text = qsTr(Config.StaticData.progressMessages[Math.floor(Math.random() * Config.StaticData.progressMessages.length)])
+                            onTriggered: preLoaderProgressInfoText.messageIndex = Math.floor(Math.random() * Config.StaticData.progressMessages.length)
                         }
 
                         Timer {

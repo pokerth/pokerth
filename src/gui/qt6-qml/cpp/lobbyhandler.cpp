@@ -480,7 +480,7 @@ void GameListModel::addGame(unsigned gameId, const QString &gameName)
 
 	GameEntry game;
 	game.id = gameId;
-	game.name = gameName.isEmpty() ? QString("Game #%1").arg(gameId) : gameName;
+	game.name = gameName;
 	game.playerCount = 0;
 	game.maxPlayers = 10;
 	game.gameMode = GAME_MODE_CREATED;
@@ -835,7 +835,7 @@ void LobbyHandler::updatePlayerName(unsigned playerId, const QString &playerName
 
 void LobbyHandler::onGameListNew(unsigned gameId, const QString &gameName)
 {
-	m_gameListModel.addGame(gameId, gameName.isEmpty() ? QString("Game #%1").arg(gameId) : gameName);
+	m_gameListModel.addGame(gameId, gameName);
 	refreshGameInfo(gameId);
 	bumpGameListRevision();
 	syncPlayerGameMembership();
