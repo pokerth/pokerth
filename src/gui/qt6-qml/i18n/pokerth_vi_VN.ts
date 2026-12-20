@@ -285,27 +285,27 @@
     <message>
         <location filename="../config/BotSuggest.qml" line="+441"/>
         <source>%1 (playing in game %2)</source>
-        <translation type="unfinished">%1 (playing in game %2)</translation>
+        <translation>%1 (đang chơi ở &quot;%2&quot;)</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>I suggest the following players for step %1:</source>
-        <translation type="unfinished">I suggest the following players for step %1:</translation>
+        <translation>Tôi gợi ý những người chơi sau cho giai đoạn %1:</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Sorry, no player found to suggest</source>
-        <translation type="unfinished">Sorry, no player found to suggest</translation>
+        <translation>Rất tiếc, không tìm thấy người chơi nào để gợi ý</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>I suggest the following players for WEC:</source>
-        <translation type="unfinished">I suggest the following players for WEC:</translation>
+        <translation>Tôi gợi ý những người chơi sau cho WEC:</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Sorry, no WEC player found to suggest</source>
-        <translation type="unfinished">Sorry, no WEC player found to suggest</translation>
+        <translation>Rất tiếc, không tìm thấy người chơi WEC nào để gợi ý</translation>
     </message>
 </context>
 <context>
@@ -688,7 +688,7 @@
     <message>
         <location filename="../components/GameActionBar.qml" line="+909"/>
         <source>Pot</source>
-        <translation type="unfinished">Pot</translation>
+        <translation>Pot</translation>
     </message>
     <message>
         <location line="+107"/>
@@ -2040,102 +2040,102 @@
     <message>
         <location filename="../cpp/livegamelog.h" line="+25"/>
         <source>%1 folds.</source>
-        <translation type="unfinished">%1 folds.</translation>
+        <translation>%1 bỏ bài.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 checks.</source>
-        <translation type="unfinished">%1 checks.</translation>
+        <translation>%1 check.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 calls $%2.</source>
-        <translation type="unfinished">%1 calls $%2.</translation>
+        <translation>%1 theo $%2.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>%1 bets $%2.</source>
-        <translation type="unfinished">%1 bets $%2.</translation>
+        <translation>%1 cược $%2.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 is all in with $%2.</source>
-        <translation type="unfinished">%1 is all in with $%2.</translation>
+        <translation>%1 tất tay với $%2.</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>%1 posts small blind ($%2)</source>
-        <translation type="unfinished">%1 posts small blind ($%2)</translation>
+        <translation>%1 đặt tiền mù nhỏ ($%2)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 posts big blind ($%2)</source>
-        <translation type="unfinished">%1 posts big blind ($%2)</translation>
+        <translation>%1 đặt tiền mù lớn ($%2)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 wins $%2</source>
-        <translation type="unfinished">%1 wins $%2</translation>
+        <translation>%1 thắng $%2</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 wins $%2 (side pot)</source>
-        <translation type="unfinished">%1 wins $%2 (side pot)</translation>
+        <translation>%1 thắng $%2 (pot phụ)</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>%1 sits out</source>
-        <translation type="unfinished">%1 sits out</translation>
+        <translation>%1 không tham gia</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Flop</source>
-        <translation type="unfinished">Flop</translation>
+        <translation>Flop</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Turn</source>
-        <translation type="unfinished">Turn</translation>
+        <translation>Turn</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>River</source>
-        <translation type="unfinished">River</translation>
+        <translation>River</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>## Game: %1 | Hand: %2 ##</source>
-        <translation type="unfinished">## Game: %1 | Hand: %2 ##</translation>
+        <translation>## Màn chơi: %1 | Ván bài: %2 ##</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 wins game %2!</source>
-        <translation type="unfinished">%1 wins game %2!</translation>
+        <translation>%1 đã thắng màn chơi %2!</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 shows [%2, %3]</source>
-        <translation type="unfinished">%1 shows [%2, %3]</translation>
+        <translation>%1 cho xem [%2, %3]</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 has [%2, %3]</source>
-        <translation type="unfinished">%1 has [%2, %3]</translation>
+        <translation>%1 có [%2, %3]</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>%1 was kicked from the game</source>
-        <translation type="unfinished">%1 was kicked from the game</translation>
+        <translation>%1 đã bị đuổi khỏi màn chơi</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 was disconnected</source>
-        <translation type="unfinished">%1 was disconnected</translation>
+        <translation>%1 đã mất kết nối</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 has left the game</source>
-        <translation type="unfinished">%1 has left the game</translation>
+        <translation>%1 đã rời màn chơi</translation>
     </message>
 </context>
 <context>
@@ -2862,7 +2862,7 @@ PokerTH có thể thu nhỏ ảnh giúp bạn. Hình đại diện mới sẽ c�
     <message>
         <location line="+191"/>
         <source>My Online Game</source>
-        <translation type="unfinished">My Online Game</translation>
+        <translation>Màn chơi trực tuyến của tôi</translation>
     </message>
     <message>
         <location line="+66"/>
@@ -5238,52 +5238,52 @@ Vui lòng kiểm tra tên đăng nhập và mật khẩu lần nữa.</translati
     <message>
         <location line="+128"/>
         <source>Game #%1</source>
-        <translation type="unfinished">Game #%1</translation>
+        <translation>Màn chơi #%1</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Shuffling the Decks ...</source>
-        <translation type="unfinished">Shuffling the Decks ...</translation>
+        <translation>Đang xáo bài ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Bribing the Dealer ...</source>
-        <translation type="unfinished">Bribing the Dealer ...</translation>
+        <translation>Đang hối lộ người chia bài ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Manipulating the RNG ...</source>
-        <translation type="unfinished">Manipulating the RNG ...</translation>
+        <translation>Đang can thiệp vận may ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Taking a break at the Bar ...</source>
-        <translation type="unfinished">Taking a break at the Bar ...</translation>
+        <translation>Đang nghỉ chân ở quầy bar ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Practicing Poker-Faces ...</source>
-        <translation type="unfinished">Practicing Poker-Faces ...</translation>
+        <translation>Đang luyện mặt lạnh poker ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Going All-In ...</source>
-        <translation type="unfinished">Going All-In ...</translation>
+        <translation>Đang tất tay ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Folding AAAA ...</source>
-        <translation type="unfinished">Folding AAAA ...</translation>
+        <translation>Đang bỏ bài AAAA ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Raising Big Blind ...</source>
-        <translation type="unfinished">Raising Big Blind ...</translation>
+        <translation>Đang tăng tiền mù lớn ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Stacking Chips ...</source>
-        <translation type="unfinished">Stacking Chips ...</translation>
+        <translation>Đang xếp chip ...</translation>
     </message>
 </context>
 <context>

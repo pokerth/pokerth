@@ -285,27 +285,27 @@
     <message>
         <location filename="../config/BotSuggest.qml" line="+441"/>
         <source>%1 (playing in game %2)</source>
-        <translation type="unfinished">%1 (playing in game %2)</translation>
+        <translation>%1 (žaidžia &quot;%2&quot;)</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>I suggest the following players for step %1:</source>
-        <translation type="unfinished">I suggest the following players for step %1:</translation>
+        <translation>%1 etapui siūlau šiuos žaidėjus:</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Sorry, no player found to suggest</source>
-        <translation type="unfinished">Sorry, no player found to suggest</translation>
+        <translation>Deja, nerasta žaidėjų, kuriuos būtų galima pasiūlyti</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>I suggest the following players for WEC:</source>
-        <translation type="unfinished">I suggest the following players for WEC:</translation>
+        <translation>WEC siūlau šiuos žaidėjus:</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Sorry, no WEC player found to suggest</source>
-        <translation type="unfinished">Sorry, no WEC player found to suggest</translation>
+        <translation>Deja, nerasta WEC žaidėjų, kuriuos būtų galima pasiūlyti</translation>
     </message>
 </context>
 <context>
@@ -688,7 +688,7 @@
     <message>
         <location filename="../components/GameActionBar.qml" line="+909"/>
         <source>Pot</source>
-        <translation type="unfinished">Pot</translation>
+        <translation>Pot</translation>
     </message>
     <message>
         <location line="+107"/>
@@ -2040,102 +2040,102 @@
     <message>
         <location filename="../cpp/livegamelog.h" line="+25"/>
         <source>%1 folds.</source>
-        <translation type="unfinished">%1 folds.</translation>
+        <translation>%1 pasuoja.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 checks.</source>
-        <translation type="unfinished">%1 checks.</translation>
+        <translation>%1 praleidžia.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 calls $%2.</source>
-        <translation type="unfinished">%1 calls $%2.</translation>
+        <translation>%1 atsako $%2.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>%1 bets $%2.</source>
-        <translation type="unfinished">%1 bets $%2.</translation>
+        <translation>%1 stato $%2.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 is all in with $%2.</source>
-        <translation type="unfinished">%1 is all in with $%2.</translation>
+        <translation>%1 eina all-in su $%2.</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>%1 posts small blind ($%2)</source>
-        <translation type="unfinished">%1 posts small blind ($%2)</translation>
+        <translation>%1 stato mažąjį blaindą ($%2)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 posts big blind ($%2)</source>
-        <translation type="unfinished">%1 posts big blind ($%2)</translation>
+        <translation>%1 stato didįjį blaindą ($%2)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 wins $%2</source>
-        <translation type="unfinished">%1 wins $%2</translation>
+        <translation>%1 laimi $%2</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 wins $%2 (side pot)</source>
-        <translation type="unfinished">%1 wins $%2 (side pot)</translation>
+        <translation>%1 laimi $%2 (šalutinis bankas)</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>%1 sits out</source>
-        <translation type="unfinished">%1 sits out</translation>
+        <translation>%1 nedalyvauja</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Flop</source>
-        <translation type="unfinished">Flop</translation>
+        <translation>Flopas</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Turn</source>
-        <translation type="unfinished">Turn</translation>
+        <translation>Ternas</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>River</source>
-        <translation type="unfinished">River</translation>
+        <translation>Riveris</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>## Game: %1 | Hand: %2 ##</source>
-        <translation type="unfinished">## Game: %1 | Hand: %2 ##</translation>
+        <translation>## Žaidimas: %1 | Dalijimas: %2 ##</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 wins game %2!</source>
-        <translation type="unfinished">%1 wins game %2!</translation>
+        <translation>%1 laimi žaidimą %2!</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 shows [%2, %3]</source>
-        <translation type="unfinished">%1 shows [%2, %3]</translation>
+        <translation>%1 parodo [%2, %3]</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 has [%2, %3]</source>
-        <translation type="unfinished">%1 has [%2, %3]</translation>
+        <translation>%1 turi [%2, %3]</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>%1 was kicked from the game</source>
-        <translation type="unfinished">%1 was kicked from the game</translation>
+        <translation>Žaidėjas %1 buvo pašalintas iš žaidimo</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 was disconnected</source>
-        <translation type="unfinished">%1 was disconnected</translation>
+        <translation>Žaidėjo %1 ryšys nutrūko</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 has left the game</source>
-        <translation type="unfinished">%1 has left the game</translation>
+        <translation>Žaidėjas %1 paliko žaidimą</translation>
     </message>
 </context>
 <context>
@@ -2862,7 +2862,7 @@ PokerTH gali jį sumažinti. Naujas avataras įsigalios kito prisijungimo metu.<
     <message>
         <location line="+191"/>
         <source>My Online Game</source>
-        <translation type="unfinished">My Online Game</translation>
+        <translation>Mano internetinis žaidimas</translation>
     </message>
     <message>
         <location line="+66"/>
@@ -5238,52 +5238,52 @@ Prašome patikrinti vartotojo vardą ir slaptažodį.</translation>
     <message>
         <location line="+128"/>
         <source>Game #%1</source>
-        <translation type="unfinished">Game #%1</translation>
+        <translation>Žaidimas Nr. %1</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Shuffling the Decks ...</source>
-        <translation type="unfinished">Shuffling the Decks ...</translation>
+        <translation>Maišomos kortos ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Bribing the Dealer ...</source>
-        <translation type="unfinished">Bribing the Dealer ...</translation>
+        <translation>Papirkinėjamas dalintojas ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Manipulating the RNG ...</source>
-        <translation type="unfinished">Manipulating the RNG ...</translation>
+        <translation>Klastojamas atsitiktinumas ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Taking a break at the Bar ...</source>
-        <translation type="unfinished">Taking a break at the Bar ...</translation>
+        <translation>Pertraukėlė prie baro ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Practicing Poker-Faces ...</source>
-        <translation type="unfinished">Practicing Poker-Faces ...</translation>
+        <translation>Treniruojamas pokerio veidas ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Going All-In ...</source>
-        <translation type="unfinished">Going All-In ...</translation>
+        <translation>Einama all-in ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Folding AAAA ...</source>
-        <translation type="unfinished">Folding AAAA ...</translation>
+        <translation>Pasuojama su AAAA ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Raising Big Blind ...</source>
-        <translation type="unfinished">Raising Big Blind ...</translation>
+        <translation>Keliamas didysis blaindas ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Stacking Chips ...</source>
-        <translation type="unfinished">Stacking Chips ...</translation>
+        <translation>Kraunami žetonai ...</translation>
     </message>
 </context>
 <context>

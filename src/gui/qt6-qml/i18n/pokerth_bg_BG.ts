@@ -285,27 +285,27 @@
     <message>
         <location filename="../config/BotSuggest.qml" line="+441"/>
         <source>%1 (playing in game %2)</source>
-        <translation type="unfinished">%1 (playing in game %2)</translation>
+        <translation>%1 (играе в „%2“)</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>I suggest the following players for step %1:</source>
-        <translation type="unfinished">I suggest the following players for step %1:</translation>
+        <translation>Предлагам следните играчи за етап %1:</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Sorry, no player found to suggest</source>
-        <translation type="unfinished">Sorry, no player found to suggest</translation>
+        <translation>За съжаление не е намерен подходящ играч</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>I suggest the following players for WEC:</source>
-        <translation type="unfinished">I suggest the following players for WEC:</translation>
+        <translation>Предлагам следните играчи за WEC:</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Sorry, no WEC player found to suggest</source>
-        <translation type="unfinished">Sorry, no WEC player found to suggest</translation>
+        <translation>За съжаление не е намерен подходящ играч за WEC</translation>
     </message>
 </context>
 <context>
@@ -688,7 +688,7 @@
     <message>
         <location filename="../components/GameActionBar.qml" line="+909"/>
         <source>Pot</source>
-        <translation type="unfinished">Pot</translation>
+        <translation>Пот</translation>
     </message>
     <message>
         <location line="+107"/>
@@ -2040,102 +2040,102 @@
     <message>
         <location filename="../cpp/livegamelog.h" line="+25"/>
         <source>%1 folds.</source>
-        <translation type="unfinished">%1 folds.</translation>
+        <translation>%1 пасува.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 checks.</source>
-        <translation type="unfinished">%1 checks.</translation>
+        <translation>%1 чеква.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 calls $%2.</source>
-        <translation type="unfinished">%1 calls $%2.</translation>
+        <translation>%1 плаща $%2.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>%1 bets $%2.</source>
-        <translation type="unfinished">%1 bets $%2.</translation>
+        <translation>%1 залага $%2.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 is all in with $%2.</source>
-        <translation type="unfinished">%1 is all in with $%2.</translation>
+        <translation>%1 е ол-ин с $%2.</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>%1 posts small blind ($%2)</source>
-        <translation type="unfinished">%1 posts small blind ($%2)</translation>
+        <translation>%1 поставя малък блайнд ($%2)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 posts big blind ($%2)</source>
-        <translation type="unfinished">%1 posts big blind ($%2)</translation>
+        <translation>%1 поставя голям блайнд ($%2)</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 wins $%2</source>
-        <translation type="unfinished">%1 wins $%2</translation>
+        <translation>%1 печели $%2</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 wins $%2 (side pot)</source>
-        <translation type="unfinished">%1 wins $%2 (side pot)</translation>
+        <translation>%1 печели $%2 (страничен пот)</translation>
     </message>
     <message>
         <location line="+6"/>
         <source>%1 sits out</source>
-        <translation type="unfinished">%1 sits out</translation>
+        <translation>%1 не участва</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>Flop</source>
-        <translation type="unfinished">Flop</translation>
+        <translation>Флоп</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Turn</source>
-        <translation type="unfinished">Turn</translation>
+        <translation>Търн</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>River</source>
-        <translation type="unfinished">River</translation>
+        <translation>Ривър</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>## Game: %1 | Hand: %2 ##</source>
-        <translation type="unfinished">## Game: %1 | Hand: %2 ##</translation>
+        <translation>## Игра: %1 | Раздаване: %2 ##</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 wins game %2!</source>
-        <translation type="unfinished">%1 wins game %2!</translation>
+        <translation>%1 печели игра %2!</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>%1 shows [%2, %3]</source>
-        <translation type="unfinished">%1 shows [%2, %3]</translation>
+        <translation>%1 показва [%2, %3]</translation>
     </message>
     <message>
         <location line="+0"/>
         <source>%1 has [%2, %3]</source>
-        <translation type="unfinished">%1 has [%2, %3]</translation>
+        <translation>%1 има [%2, %3]</translation>
     </message>
     <message>
         <location line="+7"/>
         <source>%1 was kicked from the game</source>
-        <translation type="unfinished">%1 was kicked from the game</translation>
+        <translation>Играчът %1 беше изгонен от играта</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 was disconnected</source>
-        <translation type="unfinished">%1 was disconnected</translation>
+        <translation>Връзката с %1 беше прекъсната</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>%1 has left the game</source>
-        <translation type="unfinished">%1 has left the game</translation>
+        <translation>Играчът %1 напусна играта</translation>
     </message>
 </context>
 <context>
@@ -2862,7 +2862,7 @@ PokerTH може да го намали вместо теб. Новият ава
     <message>
         <location line="+191"/>
         <source>My Online Game</source>
-        <translation type="unfinished">My Online Game</translation>
+        <translation>Моята онлайн игра</translation>
     </message>
     <message>
         <location line="+66"/>
@@ -5238,52 +5238,52 @@ Please check your username and password.</source>
     <message>
         <location line="+128"/>
         <source>Game #%1</source>
-        <translation type="unfinished">Game #%1</translation>
+        <translation>Игра №%1</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>Shuffling the Decks ...</source>
-        <translation type="unfinished">Shuffling the Decks ...</translation>
+        <translation>Разбъркване на тестетата ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Bribing the Dealer ...</source>
-        <translation type="unfinished">Bribing the Dealer ...</translation>
+        <translation>Подкупване на раздаващия ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Manipulating the RNG ...</source>
-        <translation type="unfinished">Manipulating the RNG ...</translation>
+        <translation>Подправяне на случайността ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Taking a break at the Bar ...</source>
-        <translation type="unfinished">Taking a break at the Bar ...</translation>
+        <translation>Кратка почивка на бара ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Practicing Poker-Faces ...</source>
-        <translation type="unfinished">Practicing Poker-Faces ...</translation>
+        <translation>Упражняване на покерфейс ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Going All-In ...</source>
-        <translation type="unfinished">Going All-In ...</translation>
+        <translation>Отиване ол-ин ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Folding AAAA ...</source>
-        <translation type="unfinished">Folding AAAA ...</translation>
+        <translation>Пасуване с AAAA ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Raising Big Blind ...</source>
-        <translation type="unfinished">Raising Big Blind ...</translation>
+        <translation>Вдигане на големия блайнд ...</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Stacking Chips ...</source>
-        <translation type="unfinished">Stacking Chips ...</translation>
+        <translation>Подреждане на чиповете ...</translation>
     </message>
 </context>
 <context>
