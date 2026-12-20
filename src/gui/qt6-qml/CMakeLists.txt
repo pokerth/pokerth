@@ -25,6 +25,7 @@ set(POKERTH_QML_CLIENT_SRC ../../pokerth.cpp
     cpp/serverconnectionhandler.cpp
     cpp/lobbyhandler.cpp
     cpp/gamehandler.cpp
+    cpp/livegamelog.h
     cpp/chattranslator.cpp
     cpp/texttranslator.cpp
     ../chattranslator/chattranslatorcore.cpp

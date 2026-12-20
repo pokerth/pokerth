@@ -2003,6 +2003,109 @@
     </message>
 </context>
 <context>
+    <name>LiveGameLog</name>
+    <message>
+        <location filename="../cpp/livegamelog.h" line="+25"/>
+        <source>%1 folds.</source>
+        <translation>%1 folds.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 checks.</source>
+        <translation>%1 checks.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 calls $%2.</source>
+        <translation>%1 calls $%2.</translation>
+    </message>
+    <message>
+        <location line="+4"/>
+        <source>%1 bets $%2.</source>
+        <translation>%1 bets $%2.</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 is all in with $%2.</source>
+        <translation>%1 is all in with $%2.</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>%1 posts small blind ($%2)</source>
+        <translation>%1 posts small blind ($%2)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 posts big blind ($%2)</source>
+        <translation>%1 posts big blind ($%2)</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 wins $%2</source>
+        <translation>%1 wins $%2</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 wins $%2 (side pot)</source>
+        <translation>%1 wins $%2 (side pot)</translation>
+    </message>
+    <message>
+        <location line="+6"/>
+        <source>%1 sits out</source>
+        <translation>%1 sits out</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>Flop</source>
+        <translation>Flop</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>Turn</source>
+        <translation>Turn</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>River</source>
+        <translation>River</translation>
+    </message>
+    <message>
+        <location line="+8"/>
+        <source>## Game: %1 | Hand: %2 ##</source>
+        <translation>## Game: %1 | Hand: %2 ##</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 wins game %2!</source>
+        <translation>%1 wins game %2!</translation>
+    </message>
+    <message>
+        <location line="+5"/>
+        <source>%1 shows [%2, %3]</source>
+        <translation>%1 shows [%2, %3]</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>%1 has [%2, %3]</source>
+        <translation>%1 has [%2, %3]</translation>
+    </message>
+    <message>
+        <location line="+7"/>
+        <source>%1 was kicked from the game</source>
+        <translation>%1 was kicked from the game</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 was disconnected</source>
+        <translation>%1 was disconnected</translation>
+    </message>
+    <message>
+        <location line="+2"/>
+        <source>%1 has left the game</source>
+        <translation>%1 has left the game</translation>
+    </message>
+</context>
+<context>
     <name>LobbyCreateGamePage</name>
     <message>
         <location filename="../pages/LobbyCreateGamePage.qml" line="+362"/>
