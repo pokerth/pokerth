@@ -46,6 +46,10 @@ class ClassicMode : public QObject
 	Q_PROPERTY(bool active READ active NOTIFY activeChanged)
 	// Classic mode is desktop only; mobile always uses the modern layout.
 	Q_PROPERTY(bool available READ available CONSTANT)
+	// Software scene graph (config QmlSoftwareRendering, applied at start);
+	// softwareRenderingActive tells whether this run uses it.
+	Q_PROPERTY(bool softwareRendering READ softwareRendering WRITE setSoftwareRendering NOTIFY softwareRenderingChanged)
+	Q_PROPERTY(bool softwareRenderingActive READ softwareRenderingActive NOTIFY softwareRenderingChanged)
 	Q_PROPERTY(ClassicStyle *style READ style CONSTANT)
 	Q_PROPERTY(ClassicTable *table READ table CONSTANT)
 
@@ -55,6 +59,9 @@ public:
 
 	bool active() const { return m_active; }
 	static bool available();
+	bool softwareRendering() const;
+	void setSoftwareRendering(bool on);
+	static bool softwareRenderingActive();
 	ClassicStyle *style() const { return m_style; }
 	ClassicTable *table() const { return m_table; }
 
@@ -70,6 +77,7 @@ public:
 
 signals:
 	void activeChanged();
+	void softwareRenderingChanged();
 
 private:
 	QUrl rootUrl() const;

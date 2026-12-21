@@ -167,10 +167,18 @@ ApplicationWindow {
         anchors.centerIn: parent
         modal: true
         standardButtons: Dialog.Close
-        CheckBox {
-            text: "Classic mode (widget layout)"
-            checked: true
-            onToggled: if (!checked) ClassicMode.setActive(false)
+        Column {
+            CheckBox {
+                text: "Classic mode (widget layout)"
+                checked: true
+                onToggled: if (!checked) ClassicMode.setActive(false)
+            }
+            CheckBox {
+                objectName: "softwareRenderingCheck"
+                text: qsTr("Software rendering (old graphics hardware, after restart)")
+                checked: ClassicMode.softwareRendering
+                onToggled: ClassicMode.softwareRendering = checked
+            }
         }
     }
 

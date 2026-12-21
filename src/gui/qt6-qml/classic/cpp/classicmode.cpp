@@ -45,6 +45,32 @@ bool ClassicMode::available()
 #endif
 }
 
+bool ClassicMode::softwareRendering() const
+{
+	return m_config && m_config->readConfigInt("QmlSoftwareRendering") != 0;
+}
+
+void ClassicMode::setSoftwareRendering(bool on)
+{
+	if (!m_config || on == softwareRendering())
+		return;
+	m_config->writeConfigInt("QmlSoftwareRendering", on ? 1 : 0);
+	m_config->writeBuffer();
+	emit softwareRenderingChanged();
+}
+
+bool ClassicMode::softwareRenderingActive()
+{
+	// what a live window really uses (falls back to the requested backend)
+	for (QWindow *w : QGuiApplication::topLevelWindows()) {
+		if (auto *qw = qobject_cast<QQuickWindow *>(w)) {
+			if (QSGRendererInterface *ri = qw->rendererInterface())
+				return ri->graphicsApi() == QSGRendererInterface::Software;
+		}
+	}
+	return QQuickWindow::sceneGraphBackend() == QLatin1String("software");
+}
+
 ClassicMode::~ClassicMode()
 {
 	installWidgetTranslator(false);

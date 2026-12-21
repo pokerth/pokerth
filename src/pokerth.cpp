@@ -284,6 +284,15 @@ int main(int argc, char *argv[])
 	// captured for after-the-fact analysis of the rare leave-game freeze.
 	loghelper_init(myConfig->readConfigString("LogDir"), 1);
 	qInstallMessageHandler(pokerthQmlMessageHandler);
+
+	// Software rendering for old graphics hardware (classic mode only: it uses
+	// no shader effects, the modern layout does). Has to be set before the
+	// first window; an explicit QT_QUICK_BACKEND in the environment wins.
+	if (ClassicMode::available() && qEnvironmentVariableIsEmpty("QT_QUICK_BACKEND")
+			&& myConfig->readConfigInt("QmlClassicMode") && myConfig->readConfigInt("QmlSoftwareRendering")) {
+		QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
+		qInfo() << "Scene graph: software rendering (QmlSoftwareRendering)";
+	}
 	// Install the crash handler right after the log – it writes into its
 	// file. From here on a SIGSEGV/abort() leaves a [CRASH] line including a
 	// backtrace, instead of letting the log simply break off mid-sentence; the
