@@ -1,0 +1,105 @@
+/*****************************************************************************
+ * PokerTH - The open source texas holdem engine                             *
+ * Copyright (C) 2006-2026 PokerTH developers                                *
+ *                                                                           *
+ * This program is free software: you can redistribute it and/or modify      *
+ * it under the terms of the GNU Affero General Public License as            *
+ * published by the Free Software Foundation, either version 3 of the        *
+ * License, or (at your option) any later version.                           *
+ *                                                                           *
+ * This program is distributed in the hope that it will be useful,           *
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of            *
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the             *
+ * GNU Affero General Public License for more details.                       *
+ *                                                                           *
+ * You should have received a copy of the GNU Affero General Public License  *
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.     *
+ *****************************************************************************/
+
+#include "classicmode.h"
+#include "classicstyle.h"
+
+#include "configfile.h"
+#include "qt/qttools/darkmodehelper.h"
+
+#include <QApplication>
+#include <QQmlApplicationEngine>
+#include <QQuickWindow>
+#include <QTimer>
+
+ClassicMode::ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent)
+	: QObject(parent), m_engine(engine), m_config(config), m_style(new ClassicStyle(config, this)), m_table(new ClassicTable(this))
+{
+	// Remember the system palette before classic mode changes it, so that
+	// the modern layout gets it back after a switch.
+	DarkModeHelper::storeSystemPalette();
+	m_active = m_config && m_config->readConfigInt("QmlClassicMode") != 0;
+}
+
+ClassicMode::~ClassicMode()
+{
+	installWidgetTranslator(false);
+}
+
+QUrl ClassicMode::rootUrl() const
+{
+	return QUrl(m_active ? QStringLiteral("qrc:/classic/ClassicMain.qml") : QStringLiteral("qrc:/pokerth.qml"));
+}
+
+void ClassicMode::installWidgetTranslator(bool install)
+{
+	if (m_translatorInstalled) {
+		QCoreApplication::removeTranslator(&m_widgetTranslator);
+		m_translatorInstalled = false;
+	}
+	if (!install || !m_config)
+		return;
+	const QString dataDir = QString::fromUtf8(m_config->readConfigString("AppDataDir").c_str());
+	const QString lang = QString::fromUtf8(m_config->readConfigString("Language").c_str());
+	if (m_widgetTranslator.load(dataDir + "translations/pokerth_" + lang))
+		m_translatorInstalled = QCoreApplication::installTranslator(&m_widgetTranslator);
+}
+
+void ClassicMode::applyPalette()
+{
+	if (m_active) {
+		DarkModeHelper::applyPalette(m_config.get());
+	} else {
+		QApplication::setPalette(DarkModeHelper::createLightPalette());
+	}
+	m_style->reload();
+}
+
+void ClassicMode::loadRoot()
+{
+	installWidgetTranslator(m_active);
+	applyPalette();
+	m_engine->load(rootUrl());
+	const auto roots = m_engine->rootObjects();
+	if (!roots.isEmpty())
+		if (auto *w = qobject_cast<QQuickWindow *>(roots.last()); w && m_rootLoaded)
+			m_rootLoaded(w);
+}
+
+void ClassicMode::setActive(bool active)
+{
+	if (active == m_active)
+		return;
+	m_active = active;
+	if (m_config) {
+		m_config->writeConfigInt("QmlClassicMode", active ? 1 : 0);
+		m_config->writeBuffer();
+	}
+	emit activeChanged();
+
+	// Deferred: the call usually comes from a button of the old root.
+	QTimer::singleShot(0, this, [this]() {
+		for (QObject *root : m_engine->rootObjects()) {
+			if (auto *w = qobject_cast<QQuickWindow *>(root))
+				w->hide();
+			root->deleteLater();
+		}
+		m_engine->clearComponentCache();
+		loadRoot();
+	});
+}

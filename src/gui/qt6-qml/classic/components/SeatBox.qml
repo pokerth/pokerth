@@ -1,0 +1,132 @@
+import QtQuick
+
+// A player seat of the widget table (groupBox0..9 in gametable.ui) with the
+// geometry of the widget client: seats 0-2, 8, 9 are bottom seats (name at
+// the bottom), 3-7 top seats (name at the top).
+Item {
+    id: seat
+    property int seatId: 0
+    property var player: ({})          // GameTable.players[seatId]
+    property bool activeSeat: false     // player to act → playerSeat*Active
+    property int activePlayerCount: 0
+    property bool showBlindButtons: true
+    property url flipside
+    property real myCardsOpacity: 1.0   // seat 0: fade out after a fold
+
+    readonly property bool isBottom: seatId <= 2 || seatId >= 8
+    readonly property var st: ClassicStyle.table
+    readonly property bool present: player && player.name !== undefined && player.name !== ""
+    readonly property bool playerActive: present && !!player.active
+    readonly property int rawAction: present ? (player.rawAction || 0) : 0
+
+    width: 190
+    height: 142
+
+    // geometry relative to the group box (dumped from the widget table)
+    readonly property var g: isBottom ? {
+        avatar: [13, 79], name: [70, 117], set: [70, 10], cash: [70, 104], cashH: seatId === 0 ? 12 : 14,
+        button: [18, 16], cards: [86, 26], timeout: [12, seatId === 0 ? 64 : 57], stars: seatId === 0 ? 67 : 65,
+        tip: [70, 79], status: [67, 67]
+    } : {
+        avatar: [13, 13], name: [70, 11], set: [70, 119], cash: [70, 25], cashH: 14,
+        button: [18, 88], cards: [86, 39], timeout: [12, 75], stars: 62,
+        tip: [70, 50], status: [67, 80]
+    }
+
+    Image {
+        source: isBottom ? (activeSeat ? st.PlayerBottomSeatActive : st.PlayerBottomSeatInactive)
+                       : (activeSeat ? st.PlayerTopSeatActive : st.PlayerTopSeatInactive)
+    }
+
+    // dealer / blind puck (gameTableImpl::refreshButton)
+    Image {
+        x: g.button[0]; y: g.button[1]; width: 40; height: 42
+        fillMode: Image.Pad
+        horizontalAlignment: Image.AlignLeft
+        source: {
+            if (!seat.playerActive) return ""
+            var b = player.button || 0
+            if (seat.activePlayerCount > 2) {
+                if (b === 1) return st.DealerPuck || ""
+                if (b === 2) return seat.showBlindButtons ? (st.SmallBlindPuck || "") : ""
+                if (b === 3) return seat.showBlindButtons ? (st.BigBlindPuck || "") : ""
+            } else {
+                if (b === 2) return st.DealerPuck || ""
+                if (b === 3) return seat.showBlindButtons ? (st.BigBlindPuck || "") : ""
+            }
+            return ""
+        }
+    }
+
+    // avatar (MyAvatarLabel): own picture or the default avatar of the style
+    Image {
+        x: g.avatar[0]; y: g.avatar[1]; width: 50; height: 50
+        visible: seat.present
+        opacity: player.offline ? 0.4 : 1.0
+        fillMode: Image.PreserveAspectFit
+        source: seat.present ? (player.avatar && player.avatar !== "" ? player.avatar : (st.DefaultAvatar || "")) : ""
+    }
+
+    // hole cards (MyCardsPixmapLabel)
+    Repeater {
+        model: 2
+        Image {
+            x: g.cards[0] + index * 24; y: g.cards[1]; width: 48; height: 76
+            readonly property int card: index === 0 ? (player.card0 !== undefined ? player.card0 : -1)
+                                                    : (player.card1 !== undefined ? player.card1 : -1)
+            // Folded opponents: no cards (refreshAction sets 1px);
+            // seat 0 keeps them, faded.
+            visible: seat.playerActive && (seat.seatId === 0 || seat.rawAction !== 1)
+            opacity: seat.seatId === 0 ? seat.myCardsOpacity : 1.0
+            source: card >= 0 ? ClassicStyle.card(card) : seat.flipside
+        }
+    }
+
+    // bet of this round (MySetLabel), centred
+    Text {
+        x: g.set[0]; y: g.set[1]; width: 104; height: 14
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+        font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
+        color: st.PlayerBetTextColor || "#FFFF00"
+        text: seat.playerActive && player.bet > 0 ? "$" + Number(player.bet).toLocaleString(Qt.locale("en_US"), "f", 0) : ""
+    }
+
+    // cash (MyCashLabel)
+    Text {
+        x: g.cash[0]; y: g.cash[1]; width: 104; height: g.cashH
+        verticalAlignment: Text.AlignVCenter
+        font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
+        color: st.PlayerCashTextColor || "#FFFF00"
+        opacity: player.offline ? 0.4 : 1.0
+        text: seat.present && (seat.playerActive || player.stack > 0)
+              ? "$" + Number(player.stack).toLocaleString(Qt.locale("en_US"), "f", 0) : ""
+    }
+
+    // nick (MyNameLabel)
+    Text {
+        x: g.name[0]; y: g.name[1]; width: 104; height: 14
+        verticalAlignment: Text.AlignVCenter
+        elide: Text.ElideRight
+        font.family: "DejaVu Sans"; font.pixelSize: 11; font.bold: true
+        color: st.PlayerNickTextColor || "#F0F0F0"
+        opacity: player.offline ? 0.4 : 1.0
+        text: seat.present ? player.name : ""
+    }
+
+    // action picture (MyStatusLabel), centred in 111x40
+    Image {
+        x: g.status[0]; y: g.status[1]; width: 111; height: 40
+        fillMode: Image.Pad
+        source: {
+            if (!seat.playerActive || seat.rawAction <= 0) return ""
+            var names = ["", "Fold", "Check", "Call", "Bet", "Raise", "AllIn"]
+            var key = "Action" + names[seat.rawAction] + "I18NPic"
+            var styled = st[key]
+            if (styled && !ClassicStyle.dontTranslate)
+                return styled
+            var files = ["", "fold", "check", "call", "bet", "raise", "allin"]
+            return ClassicStyle.appDataDir + "gfx/gui/misc/actionpics/action_" + files[seat.rawAction] + ".png"
+        }
+    }
+}

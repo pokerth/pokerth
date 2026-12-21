@@ -58,6 +58,8 @@
 #include "gui/qt6-qml/cpp/screenhelper.h"
 #include "gui/qt6-qml/cpp/texttranslator.h"
 #include "gui/qt6-qml/cpp/webnetworkfactory.h"
+#include "gui/qt6-qml/classic/cpp/classicmode.h"
+#include "gui/qt6-qml/classic/cpp/classicstyle.h"
 #include <soundevents.h>
 #include <memory>
 #include <core/loghelper.h>
@@ -402,7 +404,18 @@ int main(int argc, char *argv[])
 	engine.rootContext()->setContextProperty("GameTable", gameHandler);
 	engine.rootContext()->setContextProperty("LogStore", logHandler);
 	engine.rootContext()->setContextProperty("NetworkGame", networkGameHandler);
-	engine.load(QUrl(QStringLiteral("qrc:/pokerth.qml")));
+	// Modern layout (qrc:/pokerth.qml) or classic mode (classic/, the layout of
+	// the widget client); ClassicMode loads the root and swaps it on a switch.
+	// Parented to the app: it has to outlive the engine and its root objects.
+	ClassicMode *classicMode = new ClassicMode(&engine, myConfig, &app);
+	engine.rootContext()->setContextProperty("ClassicMode", classicMode);
+	engine.rootContext()->setContextProperty("ClassicStyle", classicMode->style());
+	engine.rootContext()->setContextProperty("ClassicTable", classicMode->table());
+	classicMode->table()->setSession(session);
+	classicMode->setRootLoadedCallback([](QQuickWindow *w) {
+		new ResizeRepaintGuard(w);
+	});
+	classicMode->loadRoot();
 
 	if (engine.rootObjects().isEmpty()) {
 		// Session owns log – do NOT delete log here.
@@ -412,12 +425,8 @@ int main(int argc, char *argv[])
 		return -1;
 	}
 
-	// A repaint safeguard for resizes (see ResizeRepaintGuard). The
-	// guard hangs off the window and is destroyed with it.
-	for (QObject *root : engine.rootObjects()) {
-		if (auto *w = qobject_cast<QQuickWindow *>(root))
-			new ResizeRepaintGuard(w);
-	}
+	// The repaint safeguard for resizes (see ResizeRepaintGuard) is attached
+	// by ClassicMode to every root window (callback above).
 
 	int result = app.exec();
 
@@ -452,6 +461,7 @@ int main(int argc, char *argv[])
 	connectionHandler->setSession(boost::shared_ptr<Session>());
 	lobbyHandler->setSession(boost::shared_ptr<Session>());
 	gameHandler->setSession(boost::shared_ptr<Session>());
+	classicMode->table()->setSession(boost::shared_ptr<Session>());
 	// Terminate + release the embedded network server (its ServerGuiWrapper
 	// references guiInterface) before guiInterface is deleted below.
 	networkGameHandler->shutdown();

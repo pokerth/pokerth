@@ -724,6 +724,8 @@ void GameHandler::refreshPlayerData()
 				// next hand. All-in players stay active and keep it correctly.
 				p["button"] = (*it)->getMyActiveStatus() ? (*it)->getMyButton() : BUTTON_NONE;
 				p["action"] = displayAction;
+				// Classic mode (classic/) shows the raw action like the widget client.
+				p["rawAction"] = act;
 				// Players who have folded stay folded throughout the hand → show the cards
 				// translucently (as in the Qt widgets client).
 				p["folded"] = isFolded;

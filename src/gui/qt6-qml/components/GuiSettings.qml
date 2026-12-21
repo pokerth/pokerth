@@ -46,10 +46,39 @@ Rectangle {
                     ColumnLayout {
                         width: parent.width
 
+                    // Classic mode: the layout of the old widget client (classic/).
+                    // Switching replaces the whole window, so only outside of a game
+                    // and without a server connection (start page).
                     RowLayout {
                         Layout.fillWidth: true
                         Layout.fillHeight: false
                         Layout.topMargin: 16
+
+                        Label {
+                            text: qsTr("Layout:")
+                            color: Config.StaticData.palette.secondary.col200
+                            font.pointSize: 12
+                        }
+
+                        ComboBox {
+                            id: layoutModeSelector
+                            Layout.fillWidth: true
+                            Layout.maximumWidth: 250
+                            model: [qsTr("Modern"), qsTr("Classic (widget client)")]
+                            currentIndex: (typeof ClassicMode !== "undefined" && ClassicMode && ClassicMode.active) ? 1 : 0
+                            enabled: typeof mainStackView !== "undefined" && mainStackView.depth <= 2
+                                     && !(GameTable && (GameTable.isLocalGameRunning() || GameTable.isInternetGameRunning()))
+                            onActivated: {
+                                if (typeof ClassicMode !== "undefined" && ClassicMode)
+                                    ClassicMode.setActive(currentIndex === 1)
+                            }
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: false
+                        Layout.topMargin: 4
 
                         Label {
                             text: qsTr("Dark Mode:")

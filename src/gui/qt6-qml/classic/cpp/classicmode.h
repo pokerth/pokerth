@@ -1,0 +1,85 @@
+/*****************************************************************************
+ * PokerTH - The open source texas holdem engine                             *
+ * Copyright (C) 2006-2026 PokerTH developers                                *
+ *                                                                           *
+ * This program is free software: you can redistribute it and/or modify      *
+ * it under the terms of the GNU Affero General Public License as            *
+ * published by the Free Software Foundation, either version 3 of the        *
+ * License, or (at your option) any later version.                           *
+ *                                                                           *
+ * This program is distributed in the hope that it will be useful,           *
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of            *
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the             *
+ * GNU Affero General Public License for more details.                       *
+ *                                                                           *
+ * You should have received a copy of the GNU Affero General Public License  *
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.     *
+ *****************************************************************************/
+#ifndef CLASSICMODE_H
+#define CLASSICMODE_H
+
+#include <QObject>
+#include <QTranslator>
+#include <QUrl>
+#include <functional>
+#include <boost/shared_ptr.hpp>
+
+class ConfigFile;
+class QQmlApplicationEngine;
+class QQuickWindow;
+#include "classicstyle.h"
+#include "classictable.h"
+
+/**
+ * Switches the QML client between the modern layout (qrc:/pokerth.qml) and
+ * the classic mode (qrc:/classic/ClassicMain.qml, the layout of the widget
+ * client). Both share the handlers (GameTable, Lobby, ...); a switch replaces
+ * only the root window. Config key: QmlClassicMode.
+ *
+ * In classic mode the widget palette (DarkModeHelper) and the translations
+ * of the widget client (data/translations/pokerth_<lang>.qm, used by the
+ * classic pages via qsTranslate("<widget class>", ...)) are active.
+ */
+class ClassicMode : public QObject
+{
+	Q_OBJECT
+	Q_PROPERTY(bool active READ active NOTIFY activeChanged)
+	Q_PROPERTY(ClassicStyle *style READ style CONSTANT)
+	Q_PROPERTY(ClassicTable *table READ table CONSTANT)
+
+public:
+	ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent = nullptr);
+	~ClassicMode() override;
+
+	bool active() const { return m_active; }
+	ClassicStyle *style() const { return m_style; }
+	ClassicTable *table() const { return m_table; }
+
+	// Load the root of the current mode (once at the start).
+	void loadRoot();
+	// Called for every new root window (repaint guard in main).
+	void setRootLoadedCallback(std::function<void(QQuickWindow *)> cb) { m_rootLoaded = std::move(cb); }
+
+	// Switch the mode; replaces the root window right away.
+	Q_INVOKABLE void setActive(bool active);
+	// Re-apply the widget palette after a dark mode change (classic only).
+	Q_INVOKABLE void applyPalette();
+
+signals:
+	void activeChanged();
+
+private:
+	QUrl rootUrl() const;
+	void installWidgetTranslator(bool install);
+
+	QQmlApplicationEngine *m_engine;
+	boost::shared_ptr<ConfigFile> m_config;
+	ClassicStyle *m_style;
+	ClassicTable *m_table;
+	bool m_active = false;
+	QTranslator m_widgetTranslator;
+	bool m_translatorInstalled = false;
+	std::function<void(QQuickWindow *)> m_rootLoaded;
+};
+
+#endif // CLASSICMODE_H

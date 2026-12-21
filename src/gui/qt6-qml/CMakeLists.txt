@@ -242,6 +242,8 @@ set(TS_FILES
     i18n/pokerth_uk_UA.ts
 )
 
+include(classic/classic.cmake)
+
 qt_add_translations(pokerth_qml-client
     TS_FILES        ${TS_FILES}
     SOURCES         ${POKERTH_QML_CLIENT_SRC} ${QML_FILES}

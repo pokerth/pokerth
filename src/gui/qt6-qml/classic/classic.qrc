@@ -1,0 +1,15 @@
+<RCC>
+    <qresource prefix="/classic">
+        <file>ClassicMain.qml</file>
+        <file>components/classic.js</file>
+        <file>components/StartButton.qml</file>
+        <file>components/StartMenuBar.qml</file>
+        <file>components/tablelogic.js</file>
+        <file>components/ActionButton.qml</file>
+        <file>components/SeatBox.qml</file>
+        <file>components/GreenTabWidget.qml</file>
+        <file>components/GreenSlider.qml</file>
+        <file>components/ChatLog.qml</file>
+        <file>pages/GameTableWindow.qml</file>
+    </qresource>
+</RCC>
