@@ -548,6 +548,24 @@ ApplicationWindow {
             width: 16; height: 16
             source: "qrc:/gfx/mail.png"
             MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: lobby.mailboxRequested("") }
+            // unread badge as on the modern client's inbox icon (pokerth.qml)
+            Rectangle {
+                visible: lobby.unreadPm > 0
+                anchors.top: parent.top; anchors.right: parent.right
+                anchors.topMargin: -7; anchors.rightMargin: -4
+                width: Math.max(14, unreadText.implicitWidth + 6); height: 14
+                radius: 7
+                color: "#e05050"     // Theme.colorDanger of the modern client
+                border.color: lobby.palette.window; border.width: 1
+                Text {
+                    id: unreadText
+                    anchors.centerIn: parent
+                    text: lobby.unreadPm > 9 ? "9+" : lobby.unreadPm
+                    color: "#ffffff"
+                    font.pixelSize: 9; font.bold: true
+                    renderType: Text.NativeRendering
+                }
+            }
         }
     }
     // gameLobbyDialogImpl::showNickListContextMenu()
