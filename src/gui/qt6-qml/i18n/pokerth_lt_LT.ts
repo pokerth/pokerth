@@ -5674,4 +5674,1424 @@ and disconnect from the server?</source>
 ir atsijungti nuo serverio?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kortų kaladės stiliaus klaida</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Negalima įkelti kortų kaladės stiliaus failas: %1 
+
+Prašome patikrinti stiliaus failą arba pasirinkti kitą stilių!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Žaidimo stalo stilius buvo pasirinktas vietoj kortų kaladės stiliaus.
+Prašome pasirinkti kortų kaladės stilių ir mėginti dar kartą!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Žaidimo stalo stiliaus klaida</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Pasirinktas žaidimo stalo stilius &quot;%1&quot;, atrodo, kad yra nepilnas ar sugadintas. 
+
+Trūksta: 
+%2 
+ reikšmės ar rekšmių. 
+
+Vistiek galite žaisti su šiuo stiliu, nes trūkstamas turinys bus užpildytas PokerTH numatytuoju stiliumi. 
+
+Prašome susisiekti su žaidimo lentos stiliaus kūrėju, kaip &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Žaidimo stalo stiliaus klaida - trūksta lauko turinio</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Vienas ar daugiau paveikslėlių iš esamo žaidimo stalo stiliaus &quot;%1&quot; buvo nerasti: 
+
+%2 
+
+Vistiek galite žaisti su šiuo stiliumi, nes trūkstamas turinys bus užpildytas PokerTH numatytuoju stiliumi. 
+
+Prašome susisiekti su žaidimo stalo stiliaus kūrėju, kaip &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Žaidimo stalo stiliaus klaida - trūksta paveikslėlio</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Pasirinktas žaidimo stalo stilius &quot;%1&quot;, atrodo, kad bus pasenęs. 
+Esamas PokerTH žaidimo stalo stiliaus versija yra &quot;%2&quot;, tačiau šis stilius yra skirtas &quot;%3&quot; versijai. 
+
+Vistiek galite žaisti su šiuo stiliumi, nes trūkstamas turinys bus užpildytas PokerTH numatytuoju stiliumi. 
+
+Prašome susisiekti su žaidimo stalo stiliaus kūrėju, kaip &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Žaidimo stalo stiliaus klaida - pasenęs</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Viskas GERAI!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Trūksta kai kurių paveikslėlių, prašome susisiekti su stiliaus prižiūrėtoju dėl šios laidos.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Trūksta kai kurių stiliaus laukų, prašome susisiekti su stiliaus prižiūrėtoju dėl šios laidos.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Šis stilius yra pasenęs, prašome susisiekti su stiliaus prižiūrėtoju dėl šios laidos.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Negalima įkelti žaidimo stalo stiliaus failo: %1 
+
+Prašome patikrinti stiliaus failą arba pasirinkti kitą stilių!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Kortų kaladės stilius buvo pasirinktas vietoj žaidimo stalo stiliaus.
+Prašome pasirinkti žaidimo stalo stilių ir bandyti dar kartą!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Keisti statymų nuostatas</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Pirmasis mažasis statymas:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Didinti statymus:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Po kiekvienos:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>rankos</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutės</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Didinimo būsena:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Visuomet dvigubinti statymus</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Rankinių statymų tvarka:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Šalinti</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Pridėti</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Vėliau:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Visuomet didinti iki:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Išlaikyti paskutinį statymą</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Rankinių statymų tvarka</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Jūs negalite nustatyti daugiau nei 30 rankinių statymų.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - atviro kodo Texas Holdem varikliukas</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Rankos</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pokalbis</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Žurnalas</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Atsitraukus</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Rankinis veiksmas (numatytas)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Automatiškai tikrinti / atsisakyti</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Automatiškai tikrinti / visuomet sutikti</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Greitis:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Pradėti vietinį žaidimą ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Išeiti</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Apie PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Nuostatos ...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Sukurti tinklo žaidimą ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Jungtis prie tinklo žaidimo ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Visas ekranas</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Rodyti/Slėpti pokalbio langą</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Rodyti/Slėpti rankų langą</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Rodyti/Slėpti sąrašo langą</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Žaidimas internetu ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Rodyti/Slėpti išėjusius langus</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Pašalinti</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Balsavimui skirtasis laikas:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Taip</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ne</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Galimybės</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Konfigūruoti PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Balsavimą pradėjo:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Rodyti/Slėpti pakeistą langą</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Rodyti</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Nuostatos</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Šaukinys: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Pradėti vietinį žaidimą</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Vietinio žaidimo nuostatos</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Žaidėjų skaičius:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Pradiniai pinigai:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Statymai</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Naudoti įrašytas statymų nuostatas</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Keisti statymų nuostatas ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Žaidimo greitis:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Settings</source>
+        <translation>Nuostatos</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Sąsaja</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Kalba:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Rodyti išnykstančią animaciją nelaiminčioms kortoms</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Rodyti apverstos kortos animaciją</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Rodyti mygtukus mažajam statymui ir didžiajam statymui</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Rodyti nuosavas kortas tik po pelės spragtelėjimo</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Atvirkštinė F-klavišų tvarka (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Tinklo / interneto žaidimas</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Perjungti klaviatūros židinį į statymo-įvedimo-lauką, jei yra Jūsų ėjimas</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Garsas</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Išjungti ekrano užsklandą sistemos paleidime</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Rodyti šalies vėliavą avataro kampe</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Žaidimo stalas</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Aprašymas</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Prižiūrėtojas</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Kortų kaladė</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Kortos nugarėlė</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Naudoti kortos nugarėlę iš kortos stiliaus</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Naudoti savitą kortos nugarėlės paveikslėlį:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Leisti garso efektus</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Garso lygis:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Garso kategorijos</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Leisti žaidimo veiksmo garsus, panašius į &quot;tikrinti&quot;, &quot;atsakyti&quot;, &quot;didinti&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Leistii fojė pokalbio pranešimus</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Leisti tinklo/interneto žaidimo pranešimus, panašius į &quot;žaidėjas prisijungęs prie žaidimo&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Vietinio žaidimo nuostatos</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Žaidėjų skaičius:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Pradinis statymas:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Pirmasis mažasis statymas:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Didinti statymus:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Po kiekvienos:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>rankos</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutės</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Didinimo būsena:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Visuomet dvigubinti statymus</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Rankinių statymų tvarka:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Taisyti ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Žaidimo greitis:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Pauzė tarp rankų (spauskite &quot;pradėti&quot; mygtuką, kad tęstumėte)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Rodyti žaidimo nuostatų dialogo langą per kiekvieną naują žaidimą</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Tinklo žaidimo nuostatos</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Didžiausias žaidėjų skaičius:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Pertraukėlė žaidėjo veiksmui atlikti:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Tinklo serverio nuostatos</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Serverio prievadas:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Naudoti SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Naudoti IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Kas tai?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Kas tai?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Žaidimo internetu nuostatos</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Pastaba: Numatytosios &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Žaidimo nuostatos&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;, panašios į &quot;Didžiausias žaidėjų skaičius&quot;, &quot;Pradiniai pinigai&quot; ir &quot;Mažasis statymas&quot; bus naudojamos &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;iš tinklo žaidimo nuostatų.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Serverio adresas:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Naudoti slaptažodį privačiam žaidimui:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Kompiuterio varikliukas</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Priešininkas 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Priešininkas 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Priešininkas 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Priešininkas 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Priešininkas 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Priešininkas 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Pastaba: Geriausia avataro kokybė su paveikslėlio koeficientu, panašiu į &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;plotis=50, aukštis=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Įjungti/Išjungti prisijungimą</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Žurnalo failo katalogas:</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Įrašyti žurnalą po kiekvieno: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>veiksmo (disko prieigos aukštas dažnis)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>rankos (vidutinė disko prieiga)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>žaidimo (žema disko prieiga)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Žurnalo žinutės</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Žaidėjo slapyvardžiai/avatarai</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Išvaizda:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Rodyti dešinįjį priemonių komplektą</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automatinis (Sistema)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Šviesus</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tamsus</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Rodyti kairįjį priemonių komplektą</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Rodyti 33%/50%/100% banko statymo mygtukus</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Gauti naujus PokerTH žaidimo stalo stilius ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Gauti naujus PokerTH kortų kaladžių stilius ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Pranešimas apie naujų kortų dalijimą</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Automatinė serverio konfigūracija URL</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Serverio sąrašo adresas:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Rankinė serverio konfigūracija</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation>Diena(os)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Vietinis žaidimas</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Tinklo žaidimas</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Žaidimas internetu</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Slapyvardžiai/Avatarai</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Rodyti kortų parodymo galimybę</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Avataro serveris:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Stilius</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Nėra verčiamos pokerio eilutės, panašios į tikrinti, atsakyti, didinti iš žaidimo stalo stiliaus</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Pridėti ...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Pašalinti</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Peržiūra - Informacija:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Pastaba: Geriausios kokybės su paveikslėlio koeficientu, panašiu į &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;plotis=48, aukštis=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Delsti tarp rankų:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Serveris</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Žaidimas</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Numatytas žaidimo pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Numatytas žaidimo tipas:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standartinis</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Tik užsiregistravę žaidėjai</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Tik pakviesti žaidėjai</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Žaidimas dėl reitingų</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Rodyti fojė pokalbius</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Ignoruojami žaidėjai</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Žaidėjas</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Pašalinti žaidėją</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Žmogus žaidėjas:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Šis slapyvardis taip pat bus naudojamas internetinio žaidimo prisijungimui)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Priešininkas 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Priešininkas 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Priešininkas 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Nuostatų klaida</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Įvesta atvirkštinė paveikslėlio pusė neegzistuoja.
+Prašome įvesti galiojantį paveikslėlį!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Žurnalo failo katalogas neegzistuoja.
+Prašome pasirinkti galiojantį katalogą!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Kalba pakeista</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Jūs pakeitėte programos kalbą į %1.
+Prašome perkrauti PokerTH, kad įkeltumėte naują kalbą!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Pasirinkite paveikslėlio atvirkštinę pusę</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Paveikslėliai (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Atverti katalogą</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Statymų klaida</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Pirmas elementas rankinio-statymo-sąraše 
+yra mažesnis už esamą pirmąjį-mažajį-statymą!
+Ši pirma-mažojo-statymo-rekšmė bus nustatyta iki didžiausios leidžiamos rekšmės.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Įvestas serverio sąrašo adresas nėra galiojantis URL.
+Prašome įvesti galiojantį serverio sąrašo adresą!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Prižiūrėtojo vardas</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Prižiūrėtojo el.paštas</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Sukūrimo data</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Langų elgsena</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>išplečiamas</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fiksuotas</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Mažiausias dydis</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Didžiausias dydis</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Fiksuotas dydis</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Prašome pasirinkti savo žaidimo stalo stilių</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH žaidimo stalo stiliai (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Žaidimo stalo stiliaus klaida</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Pasirinktas žaidimo stalo stiliaus failas jau yra sąraše. 
+Prašome pasirinkti kitą!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Žaidimo stalo stiliaus failo klaida</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Nepavyko įkelti žaidimo stalo stiliaus failo teisingai. 
+Stilius nebus įkeltas į sąrašą!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Prašome pasirinkti savo kortų kaladės stilių</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH kortų kaladės stiliai (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kortų kaladės stiliaus klaida</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Pasirinktas kortų kaladės stiliaus failas jau yra sąraše. 
+Prašome pasirinkti kitą!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Kortų kaladės stiliaus failo klaida</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Nepavyko įkelti kortų kaladės stiliaus failo teisingai. 
+Stilius nebus įkeltas į sąrašą!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Žaidimas internetu</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Sukurti tinklo žaidimą</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Jungtis prie tinklo žaidimo</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Pradėti vietinį žaidimą</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Tinklo žaidimas</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Pradėti vietinį žaidimą ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Žaidimas internetu ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Apie PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Konfigūruoti PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Išeiti</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Sukurti tinklo žaidimą ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Jungtis prie tinklo žaidimo ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Nuostatos</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Tinklo klaida</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Serverio adresas nebuvo nustatytas.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Nustatytas netinkamas prievadas (prievadai 0-1023 yra neleidžiami).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Nepavyko sukurti jungties TCP ryšiui.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Netinkamas IP adresas.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Netinkamas prievadas šio tipo adresui.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Serverio pavadinimo nepavyksta nustatyti.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Prievado susiejimas nepavyko - prašome pasirinkti kitą prievadą.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Vidinė tinklo klaida: &quot;pasiklausymas&quot; nepavyko.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Serverio vykdymas buvo nutrauktas.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Vidinė tinklo klaida: &quot;pasirinkti&quot; nepavyko.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Vidinė tinklo klaida: &quot;nusiųsti&quot; nepavyko.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Vidinė tinklo klaida: Dubliuojasi TCP prisijungimas.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Gautas netinkamas tinklo paketas.
+Prašome įsitikinti, kad visi žaidėjai naudoja tokią pačią PokerTH versiją.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Vidinės būsenos klaida.
+Prašome įsitikinti, kad visi žaidėjai naudoja tokią pačią PokerTH versiją.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Netinkamas serverio sąrašo URL.
+Prašome ištaisyti adresą nuostatose.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>PokerTH interneto serverio sąrašo turinys netinkamų duomenų.
+Jei naudojate savitą serverio sąrašą, prašome įsitikinti ar šis formatas yra teisingas.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Nepavyko išarchyvuoti PokerTH interneto serverio sąrašo.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Nepavyko atsiųsti PokerTH interneto serverio sąrašo.
+Prašome įsitikinti ar esate tiesiogiai prisijungęs prie interneto.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Nepavyko atverti paskirties failo, kuomet buvo atsiunčiamas serverio sąrašas.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Atsiprašome, šis serveris jau yra užpildytas.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Netinkamas prisijungimas.
+Prašome patikrinti vartotojo vardą ir slaptažodį.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Jūsų paskyra yra užblokuota neribotam laikui.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Jūs negalite šiuo metu prisijungti. Prašome pamėginti vėl po kelių sekundžių.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Jūs negalite prisijungti prie žaidimo, nes kitas žaidėjas šiame žaidime turi Jūsų tinklo adresą.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Jūsų ryšys su serveriu yra labai lėtas, žaidimas turėjo prasidėti be Jūsų.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Šis žaidimas yra tik su pakvietimais tipo. Jūs negalite jungtis prie šio žaidimo be pakvietimo.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Netinkamas slaptažodis jungiantis prie žaidimą.
+Prašome įvesti slaptažodį ir mėginti dar kartą.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Nauja PokerTH laida yra prieinama.&lt;br&gt;Prašome eiti į &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; ir atsisiųsti naujausią versiją.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Ši PokerTH beta laida yra pasenusi.&lt;br&gt;Prašome eiti į &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; ir atsisųsti naujausią versiją.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Pranešimą apie avatarą serveris priėmė. Ačiū Jums.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Apie šį avatarą jau pranešė kitas žaidėjas.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Pranešimo metu apie avataro paveikslėlį įvyko klaida.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Slaptažodis yra per ilgas. Prašome pasirinkti kitą.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH serveris nesupranta šios žaidimo versijos.&lt;br&gt;Prašome eiti į &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; ir atsisiųsti naujausią versiją.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Žaidimo pavadinimas yra per trumpas arba per ilgas. Prašome pasirinkti kitą.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Žaidimo nepavyko rasti.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Pokalbio tekstas yra netinkamas.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Serveris kreipėsi į nežinomą žaidėją. Nutraukiama.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Vidinė klaida: Esamo žaidėjo nepavyko rasti.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Vidinė klaida: Esamas žaidėjas nėra aktyvus.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Jūs buvote pašalintas iš serverio.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Jūs buvote laikinai pašalintas iš serverio.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Jūsų serverio prisijungimo laikas baigėsi dėl neveiksnumo. Jūs esate labai kviečiamas vėl prisijungti!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Kliento žaidėjų skaičius yra netinkamas.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Per daug rankinių statymų buvo nustatyta. Prašome perkonfigūruoti rankinius statymus.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Sukonfigūruotas netinkamas avataro failas. Prašome pasirinkti kitą avatarą.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Pasirinktas avataro failas yra per didelis. Prašome pasirinkti kitą avatarą.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Įvyko vidinė avataro klaida. Prašome pranešti apie tai administratoriui fojė pokalbio lange.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Nepavyko pradėti žaidimo: Sinchronizavimas nepavyko.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Serveris neveikia dėl apžiūros. Prašome pabandyti vėliau.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Įvyko vidinė klaida.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Tinklo pranešimas</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Jūs buvote pašalintas iš žaidimo.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Atsiprašome, šis žaidimas jau yra užpildytas.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Negalima prisijungti - serveris jau pradėjęs žaidimą.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Jūs negalite jungtis prie šio žaidimo tipo kaip svečias.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Nuostatos yra netinkamos šio tipo žaidimui.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Serverio žinutė</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

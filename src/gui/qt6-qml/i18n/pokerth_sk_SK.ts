@@ -5674,4 +5674,1456 @@ and disconnect from the server?</source>
 a odpojiť sa od servera?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Chyba v súbore so štýlom kariet</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Nepodarilo sa nahrať súbor so štýlom kariet: %1 
+
+Prosím, skontrolujte súbor so štýlom alebo vyberte iný štýl!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Vybrali ste štýl herného stola miesto štýlu kariet.
+Prosím, vyberte štýl kariet a skúste to znovu!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Chyba v súbore so štýlom herného stola</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Zvolený štýl herného stola &quot;%1&quot; vyzerá byť neúplný alebo chybný.
+
+Hodnota(y) z:
+%2 
+je/sú chýbajúce.
+
+Môžete pokračovať v hre pri použití tohto štýlu, ale chýbajúci obsah bude nahradený východzím štýlom PokerTH.
+
+Prosím, kontaktujte autora štýlu herného stola na &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Chyba v súbore so štýlom herného stola - Chýbajúci obsah poľa</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Jeden alebo viacero obrázkov z aktuálneho štýlu herného stola &quot;%1&quot; nebol nájdený:
+
+%2
+
+Môžete však použiť na hru tento štýl, pretože chýbajúci obsah bude vyplnený východzím štýlom PokerTH.
+
+Prosím, kontaktujte autora štýlu herného stola na &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Chyba v súbore so štýlom herného stola - Chýbajúce obrázky</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Zvolený štýl herného stola &quot;%1&quot; vyzerá byť neaktuálny.
+Aktuálna verzia herného stola pre PokerTH je vo verzii &quot;%2&quot;, ale tento štýl je vo verzii &quot;%3&quot;.
+
+Môžete však použiť na hru tento štýl, pretože chýbajúci obsah bude vyplnený východzím štýlom PokerTH.
+
+Prosím, kontaktujte autora štýlu herného stola na &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Chyba štýlu herného stola - Neaktuálny</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Všetko je OK!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Nejaké obrázky chýbajú, prosím, kontaktujte správcu štýlu pre vyriešenie tohto problému.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Nejaké polia štýlu chýbajú, prosím, kontaktujte správcu štýlu kvôli tomuto problému.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Tento štýl nie je aktuálny, prosím, kontaktujte správcu štýlu.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Nepodarilo sa nahrať súbor so štýlom herného stola: %1 
+
+Prosím, skontrolujte súbor so štýlom alebo vyberte iný štýl!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Vybrali ste štýl kariet miesto štýlu herného stola.
+Prosím, vyberte štýl herného stola a skúste to znovu!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Zmeniť nastavenia stávky</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Prvá malá stávka:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Zvyšovať stávky:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Každých:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>rozdaní</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minút</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Režim zvyšovania:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vždy zdvojnásobiť stávky</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuálne stanovenie stávky:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Vymazať</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Pridať</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Potom:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Vždy zvýšiť o:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Ponechať poslednú stávku</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuálne stanovenie stávky</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Nemôžete nastaviť viac ako 30 manuálnych stávok.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>Hands</source>
+        <translation>Rozdania</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Záznam</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Rýchlosť:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Spustiť lokálnu hru...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Ukončiť</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>O PokerTH...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Nastavenia...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Vytvoriť sieťovú hru...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Pripojiť sa k sieťovej hre...</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Celá obrazovka</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Zobraziť/skryť okno chatu</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Zobraziť/skryť okno s logmi</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Zobraziť/skryť okno rozdaní</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetová hra...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Preč</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Manuálna akcia (východzie)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Auto-Ok / Auto-Zložiť</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Auto-Ok / Auto-Dorovnať-čokoľvek</translation>
+    </message>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - Open-source Engine pre Texas Holdem</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Zobraziť/skryť okno neprítomnosti</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Vykopnúť</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Čas pre hlasovanie:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Áno</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nie</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Šanca</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Nastaviť PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavrieť</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Hlasovanie navrhol(la):</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Zobraziť/skryť okno so šancou</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Zobraziť</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Nastavenia</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Skratka: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Spustiť lokálnu hru</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Nastavenia lokálnej hry</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Rýchlosť hry:</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Počet hráčov:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Úvodná hotovosť:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Stávky</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Použiť uložené nastavenia stávok</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Zmeniť nastavenia stávok...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Ponúkať preklad chatu (symbol glóbusu vedľa správ)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Zobrazí symbol glóbusu vedľa prichádzajúcich správ chatu. Klepnutím naň sa správa preloží do vami zvoleného jazyka pomocou externej služby (Prekladač Google, prípadne MyMemory). Nič sa neodošle, kým naň neklepnete.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Nastavenia</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Prehrávať zvukové efekty</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Hlasitosť zvuku:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Ukazovať animáciu otáčania kariet</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Zobrazovať tlačidlá pre malú a veľkú stávku</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Animácia stmavenia nevýherných kariet</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Zobrazovať ľavú nástrojovú lištu</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Upozornenie na rozdanie nových kariet</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Výzor:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Zobrazovať pravú nástrojovú lištu</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automaticky (Systém)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Svetlý</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tmavý</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Zobrazovať tlačidlá sádzok 33%/50%/100% potu</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Počet hráčov:</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Rýchlosť hry:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Úvodná hotovosť:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Prestávka medzi rozdaniami (stlačte tlačidlo &quot;start&quot; pre pokračovanie)</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Port servera:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Používať SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Používať IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Čo je to?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Čo je to?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximálny počet hráčov:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Počítačový engine</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Súper 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Súper 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Súper 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Súper 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Súper 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Súper 1:</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Zapnúť/vypnúť zaznamenávanie</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Adresár s log súborom: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Zapísať log pri každom: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>akcia (častý prístup na disk)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>rozdanie (stredný prístup na disk)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>hra (nízky prístup na disk)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Zaznamenávať správy</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Nastavenia lokálnej hry</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Nastavenia sieťovej hry</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Zobraziť vlastné karty iba pri kliknutí myšou</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Zvuk</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Sieťové nastavenia servera</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Nastavenia internetovej hry</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Adresa servera:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Použiť heslo pre súkromnú hru:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Prvá stávka:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Zvyšovať stávky:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Každých:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>rozdaní</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minút</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Režim zvyšovania:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vždy dvojnásobné stávky</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Ručné stanovenie stávok:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Upraviť...</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Jazyk:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Poznámka: Najlepšiu kvalitu dosiahnete s takýmto pomerom strán obrázka &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;šírka=48, výška=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Kategórie zvuku </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Prehrávať zvuky pre herné akcie ako &quot;ok&quot;, &quot;dorovnať&quot;, &quot;zvýšiť&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Prehrávať notifikácie lobby chatu</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Prehrávať notifikácie sieťovej/internetovej hry ako &quot;hráč sa pripojil k hre&quot;</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Prezývka/avatar hráča</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Opačné poradie F-klávesov (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Sieťová / Internetová hra</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Prepnúť zameranie klávesnice na políčko stávka-vstup, keď ste na ťahu</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Časový limit pre hráčovu akciu:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Poznámka: Východzie &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;nastavenie hry&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; ako &quot;Maximálny počet hráčov&quot;, &quot;Úvodná hotovosť&quot; a &quot;Malá stávka&quot; budú použité &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;z nastavenia sieťovej hry..&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Poznámka: Najlepšia kvalita avatara pri pomere strán obrázka &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;šírka=50, výška=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>URL Automatickej konfigurácie servera</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Zobrazovať vlajku krajiny v rohu avatara</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Získať nové štýly herných stolov PokerTH...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Popis</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Správca</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Získať nové štýly kariet PokerTH...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Prestávka medzi rozdaniami:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Adresa zoznamu serverov:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Manuálne nastavenie serveru</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Hra</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Východzí názov hry:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Východzí typ hry:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Štandardná</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Iba registrovaní hráči</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Iba pozvaní hráči</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Vyhodnocovaná hra</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Zobraziť lobby chat</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Ignorovaní hráči</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Hráč</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Odstrániť hráča</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ľudský hráč:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Táto prezývka bude použitá aj ako login pre hru na internete)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> Deň(Dní)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Miestna hra</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Sieťová hra</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetová hra</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Prezývky/avatary</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Zobraziť monitor šancí kariet</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Vypnúť úvodnú obrazovku pri štarte</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Herný stôl</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Štýl kariet</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Rub kariete</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Použiť rub kariet zo štýlu kariet</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Použiť na rube kariet vlastný obrázok:</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Server s avatarmi:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Štýl</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Neprekladajte pokrové reťazce ako check, call, raise zo štýlu herného stola</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Pridať...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Odstrániť</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Náhľad - Informácie:</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Súper 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Súper 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Súper 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Chyba v nastaveniach</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Vyberte si obrázok pre rub kariet</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Otvoriť adresár</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Obrázky (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Chyba stávok</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Prvý prvok vo vašom zozname manuálnych stávok
+je menší ako momentálna prvá malá stávka!
+Hodnota prvej malej stávky bude nastavená na maximálnu možnú úroveň.</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Zmenený jazyk</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Zmenili ste jazyk aplikácie na %1.
+Prosím reštartujte PokerTH pre načítanie nového jazyka!</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Zadaný obrázok pre rub karty neexistuje.
+Prosím zadajte platný obrázok!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Adresár pre súbor s logmi neexistuje.
+Prosím zadajte platný adresár!</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Zadaná adresa zoznamu serverov nie je platná URL.
+Zadajte, prosím, platnú adresu zoznamu serverov!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Meno správcu</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>E-mail správcu</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Dátum vytvorenia</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Správanie okien</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>škálovateľný</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fixná veľkosť</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Minimálne rozmery</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Maximálne rozmery</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Fixné rozmery</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Prosím, vyberte si váš štýl herného stola</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>Štýly herných stolov PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Chyba v štýle herného stola</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Vybraný súbor so štýlom herného stola je už v zozname. 
+Prosím, zvoľte si iný štýl na pridanie!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Chyba v súbore so štýlom herného stola</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Nepodarilo sa korektne načítať súbor so štýlom herného stola. 
+Štýl nebude pridaný do zoznamu!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Prosím, vyberte si váš štýl kariet</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>Štýly kariet PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Chyba v štýle kariet</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Vybraný súbor so štýlom kariet je už v zozname. 
+Prosím, zvoľte si iný štýl na pridanie!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Chyba v súbore so štýlom kariet</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Nepodarilo sa korektne načítať súbor so štýlom kariet. 
+Štýl nebude pridaný do zoznamu!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Internetová hra</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Vytvoriť sieťovú hru</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Pridať sa k sieťovej hre</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Spustiť miestnu hru</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Sieťová hra</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Spustiť lokálnu hru...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetová hra...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>O PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Nastaviť PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Ukončiť</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Vytvoriť sieťovú hru...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Pripojiť sa k sieťovej hre...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Nastavenia</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Chyba siete</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Adresa servera nebola nastavená.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Bol nastavený neplatný port (nie sú povolené porty 0-1023).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Nepodarilo sa vytvoriť socket pre komunikáciu TCP.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Nepodarilo sa nastaviť IP adresu.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Nepodarilo sa nastaviť port pre tento typ adresy.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Meno servera sa nepodarilo zistiť.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Priradenie portu zlyhalo - prosím, vyberte iný port.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Interná chyba siete: &quot;listen&quot; zlyhalo.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Beh servera bol ukončený.</translation>
+    </message>
+    <message>
+        <source>Could not connect to the server.
+
+The server might still be processing a previous connection attempt.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, the server might be temporarily unavailable.</source>
+        <translation>Nepodarilo sa pripojiť k serveru.
+
+Server môže ešte späcovať predchádzajúci pokus o pripojenie.
+Prosím, počakajte chvíľu a skúste to znova o približne 1 minútu.
+
+Ak problém pretrváva, server môže byť dočasne nedostupný.</translation>
+    </message>
+    <message>
+        <source>Connection timed out.
+
+The server might be busy or still processing a previous connection.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, please check the server address or try again later.</source>
+        <translation>Vypršal časový limit na spojenie.
+
+Server môže byť zaneprázdnený alebo ešte späcovať predchádzajúce pripojenie.
+Prosím, počakajte chvíľu a skúste to znova o približne 1 minútu.
+
+Ak problém pretrváva, prosím skontrolujte adresu servera alebo to skúste neskôr.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Interná chyba siete: &quot;select&quot; zlyhalo.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Interná chyba siete: &quot;send&quot; zlyhalo.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Interná chyba siete: Duplikované TCP spojenie.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Bol prijatý neplatný sieťový paket.
+Prosím, uistite sa, že všetci hráči používajú rovnakú verziu PokerTH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Chyba interného stavu.
+Prosím, uistite sa, že všetci hráči používajú rovnakú verziu PokerTH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Neplatné URL zoznamu serverov.
+Prosím, opravte adresu v nastaveniach.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>Zoznam internetových serverov PokerTH obsahuje neplatné údaje.
+Ak používate vlastný zoznam serverov, uistite sa, prosím, že má správny formát.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Nepodarilo sa rozzipovať zoznam internetových serverov PokerTH.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Nepodarilo sa stiahnuť zoznam internetových serverov PokerTH.
+Uistite sa, prosím, že ste pripojený priamo na internet.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Nepodarilo sa otvoriť cieľový súbor pri sťahovaní zoznamu serverov.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH server nepodporuje túto verziu hry.&lt;br&gt;Prosím navštívte &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; a stiahnite najnovšiu verziu.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Ľutujem, tento server je už plný.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Neplatný login.
+Prosím, skontrolujte meno užívateľa a heslo.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Váš účet je blokovaný na neurčito.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Prihlásenie nie je v tejto chvíli možné. Skúste to, prosím, znovu o niekoľko sekúnd.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Nemôžete sa pripojiť k tejto hre, pretože iný hráč v tejto hre má vašu sieťovú adresu.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Vaše pripojenie k serveru je veľmi pomalé, hra musela začať bez vás.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Tento typ hry je len na pozvánku. Nemôžete sa pridať k tejto hre bez toho, aby vás niekto pozval.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Neplatné heslo pri pripájaní sa k hre.
+Prosím, skúste to znovu.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Je dostupné nové vydanie PokerTH.&lt;br&gt;Prosím navštívte &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; a stiahnite si najnovšiu verziu.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Táto betaverzia PokerTH je zastaralá.&lt;br&gt;Prosím navštívte &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; a stiahnite si najnovšiu verziu.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Hlásenie o avatarovi bolo prijaté serverom. Ďakujeme.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Tento avatar už bol nahlásený iným hráčom.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Počas nahlasovania avatara nastala chyba.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Heslo je príliš dlhé. Prosím, zvoľte si iné heslo.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Názov hry je buď príliš krátky alebo príliš dlhý. Prosím zvoľte iný názov.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Hru sa nepodarilo nájsť.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Text chatu je neplatný.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Server sa odvolal na neznámeho hráča. Ukončujem.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Interná chyba: Nepodarilo sa nájsť aktuálneho hráča.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Interná chyba: Aktuálny hráč nie je aktívny.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Boli ste vykopnutý zo serveru.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Boli ste dočasne zablokovaný na serveri.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Vaše pripojenie k serveru vypršalo z dôvodu neaktivity. Stačí sa len znovu pripojiť!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Počet hráčov klienta je neplatný.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Bolo nastavených príliš veľa manuálnych stávok. Prosím upravte nastavenia manuálnych stávok.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Bol nastavený neplatný súbor s avatarom. Prosím vyberte iného avatara.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Vybraný súbor s avatarom je príliš veľký. Prosím vyberte iného avatara.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Došlo k internej chybe avatara. Prosím nahláste ju adminovi v lobby chate.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Nepodarilo sa spustiť hru: Zlyhala synchronizácia.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Server je mimo prevádzky kvôli údržbe. Prosím skúste to neskôr.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Nastala interná chyba.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Sieťová notifikácia</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Boli ste vykopnutý z hry.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Ľutujem, táto hra je už plná.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Nepodarilo sa pripojiť k hre - na serveri už začala hra.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>K tejto hre sa nemôžete pripojiť ako hosť.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Nastavenia sú neplatné pre tento typ hry.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Správa serveru</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

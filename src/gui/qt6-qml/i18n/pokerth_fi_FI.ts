@@ -5674,4 +5674,1453 @@ and disconnect from the server?</source>
 ja katkaista yhteyden palvelimeen?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Korttipakkatyylin virhe</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Korttipakkatyylin lataus ei onnistunut: %1 
+
+Tarkista tyylitiedosto tai valitse toinen tyyli!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Pelipöytätyyli valittiin korttipakkatyylin sijaan.
+Valitse korttipakkatyyli ja yritä uudestaan!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Pelipöytätyylin virhe</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Valittu pelipöydän tyyli &quot;%1&quot; näyttäisi olevan puutteellinen tai viallinen. 
+
+Arvo(t): 
+%2 
+on/ovat kadoksissa. 
+
+Voit tästä huolimatta pelata tällä tyylillä, koska puuttuvat osat korvataan PokerTH:n oletustyyleillä. 
+
+Ota yhteyttä pelipöydän tyylin tekijään osoitteella &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Yksi tai useampi kuva nykyisestä pelipöydän tyylistä &quot;%1&quot; ei löytynyt: 
+
+%2 
+on/ovat kadoksissa. 
+
+Voit tästä huolimatta pelata tällä tyylillä, koska puuttuvat osat korvataan PokerTH:n oletustyyleillä. 
+
+Ota yhteyttä pelipöydän tyylin tekijään osoitteella &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Pelipöydän tyylivirhe - Kuvia puuttuu</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Valittu pelipöydän tyyli &quot;%1&quot; näyttäisi olevan vanhentunut. 
+Nykyinen PokerTH:n pelipödän tyylin versio on &quot;%2&quot;, mutta tämän tyylin versio on &quot;%3&quot;. 
+
+Voit tästä huolimatta pelata tällä tyylillä, koska puuttuvat osat korvataan PokerTH:n oletustyyleillä. 
+
+Ota yhteyttä pelipöydän tyylin tekijään osoitteella &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Pelipöydän tyylivirhe - Vanhentunut</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Kaikki on OK!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Joitakin kuvia puuttuu. Ota yhteyttä tyylin tekijään ilmoittaaksesi ongelmasta.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Joitakin tyylikenttiä puuttuu. Ota yhteyttä tyylin tekijään ilmoittaaksesi ongelmasta.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Tämä tyyli on vanhentunut. Ota yhteyttä tyylin tekijään ilmoittaaksesi ongelmasta.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Pelipöytätyylin lataus ei onnistunut: %1 
+
+Tarkista tyylitiedosto tai valitse toinen tyyli!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation> korttipakktyyli valittiin pelipöytätyylin sijaan.
+Valitse pelipöytätyyli ja yritä uudestaan!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Muuta sokkopanosten asetuksia</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Ensimmäinen pieni sokkopanos:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Korota sokkopanoksia:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Jokaisen:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>käden jälkeen</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuutin jälkeen</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Korotustila:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Tuplaa aina sokkopanokset</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuaalinen sokkopanosjärjestys:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lisää</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Jälkikäteen:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Korota aina:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>€</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Pidä viimenen sokkopanos</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuaalinen sokkopanosjärjestys</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Voit asettaa enintään 30 manuaalista sokkopanosta.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - Avoimen lähdekoodin Texas Holdem -alusta</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Kädet</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tallenna</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Loki</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Poissa</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Manuaalinen toiminto (oletus)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Auto-Passaus / Auto-Luovutus</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Auto-Passaus / Auto-Katso-Kaikki</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Nopeus:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Aloita paikallispeli ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Lopeta</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Tietoa PokerTH:sta...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Asetukset ...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Luo verkkopeli ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Liity verkkopeliin ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Kokonäyttö</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Näytä/piilota chatti-ikkuna</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Näytä/piilota kädet-ikkuna</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Näytä/piilota Loki-ikkuna</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internet-peli ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Näytä/piilota poissa-ikkuna</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Potkaise</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Äänestyjen aikaraja:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Kyllä</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Ei</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Pelaajan tiedot</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Todennäköisyys</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Säädä PokerTH:ä ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulje</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Crtl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Äänestyksen aloitti:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Näytä/Piilota todennäköisyysikkuna</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Crtl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Näytä</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Asetukset</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Pikanäppäin: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Aloita paikallispeli</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Paikallispelin asetukset</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Pelaajien määrä:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Aloitusraha:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>€</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Sokkopanokset</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Käytä tallennettuja sokkopanosasetuksia</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Muuta sokkopanosasetuksia ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Pelin nopeus:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Tarjoa chatin käännöstä (maapallosymboli viestien vieressä)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Näyttää maapallosymbolin saapuvien chat-viestien vieressä. Sitä napauttamalla viesti käännetään valitsemallesi kielelle ulkoisella palvelulla (Google Kääntäjä tai varalta MyMemory). Mitään ei lähetetä ennen kuin napautat sitä.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Asetukset</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Käyttöliittymä</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Kieli:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Näytä häivytysanimaatio ei-voittokorteille</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Näytä kortinkääntöanimaatio</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Näytä napit pienelle ja isolle sokkopanokselle</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Näytä omat kortit vain hiirtä klikattaessa</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Käännä F-näppäimien järjestys (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Ilmoitus uusien korttien jaosta</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Verkko- / Internet-peli</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Vaihda näppäimistöasettelu panostussyöttökentäksi omalla vuorollasi</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Ääni</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Älä näytä roiskeruutua käynnistettäessä</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Pelipöytä</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Korttipakka</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Korttien selkämys</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Käytä korttipakkatyylin selkämystä</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Käytä kustomoitua korttien selkämyskuvaa:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Toista ääniefektit</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Äänenvoimakkuus:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Äänikategoriat </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Toista toimintoäänet, kuten &quot;passaa&quot;, &quot;katso, &quot;korota&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Toista chattiaulahuomautukset</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Toista verkko-/internet-pelissä huomautukset, kuten &quot;pelaaja liittyi peliin&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Paikallispelin asetukset</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Pelaajien määrä:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Aloitusraha:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>€</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Esimmäinen pieni sokkopanos:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Korota sokkopanoksia:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Jokaisen:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>käden jälkeen</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuutin jälkeen</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Korotustila:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Tuplaa aina sokkopanokset</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuaalinen sokkopanosjärjestys:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Muokkaa ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Pelin nopeus:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Pidä taukoa käsien välillä (paina &quot;aloita&quot; jatkaaksesi)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Näytä pelin asetukset jokaisessa uudessa pelissä</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Verkkopelin asetukset</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Pelaajien maksimimäärä:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Aikaraja pelaajan toiminnalle:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Verkkopelin asetukset</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Palvelinportti:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Käytä SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Käytä IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://fi.wikipedia.org/wiki/Ipv6&quot;&gt;Mikä tämä on?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Mikä tämä on?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internet-pelin asetukset</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Huom: Oletus &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;peliasetukset&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; kuten &quot;pelaajien maksimimäärä&quot;, &quot;aloitusraha&quot; ja &quot;pieni sokkopanos&quot; tullaan käyttämään &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;verkkopeliasetuksista.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Palvelinosoite:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Käytä salasanaa yksityiseen peliin:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Tietokonealusta</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Vastustaja 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Vastustaja 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Vastustaja 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Vastustaja 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Vastustaja 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Vastustaja 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Huom: Paras laatu kuvilla, joiden suhteet vastaavat &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;leveys=50, korkeus=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Salli/estä kirjautuminen</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Lokikansio: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Kirjoita loki jokaisen: </translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hanki uusia PokerTH-pelipöytätyylejä ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hanki uusia PokerTH-korttipakkatyylejä ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>toiminnon jälkeen (korkea levynkäyttö)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>Käden jälkeen (keskiverto levynkäyttö)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>pelin jälkeen (alhainen levynkäyttö)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Lokiviestit</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Pelaajien nimimerkit/avatarit</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Ulkoasu:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Näytä oikea työkalulaatikko</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automaattinen (Järjestelmä)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Vaalea</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Tumma</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Näytä vasen työkalulaatikko</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Näytä panoksen 33%/50%/100% potista -painikkeet</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Näytä maan lippu avatarin kulmassa</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Kuvaus</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Ylläpitäjä</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tila</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Huom: Paras laatu kuvasuhteella &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;leveys=48, korkeus=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Viive käsien välillä:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Palvelin</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Automaattinen palvelin muotoilu URL</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Palvelinlistaosoite:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Manuaalinen palvelinmuotoilu</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Peli</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Oletus pelinimi:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Oletuspelityyppi:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Tavallinen</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Vain rekisteröityneet pelaajat</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Vain kutsutut pelaajat</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Sijoituspeli</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Näytä aulan chat</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Poistu pöydästä automaattisesti pelin päätyttyä</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Jätä pelaaja huomiotta</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Pelaaja</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Poista pelaaja</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Ihmispelaaja:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Tätä nimimerkkiä käytetään myös online-peliin kirjautumisessa)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Säilö lokitiedostot sijaintiin:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> Päivä(ä)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Paikallispeli</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Verkkopeli</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internet-peli</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Nimimerkki/Avatarit</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Näytä korttien todennäköisyysikkuna</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Avataripalvelin:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Tyyli</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Älä käännä pokeritermejä kuten check,call ja raise pelipöytätyylistä</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Lisää ...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Esikatselu - Tiedot:</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Vastustaja 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Vastustaja 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Vastustaja 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Asetusvirhe</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Valittua kääntöpuolikuvaa ei ole olemassa.
+Valitse olemassa oleva kuva!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Lokikansiota ei ole olemassa.
+Valitse olemassa oleva kansio!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Kieli vaihdettu</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Olet vaihtanut ohjelman kieleen %1.
+Käynnistä PokerTH ladataksesi uusi kieli!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Valitse kääntöpuolikuvasi</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Kuvat (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Avaa kansio</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Sokkopanosvirhe</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Ensimmäinen elementti manuaalisessa sokkopanoslistassasi 
+on pienempi kuin nykyinen ensimmäinen pieni sokkopanos!
+Tämä &quot;ensimmäinen pieni sokkopanosarvo&quot; asetetaan suurimmaksi sallituksi.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Valittu palvelinlistaosoite ei ole kelvollinen URL.
+Valitse kelvollinen palvelinlistaosoite!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Ylläpitäjän nimi</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Ylläpitäjän Email</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Luontipäivämäärä</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Ikkunan käyttäyminen</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>Skaalattava</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>määritelty</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Minimi koko</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Maksimi koko</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Määritelty koko</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tila</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Valitse pelipöytätyylisi</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH-pelipöytätyyli (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Pelipöytätyylin virhe</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Valittu pelipöytätyyli on jo listassa.
+Valitse toinen lisätäksesi se!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Pelipöytätyylin virhe</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Pelipöytätyylin lataaminen ei onnistunut ongelmitta.
+Tyyliä ei aseteta listaan!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Valitse korttipakkatyylisi</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH-korttipakkatyylit /*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Korttipakkatyylin virhe</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Valittu korttipakkatyyli on jo listassa.
+Valitse toinen lisätäksesi se!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Korttipakkatyylin virhe</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Korttipakkatyylin lataaminen ei onnistunut ongelmitta.
+Tyyliä ei aseteta listaan!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Internet-peli</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Luo verkkopeli</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Liity verkkopeliin</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Aloita paikallispeli</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Verkkopeli</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Aloita paikallispeli ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internet-peli ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Tietoa PokerTH:sta</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Säädä PokerTH:ta...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Lopeta</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Luo verkkopeli ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Liity verkkopeliin ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH - Avoimen lähdekoodin Texas Holdem -alusta</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Asetukset</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Verkkovirhe</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Palvelinosoitetta ei ole asetettu.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Portti määritetty väärin (portit 0-1023 eivät kelpaa).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Ei voitu luoda sockettia TCP-yhteydelle.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Ei voitu asettaa IP-osoitetta.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Ei voitu asettaa porttia tämän kaltaiselle osoitteelle.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Palvelimen nimeä ei voitu selvittää.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Portin varaus epäonnistui - valitse toinen portti.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Sisäinen verkkovirhe: &quot;kuuntelu&quot; epäonnistui.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Palvelimen ajo keskeytettiin.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Sisäinen verkkovirhe: &quot;valitse&quot; epäonnistui.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Sisäinen verkkovirhe: &quot;lähetä&quot; epäonnistui.</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>Yhteys palvelimeen menetettiin.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Sisäinen verkkovirhe: Kaksinkertainen TCP-yhteys.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Epäkelpo verkkopaketti vastaanotettiin.
+Varmista, että kaikilla pelaajilla on sama versio PokerTH:sta.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Sisäinen tilavirhe.
+Varmista, että kaikilla pelaajilla on sama versio PokerTH:sta.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Epäkelpo palvelinlistan URL.
+Korjaa osoite asetuksissa.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>PokerTH:n internetpalvelinlista sisältää kelvotonta dataa.
+Jos käytät kustomoitua palvelinlistaa, varmista sen muodon oikeellisuus.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>PokerTH:n internetpalvelinlistaa ei voitu purkaa.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>PokerTH:n internetpalvelinlistaa ei voitu ladata.
+Varmista, että olet yhdistetty suoraan internetiin.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Ei voitu avata kohdetiedostoa ladattaessa palvelinlistaa.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH-palvelin ei tue tätä peliversiota.&lt;br&gt;Lataa osoittesta&lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; uusin versio pelistä.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Palvelin on jo täynnä.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Kirjautuminen epäonnistui.
+Tarkista käyttäjänimesi ja salasanasi.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Tilisi on estetty toistaiseksi.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Et voi nyt kirjautua. Yritä hetken kuluttua uudestaan.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Et voi liittyä tähän peliin, koska toinen pelaaja tässä pelissä omaa saman verkko-osoitteen.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Yhteytesi palvelimeen on hyvin hidas. Pelin täytyi alkaa ilman sinua.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Tämä peli on vain kutsutuille. Et voi liittyä tähän peliin kutsutta.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Epäkelpo salasana liityttävään peliin.
+Kirjoita salasana uudestaan ja yritä uudestaan.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH:sta on julkaistu uusi versio. &lt;br&gt;Lataa osoitteesta &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; uusin versio.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Tämä PokerTH:n beta on vanhentunut. &lt;br&gt;Lataa osoitteesta &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; uusin versio.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Palvelin hyväksyi ilmoituksen avatarista. Kiitoksia.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Toinen pelaaja oli jo ilmoittanut tästä avatarista.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Virhe tapahtui avatarin ilmoittamisessa.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Salasana on liian pitkä. Valitse toinen.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Pelin nimi on joko liian lyhyt tai liian pitkä. Valitse toinen nimi.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Peliä ei löydetty.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Chattiteksti on epäkelpo.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Palvelin viittasi tuntemattomaan pelaajaan. Hylätään.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Sisäinen virhe: Nykyistä pelaajaa ei löytynyt.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Sisäinen virhe: Nykyinen pelaaja on toimeton.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Sinut potkaistiin palvelimelta.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Sinut estettiin väliaikaisesti palvelimelta.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Yhteytesi palvelimeen katkaistiin toimettomuuden vuoksi. Olet tervetullut palaamaan takaisin!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Asiakaspelaajamäärä on epäkelpo.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Liian monta manuaalista sokkopanosta asetettiin. Määrittele manuaaliset sokkopanokset uudestaan.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Epäkelpo avataritiedosto on määritelty. Valitse toinen avatari.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Valittu avataritiedosto on liian iso. Valitse toinen avatari.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Tapahtui sisäinen avatarivirhe. Ilmoita asiasta ylläpitäjälle aulan chatissa.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Ei voitu käynnistää peliä: Synkronointi epäonnistui.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Palvelin on poissa käytössä huollon vuoksi. Yritä myöhemmin uudestaan.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Tapahtui sisäinen virhe.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Verkkohuomautus</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Sinut potkaistiin pelistä.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Tämä peli on jo täynnä.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Kykenemätön liittymään - palvelin on jo aloittanut pelin.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Et voi liittyä tämän tyyppiseen peliin vieraana.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Asetukset eivät kelpaa tämän tyyppiseen peliin.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Palvelinviesti</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

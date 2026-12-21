@@ -5674,4 +5674,1286 @@ and disconnect from the server?</source>
 サーバーとの接続を切断しますか？</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>カードデッキスタイルエラー</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>カードデッキスタイル &quot;%1&quot; は読み込むことができません。
+
+スタイルファイルを確認するか別のスタイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>カードデッキスタイルではなくテーブルスタイルが選択されています。
+カードデッキスタイルを選択しなおして下さい。</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>ゲームテーブルスタイルエラー</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>選択されたゲームテーブルスタイル &quot;%1&quot; に不備がある可能性があります。
+
+&quot;%2&quot; が見つかりません。
+
+見つからないデータはデフォルトスタイルより補完されるため、このままでも遊ぶことが出来ます。
+
+ゲームテーブルスタイルの作者に %3 より確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>ゲームテーブルスタイルエラー - フィールドコンテンツが見つかりません</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>一つ、またはそれ以上の画像ゲームテーブルスタイル &quot;%1&quot; より見つかりませんでした：
+
+%2 
+
+見つからないデータはデフォルトスタイルより補完されるため、このままでも遊ぶことが出来ます。
+
+ゲームテーブルスタイルの作者に %3 より確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>ゲームテーブルスタイルエラー - 画像が見つかりません</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>選択されたゲームテーブルスタイル &quot;%1&quot; はバージョンが正しくない可能性があります。
+実行中の PokerTH ゲームテーブルスタイルのバージョンは &quot;%2&quot; ですが、このスタイルは &quot;%3&quot; バージョンです。
+
+見つからないデータはデフォルトスタイルより補完されるため、このままでも遊ぶことが出来ます。
+
+ゲームテーブルスタイルの作者に %4 より確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>ゲームテーブルスタイルエラー - 対応外</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>全てOK！</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>いくつかの画像が見つかりません、ゲームテーブルスタイルの作者にこの問題を報告してください。</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>いくつかのフィールド見つかりません、ゲームテーブルスタイルの作者にこの問題を報告してください。</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>このスタイルは対応外です。ゲームテーブルスタイルの作者にこの問題を報告してください。</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>テーブルスタイルファイル &quot;%1&quot; は読み込むことができません。
+
+このスタイルファイルを確認するか、別のスタイルファイルを選択してください。</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>テーブルスタイルではなくカードデッキスタイルが選択されています。
+テーブルスタイルを選択しなおして下さい。</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>ブラインド設定の変更</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>初期スモールブラインド：</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>ブラインドの上昇：</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>毎：</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ハンド</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>上昇設定：</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>常にブラインドが倍増</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>手動ブラインド設定：</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>オプション：</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>常に上昇する額：</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>前回のブラインドを保持</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>手動ブラインド設定</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>30 以上のブラインドは設定できません。</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>Hands</source>
+        <translation>ハンド</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>チャット</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>ログ</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>一時退席</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>手動での行動（デフォルト）</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>自動で Check / 自動で Fold</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>自動で Check / 自動で Call もする</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>スピード：</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>ローカルゲームを開始...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>PokerTH について...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>設定...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>ネットワークゲームを作成...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>ネットワークゲームに参加...</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>フルスクリーン</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>チャットウインドウを表示 / 隠す</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>ハンドウインドウを表示 / 隠す</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>ログウインドウを表示 / 隠す</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>インターネットゲーム...</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>一時退席ウインドウを表示 / 隠す</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>投票タイムアウト：</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>チャンス</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH 設定...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>投票開始者：</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>チャンスウインドウを表示 / 隠す</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>ローカルゲームを開始</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>ローカルゲーム設定</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>プレイヤー数：</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>開始金額：</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>ブラインド</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>保存されたブラインド設定を使用</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>ブラインド設定を変更...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>ゲームスピード：</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>チャット翻訳を表示（メッセージの横に地球アイコン）</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>受信したチャットメッセージの横に地球アイコンを表示します。タップすると、外部サービス（Google 翻訳、または代替として MyMemory）を使ってそのメッセージが選択中の言語に翻訳されます。タップするまで何も送信されません。</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>設定</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>インターフェイス</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>言語：</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>負けたカードにフェードアウト効果を適用する</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>カードめくり効果を適用する</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>スモールブラインドとビッグブラインドのボタンを表示</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>マウスクリックした時のみ自分のカードを表示</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>ファンクションキー (F1 - F4) の順序を入れ替える</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>ネットワーク / インターネットゲーム</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>自分のターンの際、bet 入力フィールドにフォーカスを合わせる</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>サウンド</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>スプラッシュスクリーンを表示しない</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>アバターの端に国旗を表示する</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>ゲームテーブル</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;新しい PokerTH ゲームテーブルスタイルを入手...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>説明</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>作者</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>カードデッキ</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;新しい PokerTH カードデッキスタイルを入手...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>カード裏面</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>カードスタイルのカード裏面デザインを使用する</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>カスタムカード裏面画像を使用：</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>サウンドエフェクトを使用</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>サウンドボリューム：</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>サウンドカテゴリ</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>&quot;check&quot;, &quot;call&quot;, &quot;raise&quot; のようなゲームアクションサウンドを鳴らす</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>ロビーチャットの通知音を鳴らす</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>&quot;プレイヤーが参加した&quot;のようなネットワークゲーム / インターネットゲーム通知音を鳴らす</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>ローカルゲーム設定</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>プレイヤー数：</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>開始金額：</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>初期スモールブラインド：</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>ブラインドの上昇：</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>毎：</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ハンド</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>上昇設定：</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>常にブラインドが倍増</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>手動ブラインド設定：</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>設定...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>ゲームスピード：</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>ハンド毎のポーズを有効化（&quot;start&quot;ボタンで続行）</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>ゲーム設定ダイアログを新規ゲーム毎に表示</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>ネットワークゲーム設定</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>プレイヤー人数の上限：</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>プレイヤーアクションのタイムアウト：</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>ネットワークサーバー設定</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>サーバーポート：</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>SCTP を使用</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>IPv6 を使用</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://ja.wikipedia.org/wiki/IPv6&quot;&gt;IPv6とは？&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://ja.wikipedia.org/wiki/SCTP&quot;&gt;SCTPとは？&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>インターネットゲーム設定</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;注意:&quot;プレイヤー人数の上限&quot;, &quot;開始金額&quot;,&quot;スモールブラインド&quot;のようなデフォルトの&lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;ゲーム設定&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;は&lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;ネットワークゲーム設定から適用&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;されます。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>サーバーアドレス：</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>プライベートゲーム用のパスワード：</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>コンピューターエンジン</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>対戦相手 6：</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>対戦相手 5：</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>対戦相手 4：</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>対戦相手 3：</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>対戦相手 2：</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>対戦相手 1：</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;注意: 最高品質のための推奨アバター画像サイズは &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>ログを 有効化 / 無効化</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>ログファイルのディレクトリ</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>ログファイルの書込タイミング</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>アクション (ディスクアクセス頻度 - 高）</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>ハンド (ディスクアクセス頻度 - 中）</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>ゲーム (ディスクアクセス頻度 - 低）</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>ログメッセージ</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>プレイヤーニックネーム / アバター</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>右ツールボックスを表示</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>左ツールボックスを表示</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>新しいカードが配られたときの通知</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>自動サーバー設定 URL</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>サーバーリストアドレス：</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>手動サーバー設定</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> 日</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>ローカルゲーム</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>ネットワークゲーム</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>インターネットゲーム</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>ニックネーム / アバター</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>チャンスカードモニターを表示</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>アバターサーバー：</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>スタイル</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>ゲームテーブルスタイルによる check, call, raise などを翻訳しない</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>追加...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>プレビュー - 情報</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;注意: 最高品質のための推奨画像サイズは &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; です。&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>ハンド毎のディレイ：</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>サーバー</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>ゲーム</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>初期ゲーム名：</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>初期ゲームタイプ：</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>スタンダード</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>登録プレイヤーのみ</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>招待されたプレイヤーのみ</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>ランキングゲーム</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>ロビーチャットを表示</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>無視プレイヤーリスト</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>プレイヤー</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>プレイヤーをリストから削除</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;自分のプレイヤー：&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;（このニックネームはオンラインゲームでも使用されます）&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>対戦相手 7：</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>対戦相手 8：</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>対戦相手 9：</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>設定エラー</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>入力されたカード裏面画像が存在しません。
+正しい画像を入力してください。</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>ログファイルのディレクトリが存在しません。
+正しいディレクトリを設定して下さい。</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>言語が設定されました。</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>アプリケーションの言語が %1 に変更されました。
+PokerTH を再起動して設定を適応して下さい。</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>カード裏面画像を選択</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>画像 (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>ディレクトリを開く</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>ブラインドエラー</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>手動ブラインドリスト内の最初の要素が
+現在の最初のブラインドより小さく設定されています。
+この最初のブラインドの値は最大値になります。</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>入力されたサーバーリストアドレスは不正な URL です。
+正しいサーバーリストアドレスを入力して下さい。</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>作者名</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>作者のE-mail</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>作成日</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>ウインドウの性質</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>可変</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>固定</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>最小サイズ</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>最大サイズ</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>固定サイズ</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>ゲームテーブルスタイルを選択して下さい</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH ゲームテーブルスタイル (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>ゲームテーブルスタイルエラー</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>選択されたゲームテーブルスタイルは既にリストに追加されています。
+追加するには別のゲームテーブルスタイルを選択して下さい。</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>ゲームテーブルスタイルファイルエラー</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>ゲームテーブルスタイルファイルが正しく読み込めません。
+スタイルはリストに追加されませんでした。</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>カードデッキスタイルを選択して下さい。</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH カードデッキスタイル (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>カードデッキスタイルエラー</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>選択されたカードデッキスタイルは既にリストに追加されています。
+追加するには別のカードデッキスタイルを選択して下さい。</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>カードデッキスタイルファイルエラー</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>カードデッキスタイルファイルが正しく読み込めません。
+スタイルはリストに追加されませんでした。</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 インターネットゲーム</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 ネットワークゲームを作成</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 ネットワークゲームに参加</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 ローカルゲームを開始</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>ネットワークゲーム</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>ローカルゲームを開始...</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>インターネットゲーム...</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>PokerTH について</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH 設定...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>ネットワークゲームを作成...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>ネットワークゲームに参加...</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>ネットワークエラー</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>サーバーアドレスが設定されていません。</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>不正なポートが設定されています（0-1023番ポートは使用できません）。</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>TCP 接続のための socket が作成できません。</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>IP アドレスを設定できませんでした。</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>このタイプのアドレスのためのポートが設定できません。</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>サーバー名が解決されませんでした。</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>ポートのバインドに失敗しました - 別のポートを選択してください。</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>内部ネットワークエラー： &quot;listen&quot; 失敗</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>内部ネットワークエラー： &quot;select&quot; 失敗</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>内部ネットワークエラー： &quot;send&quot; 失敗</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>内部ネットワークエラー：TCP 接続の重複</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>不正なパケットを受信しました。
+全てのプレイヤーが同一バージョンの PokerTH を使用していることを確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>内部状態エラー。
+全てのプレイヤーが同一バージョンの PokerTH を使用していることを確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>不正なサーバーリスト URL を検出しました。
+設定内のアドレスを正しいものにして下さい。</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>PokerTH インターネットサーバーリストに含まれるデータが不正です。
+カスタムサーバーリストを使用している場合、そのフォーマットが正しいか確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>PokerTH インターネットサーバーリストが展開できませんでした。</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>PokerTH インターネットサーバーリストがダウンロードできませんでした。
+直接インターネットに接続されているか確認して下さい。</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>サーバーリストをダウンロードする際にファイルを開くことができませんでした。</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>このサーバーは既に満員です。</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>不正なログインです。
+ユーザー名とパスワードを確認して下さい。</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>現在ログインできません。数秒後にもう一度お試しください。</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>別のプレイヤーが同一のネットワークアドレスを持っているため、このゲームに参加できません。</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>サーバーへの接続が遅すぎるため、ゲームに参加できない可能性があります。</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>このゲームは招待専用のため、招待無しで参加することはできません。</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>ゲームに参加するパスワードが不正です。
+パスワードを再度入力してもう一度お試し下さい。</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>新しいバージョンの PokerTH がリリースされました。&lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; より最新版をダウンロードして下さい。</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>このベータリリースの PokerTH は期限切れです。&lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; より最新版をダウンロードして下さい。</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>アバターの報告は受け付けられました。ありがとうございます。</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>このアバターは既に他のプレイヤーに報告されています。</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>アバターの報告の際、エラーが発生しました。</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>パスワードが長すぎます。別のパスワードを設定して下さい。</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH サーバーはお使いのバージョンをサポートしていません。&lt;br&gt;&lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; より最新版をダウンロードして下さい。</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>ゲーム名が短すぎるか長すぎます。別のゲーム名を設定して下さい。</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>ゲームが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>チャット文章が不正です。</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>サーバーが不明なプレイヤーを参照しました。終了します。</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>内部エラー：現在のプレイヤーが見つかりませんでした。</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>内部エラー：現在のプレイヤーはアクティブではありません。</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>サーバーから退出させられました。</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>サーバーから一時的に BAN されました。</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>あなたの接続は静止状態が続くとタイムアウトします。再接続お待ちしております。</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>クライアントのプレイヤー数が不正です。</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>手動ブラインド設定が多すぎます。手動ブラインド設定を再設定して下さい。</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>不正なアバターが設定されています。別のアバターを選択して下さい。</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>選択されたアバターファイルが大きすぎます。別のアバターを選択して下さい。</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>内部アバターエラーが発生しました。ロビーチャット内の管理者に報告して下さい。</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>ゲームが開始できません： 同期失敗。</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>メンテナンスのためサーバーがダウンしています。後ほどお試し下さい。</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>内部エラーが発生しました。</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>ネットワーク通知</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>ゲームから退出させられました。</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>このゲームは既に満員です。</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>参加できません - サーバーが既にゲームを開始しています。</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>このゲームタイプにはゲストとして参加することが出来ません。</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>このゲームタイプの設定は不正です。</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>サーバーメッセージ</translation>
+    </message>
+</context>
 </TS>

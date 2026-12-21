@@ -5674,4 +5674,1838 @@ and disconnect from the server?</source>
 и отключиться от сервера?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Ошибка стиля колоды карт</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Всё в порядке.</translation>
+    </message>
+    <message>
+        <source>Some cards pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Некоторые изображения карт отсутствуют, по этой проблеме свяжитесь c разработчиком.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Некоторые поля стиля отсутствуют, по этой проблеме свяжитесь c разработчиком.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Этот стиль устарел, по этой проблеме свяжитесь c разработчиком.</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Возможно, выбранный стиль колоды &quot;%1&quot; является неполным или неправильным. 
+
+Значение(я) &quot;%2&quot; пропущено(ы). 
+
+Вы всё равно можете играть этой колодой, потому что отсутствующее содержимое будет заменено содержимым стандартной колоды PokerTH. 
+
+Свяжитесь с создателем стиля (%3).</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Fields content missing</source>
+        <translation>Ошибка стиля колоды карт — отсутствует содержимое полей</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current card deck style &quot;%1&quot; were not found: 
+
+%2 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Одно или более изображений из текущего стиля колоды карт &quot;%1&quot; не найдены: 
+
+&quot;%2&quot; 
+
+Свяжитесь с создателем стиля (%3).</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Pictures missing</source>
+        <translation>Ошибка стиля колоды карт — отсутствуют изображения</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be outdated. 
+The current PokerTH card deck style version is &quot;%2&quot;, but this deck has version &quot;%3&quot; set. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%4&quot;.</source>
+        <translation>Возможно, выбраный стиль колоды &quot;%1&quot; устарел. 
+Текущая версия стиля колоды PokerTH — &quot;%2&quot;, но версия этой колоды — &quot;%3&quot;. 
+
+Вы всё равно можете играть этой колодой, потому что отсутствующее содержимое будет заменено содержимым стандартной колоды PokerTH. 
+
+Свяжитесь с создателем стиля (%4).</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Outdated</source>
+        <translation>Ошибка стиля колоды карт — устаревшая версия</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Невозможно загрузить стиль колоды: %1
+
+Проверьте файл стиля или выберите другой стиль.</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Выбран стиль игрового стола вместо стиля колоды.
+Выберите стиль колоды и попробуйте снова.</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Ошибка стиля игрового стола</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Возможно, выбранный стиль игрового стола &quot;%1&quot; является неполным или неправильным. 
+
+Значение(я) &quot;%2&quot; пропущено(ы). 
+
+Вы всё равно можете играть с этим стилем, потому что отсутствующее содержимое будет заменено содержимым стандартного стиля PokerTH. 
+
+Свяжитесь c создателем стиля (&quot;%3&quot;).</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Ошибка стиля игрового стола — отсутствует содержимое полей</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Одно или несколько изображений из текущего стиля игрового стола &quot;%1&quot; не найдены:
+
+%2
+
+Вы всё равно можете играть с этим стилем, потому что отсутствующее содержимое будет заменено содержимым стандартного стиля PokerTH. 
+
+Свяжитесь c создателем стиля (&quot;%3&quot;).</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Ошибка стиля игрового стола — отсутствуют изображения</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Возможно, выбраный стиль игрового стола &quot;%1&quot; устарел. 
+Текущая версия стиля игрового стола PokerTH — &quot;%2&quot;, но версия этого игрового стола — &quot;%3&quot;. 
+
+Вы всё равно можете играть с этим стилем, потому что отсутствующее содержимое будет заменено содержимым стандартного стиля PokerTH. 
+
+Свяжитесь с создателем стиля (%4).</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Ошибка стиля игрового стола — устаревшая версия</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Всё в порядке.</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Некоторые изображения отсутствуют, по этой проблеме свяжитесь c разработчиком.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Некоторые поля стиля отсутствуют, по этой проблеме свяжитесь c разработчиком.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Этот стиль устарел, по этой проблеме свяжитесь c разработчиком.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Невозможно загрузить стиль игрового стола: %1 
+
+Проверьте файл стиля или выберите другой стиль.</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Выбран стиль колоды вместо стиля игрового стола.
+Выберите файл стиля игрового стола и попробуйте снова.</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Изменение настроек ставок</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Начальная ставка:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Повышать ставки:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Каждые:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>партий</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>минут</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Режим повышения:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Всегда удваивать ставки</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Самостоятельное управление ставками:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>После этого:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Всегда повышать на:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Придерживаться последней ставки</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>Ctrl+S</source>
+        <translation>Ctrl+S</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Самостоятельное управление ставками</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Можно установить не более 30 самостоятельных ставок.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>Hands</source>
+        <translation>Комбинации</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Скорость:</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Журнал</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Локальная игра...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Выход</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>О программе PokerTH...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Наcтройки...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Создать сетевую игру...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Присоединиться к сетевой игре...</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Полноэкранный режим</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Показать/Скрыть окно чата</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Показать/Скрыть окно журнала</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Показать/Скрыть окно комбинаций</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Сохранить</translation>
+    </message>
+    <message>
+        <source>33%</source>
+        <translation>33%</translation>
+    </message>
+    <message>
+        <source>50%</source>
+        <translation>50%</translation>
+    </message>
+    <message>
+        <source>100%</source>
+        <translation>100%</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Игра в Интернете...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Режим отсутствия</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Самостоятельная игра (по умолчанию)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Автопропуск / Автосброс</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Автопропуск / Автоответ</translation>
+    </message>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta — Покер Texas Holdem c открытым кодом</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Показать/Скрыть окно режима отсутствия</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Отключить</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Голосование истекает:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Да</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Нет</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Информация об игроке</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Шансы</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Наcтройки</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Настроить PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Настроить PokerTH...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрыть</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Голосование начато:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Показать/Скрыть окно шансов</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Вид</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Настройки</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Быстро: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Локальная игра</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Настройки локальной игры</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Скорость игры:</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Количество игроков:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Начальная сумма:</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Ставки</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Использовать сохранённые настройки ставок</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Изменить настройки ставок...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Предлагать перевод чата (значок глобуса рядом с сообщениями)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Показывает значок глобуса рядом с входящими сообщениями чата. При нажатии сообщение переводится на выбранный язык через внешний сервис (Google Переводчик или, в качестве запасного варианта, MyMemory). Ничего не отправляется, пока вы не нажмёте на значок.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Наcтройки</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Показывать анимацию переворота карт</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Показывать кнопки для малой и большой ставок</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Показывать постепенное исчезновение невыигрышных карт</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Показывать левую панель</translation>
+    </message>
+    <message>
+        <source>Play blind raise notification</source>
+        <translation>Звуковое уведомление при повышении ставки</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Уведомление о раздаче новых карт</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Интерфейс</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Внешний вид:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Показывать правую панель</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Автоматически (Система)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Светлый</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Тёмный</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Показывать кнопки ставок 33%/50%/100% от банка</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Воспроизводить звуковые эффекты</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Показывать окно настроек перед началом игры</translation>
+    </message>
+    <message>
+        <source>Computer player strength:</source>
+        <translation>Уровень игры компьютерных игроков:</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Классический</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Сильный</translation>
+    </message>
+    <message>
+        <source>Applies to local games. In network games the server decides how strong its computer players are.</source>
+        <translation>Действует для локальных игр. В сетевых играх силу своих компьютерных игроков определяет сервер.</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Количество игроков:</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Скорость игры:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Начальная сумма:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Пауза между партиями (для продолжения нужно нажать &quot;Старт&quot;)</translation>
+    </message>
+    <message>
+        <source>Server Password:</source>
+        <translation>Пароль сервера:</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Порт сервера:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Использовать SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Использовать IPv6</translation>
+    </message>
+    <message>
+        <source>Note: Best quality with image ratio like width=48, height=76.</source>
+        <translation>Примечание: рекомендуемые размеры изображения составляют 48 пикселов в ширину и 76 пикселов в высоту.</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://ru.wikipedia.org/wiki/Ipv6&quot;&gt;Подробнее...&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://ru.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Подробнее...&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимальное количество игроков:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Компьютерные противники</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Оппонент 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Оппонент 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Оппонент 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Оппонент 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Оппонент 1:</translation>
+    </message>
+    <message>
+        <source>Human Player:</source>
+        <translation>Игрок:</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Включить запись событий</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Каталог файлов журнала: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Записывать в журнал после: </translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Журнал</translation>
+    </message>
+    <message>
+        <source>Show network state color in the corner of the avatar</source>
+        <translation>Показывать цвет состояния сети в углу аватара</translation>
+    </message>
+    <message>
+        <source>Enables the official community tournament templates (BBC Steps, Monthly Cup, WEC) in the create-game dialog and the &quot;Suggest players&quot; button in the waiting room of your own BBC/WEC invite game. Only relevant for the few BBC/WEC hosts.</source>
+        <translation>Включает официальные шаблоны турниров сообщества (BBC Steps, Monthly Cup, WEC) в окне создания игры и кнопку «Предложить игроков» в комнате ожидания вашей собственной игры-приглашения BBC/WEC. Актуально только для немногих организаторов BBC/WEC.</translation>
+    </message>
+    <message>
+        <source>Community tournaments (BBC/WEC templates + player suggestion)</source>
+        <translation>Турниры сообщества (шаблоны BBC/WEC + предложение игроков)</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Настройки локальной игры</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Настройки сетевой игры</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Громкость:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Use TLS</source>
+        <translation>Использовать TLS</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Transport_Layer_Security&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Transport_Layer_Security&quot;&gt;Что это?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Note: Default Game Settings like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used from Network Game Settings.</source>
+        <translation>Примечание: такие стандартные параметры игры, как &quot;Максимальное количество игроков&quot;, &quot;Начальная сумма&quot; и &quot;Начальная ставка&quot;, будут взяты из настроек сетевой игры.</translation>
+    </message>
+    <message>
+        <source>(This nick will also be used for the online game login)</source>
+        <translation>(Этот ник будет также использоваться для входа в онлайн-игру)</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Оппонент 6:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>каждого действия (большая частота обращений к диску)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>каждой партии (средняя частота обращений к диску)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>каждой игры (малая частота обращений к диску)</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Показывать свои карты только после щелчка мышью</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Звук</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Настройки сетевого сервера</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Настройки игры в Интернете</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Адрес сервера:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Использовать пароль для закрытой игры:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Начальная ставка:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Повышать ставки:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Каждые:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>партий</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>минут</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Режим повышения:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Всегда удваивать ставки</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Самостоятельное управление ставками:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Редактировать...</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Язык:</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Звуковые уведомления</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Действия &quot;Пропустить&quot;, &quot;Ответить&quot;, &quot;Повысить&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>События общего чата</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Такие события сетевой и интернет-игры, как &quot;Игрок присоединился к игре&quot;</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Имена и аватары игроков</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Обратный порядок кнопок (F1 — F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Сетевая / Интернет-игра</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>При переходе хода к вам перемещать курсор в поле ввода ставки</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Время ожидания хода игрока:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> сек</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Примечание: такие &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;стандартные настройки игры,&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; как &quot;Максимальное количество игроков&quot;, &quot;Начальная сумма&quot; и &quot;Начальная ставка&quot;, будут взяты &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;из настроек сетевой игры.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Примечание: рекомендуемые размеры картинки аватара составляют &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;50х50 пикселов.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Автоматическая настройка сервера</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Адрес списка серверов:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Ручная настройка сервера</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Хранить файлы журнала:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> дней</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Локальная игра</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Сетевая игра</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Интернет-игра</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Ники и аватары</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Показывать монитор шансов</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Отключить заставку при запуске</translation>
+    </message>
+    <message>
+        <source>Disable emoji reactions</source>
+        <translation>Отключить реакции эмодзи</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Игровой стол</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Получить новые стили игровых столов для PokerTH...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Колода карт</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Получить новые стили колод для PokerTH...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Рубашка карт</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Использовать рубашку из стиля карт</translation>
+    </message>
+    <message>
+        <source>Use separate card back style:</source>
+        <translation>Использовать отдельный стиль рубашки:</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Использовать собственную рубашку:</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Адрес сервера картинок аватаров:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Стиль</translation>
+    </message>
+    <message>
+        <source>Factory Settings</source>
+        <translation>Настройки по умолчанию</translation>
+    </message>
+    <message>
+        <source>Common</source>
+        <translation>Общие</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Не переводить такие покерные названия, как &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Показывать флаг страны в углу аватара</translation>
+    </message>
+    <message>
+        <source>Activate the &quot;accidentally call after big raise&quot; blocker</source>
+        <translation>Блокировка случайного ответа после большого повышения ставки</translation>
+    </message>
+    <message>
+        <source>Do not hide avatars of players which are on the ignore list</source>
+        <translation>Не скрывать аватары игроков из списка игнорирования</translation>
+    </message>
+    <message>
+        <source>Show network state color on the avatar</source>
+        <translation>Показывать цвет состояния сети на аватаре</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Добавить...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Убрать</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Предпросмотр и информация:</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Описание</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Разработчик</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Разрешить зрителям смотреть игру</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Примечание: рекомендуемые размеры изображения составляют &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;48 пикселов в ширину и 76 пикселов в высоту.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Задержка между раздачами:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Сервер</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Игра</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Название игры по умолчанию:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Тип игры по умолчанию:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Стандартный</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Только зарегистрированные игроки</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Только приглашённые игроки</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Рейтинговая игра</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Показывать общий чат</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Автоматически покинуть стол после окончания игры</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Игнорируемые игроки</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Игрок</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Удалить игрока</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Имя игрока (ник):&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Этот ник будет также использоваться для входа в онлайн-игру)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Оппонент 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Оппонент 8:</translation>
+    </message>
+    <message>
+        <source>Note: Best avatar quality with image ratio like width=50, height=50.</source>
+        <translation>Примечание: рекомендуемые размеры картинки аватара составляют 50х50 пикселов.</translation>
+    </message>
+    <message>
+        <source>Reset all settings to default ...</source>
+        <translation>Вернуть все настройки к значениям по умолчанию...</translation>
+    </message>
+    <message>
+        <source>Note: You can not reset all settings to default during a running game!</source>
+        <translation>Примечание: невозможно вернуть все настройки к значениям по умолчанию при запущенной игре.</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Оппонент 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Ошибка настроек</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Выберите изображение рубашки карт</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Открыть каталог</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Изображения (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>UI Scale (0 = Auto):</source>
+        <translation>Масштаб интерфейса (0 = авто):</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Авто</translation>
+    </message>
+    <message>
+        <source>0 = automatic scaling to fit screen.
+50-150 = manual percentage (requires restart).</source>
+        <translation>0 = автоматическое масштабирование под экран.
+50-150 = процент вручную (требуется перезапуск).</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Ошибка ставок</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Первый элемент вашего списка ставок 
+меньше текущей начальной ставки.
+Для начальной ставки будет установлено максимально возможное значение.</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Язык изменён</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Вы изменили язык приложения на %1.
+Закройте и запустите PokerTH заново.</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Указанное изображение рубашки карт не существует.
+Укажите правильную изображение.</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Указанный каталог файлов журнала не существует.
+Укажите правильный каталог.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Указанный список серверов не является ссылкой.
+Введите правильный адрес.</translation>
+    </message>
+    <message>
+        <source>The opponent names are not unique.
+Please choose different names for each Opponent!</source>
+        <translation>Имена оппонентов не являются уникальными.
+Выберите разные названия для оппонентов.</translation>
+    </message>
+    <message>
+        <source>Settings Information</source>
+        <translation>Сведения настроек</translation>
+    </message>
+    <message>
+        <source>You have changed the log file directory.
+Please restart PokerTH to use the new directory for the log files!</source>
+        <translation>Вы изменили каталог файлов журнала.
+Перезапустите PokerTH, чтобы использовать новый каталог для файлов журнала.</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Имя разработчика</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Адрес эл. почты разработчика</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Дата создания</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Поведение окна</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>масштабируемое</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>фиксированное</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Минимальный размер</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Максимальный размер</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Фиксированный размер</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Состояние</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Выберите стиль игрового стола</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>Стили столов PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Ошибка стиля игрового стола</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Выбранный стиль игрового стола уже есть в списке.
+Выберите другой стиль для добавления.</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Ошибка файла стиля игрового стола</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Некоректный файл стиля игрового стола.
+Стиль не будет добавлен в список.</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Выберите стиль колоды</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>Стили колод PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Ошибка стиля колоды карт</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Выбранный стиль колоды уже есть в списке.
+Выберите другой стиль для добавления.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Ошибка файла стиля колоды карт</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Некорректный файл стиля колоды карт.
+Стиль не будет добавлен в список.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Settings</source>
+        <translation>PokerTH — Настройки</translation>
+    </message>
+    <message>
+        <source>Attention: this will delete all your personal settings and close PokerTH!
+Do you really want to reset factory settings?</source>
+        <translation>Внимание: это удалит все ваши личные настройки и закроет PokerTH!
+Вы действительно хотите вернуть настройки по умолчанию?</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Игра в Интернете</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Создание сетевой игры</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Присоединение к сетевой игре</translation>
+    </message>
+    <message>
+        <source>&amp;5 Logs</source>
+        <translation>&amp;5 Журналы</translation>
+    </message>
+    <message>
+        <source>Logs ...</source>
+        <translation>Журналы…</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Локальная игра</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Сетевая игра</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Локальная игра...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Игра в Интернете...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>О программе PokerTH</translation>
+    </message>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Создать сетевую игру</translation>
+    </message>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Присоединиться к сетевой игре</translation>
+    </message>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Локальная игра</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Настроить PokerTH</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Возврат</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Игра в Интернете</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Журналы</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Настроить PokerTH...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Выход</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Создать сетевую игру...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Присоединиться к сетевой игре...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH — Покер Texas Holdem c открытым кодом</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Настройки</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Ошибка сети</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Не установлен адрес сервера.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Указан неверный порт (диапазон 0-1023 не допускается).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Не удалось создать сокет для TCP-соединения.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Не удалось установить IP-адрес.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Не удалось установить порт для этого типа адреса.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Не удалось определить имя сервера.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Подключение на порт не удалось — выберите другой порт.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Внутренняя сетевая ошибка: не удалось выполнить команду &quot;listen&quot;.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Работа сервера была прервана.</translation>
+    </message>
+    <message>
+        <source>Could not connect to the server.
+
+The server might still be processing a previous connection attempt.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, the server might be temporarily unavailable.</source>
+        <translation>Не удалось подключиться к серверу.
+
+Сервер может всё ещё обрабатывать предыдущую попытку подключения.
+Пожалуйста, подождите момент и повторите попытку примерно через 1 минуту.
+
+Если проблема сохраняется, сервер может быть временно недоступен.</translation>
+    </message>
+    <message>
+        <source>Connection timed out.
+
+The server might be busy or still processing a previous connection.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, please check the server address or try again later.</source>
+        <translation>Истекло время ожидания подключения.
+
+Сервер может быть занят или всё ещё обрабатывать предыдущее подключение.
+Пожалуйста, подождите момент и повторите попытку примерно через 1 минуту.
+
+Если проблема сохраняется, проверьте адрес сервера или повторите попытку позже.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Внутренняя сетевая ошибка: не удалось выполнить команду &quot;select&quot;.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Внутренняя сетевая ошибка: не удалось выполнить команду &quot;send&quot;.</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>Соединение с сервером было потеряно.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Внутренняя сетевая ошибка: двойное TCP-соединение.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Принят неверный сетевой пакет.
+Убедитесь, что все игроки используют одинаковую версию PokerTH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Ошибка внутреннего состояния.
+Убедитесь, что все игроки используют одинаковую версию PokerTH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Неверная ссылка на список серверов.
+Поправьте адрес в настройках.</translation>
+    </message>
+    <message>
+        <source>Rejoin possible!</source>
+        <translation>Можно переподключиться!</translation>
+    </message>
+    <message>
+        <source>There is an existing session with a previous game.</source>
+        <translation>Существует сеанс предыдущей игры.</translation>
+    </message>
+    <message>
+        <source>Do you want to rejoin this game?</source>
+        <translation>Вы хотите переподключиться к этой игре?</translation>
+    </message>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Сетевая игра</translation>
+    </message>
+    <message>
+        <source>Connection Lost</source>
+        <translation>Соединение потеряно</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.
+Please reconnect to continue.</source>
+        <translation>Соединение с сервером потеряно.
+Подключитесь заново, чтобы продолжить.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>Список серверов PokerTH содержит неверные сведения.
+Если вы используете собственный список серверов, убедитесь, что формат корректен.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Не удалось распаковать список серверов PokerTH.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Не удалось загрузить список интернет-серверов PokerTH.
+Проверьте правильность подключения к Интернету.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Не удалось открыть указанный файл во время загрузки списка серверов.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Сервер PokerTH не поддерживает эту версию игры.&lt;br&gt;Зайдите на &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net/&lt;a/&gt; и скачайте самую свежую версию.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Извините, этот сервер уже полон.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Ошибка входа.
+Проверьте свои имя пользователя и пароль.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Ваша учетная запись заблокирована на неопределенный срок.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Вы не можете войти сейчас. Повторите попытку через несколько секунд.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Вы не можете присоединиться к этой игре, потому что другой игрок в ней имеет такой же сетевой адрес.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Ваше подключение к серверу происходит очень медленно, игра была начата без вас.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Эта игра только для приглашённых игроков. Вы не можете присоединиться к этой игре без приглашения.</translation>
+    </message>
+    <message>
+        <source>You were removed due to inactivity.</source>
+        <translation>Вы были удалены из-за бездействия.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Неверный пароль при подключении.
+Введите пароль заново и подключитесь снова.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Вышла новая версия PokerTH.&lt;br&gt;Зайдите на &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net/&lt;a/&gt; и скачайте самую свежую версию.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Эта бета-версия PokerTH устарела.&lt;br&gt;Зайдите на &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net/&lt;a/&gt; и скачайте самую свежую версию.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Сообщение об аватаре было принято сервером. Спасибо.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Об этом аватаре уже сообщалось другим игроком.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Произошла ошибка при сообщении об аватаре.</translation>
+    </message>
+    <message>
+        <source>The game name report was accepted by the server. Thank you.</source>
+        <translation>Сообщение о названии игры было принято сервером. Спасибо.</translation>
+    </message>
+    <message>
+        <source>This game name was already reported by another player.</source>
+        <translation>Об этом названии игры уже сообщалось другим игроком.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the game name.</source>
+        <translation>Произошла ошибка при сообщении о названии игры.</translation>
+    </message>
+    <message>
+        <source>The game was closed.</source>
+        <translation>Игра была закрыта.</translation>
+    </message>
+    <message>
+        <source>The game could not be closed.</source>
+        <translation>Игра не закрыта.</translation>
+    </message>
+    <message>
+        <source>The player was kicked and banned permanently.</source>
+        <translation>Игрок был исключён из игры и навсегда заблокирован на сервере.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned because it was a guest player.</source>
+        <translation>Игрок был исключён из игры, но не заблокирован на сервере, так как он является гостем.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned, 
+because the nick could not be found in the database</source>
+        <translation>Игрок был исключён из игры, но не заблокирован на сервере, 
+так как его ник не удалось найти в базе данных.</translation>
+    </message>
+    <message>
+        <source>The player could not be found.</source>
+        <translation>Игрок не найден.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Слишком длинный пароль. Выберите другой.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Название игры слишком длинное или слишком короткое. Выберите другое название.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Игра не найдена.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Неверный текст чата.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Сервер обращается к неизвестному игроку. Остановка.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Внутренняя ошибка: текущий игрок не найден.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Внутренняя ошибка: текущий игрок неактивен.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Вы были отключены от сервера.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Вы были временно заблокированы на сервере.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Ваше соединение с сервером более не активно. Перезайдите.</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Неверное количество игроков на сервере.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Слишком много самостоятельных ставок. Пересмотрите список ставок.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Указан неверный файл аватара. Выберите другой аватар.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Выбранный файл аватара слишком большой. Выберите другой аватар.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Произошла ошибка при обработке аватара. Сообщите об этом администратору в общей комнате.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Не удалось начать игру: сбой синхронизации.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Сервер находится на техобслуживании. Попробуйте позже.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Произошла внутренняя ошибка.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Сетевое предупреждение</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Вы были исключены из игры.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Извините, все места в игре уже заняты.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Подключение невозможно — игра уже начата.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Вы не можете присоединиться к игре этого типа в качестве гостя.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Настройки недопустимы для игры этого типа.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Сообщение сервера</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

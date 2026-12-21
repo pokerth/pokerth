@@ -5674,4 +5674,1513 @@ and disconnect from the server?</source>
 i desconnectar-vos del servidor?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Error d&apos;estil de baralla</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>No es pot carregar l&apos;arxiu d&apos;estil de baralla: %1 
+
+Si us plau, comproveu l&apos;arxiu d&apos;estil o bé trieu un altre estil!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Un estil de taula s&apos;ha seleccionat en lloc d&apos;un estil de baralla.
+Si us plau, seleccioneu un estil de baralla i torneu-ho a provar!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Error d&apos;estil de taula</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>L&apos;estil de taula &quot;%1&quot; seleccionat sembla estar incomplet o defectuós.
+
+Manquen els valors de:
+%2 
+
+Nogensmenys podeu jugar amb aquest estil, perquè el contingut no trobat es plenarà amb l&apos;estil predeterminat de PokerTH.
+
+Si us plau, contacteu l&apos;autor de l&apos;estil de taula via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Error d&apos;estil de taula - Manca el contingut d&apos;un(s) camp(s)</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Una foto o més de l&apos;estil de taula &quot;%1&quot; no es troben:
+
+%2 
+
+Nogensmenys podeu jugar amb aquest estil, perquè el contingut no trobat es plenarà amb l&apos;estil predeterminat de PokerTH.
+
+Si us plau, contacteu l&apos;autor de l&apos;estil de taula via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Error d&apos;estil de taula - Manquen fotos</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>L&apos;estil de taula seleccionat &quot;%1&quot; sembla ser obsolet.
+La versió d&apos;estil de taula actual de PokerTH és &quot;%2&quot;, però aquest estil té la versió &quot;%3&quot;.
+
+Nogensmenys podeu jugar amb aquest estil, perquè el contingut no trobat es plenarà amb l&apos;estil predeterminat de PokerTH.
+
+Si us plau, contacteu l&apos;autor de l&apos;estil de taula via &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Error d&apos;estil de taula - Obsolet</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Tot està bé!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Manquen algunes fotos, si us plau contacteu l&apos;autor de l&apos;estil per resoldre això.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Manquen alguns camps d&apos;estil, si us plau contacteu l&apos;autor de l&apos;estil per resoldre això.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Aquest estil és obsolet, si us plau contacteu l&apos;autor de l&apos;estil per resoldre això.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>No es pot carregar l&apos;arxiu d&apos;estil de taula: %1 
+
+Si us plau, comproveu l&apos;arxiu d&apos;estil o bé trieu un altre estil!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Un estil de baralla s&apos;ha seleccionat en lloc d&apos;un estil de taula.
+Si us plau, seleccioneu un estil de taula i torneu-ho a provar!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Canvia la configuració de les cegues</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Primera cega petita:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Puja les cegues:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Cada:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>mans</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuts</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Mode de pujar:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Sempre duplica les cegues</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Ordre de cegues manuals:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Suprimeix</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Afegeix</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Després:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Sempre puja per:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Manté la cega anterior</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Ordre de cegues manuals</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>No podeu definir més de 30 cegues manuals.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>El PokerTH 0.6-beta - El motor de Texas Hold&apos;em de codi font obert</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Mans</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Xat</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Desa</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Registre</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Absent</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Acció manual (predeterminat)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Igualar / abandonar automàticament</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Passar / igualar automàticament</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Velocitat:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Comença una partida local...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Surt</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Quant a PokerTH...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Configuració...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Crea una partida de xarxa...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Entra a una partida de xarxa...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Pantalla completa</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Mostra/oculta finestra de xat</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Mostra/oculta finestra de mans</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Mostra/oculta finestra de registre</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Partida d&apos;internet...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Mostra/oculta finestra d&apos;absència</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Expulsar</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Temps permès per a la votació:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sí</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>No</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Informació dels jugadors</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Probabilitat</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Configura el PokerTH...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tanca</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Votació començada per:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Mostra/oculta finestra de probabilitats</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Visualitza</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Configuració</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Drecera: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Comença una partida local</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Configuració local de partida</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Nombre de jugadors:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Diners inicials:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Cegues</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Utilitza la configuració desada de les cegues</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Canvia la configuració de les cegues...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Velocitat del joc:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Oferir la traducció del xat (icona de globus terraqüi al costat dels missatges)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Mostra una icona de globus terraqüi al costat dels missatges entrants del xat. En tocar-la, el missatge es tradueix a l&apos;idioma seleccionat mitjançant un servei extern (Google Traductor o, alternativament, MyMemory). No s&apos;envia res fins que la toques.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Configuració</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interfície</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Llengua:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Mostra animació d&apos;esvaïment per cartes no guanyadores</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Mostra animació de cartes</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Mostra botons per a la cega petita i la cega gran</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Mostra les cartes propies només al fer clic al ratolí</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Ordre contrari de tecles F (F1-F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Partida de xarxa / internet</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Selecciona camp d&apos;entrada d&apos;apostes durant el vostre torn</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>So</translation>
+    </message>
+    <message>
+        <source>Factory Settings</source>
+        <translation>Valors per defecte</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Desactiva la pantalla de presentació al començar</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Mostra la bandera del país al cantó del avatar</translation>
+    </message>
+    <message>
+        <source>Activate the &quot;accidentally call after big raise&quot; blocker</source>
+        <translation>Activa el &quot;evita-accidents&quot; per no igualar automàticament després d&apos;una gran pujada</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Taula de joc</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descripció</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Mantenidor</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Baralla</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Revés</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Utilitza el revés de la carta de l&apos;estil de baralla</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Utilitza imatge de revés de cartes personalitzada:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Reprodueix efectes de so</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Volum de so:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Categories de so</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Reprodueix sons d&apos;accions com &quot;passar&quot;, &quot;igualar&quot;, &quot;pujar&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Reprodueix notificacions de xat</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Reprodueix notificacions de partida de xarxa / internet com &quot;un jugador s&apos;ha unit&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Configuració de partida local</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Nombre de jugadors:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Diners inicials:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Primera cega petita:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Puja les cegues:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Cada:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>mans</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuts</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Mode de pujar:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Sempre duplica les cegues</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Ordre manual de cegues:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Editar...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Velocitat del joc:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Fes pausa entre mans (oprimiu el botó &quot;començar&quot; per a continuar)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Mostra diàleg de configuració d&apos;opcions en cada partida nova</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Configuració de partida de xarxa</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Nombre màxim de jugadors:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Temps permès per acció del jugador:</translation>
+    </message>
+    <message>
+        <source>Reset all settings to default ...</source>
+        <translation>Reinicialitzar tots els paràmetres als valors per defecte ...</translation>
+    </message>
+    <message>
+        <source>Note: You can not reset all settings to default during a running game!</source>
+        <translation>Teniu en compte que no podeu reinicialitzar tots els paràmetres als valors per defecte quan s&apos;està executant una partida.</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Configuració de servidor de xarxa</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Port de servidor:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Utilitza SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Utilitza IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Què és això?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Què és això?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Configuració de partida d&apos;internet</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Atenció: &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Opcions de partida &lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;predeterminats, com &quot;Nombre màxim de jugadors&quot;, &quot;Diners inicials&quot;, i &quot;Cega petita&quot; s&apos;utilitzaràn &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;de les Opcions de partida a la xarxa.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Adreça de servidor:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Utilitza contrasenya per a partida privada:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Motor d&apos;ordenador</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Adversari 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Adversari 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Adversari 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Adversari 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Adversari 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Adversari 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Atenció: Millor qualitat d&apos;avatar amb proporció d&apos;imatge com aquest: &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;amplada=50, alçada=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Activa/Desactiva registre</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Carpeta del arxiu de registre:</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Escriu registre després de cada:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>acció (accès a disc molt frequent)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>mà (accès al disc mitjà)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>partida (accès al disc baix)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Registra els missatges</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Noms d&apos;usuari/Avatars de jugador</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Aparença:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Mostra barra d&apos;eines de la dreta</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automàtic (Sistema)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Clar</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Fosc</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Mostra barra d&apos;eines de l&apos;esquerra</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Mostra botons d&apos;aposta 33%/50%/100% del pot</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Obteniu nous estils de taula de PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Obteniu nous estils de baralla de PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Play blind raise notification</source>
+        <translation>Reprodueix la notificació de pujades cegues</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Notificació quan es reparteixen cartes noves</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>URL de configuració automàtic de servidors</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Adreça de lista de servidors:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Configuració manual del servidor</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Emmagatzemar arxius de registre per:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation>Dia/Dies</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Partida local</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Partida de xarxa</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Partida d&apos;internet</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Noms d&apos;usuari/Avatars</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Mostra el visor de probabilitats</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Servidor d&apos;avatars:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Estil</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>No tradueixis termes de pòquer com &quot;passar&quot;, &quot;igualar&quot;, o &quot;pujar&quot; de l&apos;estil de taula</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Afegir...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Previsualització - Informació:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Atenció: Millor qualitat amb una proporció d&apos;imatge com aquest: &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;amplada=48, alçada=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Retard entre mans:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Partida</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nom predeterminat de partida:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Tipus predeterminat de partida:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Estàndard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Només jugadors registrats</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Només jugadors invitats</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Partida de rànquing</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Mostra el xat</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Sortir automaticament de la taula després que s&apos;hagi acabat la partida</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Jugadors ignorats</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Jugador</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Eliminar jugador</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Jugador humà:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Aquest nom d&apos;usuari també s&apos;utilitzarà per a l&apos;entrada al joc en línia)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Adversari 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Adversari 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Adversari 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Error de configuració</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>L&apos;imatge de revés introduït no existeix.
+Si us plau, introdueu-ne una vàlida!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>El directori d&apos;arxiu de registre no existeix.
+Si us plau, seleccioneu un directori vàlid!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>llengua canviada</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Heu canviat la llengua de l&apos;aplicació a %1.
+Si us plau, reiniceu el PokerTH per carregar la nova llengua!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Seleccioneu el vostre imatge del revés de la baralla</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>imatges (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>diccionari obert</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Error de cegues</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>El primer element de la vostra llista de cegues manuals 
+és més petit que el valor per a la primera cega petita!
+Aquest valor per a la primera cega petita s&apos;utilizarà com al valor màxim permès.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>L&apos;adreça de llista de servidors introduït no és un URL vàlid.
+Si us plau, introdueu una adreça de llista de servidor vàlida!</translation>
+    </message>
+    <message>
+        <source>The opponent names are not unique.
+Please choose different names for each Opponent!</source>
+        <translation>Els noms d&apos;oponents no són úniques.
+Si us plau, escolliu altres noms per cada oponent.</translation>
+    </message>
+    <message>
+        <source>Settings Information</source>
+        <translation>Informació sobre els paràmetres</translation>
+    </message>
+    <message>
+        <source>You have changed the log file directory.
+Please restart PokerTH to use the new directory for the log files!</source>
+        <translation>Heu canviat el directori de fitxers de registre.
+Si us plau, reinicialitzeu el PokerTH per utilitzar el nou directori pels fitxers de registre.</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>nom del mantenidor</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>correu electrònic del mantenidor</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Data de creació</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Comportament de les finestres</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>escalable</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fix</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>mida mínima</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>mida màxima</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>mida fixa</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estat</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Si us plau, seleccioneu el vostre estil de taula</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>Estils de taula PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Error d&apos;estil de taula</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>L&apos;arxiu d&apos;estil de taula seleccionat ja existeix a la llista.
+Si us plau, seleccioneu-ne un altre per afegir!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Error d&apos;arxiu d&apos;estil de taula</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>No s&apos;ha pogut carregar l&apos;arxiu de l&apos;estil de taula correctament.
+L&apos;estil no es posarà a la llista!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Si us plau, seleccioneu el vostre estil de baralla</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>Estils de baralla PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Error d&apos;estil de baralla</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>L&apos;arxiu d&apos;estil de baralla seleccionat ja existeix a la llista.
+Si us plau, seleccioneu-ne un altre per afegir!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Error d&apos;arxiu d&apos;estil de baralla</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>No s&apos;ha pogut carregar l&apos;arxiu d&apos;estil de baralla correctament.
+L&apos;estil no es posarà a la llista!</translation>
+    </message>
+    <message>
+        <source>PokerTH - Settings</source>
+        <translation>PokerTH - Paràmetres</translation>
+    </message>
+    <message>
+        <source>Attention: this will delete all your personal settings and close PokerTH!
+Do you really want to reset factory settings?</source>
+        <translation>Atenció: Això esborrarà tots els vostres paràmetres i tancarà el PokerTH.
+Realment voleu reinicialitzar als valors per defecte?</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Partida d&apos;internet</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Crea una partida de xarxa</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Entra a una partida de xarxa</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Comença partida local</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Partida de xarxa</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Comença una partida local...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Partida d&apos;internet...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Quant a PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Configura el PokerTH...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Surt</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Crea una partida de xarxa...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Entra a una partida d&apos;internet...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH - El motor de Texas Hold&apos;em de codi font obert</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Configuració</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Error de xarxa</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>L&apos;adreça de servidor no s&apos;ha establert.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Un port no vàlid s&apos;ha establert (ports 0-1023 no es permeten).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>No s&apos;ha pogut fer un sòcol per a la comunicació TCP.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>No s&apos;ha pogut establir l&apos;adreça IP.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>No s&apos;ha pogut establir el port per a aquest tipus d&apos;adreça.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>El nom del servidor no s&apos;ha pogut resoldre.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>La vinculació del port ha fallat. Seleccioneu un altre port.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Error intern de xarxa: ha fallat en &quot;escoltar&quot;.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>L&apos;execució del servidor s&apos;ha interromput.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Error intern de xarxa: ha fallat en &quot;seleccionar&quot;.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Error intern de xarxa: ha fallat en &quot;enviar&quot;.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Error intern de xarxa: Hi ha una connexió duplicada de TCP.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>S&apos;ha rebut un paquet de xarxa no vàlid.
+Si us plau, tingueu en compte que tots els jugadors han d&apos;utilitzar la mateixa versió de PokerTH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Error intern d&apos;estat.
+Si us plau, comproveu que tots els jugadors utilitzin la mateixa versió de PokerTH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>URL de llista de servidors no vàlid.
+Si us plau, corregiu l&apos;adreça a la configuració.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>La llista de servidors d&apos;internet de PokerTH conté dades no vàlides.
+Si utilitzeu una llista personalitzada de servidors, si us plau, comproveu que el format és correcte.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>No s&apos;ha pogut descomprimir la llista de servidors de PokerTH.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>No s&apos;ha pogut descarregar la llista de servidors d&apos;internet de PokerTH.
+Si us plau, comproveu que esteu directament connectat a l&apos;internet.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>No s&apos;ha pogut obrir l&apos;arxiu de destí al descarregar la llista de servidors.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Aquest servidor ja és ple.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Entrada no vàlida.
+Si us plau, comproveu el vostre nom d&apos;usuari i la contrasenya.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>El vostre compte s&apos;ha bloquejat per temps indefinit.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>No podeu entrar ara. Si us plau, torneu-ho a provar en uns segons.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>No podeu unir-vos a aquesta partida, perquè un altre jugador a la partida té la vostra adreça de xarxa.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>La vostra connexió al servidor és molt lent. La partida s&apos;havia de començar sense vos.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Aquest tipus de partida es només d&apos;invitació. No podeu unir-vos a la partida sense estar invitat.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Contrasenya no vàlida al unir-se a la partida.
+Si us plau, torneu a introduir la contrasenya i torneu-ho a provar una altra vegada.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Una nova versió de PokerTH és disponible.&lt;br&gt;Si us plau, aneu a &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; i descarregueu la versió més actualitzada.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Aquesta versió beta de PokerTH és obsoleta.&lt;br&gt;Si us plau, aneu a &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; i descarregueu la versió més actualitzada.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>El servidor ha rebut el denunci d&apos;avatar. Gràcies.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Aquest avatar ja s&apos;ha denunciat per un altre jugador.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Un error s&apos;ha produït mentre s&apos;estava denunciant l&apos;avatar.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>La contrasenya és massa llarga. Si us plau, trieu-ne una altra.</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>La connexió al servidor s&apos;ha perdut.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>El servidor de PokerTH no és compatible amb aquesta versió del joc.&lt;br&gt;Si us plau, aneu a &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; i descarregueu la versió més actualitzada.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>El nom de la partida és massa curt o massa llarg. Si us plau, trieu-ne un altre.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>La partida no s&apos;ha pogut trobar.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>El text de xat no és vàlid.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>El servidor s&apos;ha referit a un jugador desconegut. Ara s&apos;està tancant.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Error intern: El jugador actual no s&apos;ha pogut trobar.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Error intern: El jugador actual no està actiu.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Heu estat expulsat del servidor.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Heu estat temporalment prohibit d&apos;accedir el servidor.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>La vostra connexió al servidor ha fallat a causa d&apos;inactivitat. Podeu tornar a connectar-vos!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>El nombre de jugadors clients no és vàlid.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>S&apos;han configurat massa cegues manuals. Si us plau, torneu a configurar les cegues manuals.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Un arxiu d&apos;avatar no vàlid s&apos;ha configurat. Si us plau, trieu un altre avatar.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>L&apos;arxiu d&apos;avatar seleccionat és massa gran. Si us plau, trieu un altre avatar.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Un error intern d&apos;avatar s&apos;ha produït. Si us plau, informa d&apos;això amb un administrador al xat.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>No s&apos;ha pogut començar la partida: La sincronització ha fallat.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Aquest servidor està desconnectat per manteniment. Si us plau, torneu-ho a provar més tard.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Un error intern s&apos;ha produït.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Notificació de xarxa</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Heu estat expulsat de la partida.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Aquesta partida ja és plena.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>No s&apos;ha pogut unir-se a la partida - el servidor ja l&apos;ha començat.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>No podeu unir-vos a aquest tipus de partida com a visitant.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Les opcions són invàlides per aquest tipus de partida.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Missatge de servidor</translation>
+    </message>
+    <message>
+        <source>The game name report was accepted by the server. Thank you.</source>
+        <translation>L&apos;informe del nom de joc ha sigut acceptat pel servidor. Gràcies.</translation>
+    </message>
+    <message>
+        <source>This game name was already reported by another player.</source>
+        <translation>Aquest informe de nom de joc ja ha estat reportat per un altre jugador.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the game name.</source>
+        <translation>S&apos;ha produït un error quan s&apos;estava reportant el nom de joc.</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

@@ -5674,4 +5674,1497 @@ and disconnect from the server?</source>
 và ngắt kết nối khỏi máy chủ không?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Lỗi về định dạng lá bài</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Không thể áp dụng kiểu lá bài : %1 
+
+Hãy kiểm tra lại tập tin đã chọn hoặc chọn một kiểu lá bài khác!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Bạn đã chọn kiểu định dạng cho bàn chơi bài chứ không phải kiểu lá bài.
+Hãy chọn kiểu lá bài và thử lại lần nữa!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Lỗi về kiểu họa tiết của bàn chơi bài</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Kiểu họa tiết &quot;%1&quot; của bàn chơi bài dường như chưa hoàn thiện hoặc bị lỗi.
+
+Giá trị của :
+%2
+bị thiếu thông tin
+
+Tuy nhiên bạn có thể vẫn chọn được kiểu hoạt tiết này vì những chi tiết còn thiếu về mặt họa tiết sẽ được chương trình tự động bổ sung.
+
+Hãy liên hệ tác giả đã tạo ra họa tiết &quot;%3&quot; để hoàn thiện hơn phần thông tin bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Lỗi về họa tiết của bàn chơi bài - Một số thông tin vẫn còn thiếu</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Một hoặc các bức ảnh khác từ kiểu họa tiết của bàn chơi bài &quot;%1&quot; không được tìm thấy:
+
+%2
+
+Tuy nhiên bạn vẫn có thể chọn kiểu họa tiết này, vì những thông tin còn thiếu về họa tiết sẽ được chương trình tự động bổ sung.
+
+Xin vui lòng liên hệ tác giả đã tạo ra họa tiết bàn chơi bài &quot;%3&quot; này để hoàn thiện lỗi đã xảy ra.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Lỗi về họa tiết bàn chơi bài - Thiếu hình ảnh</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Kiểu họa tiết bàn chơi bài &quot;%1&quot; dường như đã quá cũ.
+Phiên bản hiện tại đối với các kiểu họa tiết là &quot;%2&quot;, nhưng phiên bản bạn chọn lại là phiên bản &quot;%3&quot;.
+
+Tuy nhiên bạn vẫn có thể chọn kiểu họa tiết này, vì những thông tin còn thiếu sẽ được chương trình thêm vào tự động.
+
+Xin vui lòng liên hệ tác giả đã tạo ra kiểu họa tiết bàn chơi bài &quot;%4&quot; để hoàn thiện thông tin còn thiếu sót.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Lỗi về họa tiết bàn chơi bài - Quá cũ so với phiên bản hiện tại</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Tất cả mọi thiết lập đều hợp lệ!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Một vài hình ảnh bị thiếu, vui lòng liên hệ tác giả đã thiết kế phần này để hoàn thiện phần thông tin thiếu nói trên.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Một vài thông tin về kiểu họa tiết bị thiếu, xin vui lòng liên hệ tác giả của phần họa tiết đó để hoàn thiện thông tin bị thiếu.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Kiểu họa tiết này đã quá cũ, xin vui lòng liên hệ tác giả của kiểu họa tiết này để hoàn thiện phần họa tiết trên.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Không thể áp dụng kiểu họa tiết  &quot;%1&quot; cho bàn chơi bài
+
+Xin vui lòng chọn một kiểu họa tiết khác hoặc kiểm tra lại tập tin họa tiết đã được chọn!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Bạn đã chọn kiểu họa tiết dành cho lá bài chứ không phải bàn chơi bài.
+Xin vui lòng chọn đúng kiểu họa tiết dành cho bàn chơi bài và thử lại lần nữa!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Thay đổi về tỉ lệ tiền cược</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Số tiền cược ban đầu:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Tăng tỉ lệ tiền cược:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Cứ mỗi:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>lượt</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>phút</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Chế độ tăng cược:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Luôn tăng gấp đôi tỉ lệ tiền cược</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Chỉnh chế độ tăng tiền cược theo thứ tự:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Về sau:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Luôn tăng cược bằng:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Giữ lần tăng tiền cược gần nhất</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Thứ tự tăng tiền cược do người chỉnh</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Bạn không thể đặt lớn hơn 30.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Lượt Chơi</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Tán gẫu</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lưu</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Nhật Ký</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Không có tín hiệu</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Chế độ do người dùng thiết lập (mặc định)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Tự động cược / Tự động bỏ cược</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Tự động cược / Tự động chấp nhận tăng mức cược bất kỳ</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Tốc độ:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Bắt đầu màn chơi offline...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Nhấn phím Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Thoát</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Thông tin về trò chơi...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Thiết lập...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Tạo màn chơi mạng offline...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrol+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Tham gia màn chơi mạng offline...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Hiển thị toàn màn hình</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Hiển thị/Ẩn Cửa Sổ Tán Gẫu</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Hiển thị/Ẩn cửa sổ lượt chơi</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Hiển thị/Ẩn cửa sổ Nhật Ký</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Màn chơi online...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Hiển thị/Ẩn cửa sổ không tín hiệu</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Đuổi</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Thời gian bình chọn:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Đồng ý</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Không Đồng Ý</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Thông tin người chơi</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Cơ Hội</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Tùy chỉnh trò chơi...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Đóng lại</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Bình chọn được bắt đầu bởi:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Hiển thị/ Ẩn cửa sổ Cơ Hội</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Chế độ hiển thị</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Thiết lập</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Đường dẫn tắt: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Bắt đầu màn đơn</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Thiết lập màn chơi đơn</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Số lượng người chơi:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Số tiền ban đầu:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Tiền cược</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Sử dụng thiết lập về tiền cược lần trước</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Thay đổi thiết lập tỉ lệ tiền cược...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Tốc độ màn chơi:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Cung cấp dịch trò chuyện (biểu tượng quả địa cầu bên cạnh tin nhắn)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Hiển thị biểu tượng quả địa cầu bên cạnh các tin nhắn trò chuyện đến. Nhấn vào đó sẽ dịch tin nhắn sang ngôn ngữ bạn đã chọn bằng dịch vụ bên ngoài (Google Dịch, hoặc MyMemory dự phòng). Không có gì được gửi đi cho đến khi bạn nhấn vào.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Thiết lập</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Giao diện</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Ngôn ngữ:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Hiển thị hiệu ứng chìm với các lá bài không thắng trong lượt chơi</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Hiển thị hiệu ứng lật mặt lá bài</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Hiển thị nút dành cho tiền cược lớn và nhỏ</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Hiển thị các lá bài của bạn bằng chuột</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Thay đổi trật tự của các phím chức năng ( phím F1- F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Màn chơi hệ thống offline/online</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Chuyển đổi sang dùng bàn phím để nhận lệnh khi đến lượt</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Âm thanh</translation>
+    </message>
+    <message>
+        <source>Factory Settings</source>
+        <translation>Thiết lập ban đầu</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Tắt logo trò chơi khi khởi động</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Hiển thị quốc kỳ cho mỗi quốc gia bên cạnh hình đại diện</translation>
+    </message>
+    <message>
+        <source>Activate the &quot;accidentally call after big raise&quot; blocker</source>
+        <translation>Bật tính năng &quot;vô tình cược sau khi tăng tiền cược&quot;</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Bàn chơi bài</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Chọn một kiểu bàn chơi bài mới ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Mô tả</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Người duy trì</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Trạng thái</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Mặt trong lá bài</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Chọn kiểu mới cho lá bài ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Mặt trước lá bài</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Sử dụng mặt sau lá bài từ kiểu lá bài</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Sử dụng kiểu lá bài tự chọn cho mặt sau lá bài:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Bật hiệu ứng âm thanh</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Âm lượng âm thanh:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Phân loại âm thanh</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Bật âm thanh với các thao tác &quot;giữ nguyên mức cược&quot;, &quot;cược&quot;, &quot;tăng cược&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Bật âm thanh thông báo về tin nhắn trong phần tán gẫu</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Bật âm thanh thông báo người chơi tham gia vào màn trong trong phần chơi mạng offline/online</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Thiết lập Màn Chơi Đơn</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Số lượng người chơi:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Tiền cược ban đầu:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Tiền cược nhỏ ban đầu:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Tăng tiền cược:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Mỗi:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>lượt</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>phút</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Chế độ tăng:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Luôn gấp đôi tỉ lệ tiền cược</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Thứ tự tự chỉnh tiền cược:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Chỉnh sửa...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Tốc độ màn chơi:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Tạm dừng sau mỗi lượt (click chuột vào &quot;bắt đầu&quot; để tiếp tục màn chơi)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Hiển thị cửa sổ thông báo mỗi khi tạo một màn chơi mới</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Thiết lập màn chơi mạng offline</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Số lượng người chơi tối đa:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Thời gian cho mỗi người chơi:</translation>
+    </message>
+    <message>
+        <source>Reset all settings to default ...</source>
+        <translation>Đưa tất cả thiết lập trở về ban đầu...</translation>
+    </message>
+    <message>
+        <source>Note: You can not reset all settings to default during a running game!</source>
+        <translation>Chú ý: Bạn không thể thiết lập toàn bộ các điều chỉnh khi một màn chơi nào đó đang diễn ra!</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation>giây</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Thiết lập máy chủ mạng offline</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Cổng Server:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Sử dụng giao thức SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Sử dụng IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Đây là gì?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Đây là gì?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Thiết lập màn chơi online</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Chú Ý: Mặc định &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Thiết lập màn chơi&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; gồm &quot;Số lượng người chơi tối đa&quot;, &quot;Số tiền cược ban đầu&quot; và &quot;tiền cược nhỏ&quot; sẽ được sử dụng &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;từ phần thiết lập màn chơi mạng offline.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Địa chỉ máy chủ:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Sử dụng mật khẩu đối với màn chơi riêng:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Người chơi ảo/máy tạo ra</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Đối thủ 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Đối thủ 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Đối thủ 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Đối thủ 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Đối thủ 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Đối thủ 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Chú ý: Hình đại diện có độ hiển thị tốt nhất với &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;chiều rộng=50, chiều cao=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Bật/Tắt chế độ Nhật Ký</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Thư mục lưu tập tin Nhật Ký:</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Lưu thông tin Nhật Ký mỗi:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>thao tác chơi (đòi hỏi việc xử lý thông tin trên ổ đĩa thường xuyên)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>lượt chơi (truy cập ổ đĩa hệ thống ở mức trung bình)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>màn chơi (thao tác với ổ đĩa hệ thống ở mức thấp)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Nội dung Nhật Ký</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Người chơi / Hình đại diện</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Hiển thị hộp công cụ bên phải</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Hiển thị hộp công cụ bên trái</translation>
+    </message>
+    <message>
+        <source>Play blind raise notification</source>
+        <translation>Bật tính năng thông báo mỗi khi tăng tiền cược</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Thông báo khi chia bài mới</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Tự động thiết lập đường dẫn URL tự động</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Danh sách địa chỉ máy chủ:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Thiết lập máy chủ tùy chỉnh</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Lưu các tập tin Nhật Ký mỗi:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation>Ngày</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Màn chơi đơn</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Màn chơi mạng offline</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Màn chơi mạng online</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Tên người chơi/hình đại diện</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Hiển thị cửa sổ tính toán cơ hội</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Máy chủ hình đại diện:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Kiểu</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Không dịch các chuỗi như check, call, tăng từ kiểu đồ họa của bàn chơi bài</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Thêm...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Loại bỏ</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Xem trước - thông tin:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Chú ý: Chất lượng hình ảnh được hiển thị tốt nhất với &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;chiều rộng=48, chiều cao=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Thời gian chờ mỗi lượt:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Máy chủ</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Màn chơi</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Tên màn chơi mặc định:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Thể loại màn chơi mặc định:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Tiêu chuẩn</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Chỉ dành cho người dùng đã đăng ký</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Chỉ dành cho người chơi được mời</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Màn chơi được xếp hạng trên hệ thống máy chủ</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Hiển thị mục tán gẫu ở phòng chờ</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Tự động rời khỏi bàn khi màn chơi kết thúc</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Bỏ qua người chơi</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Người chơi</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Loại bỏ người chơi</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Người chơi:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Tên đại diện này cũng sẽ được sử dụng khi bắt đầu màn chơi online)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Đối thủ 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Đối thủ 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Đối thủ 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Lỗi thiết lập</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Bạn đã chọn một hình ảnh không hề tồn tại.
+Hãy chọn một hình ảnh đúng với định dạng!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Thư mục chứa tập tin nhật ký không tồn tại.
+Hãy chọn một thư mục khác!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Ngôn ngữ đã thay đổi</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Bạn vừa thay đổi giao diện ngôn ngữ của chương trình thành tiếng %1.
+Hãy khởi động lại chương trình để áp dụng sự thay đổi này!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Lựa chọn hình ảnh flipside</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Định dạng (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Mở thư mục</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Lỗi tăng tiền cược</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Yếu tố đầu tiên trong danh sách tỉ lệ cược
+là nhỏ hơn tỉ lệ cược hiện tại!
+Tỉ lệ cược nhỏ này sẽ được chỉnh lên mức tối đa cho phép.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Bạn vừa nhập vào địa chỉ máy chủ không hợp lệ.
+Hãy nhập vào một địa chỉ đúng!</translation>
+    </message>
+    <message>
+        <source>The opponent names are not unique.
+Please choose different names for each Opponent!</source>
+        <translation>Tên của đấu thủ không được phép trùng lặp. Hãy chọn một tên khác!</translation>
+    </message>
+    <message>
+        <source>Settings Information</source>
+        <translation>Thông tin về thiết lập</translation>
+    </message>
+    <message>
+        <source>You have changed the log file directory.
+Please restart PokerTH to use the new directory for the log files!</source>
+        <translation>Bạn vừa lựa chọn một thư mục cho phần Nhật Ký.
+Hãy khởi động lại chương trình để có thể áp dụng thay đổi này!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Tên người duy trì</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Địa chỉ email người duy trì</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Ngày tạo</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Cửa sổ hiển thị</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>theo tỉ lệ</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>vừa chỉnh</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Kích thước nhỏ nhất</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Kích thước lớn nhất</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Kích cỡ vừa vặn</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Trạng thái</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Hãy chọn một kiểu trang trí cho bàn chơi bài</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>Định dạng dành cho kiểu trang trí bàn chơi bài (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Lỗi đối với định dạng bàn chơi bài</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Kiểu đồ họa của bàn chơi bài vừa chọn đã có trong danh sách.
+Hãy lựa chọn một kiểu mới để thêm vào!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Lỗi với tập tin kiểu đồ họa bàn chơi bài</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Không thể tải được tập tin kiểu đồ họa bàn chơi bài.
+Kiểu này sẽ không được thêm vào danh sách!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Hãy lựa chọn kiểu đồ họa dành cho lá bài</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>Định dạng của kiểu đồ họa dành cho lá bài (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Lỗi với kiểu đồ họa dành cho lá bài</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Tập tin của kiểu đồ họa dành cho lá bài đã có trong danh sách.
+Hãy lựa chọn một tập tin khác để thêm vào!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Lỗi xảy ra với kiểu tập tin đồ họa lá bài</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Không thể tải được tập tin với kiểu đồ họa lá bài được chọn.
+Kiểu này sẽ không được thêm vào danh sách!</translation>
+    </message>
+    <message>
+        <source>PokerTH - Settings</source>
+        <translation>Thiết lập chương trình</translation>
+    </message>
+    <message>
+        <source>Attention: this will delete all your personal settings and close PokerTH!
+Do you really want to reset factory settings?</source>
+        <translation>Chú ý: thao tác này sẽ xóa toàn bộ các thiết lập cá nhân và đóng lại chương trình!
+Bạn có thật sự muốn áp dụng các thiết lập của chương trình về trạng thái ban đầu hay không?</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Màn Chơi Online</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Tạo Màn Chơi Mạng Offline</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Tham gia Màn Chơi Mạng Offline</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Bắt đầu Màn Chơi Đơn</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Màn Chơi Mạng Offline</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Bắt đầu Màn Chơi Đơn...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Màn Chơi Mạng Online...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Thông tin về chương trình</translation>
+    </message>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Bắt đầu màn đơn</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Thiết Lập Chương Trình...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Thoát</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Tạo Màn Chơi Mạng Offline...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Tham gia Màn Chơi Mạng Offline...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>Biên Dịch Bởi Phồng Tôm</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Thiết lập</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Lỗi kết nối mạng</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Địa chỉ máy chủ chưa được thiết lập.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Đã đặt một cổng không hợp lệ (không được phép dùng cổng từ 0 đến 1023).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Không thể thiết lập socket cho giao thức TCP.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Không thể thiết lập địa chỉ IP.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Không thể thiết lập cổng kết nối này với loại địa chỉ đã lập.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Tên máy chủ không thể phân giải.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Gán cổng thất bại - vui lòng chọn một cổng kết nối khác.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Lỗi hệ thống mạng : &quot;listen&quot; thất bại.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Thi hành lệnh từ máy chủ bị hủy bỏ.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Lỗi hệ thống kết nối mạng: &quot;select&quot; thất bại.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Lỗi hệ thống kết nối mạng: &quot;send&quot; thất bại.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Lỗi kết nối hệ thống mạng: Trùng giao thức TCP.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Một packet/gói tin trong mạng lưới được nhận sai cách thức.
+Hãy chắc rằng tất cả các người chơi đều cùng sử dụng chung phiên bản trò chơi.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Lỗi hệ thống trạng thái.
+Hãy chắc rằng tất cả các người chơi đều cùng sử dụng chung một phiên bản của chương trình.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Danh sách các đường dẫn URL bị lỗi.
+Hãy sửa lại các thiết lập về phần địa chỉ.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>Hệ thống mạng máy chủ online chứa danh sách bị lỗi.
+Nếu bạn đang sử dụng một hệ thống máy chủ do bạn thiết lập, hãy chắc rằng thiết lập này là chuẩn xác.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Không thể bung nén danh sách hệ thống máy chủ online.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Không thể tải danh sách hệ thống máy chủ online.
+Hãy chắc rằng bạn đã kết nối máy tính của mình vào mạng Internet.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Không thể mở file đã chọn khi đang tải về danh sách máy chủ.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Xin lỗi, hệ thống máy chủ hiện tại đang quá tải.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Đăng nhập thất bại.
+Vui lòng kiểm tra tên đăng nhập và mật khẩu lần nữa.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Tài khoản của bạn đã bị khóa vô thời hạn.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Bạn không thể đăng nhập lúc này. Xin vui lòng thử lại trong vài giây nữa.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Bạn không thể tham gia màn chơi này, vì một người chơi khác trong màn chơi này đang có cùng chung địa chỉ mạng với bạn.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Kết nối hiện tại của bạn tới máy chủ rất chậm, màn chơi này sẽ tự động bắt đầu mà không có bạn.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Màn chơi này thuộc loại chỉ dành cho người chơi được mời trước. Bạn không thể tham gia vào màn chơi này vì chưa nhận được lời mời nào từ chủ bàn.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Sai mật khẩu khi gia nhập vào màn chơi.
+Hãy điền lại mật khẩu và thử lại một lần nữa.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Một phiên bản mới của trò chơi đã được phát hành.&lt;br&gt;Vui lòng truy cập vào &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; và tải về phiên bản mới nhất.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Phiên bản thử nghiệm của trò chơi mà bạn đang dùng đã quá cũ.&lt;br&gt;Vui lòng truy cập vào &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; và tải về phiên bản mới nhất của chương trình.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Thông báo vi phạm về hình đại diện đã được ghi nhận bởi hệ thống máy chủ. Cảm ơn bạn.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Hình đại diện này đã bị báo cáo chính sách về hình đại diện bởi một người chơi khác.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Một lỗi đã xảy ra khi tiến hành thông báo vi phạm về hình đại diện.</translation>
+    </message>
+    <message>
+        <source>The game name report was accepted by the server. Thank you.</source>
+        <translation>Thông báo vi phạm về vi phạm hình đại diện đã được ghi nhận bởi hệ thống máy chủ. Cảm ơn bạn.</translation>
+    </message>
+    <message>
+        <source>This game name was already reported by another player.</source>
+        <translation>Tên của màn chơi này hiện đã bị một người dùng khác thông báo rằng bạn đã vi phạm luật.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the game name.</source>
+        <translation>Một lỗi đã xảy ra khi tiến hành gửi thông báo vi phạm tên màn chơi.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Mật khẩu quá dài. Xin vui lòng chọn một mật khẩu khác ngắn hơn.</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>Kết nối đến hệ thống máy chủ bị gián đoạn.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Hệ thống máy chủ online không hỗ trợ phiên hiện tại. &lt;br&gt;Xin vui lòng truy cập đến &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; và tải về phiên bản mới nhất.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Tên của màn chơi này quá ngắn hoặc quá dài. Xin vui lòng chọn một tên khác.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Màn chơi này hiện không có trên hệ thống.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Các chuỗi ký tự của phần tán gẫu bị sai định dạng.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Hệ thống máy chủ đang tạm chuyển đến một người chơi không có sẵn. Đang thực hiện bỏ qua thao tác này.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Lỗi hệ thống: Người chơi hiện tại không được tìm thấy.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Lỗi hệ thống: Người chơi hiện tại chưa được kích hoạt.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Bạn đã bị đuổi khỏi hệ thống máy chủ.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Bạn tạm thời bị cấm đăng nhập vào hệ thống máy chủ.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Kết nối đến hệ thống máy chủ của bạn đã hết hạn về thời gian kết nối. Bạn vui lòng kết nối lại lần nữa!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Số lượng người chơi trong hệ thống mạng offline bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Quá nhiều mức tăng cược được thiết lập. Xin chọn một thiết lập tùy chỉnh khác.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Một hình ảnh đại diện được thiết lập bị lỗi. Hãy chọn một hình ảnh đại diện khác.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Hình ảnh đại diện được chọn có kích thước quá lớn. Vui lòng chọn một hình ảnh đại diện khác.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Lỗi hệ thống xảy ra với hình đại diện được chọn. Vui lòng thông báo lỗi này với người quản trị hệ thống ở phần tán gẫu công cộng.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Không thể bắt đầu màn chơi: Đồng bộ hóa hệ thống thất bại.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Hệ thống máy chủ hiện tại đang được bảo trì. Xin vui lòng đăng nhập lại sau.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Lỗi hệ thống đã xảy ra.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Thông báo về hệ thống mạng offline</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Bạn đã bị đuổi khỏi màn chơi.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Xin lỗi, màn chơi này hiện đã đủ người chơi.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Không thể tham gia - hệ thống máy chủ đã bắt đầu màn chơi này.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Bạn không thể tham gia vào màn chơi này khi bạn đang đăng nhập dưới dạng khách/ẩn danh.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Thiết lập cho màn chơi này đã bị lỗi.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Thông báo từ hệ thống máy chủ</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

@@ -5674,4 +5674,1548 @@ and disconnect from the server?</source>
 e desligar-te do servidor?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Erro no baralho de cartas</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Não foi possível carregar o ficheiro: %1 
+
+Por favor, verifique o ficheiro ou escolha outro baralho!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Selecionou um estilo de mesa em vez de um baralho de cartas.
+Por favor, selecione um baralho de cartas e tente novamente!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Erro no estilo da mesa de jogo</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>A mesa de jogo %1&quot; está danificada ou incompleta. 
+
+O(s) valor(es) de:
+&quot;%2&quot;
+está/estão em falta. 
+
+Ainda assim conseguirá jogar pois os elementos em falta serão preenchidos com o estilo padrão do Poker TH. 
+
+Por favor, contacte o criador do mesa via %3.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Erro no estilo da mesa de jogo - conteúdos em falta</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Uma ou mais imagens da mesa de jogo &quot;%1&quot; não foram encontrados:
+
+%2
+
+Ainda assim conseguirá jogar pois os elementos em falta serão preenchidos com o estilo padrão do Poker TH. 
+
+Por favor, contacte o criador do mesa via %3.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Erro no estilo da mesa de jogo - imagens em falta</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>A mesa de jogo &quot;%1&quot; está desatualizada. 
+A versão atual da mesa é a &quot;%2&quot; mas este estilo tem definida a versão &quot;%3&quot;.
+
+Ainda assim conseguirá jogar pois os elementos em falta serão preenchidos com o estilo padrão do Poker TH. 
+
+Por favor, contacte o criador do mesa via %4.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Erro no estilo da mesa de jogo - desatualizado</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Tudo correto!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Faltam algumas imagens, contacte o programador deste estilo e reporte este assunto.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Faltam alguns campos do estilo,contacte o programador deste estilo e reporte este assunto.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Este estilo está desatualizado, contacte o programador deste estilo e reporte este assunto.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Não foi possível carregar o ficheiro: %1 
+
+Por favor, verifique o ficheiro ou escolha outra mesa!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Selecionou um baralho de cartas em vez de um estilo de mesa.
+Por favor, selecione uma mesa e tente novamente!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Alterar definições de &quot;Blinds&quot;</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Primeira &quot;small blind&quot;:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Aumentar &quot;blinds&quot;:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>A cada:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>mãos</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutos</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Modo de aumento:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Duplicar sempre as &quot;blinds&quot;</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>&quot;Blinds&quot; manuais:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Após:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Aumentar sempre em:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Manter última &quot;blind&quot;</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>&quot;Blinds&quot; manuais</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Não pode definir mais de 30 &quot;blinds&quot; manuais.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Mãos</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>&quot;Chat&quot;</translation>
+    </message>
+    <message>
+        <source>33%</source>
+        <translation>33%</translation>
+    </message>
+    <message>
+        <source>50%</source>
+        <translation>50%</translation>
+    </message>
+    <message>
+        <source>100%</source>
+        <translation>100%</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Registo</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Ausente</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Ação manual (padrão)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>&quot;Auto-Check&quot; / &quot;Auto-Fold&quot;</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>&quot;Auto-Check&quot; / &quot;Auto-Call-Any&quot;</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Velocidade:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Iniciar jogo local...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Sair</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Sobre PokerTH...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Definições...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Criar jogo em rede...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Entrar no jogo em rede...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Ecrã completo</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Mostrar/ocultar janela do &quot;chat&quot;</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Mostrar/ocultar janela de mãos</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Mostrar/ocultar janela de registos</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Jogo na internet...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Mostrar/ocultar janela de ausência</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Expulsar</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Intervalo de votação:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Hipóteses</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Configurar PokerTH...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Votação iniciada por:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Mostrar/ocultar janela de hipóteses</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Ver</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Definições</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Atalho &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Iniciar jogo local</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Definições do jogo local</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Número de jogadores:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Dinheiro inicial:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>&quot;Blinds&quot;</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Utilizar definições de &quot;blinds&quot; gravadas</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Alterar definições de &quot;blinds&quot;...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Velocidade do jogo:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Oferecer tradução do chat (ícone de globo junto às mensagens)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Mostra um ícone de globo junto às mensagens recebidas no chat. Ao tocar-lhe, a mensagem é traduzida para o idioma selecionado através de um serviço externo (Google Tradutor ou, em alternativa, o MyMemory). Nada é enviado até que lhe toques.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Definições</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Idioma:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Mostrar animação para as cartas não vencedoras</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Mostrar animação ao virar as cartas</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Mostrar botões de &quot;small blind&quot; e &quot;big blind&quot;</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Só mostrar cartas se clicadas com o rato</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Inverter ordem das teclas F (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Rede / Jogo na internet</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Na sua vez, trocar foco do teclado do campo de aposta</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Som</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Desativar ecrã inicial</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Mostrar a bandeira do país no canto do &quot;avatar&quot;</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Mesa de jogo</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Descrição</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Programador</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Baralho</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Verso da cartas</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Utilizar verso do estilo de cartas</translation>
+    </message>
+    <message>
+        <source>Use separate card back style:</source>
+        <translation>Utilizar estilo de verso separado:</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Utilizar imagem personalizada:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Reproduzir efeitos sonoros</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Volume:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Categorias de sons</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Reproduzir sons de &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Reproduzir notificações da sala de &quot;chat&quot;</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Reproduzir notificações de jogo na internet (ex: jogador entrou no jogo)</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Definições do jogo local</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Número máximo de jogadores:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Dinheiro inicial:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Primeira &quot;small blind&quot;:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Aumentar &quot;blinds&quot;:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>A cada:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>mãos</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutos</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Modo de aumento:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Duplicar sempre as &quot;blinds&quot;</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>&quot;Blinds&quot; manuais:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Editar...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Velocidade do jogo:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Tempo de espera entra mão (prima &quot;iniciar&quot; para prosseguir)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Mostrar as definições de jogo ao iniciar novos jogos</translation>
+    </message>
+    <message>
+        <source>Computer player strength:</source>
+        <translation>Nível dos jogadores do computador:</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Clássico</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Forte</translation>
+    </message>
+    <message>
+        <source>Applies to local games. In network games the server decides how strong its computer players are.</source>
+        <translation>Aplica-se a jogos locais. Nos jogos em rede, o servidor determina a força dos seus jogadores do computador.</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Definições do jogo em rede</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Número máximo de jogadores:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Intervalo para ação do jogador:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Definições do servidor de rede</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Porta do servidor:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Utilizar SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Utilizar IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;O que é isto?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;O que é isto?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Enables the official community tournament templates (BBC Steps, Monthly Cup, WEC) in the create-game dialog and the &quot;Suggest players&quot; button in the waiting room of your own BBC/WEC invite game. Only relevant for the few BBC/WEC hosts.</source>
+        <translation>Ativa os modelos oficiais de torneios da comunidade (BBC Steps, Monthly Cup, WEC) na janela de criação de jogo e o botão «Sugerir jogadores» na sala de espera do seu próprio jogo por convite BBC/WEC. Relevante apenas para os poucos anfitriões BBC/WEC.</translation>
+    </message>
+    <message>
+        <source>Community tournaments (BBC/WEC templates + player suggestion)</source>
+        <translation>Torneios da comunidade (modelos BBC/WEC + sugestão de jogadores)</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Definições do jogo na internet</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Nota: As definições &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;de jogo&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; &quot;Número máximo de jogadores&quot;, &quot;Dinheiro inicial&quot; e &quot;Small Blind&quot; serão utilizadas &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;com base nas definições do jogo em rede.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Endereço do servidor:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Utilizar senha para jogos privados:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Computador</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Adversário 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Adversário 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Adversário 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Adversário 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Adversário 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Adversário 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Nota: Para uma melhor qualidade do &quot;avatar&quot;, escolha uma imagem com &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;largura=50, altura=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Ativar/desativar registos</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Diretório para registos: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Escrever registos a cada:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>ação (acesso frequente ao disco)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>mão (acesso normal ao disco)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>jogo (acesso baixo ao disco)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Mensagens de registo</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>&quot;Nicks/Avatars&quot; do jogaor</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Aparência:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Mostrar caixa de ferramentas direita</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automático (Sistema)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Escuro</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Mostrar caixa de ferramentas esquerda</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Mostrar botões de aposta 33%/50%/100% do pote</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Obter mais mesas de jogo para o PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Obter mais baralhos de cartas para o PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Notificação ao distribuir novas cartas</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Configuração automática do servidor</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Endereço da lista de servidor(s):</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Configuração manual de servidor</translation>
+    </message>
+    <message>
+        <source>Use TLS</source>
+        <translation>Usar TLS</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Transport_Layer_Security&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Transport_Layer_Security&quot;&gt;O que é isto?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Guardar os ficheiros de registo para:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> Dia(s)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Jogo local</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Jogo em rede</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Jogo na internet</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>&quot;Nicks/Avatars&quot;</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Mostrar ecrã das hipóteses de combinação</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Servidor do &quot;avatar&quot;:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Estilo</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Não traduzir as palavras &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Adicionar...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Antevisão - Informações:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Nota: Para uma melhor qualidade, deve escolher imagens com &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;largura=48, altura=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Tempo de espera entre mãos:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Servidor</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Jogo</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nome de jogo padrão:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Tipo de jogo padrão:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Só para jogadores registados</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Só para jogadores convidados</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Jogo de classificação</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Mostrar sala de &quot;chat&quot;</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Sair da mesa automaticamente depois de o jogo terminar</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Jogadores ignorados</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Jogador</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Remover jogador</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Jogador humano:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(este &quot;nick&quot; também será utilizado para os jogos &quot;on-line&quot;)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Adversário 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Adversário 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Adversário 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Erro de definições</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>A imagem indicada não existe.
+Por favor, indique uma imagem válida!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>O diretório não existe.
+Por favor, indique um diretório válido!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>O idioma foi alterado</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Você alterou o idioma da aplicação para %1.
+Por favor, reinicie a aplicação!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Selecione a sua imagem invertida</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Imagens (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Abrir diretório</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Erro de &quot;blinds&quot;</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>O 1º elemento da lista de &quot;blinds&quot; manuais 
+é mais pequeno que o atual.
+Esta 1ª &quot;small blind&quot; ira ser definida com o valor máximo permitido.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>O endereço indicado não é uma URL válida.
+Por favor, indique um endereço válido!</translation>
+    </message>
+    <message>
+        <source>UI Scale (0 = Auto):</source>
+        <translation>Escala da interface (0 = automática):</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automática</translation>
+    </message>
+    <message>
+        <source>0 = automatic scaling to fit screen.
+50-150 = manual percentage (requires restart).</source>
+        <translation>0 = ajuste automático ao ecrã.
+50-150 = percentagem manual (requer reinício).</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Nome do programador</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>E-mail do programador</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Data de criação</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Comportamento das janelas</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>à escala</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fixa</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Tamanho mínimo</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Tamanho máximo</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Tamanho fixo</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Por favor, escolha a mesa</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>Mesas do Poker TH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Erro no estilo da mesa de jogo</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>O estilo da mesa selecionada já está na lista.
+Por favor, escolha outro estilo!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Erro no ficheiro de estilo da mesa de jogo</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Não foi possível carregar o ficheiro da mesa de jogo.
+O estilo não será colocado na lista!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Por favor, escolha o baralho de cartas</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>Baralhos de cartas do Poker Th (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Erro no baralho de cartas</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>O baralho de cartas selecionado já está na lista.
+Por favor, escolha outro estilo!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Erro no ficheiro de estilo do baralho de cartas</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Não foi possível carregar o ficheiro do baralho de cartas.
+O estilo não será colocado na lista!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Jogo na internet</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Criar jogo em rede</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Entrar no jogo em rede</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Iniciar jogo local</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Jogo em rede</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Iniciar jogo local...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Jogo na internet...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Sobre PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Configurar PokerTH...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Sair</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Criar jogo em rede...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Entrar no jogo em rede...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH - O Motor de Texas Holdem Open-Source</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Definições</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Erro de rede</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>O endereço do servidor não está definido.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Definiu uma porta inválida (não pode usar as portas 0-1023).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Não foi possível criar o &quot;socket&quot; para comunicação TCP.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Incapaz de definir o endereço IP.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Incapaz definir esta porta para este tipo de endereço.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>O nome do servidor não foi processado.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Falha ao associar - escolha outra porta.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Erro interno de rede: falha ao receber dados.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>A operação do servidor foi terminada.</translation>
+    </message>
+    <message>
+        <source>Could not connect to the server.
+
+The server might still be processing a previous connection attempt.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, the server might be temporarily unavailable.</source>
+        <translation>Não foi possível ligar ao servidor.
+
+O servidor pode ainda estar a processar uma tentativa de ligação anterior.
+Por favor, aguarde um momento e tente novamente em cerca de 1 minuto.
+
+Se o problema persistir, o servidor pode estar temporariamente indisponível.</translation>
+    </message>
+    <message>
+        <source>Connection timed out.
+
+The server might be busy or still processing a previous connection.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, please check the server address or try again later.</source>
+        <translation>Tempo de ligação esgotado.
+
+O servidor pode estar ocupado ou ainda a processar uma ligação anterior.
+Por favor, aguarde um momento e tente novamente em cerca de 1 minuto.
+
+Se o problema persistir, verifique o endereço do servidor ou tente mais tarde.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Erro interno de rede: falha ao selecionar.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Erro interno de rede: falha ao enviar dados.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Erro interno de rede. Ligação TCP duplicada.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Foi recebido um pacote de rede inválido.
+Certifique-se que todos os jogadores têm a mesma versão do Poker TH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Erro interno.
+Certifique-se que todos os jogadores têm a mesma versão do Poker TH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>A URL do servidor é inválida.
+Corrija o endereço nas definições.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>A lista  de servidores Poker TH comtém dados inválidos.
+Se está a utilizar uma lista personalizada, verifique se está no formato correto.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Não foi possível extrair a lista de servidores do Poker TH.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Não foi possível transferirr a lista de servidores do Poker TH.
+Verifique a sua ligação à internet.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Não foi possível abrir o ficheiro durante a transferência da lista.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Desculpe mas este servidor está cheio.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Autenticação inválida.
+Verifoque o nome de utilizador e senha.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>A sua conta foi bloqueada por tempo indeterminado.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Neste momento, não pode iniciar a sessão. Por favor, tente mais tarde.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Você não pode entrar neste jogo, pois já existe um jogador que tem o seu endereço de rede.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>A sua ligação ao servidor está muito lenta. O jogo começou sem si.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Este jogo só está disponível para convidados. Não pode entrar no jogo sem ser convidado.</translation>
+    </message>
+    <message>
+        <source>You were removed due to inactivity.</source>
+        <translation>Foi removido por inatividade.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Ao entrar no jogo indicou uma senha inválida.
+Reintroduza a senha e tente novamente.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Está disponível uma nova versão do Poker TH.&lt;br&gt;Vá até &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; e transfira a versão mais recente.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Esta versão Beta do Poker Th está desatualizada.&lt;br&gt;Vá até &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; e transfira a versão mais recente.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>O &quot;avatar&quot; denunciado foi aceite pelo servidor. Obrigado.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Este &quot;avatar&quot; já foi denunciado por outro jogador.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Ocorreu um erro ao denunciar o &quot;avatar&quot;.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>A senha é muito grande. Por favor, escolha outra.</translation>
+    </message>
+    <message>
+        <source>Connection Lost</source>
+        <translation>Ligação perdida</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.
+Please reconnect to continue.</source>
+        <translation>A ligação ao servidor foi perdida.
+Volte a ligar-se para continuar.</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>A ligação ao servidor perdeu-se.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>O nome do jogo é muito pequeno, grande ou inválido. Por favor, escolha outro.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>O jogo não foi encontrado.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>O texto é inválido.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>O servidor referenciou um jogador desconhecido. Cancelando.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Erro interno: o jogador atual não foi encontrado.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Erro interno: o jogador atual está inativo.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Você foi expulso deste servidor.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Você foi banido temporariamente deste servidor.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>A sua ligação ao servidor expirou. Para jogar, tem que se ligar novamente!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>A contagem de jogadores é inválida.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Foram definidas muitas &quot;blinds&quot; manuais. Verfifique as suas definições.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Configurou como &quot;avatar&quot; um ficheiro inválido. Por favor, escolha outro.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>O ficheiro de&quot;avatar&quot; escolhido é muito grande. Por favor, escolha outro.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Ocorreu um erro interno com o &quot;avatar&quot;. Por favor, reporte-o ao administrador na sala de &quot;chat&quot;.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Não foi possível iniciar o jogo: falha ao sincronizar.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>O servidor está em manutenção. Tente mais tarde.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Ocorreu um erro interno.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Notificação de rede</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Você foi expulso do jogo.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Desculpe mas este jogo está cheio.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Não é possível entrar num servidor cujo jogo já iniciou.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Não pode entrar neste jogo como convidado.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>As definições são inválidas para este tipo de jogo.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Mensagem do servidor</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>

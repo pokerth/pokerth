@@ -5674,4 +5674,287 @@ and disconnect from the server?</source>
 og koble fra serveren?</translation>
     </message>
 </context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>Speed:</source>
+        <translation>Hastighet:</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Avslutt</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Om PokerTH...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Innstillinger...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Start nettverks-spill...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Bli med i et nettverksspill...</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Fullskjerm</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Hender</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Prat</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logg</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Start lokalt spill...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Start lokalt spill</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Innstillinger for lokalt spill</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Spill-hastighet:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Antall spillere:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Tilby chatoversettelse (globussymbol ved siden av meldinger)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Viser et globussymbol ved siden av innkommende chatmeldinger. Ved å trykke på det oversettes meldingen til språket du har valgt via en ekstern tjeneste (Google Oversetter, eller MyMemory som reserve). Ingenting sendes før du trykker på det.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Brukergrensesnitt</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Tjener-port:</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Bruk IPv6</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Datamaskin-motor</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Motstander 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Motstander 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Motstander 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Motstander 1:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Motstander 4:</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Katalog for loggfiler: </translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Logg</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Innstillinger for lokalt spill</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Innstillinger for nettverks-spill</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Vis animasjon når kort vendes</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>La kort som ikke vinner tones ut</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Utseende:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Vis verktøykasse på høyre side</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automatisk (System)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Lys</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mørk</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Vis verktøykasse på venstre side</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Vis innsatsknapper for 33%/50%/100% av potten</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Varsel når nye kort deles ut</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Vis spill-innstillinger ved hvert nye spill</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Antall spillere:</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Spill-hastighet:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Pause mellom hender (trykk &quot;start&quot;-knappen for å fortsette)</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Skru på/av logging</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Skriv logg etter hver(t): </translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Vis knapper for &quot;small blind&quot; og &quot;big blind&quot;</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Bruk lydeffekter</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Bruk SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://no.wikipedia.org/wiki/Ipv6&quot;&gt;Hva er dette?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Hva er dette?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Innstillinger</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maks. antall spillere:</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Lyd-nivå:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Motstander 6:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>Handling (hyppig disk-bruk)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>Hånd (medium disk-bruk)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>Spill (lav disk-bruk)</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Feil i instillinger</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Velg bakside-bilde</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Åpne mappe</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Nettverksfeil</translation>
+    </message>
+</context>
 </TS>

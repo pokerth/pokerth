@@ -5674,4 +5674,1722 @@ and disconnect from the server?</source>
 is an ceangal ris an fhrithealaiche a bhriseadh?</translation>
     </message>
 </context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Mearachd le stoidhle airson paca chairt</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>A h-uile rud mar bu chòir!</translation>
+    </message>
+    <message>
+        <source>Some cards pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Tha dealbh cairte no dhà a dhìth, feuch an cuir thu fios gu neach-glèidhidh an stoidhle mun duilgheas seo.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Tha raon stoidhle no dhà a dhìth, feuch an cuir thu fios gu neach-glèidhidh an stoidhle mun duilgheas seo.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Tha an stoidhle seo ro shean, feuch an cuir thu fios gu neach-glèidhidh an stoidhle mun duilgheas seo.</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Tha stoidhle a&apos; phaca chairt &quot;%1&quot; a thagh thu neo-iomlan no briste a rèir coltais. 
+
+Tha an luach/na luachan aig: 
+%2 
+a dhìth. 
+
+&apos;S urrainn dhut cluiche leis a&apos; phaca seo co-dhiù, oir thèid an t-susbaint a tha a dhìth a lìonadh leis a&apos; phaca bhunaiteach aig PokerTH. Feuch an cuir thu fios dha neach-togail a&apos; phaca chairt tro &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Fields content missing</source>
+        <translation>Mearachd le stoidhle airson a&apos; phaca chairt - susbaint raointean a dhìth</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current card deck style &quot;%1&quot; were not found: 
+
+%2 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Tha dealbh no dhà sa a&apos; phaca chairt &quot;%1&quot; nach deach a lorg: 
+
+%2 
+
+Feuch an cuir thu fios dha neach-togail a&apos; phaca chairt tro &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Pictures missing</source>
+        <translation>Mearachd le stoidhle airson a&apos; phaca chairt - dealbhan a dhìth</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be outdated. 
+The current PokerTH card deck style version is &quot;%2&quot;, but this deck has version &quot;%3&quot; set. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%4&quot;.</source>
+        <translation>Tha stoidhle a&apos; phaca chairt &quot;%1&quot; a thagh thu ro shean a rèir coltais. 
+Is &quot;%2&quot; an tionndadh làithreach aig stoidhle a&apos; phaca chairt aig PokerTH, ach tha tionndadh &quot;%3&quot; suidhichte airson a&apos; phaca seo. 
+
+&apos;S urrainn dhut cluiche leis a&apos; phaca chairt seo co-dhiù, oir thèid an t-susbaint a tha a dhìth a lìonadh leis a&apos; phaca chairt bhunaiteach aig PokerTH. 
+
+Feuch an cuir thu fios dha neach-togail a&apos; phaca chairt tro %4.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Outdated</source>
+        <translation>Mearachd le stoidhle airson a&apos; phaca chairt - ro shean</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Chan urrainn dhuinn stoidhle a&apos; phaca chairt a luchdadh: %1 
+
+Thoir sùil air faidhle a&apos; phaca no tagh stoidhle eile!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Chaidh stoidhle bùird a thaghadh an àite stoidhle a&apos; phaca chairt.
+Tagh stoidhle airson paca chairt is feuch ris a-rithist!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Mearachd le stoidhle airson bòrd a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Tha stoidhle a&apos; bhùird gheama &quot;%1&quot; a thagh thu neo-iomlan no briste a rèir coltais.  
+
+Tha an luach/na luachan aig: 
+%2 
+a dhìth. 
+
+&apos;S urrainn dhut cluiche leis an stoidhle seo co-dhiù, oir thèid an t-susbaint a tha a dhìth a lìonadh leis an stoidhle bhunaiteach aig PokerTH. 
+Feuch an cuir thu fios dha neach-togail an stoidhle bùird tro &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Mearachd le stoidhle airson bòrd a&apos; gheama - susbaint raointean a dhìth</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Tha dealbh(an) ann an stoidhle a&apos; bhùird gheama &quot;%1&quot; a thagh nach deach a lorg:
+ 
+%2 
+
+&apos;S urrainn dhut cluiche leis an stoidhle seo co-dhiù, oir thèid an t-susbaint a tha a dhìth a lìonadh leis an stoidhle bhunaiteach aig PokerTH. 
+Feuch an cuir thu fios dha neach-togail an stoidhle bùird tro &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Mearachd le stoidhle airson bòrd a&apos; gheama - dealbhan a dhìth</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Tha stoidhle a&apos; bhùird gheama &quot;%1&quot; a thagh thu ro shean a rèir coltais.  
+
+Is &quot;%2&quot; an tionndadh làithreach aig stoidhle a&apos; bhùird gheama aig PokerTH, ach tha tionndadh &quot;%3&quot; suidhichte airson an stoidhle seo. 
+
+&apos;S urrainn dhut cluiche leis an stoidhle seo co-dhiù, oir thèid an t-susbaint a tha a dhìth a lìonadh leis an stoidhle bhunaiteach aig PokerTH. 
+Feuch an cuir thu fios dha neach-togail an stoidhle bùird tro %4.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Mearachd le stoidhle airson bòrd a&apos; gheama - ro shean</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>A h-uile rud mar bu chòir!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Tha dealbh no dhà a dhìth, feuch an cuir thu fios gu neach-glèidhidh an stoidhle mun duilgheas seo.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Tha raon stoidhle no dhà a dhìth, feuch an cuir thu fios gu neach-glèidhidh an stoidhle mun duilgheas seo.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Tha an stoidhle seo ro shean, feuch an cuir thu fios gu neach-glèidhidh an stoidhle mun duilgheas seo.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Chan urrainn dhuinn stoidhle a&apos; bhùird gheama a luchdadh: %1 
+
+Thoir sùil air faidhle an stoidhle no tagh stoidhle eile!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Chaidh stoidhle a&apos; phaca chairt a thaghadh an àite stoidhle bùird gheama.
+Tagh stoidhle airson bòrd geama is feuch ris a-rithist!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Atharraich roghainnean nam blinds</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>A&apos; chiad small blind:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Tog (&quot;raise&quot;) blinds:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Gach:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>làmh</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>mionaid</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Dòigh na togail (&quot;raise&quot;):</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blinds dùbailte an-còmhnaidh</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Òrdugh nam blinds a làimh:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sguab às</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Cuir ris</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>An dèidh:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Tog an-còmhnaidh le:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>£</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Cùm am blind mu dheireadh</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation>Ceart ma-thà</translation>
+    </message>
+    <message>
+        <source>Ctrl+S</source>
+        <translation>Ctrl+B</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Òrdugh nam blinds a làimh</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Chan urrainn dhut barrachd air 30 blinds a làimh a shuidheachadh.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - An t-einnsean Open-Source Texas Holdem</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Làmhan</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Cabadaich</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sàbhail</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Loga</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Air falbh</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Gnìomhachd a làimh (bun-roghainn)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Fèin-&quot;check&quot; / Fèin-phaisg (&quot;fold&quot;)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Fèin-&quot;check&quot; / Fèin-&quot;call&quot; fear sam bith</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Astar:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Tòisich air geama ionadail ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Fàg an-seo</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Mu dheidhinn PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Roghainnean ...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Cruthaich geama lìonraidh ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+R</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Gabh ann an geama lìonraidh ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+G</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Làn-sgrìn</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+S</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Seall/falaich uinneag na cabadaich</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Seall/falaich uinneag nan làmhan</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Seall/falaich uinneag an loga</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Geama eadar-lìn ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+E</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Seall/falaich uinneag air falbh</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Thoir a&apos; bhròg</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Falbhaidh an ùine air a&apos; bhòtadh:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Tha</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Chan eil</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Fiosrachadh a&apos; chluicheadair</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Seans</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Rèitich PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Dùin</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Bhòt air a thòiseachadh le:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Seall/falaich uinneag an t-seans</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+U</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Sealladh</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Roghainnean</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Ath-ghoirid: &lt;Shift&gt;</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Roghainnean</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Rèitich PokerTH</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Tòisich air geama ionadail</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Roghainnean a&apos; gheama ionadail</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Àireamh dhe chluicheadairean:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Airgead tòiseachaidh:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>£</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Cleachd roghainnean nam blinds air an sàbhaladh</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation>Ceart ma-thà</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Atharraich roghainnean nam blinds ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Luaths a&apos; gheama:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Settings</source>
+        <translation>Roghainnean</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Eadar-aghaidh</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Cànan:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Seall beòthachadh crìonaidh airson cairtean nach do bhuannaich</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Seall beòthachadh air tionndadh nan cairtean</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Seall putanan airson small blind is big blind</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Na seall na cairtean agam ach le briogadh na luchaige</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Òrdugh contrarra nan iuchraichean F (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Geama lìonraidh / eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Cuir fòcas a&apos; mheur-chlàir air raon cur a-steach &quot;geall&quot; mas e an turas agadsa a th&apos; ann</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Fuaim</translation>
+    </message>
+    <message>
+        <source>Factory Settings</source>
+        <translation>Roghainnean an fhactaraidh</translation>
+    </message>
+    <message>
+        <source>Common</source>
+        <translation>Coitcheann</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Cuir sgrìn-aithneachaidh aig toiseach a&apos; gheama à comas</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Seal bratach na dùthcha air oisean an avatar</translation>
+    </message>
+    <message>
+        <source>Activate the &quot;accidentally call after big raise&quot; blocker</source>
+        <translation>Gnìomhaich am bacadair &quot;&apos;call&apos; le mearachd an dèidh togail (&apos;raise&apos;) mhòir&quot;</translation>
+    </message>
+    <message>
+        <source>Do not hide avatars of players which are on the ignore list</source>
+        <translation>Na falaich avataran nan cluicheadairean a tha air an liosta neo-shuime</translation>
+    </message>
+    <message>
+        <source>Show network state color on the avatar</source>
+        <translation>Seall dath na staid lìonraidh air an avatar</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Bòrd a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Tuairisgeul</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Neach-glèidhidh</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Paca chairt</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Cùlaibh nan cairtean</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Cleachd cùlaibh nan cairtean aig stoidhle nan cairtean</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Cleachd dealbh gnàthaichte mar chùlaibh nan cairtean:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Cluich èifeachdan fuaime</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Àirde fuaime:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Roinnean-seòrsa nam fuaimean </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Cluich fuaimean airson gnìomhan a&apos; gheama mar &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Cluich brathan aig cabadaich an lobaidh</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Cluich brathan aig geama lìonraidh/eadar-lìn mar &quot;ghabh cluicheadair sa gheama&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Roghainnean a&apos; gheama ionadail</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Àireamh dhe chluicheadairean:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Airgead tòiseachaidh:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>£</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>A&apos; chiad small blind:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Tog (&quot;raise&quot;) blinds:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Gach:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>làmh</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>mionaid</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Dòigh na togail (&quot;raise&quot;):</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blinds dùbailte an-còmhnaidh</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Òrdugh nam blinds a làimh:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Deasaich ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Luaths a&apos; gheama:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Stad eadar làmhan (briog air &quot;tòisich&quot; gus leantainn air adhart)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Seall còmhradh airson roghainnean a&apos; gheama le toiseach gach geama ùir</translation>
+    </message>
+    <message>
+        <source>Server Password:</source>
+        <translation>Facal-faire an fhrithealaiche:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Ceadaich dha amhairc coimhead air a&apos; gheama</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation>Ceart ma-thà</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Roghainnean a&apos; gheama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>An àireamh as motha dhe chluicheadairean:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Crìochan ùine airson gnìomhachd a&apos; chluicheadair:</translation>
+    </message>
+    <message>
+        <source>Reset all settings to default ...</source>
+        <translation>Ath-shuidhich na h-uile roghainn dhan bhun-roghainn ...</translation>
+    </message>
+    <message>
+        <source>Note: You can not reset all settings to default during a running game!</source>
+        <translation>An aire: chan urrainn dhut na h-uile roghainn ath-shuidheachadh dhan bhun-roghainn nuair a bhios geama a&apos; ruith!</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> diog</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Roghainnean an fhrithealaiche lìonraidh</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Port an fhrithealaiche:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Cleachd SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Cleachd IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Dè th&apos; ann?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Dè th&apos; ann?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Show network state color in the corner of the avatar</source>
+        <translation>Seall dath na staid lìonraidh ann an oisean an avatar</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Roghainnean a&apos; gheama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;An aire: thèid &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Roghainnean a&apos; gheama&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; bunaiteach mar &quot;An àireamh as motha dhe chluicheadairean&quot;, &quot;Airgead tòiseachaidh&quot; is &quot;Small Blind&quot; a chleachdadh &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;bho Roghainnean a&apos; gheama lìonraidh.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Seòladh an fhrithealaiche:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Cleachd facal-faire airson geama phrìobhaideach:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Einnsean coimpiutair</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Co-fharpaisiche 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Co-fharpaisiche 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Co-fharpaisiche 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Co-fharpaisiche 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Co-fharpaisiche 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Co-fharpaisiche 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;An aire: gheibh thu an càileachd as fhearr aig an avatar le co-mheas deilbh mar &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;leud=50, àirde=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Cuir logadh an comas/à comas</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Pasgan aig an fhaidhle logaidh: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Sgrìobh loga an dèidh gach: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>gnìomhachd (inntrigeadh dhan diosga gu tric)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>làmh (inntrigeadh dhan diosga meadhanach)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>geama (inntrigeadh dhan diosga ainneamh)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Logaich teachdaireachdan</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Far-ainmean/avataran nan cluicheadairean</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Coltas:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Seall am bogsa-inneal taobh deas</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Fhèin-obrachail (Siostam)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Soilleir</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Dorcha</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Seall am bogsa-inneal taobh clì</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Seall putanan geall 33%/50%/100% a’ phoit</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Faigh stoidhlichean ùra a&apos; bhùird gheama aig PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Faigh stoidhlichean ùra airson pacannan chairt aig PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Play blind raise notification</source>
+        <translation>Cluich brath air togail (&quot;raise&quot;) a&apos; blind</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Brath nuair a thèid cairtean ùra a thoirt seachad</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>URL fèin-rèiteachaidh an fhrithealaiche</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Seòladh aig liosta nam frithealaichean:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Rèiteachaidh an fhrithealaiche a làimh</translation>
+    </message>
+    <message>
+        <source>Human Player:</source>
+        <translation>Cluicheadair daonna:</translation>
+    </message>
+    <message>
+        <source>(This nick will also be used for the online game login)</source>
+        <translation>(Logaidh tu a-steach leis an fhar-ainm seo dha gheamannan air loidhne cuideachd)</translation>
+    </message>
+    <message>
+        <source>Note: Best avatar quality with image ratio like width=50, height=50.</source>
+        <translation>An aire: gheibh thu an càileachd as fhearr aig an avatar le co-mheas deilbh mar leud=50, àirde=50.</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Sàbhail faidhlichean logaidh fad:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> Là(ithean)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Geama ionadail</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Geama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Far-ainmean/avataran</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Seall monatair air seans nan cairtean</translation>
+    </message>
+    <message>
+        <source>Note: Best quality with image ratio like width=48, height=76.</source>
+        <translation>An aire: gheibh thu an càileachd as fhearr le co-mheas deilbh mar leud=48, àirde=76.</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Frithealaiche an avatar:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Stoidhle</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Na eadar-theangaich sreangan poker mar &quot;check&quot;, &quot;call&quot;, &quot;raise&quot; o stoidhle aig bòrd a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Cuir ris ...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Thoir air falbh</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Ro-shealladh - Fiosrachadh:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;An aire: gheibh thu an càileachd as fhearr le co-mheas deilbh mar &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;leud=48, àirde=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Dàil eadar làmhan:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Frithealaiche</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Geama</translation>
+    </message>
+    <message>
+        <source>Note: Default Game Settings like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used from Network Game Settings.</source>
+        <translation>An aire: Thèid roghainnean bunaiteach a&apos; gheama mar &quot;An àireamh as motha dhe chluicheadairean&quot;, &quot;Airgead tòiseachaidh&quot; is &quot;Small Blind&quot; a chleachdadh bho &quot;Roghainnean a&apos; gheama lìonraidh&quot;.</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Ainm bunaiteach a&apos; gheama:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Seòrsa bunaiteach a&apos; gheama:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Àbhaisteach</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Cluicheadairean a chlàraich a-mhàin</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Cluicheadairean a fhuair cuireadh a-mhàin</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Geama rangachaidh</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Seall cabadaich an lobaidh</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Fàg am bòrd gu fèin-obrachail nuair a thig crìoch air a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Cluicheadairean air an liosta neo-shuime</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Cluicheadair</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Thoir an cluicheadair air falbh</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Cluicheadair daonna:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Logaidh tu a-steach leis an fhar-ainm seo dha gheamannan air loidhne cuideachd)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Co-fharpaisiche 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Co-fharpaisiche 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Co-fharpaisiche 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Mearachd leis na roghainnean</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Chan eil an dealbh cùlaibh a chuir thu a-steach ann.
+Feuch an cuir thu a-steach dealbh dligheach!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Chan eil am pasgan airson an fhaidhle loga ann.
+Feuch an tagh thu pasgan dligheach!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Cànan air atharrachadh</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Dh&apos;atharraich thu cànan an aplacaid gu %1.
+Feuch an ath-thòisich thu PokerTH gus an cànan ùr a luchdadh!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Tagh an dealbh cùlaibh agad</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Dealbhan (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Fosgail pasgan</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Mearachd le blinds</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Tha a&apos; chiad eileamaid ann an liosta nam blinds a làimh agad
+nas lugha na a&apos; chiad small blind!
+Thèid luach a&apos; chiad small blind seo a shuidheachadh air an luach ceadaichte as motha.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Chan eil an seòladh aig liosta nam frithealaichean a chuir thu a-steach &apos;na URL dligheach.
+Feuch an cuir thu a-steach seòladh aig liosta nam frithealaichean dligheach!</translation>
+    </message>
+    <message>
+        <source>The opponent names are not unique.
+Please choose different names for each Opponent!</source>
+        <translation>Chan eil ainm fa leth aig gach co-fharpaisiche.
+Feuch an tagh thu ainm eadar-dhealaichte airson gach co-fharpaisiche!</translation>
+    </message>
+    <message>
+        <source>Settings Information</source>
+        <translation>Fiosrachadh nan roghainnean</translation>
+    </message>
+    <message>
+        <source>You have changed the log file directory.
+Please restart PokerTH to use the new directory for the log files!</source>
+        <translation>Ah&apos;dhatharraich thu pasgan am faidhle loga.
+Feuch an ath-thòisich thu PokerTH gus am pasgan ùr airson nam faidhlichean loga a chleachdadh!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Ainm an neach-glèidhidh</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Post-d an neach-glèidhidh</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Ceann-latha a&apos; chruthachaidh</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Giùlan Windows</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>gabhaidh e sgèileadh</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>suidhichte</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Meud as lugha</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Meud as motha</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Meud suidhichte</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Tagh stoidhle aig bòrd a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>Stoidhlean bòrd a&apos; gheama aig PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Mearachd le stoidhle bòrd a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Tha an stoidhle bùird a thagh thu air an liosta mu thràth. 
+Feuch an tagh thu tè eile airson cur ris!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Mearachd le faidhle airson stoidhle bòrd a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Cha b&apos; urrainn dhuinn am faidhle airson stoidhle bòrd a&apos; gheama a luchdadh mar bu chòir. 
+Cha tèid an stoidhle a cur ris an liosta!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Tagh an stoidhle airson a&apos; phaca cairt agad</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>Stoidhle paca chairt aig PokerTH (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Mearachd le stoidhle airson paca chairt</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Tha am faidhle airson stoidhle paca chairt air an liosta mu thràth. 
+Feuch an tagh thu fear eile airson cur ris!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Mearachd le faidhle airson stoidhle paca chairt</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Cha b&apos; urrainn dhuinn am faidhle airson stoidhle paca chairt a luchdadh mar bu chòir. 
+Cha tèid an stoidhle a chur ris an liosta!</translation>
+    </message>
+    <message>
+        <source>PokerTH - Settings</source>
+        <translation>PokerTH - Roghainnean</translation>
+    </message>
+    <message>
+        <source>Attention: this will delete all your personal settings and close PokerTH!
+Do you really want to reset factory settings?</source>
+        <translation>An aire: sguabaidh seo às dha na roghainnean pearsanta agad uile is dùinidh e PokerTH!
+A bheil thu cinnteach gu bheil thu airson roghainnean an fhactaraidh ath-shuidheachadh?</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Geama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Cruthaich geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Gabh ann an geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Logs ...</source>
+        <translation>Logaichean ...</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Tòisich air geama ionadail</translation>
+    </message>
+    <message>
+        <source>&amp;5 Logs</source>
+        <translation>&amp;5 Logaichean</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Tòisich air geama ionadail ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Geama eadar-lìn ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Mu PokerTH</translation>
+    </message>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Cruthaich geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Gabh ann an geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Tòisich air geama ionadail</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Rèitich PokerTH</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Till</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Geama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Logaichean</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Rèitich PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Fàg an-seo</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Cruthaich geama lìonraidh ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Gabh ann an geama lìonraidh ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH - An t-einnsean Open-Source Texas Holdem</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Roghainnean</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Mearachd lìonraidh</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Cha deach seòladh an fhrithealaiche a shuidheachadh.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Chaidh port mì-dhligheach a shuidheachadh (chan eil na puirt 0-1023 ceadaichte).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Cha b&apos; urrainn dhuinn socaid airson conaltradh TCP a chruthachadh.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Cha b&apos; urrainn dhuinn an seòladh IP a shuidheachadh.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Cha b&apos; urrainn dhuinn am port airson an t-seòrsa seo dhe sheòladh a shuidheachadh.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Cha b&apos; urrainn dhuinn ainm an fhrithealaiche fhuasgladh.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Dh&apos;fhàillig leis a&apos; cheangal - feuch an tagh thu port eile.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Mearachd lìonraidh taobh a-staigh: dh&apos;fhàillig leis an &quot;listen&quot;.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Chaidh giullachd an fhrithealaiche a chrìochnachadh.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Mearachd lìonraidh taobh a-staigh: dh&apos;fhàillig leis an &quot;select&quot;.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Mearachd lìonraidh taobh a-staigh: dh&apos;fhàillig leis an &quot;send&quot;.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Mearachd lìonraidh taobh a-staigh: Ceangal TCP dùblaichte.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Fhuaras pacaid lìonraidh mì-dhligheach.
+Dèan cinnteach gun cleachd na h-uile cluicheadair an aon tionndadh aig PokerTH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Mearachd staide taobh a-staigh.
+Dèan cinnteach gun cleachd na h-uile cluicheadair an aon tionndadh aig PokerTH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>URL liosta nam frithealaichean mì-dhligheach.
+Feuch an ceartaich thu an seòladh sna roghainnean.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>Tha dàta mì-dhligheach air liosta nam frithealaichean eadar-lìn aig PokerTH.
+Ma chleachdas tu liosta nam frithealaichean gnàthaichte, dèan cinnteach gu bheil a fòrmat mar bu chòir.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Cha b&apos; urrainn dhuinn liosta nam frithealaichean eadar-lìn aig PokerTH dì-dhùmhlachadh.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Cha b&apos; urrainn dhuinn liosta nam frithealaichean eadar-lìn aig PokerTH a luchdadh a-nuas.
+Dèan cinnteach gu bheil thu ceangailte ris an eadar-lìn gu dìreach.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Cha b&apos; urrainn dhuinn am faidhle-uidhe fhosgladh nuair a luchdaich sinn a-nuas liosta nam frithealaichean.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Tha sinn duilich, ach tha am frithealaiche seo làn mar-thà.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Logadh a-steach mì-dhligheach.
+Feuch an dearbhaich thu an t-ainm cleachdaiche is am facal-faire agad.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Chaidh an cunntas agad a bhacadh gun chrìch.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Chan urrainn dhut logadh a-steach an-dràsta. Am feuch thu ris a-rithist an ceann greis?</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Chan urrainn dhut gabhail sa gheama seo oir tha an seòladh lìonraidh agad aig cluicheadair eile sa gheama seo.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Tha an ceangal agad dhan fhrithealaiche glè shlaodach, bha aig a&apos; gheama tòiseachadh às d&apos; aonais.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Tha an geama seo dhen t-seòrsa le cuireadh a-mhàin. Chan urrainn dhut gabhail sa gheama seo gun chuireadh fhaighinn.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Facal-faire mì-dhligheach le gabhail sa gheama.
+Cuir am facal-faire a-steach turas eile is feuch ris a-rithist.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Tha foillseachadh ùr aig PokerTH ri làimh.&lt;br&gt;Feuch an tadhail thu air &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; is an luchdaich thu an tionndadh as ùire a-nuas.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Tha am foillseachadh beta seo aig PokerTH ro shean.&lt;br&gt;Feuch an tadhail thu air &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; is an luchdaich thu an tionndadh as ùire a-nuas.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Ghabh am frithealaiche ris an aithris air avatar. Mòran taing.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Chaidh an t-avatar seo aithris le cluicheadair eile mu thràth.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Thachair mearachd le aithris air an avatar.</translation>
+    </message>
+    <message>
+        <source>The game name report was accepted by the server. Thank you.</source>
+        <translation>Ghabh am frithealaiche ris an aithris air ainm a&apos; gheama. Mòran taing.</translation>
+    </message>
+    <message>
+        <source>This game name was already reported by another player.</source>
+        <translation>Chaidh ainm a&apos; gheama seo aithris le cluicheadair eile mu thràth.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the game name.</source>
+        <translation>Thachair mearachd le aithris air ainm a&apos; gheama.</translation>
+    </message>
+    <message>
+        <source>The game was closed.</source>
+        <translation>Chaidh an geama a dhùnadh.</translation>
+    </message>
+    <message>
+        <source>The game could not be closed.</source>
+        <translation>Cha b&apos; urrainn dhuinn an geama a dhùnadh.</translation>
+    </message>
+    <message>
+        <source>The player was kicked and banned permanently.</source>
+        <translation>Chaidh a&apos; bhròg a thoirt dhan chluicheadair is a thoirmeasg gu buan.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned because it was a guest player.</source>
+        <translation>Chaidh a&apos; bhròg a thoirt dhan chluicheadair ach cha b&apos; urrainn dhuinn a thoirmeasg oir &apos;s e aoigh a bh&apos; ann.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned, 
+because the nick could not be found in the database</source>
+        <translation>Chaidh a&apos; bhròg a thoirt dhan chluicheadair ach cha b&apos; urrainn dhuinn a thoirmeasg 
+on nach deach am far-ainm a lorg san stòr-dàta</translation>
+    </message>
+    <message>
+        <source>The player could not be found.</source>
+        <translation>Cha deach an cluicheadair a lorg.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Tha am facal-faire ro fhada. Feuch an tagh thu fear eile.</translation>
+    </message>
+    <message>
+        <source>Rejoin possible!</source>
+        <translation>Faodaidh tu gabhail ann a-rithist!</translation>
+    </message>
+    <message>
+        <source>There is an existing session with a previous game.</source>
+        <translation>Tha seisean ann le geama a chluich thu roimhe.</translation>
+    </message>
+    <message>
+        <source>Do you want to rejoin this game?</source>
+        <translation>A bheil thu airson gabhail sa gheama seo a-rithist?</translation>
+    </message>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Tòisich air geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>Chaidh an ceangal dhan fhrithealaiche air chall.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Cha chuir am frithealaiche PokerTH taic dhan tionndadh seo dhen gheama.&lt;br&gt;Feuch an tadhail thu air &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; is an luchdaich thu an tionndadh as ùire a-nuas.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Tha ainm a&apos; gheama ro ghoirid no ro fhada. Feuch an tagh thu fear eile.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Cha deach an geama a lorg.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Tha teacsa na cabadaich mì-dhligheach.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Rinn am frithealaiche iomradh air cluicheadair neo-aithnichte. A&apos; sgur dheth.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Mearachd taobh a-staigh: Cha deach an cluicheadair làithreach a lorg.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Mearachd taobh a-staigh: Chan eil an cluicheadair làithreach gnìomhach.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Fhuair thu a&apos; bhròg on fhrithealaiche.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Chaidh do thoirmeasg on fhrithealaiche gu sealach.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Dh&apos;fhalbh an ùine air a&apos; cheangal agad dhan fhrithealaiche le dìth gnìomhachd. Tha thu làn di-beathte ceangal ris a-rithist!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Tha àireamh nan cluicheadairean cliaint mì-dhligheach.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Chaidh cus blinds a shuidheachadh. Feuch an ath-rèitich thu na blinds a làimh.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Chaidh faidhle avatar mì-dhligheach a shuidheachadh. Feuch an tagh thu avatar eile.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Chaidh faidhle avatar a tha ro mhòr a thaghadh. Feuch an tagh thu avatar eile.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Thachair mearachd avatar taobh a-staigh. An aithris thu seo dha rianaire ann an cabadaich an lobaidh?</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Cha b&apos; urrainn dhuinn an geama a thòiseachadh: Dh&apos;fhàillig leis an t-sioncronachadh.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Tha am frithealaiche far loidhne airson obrach-glèidhidh. Am feuch thu ris a-rithist an ceann greis?</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Thachair mearachd taobh a-staigh.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Brath lìonraidh</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Fhuair thu a&apos; bhròg on gheama.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Tha sinn duilich, ach tha an geama seo làn mar-thà.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Chan urrainn dhut gabhail ann - tha am frithealaiche air an geama a thòiseachadh.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Chan urrainn dhut gabhail san seòrsa dhe gheama seo mar aoigh.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Tha na roghainnean mì-dhligheach airson an seòrsa dhe gheama seo.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Brath an fhrithealaiche</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
 </TS>
