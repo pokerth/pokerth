@@ -1830,6 +1830,9 @@ void GameHandler::refreshChanceAndHand()
 				QVariantMap m;
 				m["prob"]     = chance[0][cat];
 				m["possible"] = (chance[1][cat] != 0) && !folded;
+				// still reachable with these cards (the classic table keeps
+				// drawing these bars, faded, after a fold)
+				m["reachable"] = (chance[1][cat] != 0);
 				newChance.append(m);
 			}
 		}

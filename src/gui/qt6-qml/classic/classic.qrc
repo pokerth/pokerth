@@ -8,6 +8,7 @@
         <file>components/ActionButton.qml</file>
         <file>components/SeatBox.qml</file>
         <file>components/GreenTabWidget.qml</file>
+        <file>components/ChanceLabel.qml</file>
         <file>components/GreenSlider.qml</file>
         <file>components/ChatLog.qml</file>
         <file>components/FormLayout.qml</file>

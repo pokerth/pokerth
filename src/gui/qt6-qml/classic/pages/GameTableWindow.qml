@@ -25,6 +25,22 @@ ApplicationWindow {
     // config value for bindings: re-evaluated whenever the config was written
     // (settings dialog saved), so the table follows settings without restart
     function cfg(k) { SettingsManager.configRevision; return SettingsManager.readConfigInt(k) }
+    readonly property bool showChance: cfg("ShowCardsChanceMonitor") !== 0
+    // shown/hidden by the View actions (null: follow ShowRightToolBox)
+    property var rightShown: null
+    // gameTableImpl::switchLogWindow/switchAwayWindow/switchChanceWindow
+    function switchRightTab(i) {
+        if (i >= rightTabs.tabs.length)
+            return
+        if (!rightToolBox.visible) {
+            rightTabs.currentIndex = i
+            rightShown = true
+        } else if (rightTabs.currentIndex === i) {
+            rightShown = false
+        } else {
+            rightTabs.currentIndex = i
+        }
+    }
     // gameTableImpl::applySettings(): after the settings dialog, values that
     // can also be toggled at the table (View menu) are set again
     function applySettings() {
@@ -267,11 +283,11 @@ ApplicationWindow {
             Action { text: qsTranslate("gameTable", "Show/Hide Hands Window"); shortcut: "Ctrl+H"
                      onTriggered: leftToolBox.visible = !leftToolBox.visible }
             Action { text: qsTranslate("gameTable", "Show/Hide Log Window"); shortcut: "Ctrl+L"
-                     onTriggered: rightTabs.currentIndex = 0 }
+                     onTriggered: table.switchRightTab(0) }
             Action { text: qsTranslate("gameTable", "Show/Hide Away Window"); shortcut: "Ctrl+A"
-                     onTriggered: rightTabs.currentIndex = 1 }
+                     onTriggered: table.switchRightTab(1) }
             Action { text: qsTranslate("gameTable", "Show/Hide Chance Window"); shortcut: "Ctrl+C"
-                     onTriggered: rightTabs.currentIndex = 2 }
+                     onTriggered: table.switchRightTab(2) }
             Action { text: qsTranslate("gameTable", "Close"); icon.source: "qrc:/gfx/application_exit.png"; shortcut: "Ctrl+X"
                      onTriggered: table.closeRequested() }
         }
@@ -522,12 +538,16 @@ ApplicationWindow {
         Item {
             id: rightToolBox
             x: 762; y: 414 + canvas.dToolBox; width: 260; height: 188
-            visible: SettingsManager.readConfigInt("ShowRightToolBox") !== 0
+            visible: table.rightShown !== null ? table.rightShown : table.cfg("ShowRightToolBox") !== 0
             Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
             GreenTabWidget {
                 id: rightTabs
                 x: 4; y: 4; width: 252; height: 158
-                tabs: [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away"), qsTranslate("gameTable", "Chance")]
+                // the Chance tab only with ShowCardsChanceMonitor (widget: removeTab/insertTab)
+                tabs: table.showChance
+                      ? [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away"), qsTranslate("gameTable", "Chance")]
+                      : [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away")]
+                onTabsChanged: if (currentIndex >= tabs.length) currentIndex = 0
                 ChatLog { text: GameTable.gameLog ? GameTable.gameLog.html : "" }
                 Column {
                     topPadding: 9; leftPadding: 9; spacing: 6
@@ -558,7 +578,15 @@ ApplicationWindow {
                         }
                     }
                 }
-                Item { }   // Chance: todo (MyChanceLabel)
+                Item {   // tab_Chance: grid margins 1/0/1/1
+                    ChanceLabel {
+                        x: 1; y: 0; width: parent.width - 2; height: parent.height - 1
+                        chance: GameTable.cardsChance
+                        folded: GameTable.cardsChanceFolded
+                        possibleColor: table.st.ChanceLabelPossibleColor || "#9CD500"
+                        impossibleColor: table.st.ChanceLabelImpossibleColor || "#55632F"
+                    }
+                }
             }
             Text {
                 x: 4; y: 164; width: 42; height: 20
