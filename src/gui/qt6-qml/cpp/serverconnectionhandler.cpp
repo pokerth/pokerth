@@ -56,7 +56,11 @@ void ServerConnectionHandler::connectToServer(const QString &username, const QSt
 	if (!isGuest) {
 		saveCredentials(username, password, rememberPassword);
 	}
+	startConnection(username, password, isGuest);
+}
 
+void ServerConnectionHandler::startConnection(const QString &username, const QString &password, bool isGuest)
+{
 	// Store pending credentials for retry/reuse
 	m_pendingUsername = username;
 	m_pendingPassword = password;
@@ -80,6 +84,29 @@ void ServerConnectionHandler::connectToServer(const QString &username, const QSt
 
 	// Start the internet client connection (like the old GUI does)
 	sess->startInternetClient();
+}
+
+void ServerConnectionHandler::connectAskingLogin()
+{
+	// without credentials (and without touching the stored ones):
+	// handleLoginDialog() asks
+	if (!m_session) {
+		emit connectionFailed(tr("No session available"));
+		return;
+	}
+	startConnection(QString(), QString(), false);
+}
+
+void ServerConnectionHandler::submitLogin(const QString &username, const QString &password, bool isGuest, bool rememberPassword)
+{
+	if (!m_session)
+		return;
+	if (!isGuest)
+		saveCredentials(username, password, rememberPassword);
+	m_pendingUsername = username;
+	m_pendingPassword = password;
+	m_pendingIsGuest = isGuest;
+	handleLoginDialog();
 }
 
 void ServerConnectionHandler::cancelConnection()
@@ -154,6 +181,10 @@ void ServerConnectionHandler::handleLoginDialog()
 		return;
 	}
 
+	if (m_pendingUsername.isEmpty() && !m_pendingIsGuest) {
+		emit loginRequested();   // connectAskingLogin(): ask the user
+		return;
+	}
 	if (!m_pendingUsername.isEmpty()) {
 		updateProgress(30, tr("Authenticating..."));
 
@@ -168,6 +199,7 @@ void ServerConnectionHandler::handleLoginDialog()
 
 void ServerConnectionHandler::onNetClientConnect(int actionID)
 {
+	emit connectStep(actionID);
 	// Update progress based on connection phase
 	// 1 = MSG_SOCK_INIT_DONE, 2 = MSG_SOCK_SERVER_LIST_DONE,
 	// 3 = MSG_SOCK_RESOLVE_DONE, 4 = MSG_SOCK_CONNECT_DONE, 5 = MSG_SOCK_SESSION_DONE

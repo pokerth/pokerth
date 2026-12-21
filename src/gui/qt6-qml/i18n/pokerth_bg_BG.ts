@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Предлагай играчи в собствените игри на общността</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Оформление</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Оформление:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Модерно</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Класическо (widget клиент)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Само за модерното оформление:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Софтуерно изобразяване – за стар графичен хардуер (след рестарт)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <source>Send</source>
         <translation>Изпрати</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Разговори</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Разговор с %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Няма избран разговор</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Съобщения</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Съобщения (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,1172 @@ and go back to the lobby?</source>
 and disconnect from the server?</source>
         <translation>Внимание! Наистина ли искате да напуснете лобито
 и да прекъснете връзката със сървъра?</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Промени настройките за входа</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Първи малък вход:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Увеличи Входа:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Всеки:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ръце</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>минути</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Метод на Качване:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Винаги удвоявай входа</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Персонализиран ред на входа:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Изтрий</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добави</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>След това:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Винаги увеличавай с:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Запази последния вход</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Персонализиран ред за входа</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Не можете да сложите повече от 30 персонализирани входа.</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Започни локална игра</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Настройки за локална игра</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Брой играчи:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Първоначални пари:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Използвай запазените настройки за вход</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Промени настройките за Входа...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Скорост на играта:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Предлагане на превод на чата (символ на глобус до съобщенията)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Показва символ на глобус до входящите съобщения в чата. При докосване съобщението се превежда на избрания от вас език чрез външна услуга (Google Преводач или резервно MyMemory). Нищо не се изпраща, докато не го докоснете.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Настройки</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Интерфейс</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Език:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Показвай залязващата анимация за непечелившите карти</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Показвай анимацията при обръщането на карта</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Показвай бутони за малкия и големия вход</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Показвай собствените ми карти само при щракване на мишката</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Обърни реда на F клавишите (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Известие при раздаване на нови карти</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Игра в Мрежа/Интернет</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Ако ви е реда автоматично превключвай фокуса на клавиатурата върху полето за залагане</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Звук</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Пусни звуковите ефекти</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Сила на звука:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Категории на звука </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Свири действията в играта като на преимер &quot;приемане&quot;, &quot;отговаряне&quot;, &quot;наддаване&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Свири съобщенията от лоби чата</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Свири съобщенията в интернет/мрежова игра като например &quot;играч се присъедини към играта&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Настройки за локална игра</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Брой играчи:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Първоначални пари:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Първи малък Вход: </translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Увеличи входа:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Всеки:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ръце</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>минути</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Метод на Качване:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Винаги удвоявай Входа</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Персонализиран ред на Входа:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Промени ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Скорост на играта:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Пауза между ръцете (натисни &quot;старт&quot; бутона за да започне)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Покажи прозореца с настрийките на играта при започването на всяка нова игра</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Настройки за игра в мрежа</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимален брой играчи:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Време за действие на играча:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> сек</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Настройки на сървъра за игра в мрежа</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Порт за сървъра:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Използвай SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Използвай IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Какво е това?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Какво е това?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Настройки за игра в мрежата</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Забележка : По подразбиране  &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Настройки на играта&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; като &quot;Максимален брой играчи&quot;, &quot;Първоначални пари&quot; и &quot;Малък вход &quot;  ще бъдат използвани&lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;от настройките за игра в мрежа.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Адрес на сървъра:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Парола за лична игра:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Компютърен мотор</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Съперник 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Съперник 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Съперник 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Съперник 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Съперник 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Съперник 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Забележка: най-доброто качество за картинката на аватара е с пропорция около &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;широчина=50, височина=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Пусни/Спри регистрирането</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Папка за регистър файловете: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Записвай в регисъра всеки: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>действие (високо ниво на ползване на твърдия диск)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>ръка (средно ниво на ползване на твърдия диск)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>игра (слабо ниво на ползване на твърдия диск)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Регистър съобщения</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Псевдоними/Аватари на играчите</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Външен вид:</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Автоматичен (Система)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Светъл</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Тъмен</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Показване на бутони за залози 33%/50%/100% от пота</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Грешка в настройките</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Въведената картинка за гръб на тестето не съществува
+Моля въведете валидна картинка!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Папката за регистър файла не съществува.
+Моля изберете валидна папка!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Езикъте е променен</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Сменихте езика за апликацията с %1.
+Моля рестартирайте PokerTH за да заредите новия език!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Изберете картинка за тестето</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Картинки (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Отвори папка</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Грешка с Входа</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Първия елемент от пресонализираната листа за входа 
+е по-малък от настоящия пръв малък вход!
+Този пръв малък вход ще бъде променен с максималната позволена стойност.</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Грешка във връзката</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Нова версия на PokerTH е излязла.&lt;br&gt;Моля отидете на &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; за да изтеглите последната версия.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Бета версията на PokerTH не е годна.&lt;br&gt;Моля отидете на &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; за да изтеглите последната версия.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH сървъра не поддържа тази версия на играта.&lt;br&gt;Моля отидете на &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; и свалете последната версия.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Изгонен си от сървъра.</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Не е доставено: %1 все още играе и вече има чакащи съобщения от вас. Можете да пишете отново, когато %1 се върне в лобито.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 играе в момента. Съобщенията ви ще бъдат доставени, когато %1 се върне в лобито.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Грешка във връзката</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Име:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Свързване към сървър</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Свързване към сървъра...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Разрешаване на адреса...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Свързване към сървъра...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Стартиране на сесията...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Връзката осъществена!</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Лоби за интернет играта</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Информация за играта</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Свързани играчи</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Първи малък вход:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Попълни играта с компютърни играчи</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Персонализиран лист за входа:</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Лоби-чат</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Стартиране на играта. Моля изчакайте ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Присъединяване към частна игра</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Присъединявате се към частна игра. Моля вкарайте паролата!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>отвори</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Информация за играта</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>работи</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>течящи игри: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>отворени игри: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>свързани играчи: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ръце</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>минути</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>удвои входа</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>персонализиран ред за входа</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Грешка със сървъра</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Не би трябвало да игонвате себе си от тази игра!</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Аватарът ти вече не се показва</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Другите играчи вече не виждат аватара ти: изображението надвишава приеманото от сървъра – по размер на файла или по размери.
+
+Да го намали ли PokerTH вместо теб? Новият аватар ще влезе в сила при следващото влизане.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Грешка във файла на аватара</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Изображението не можа да бъде преобразувано.
+Избери друг аватар в настройките!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Аватарът е променен</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Аватарът ти беше намален. Другите играчи ще го виждат отново след следващото ти влизане.</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Създай игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Настройки на игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимален брой играчи:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Първоначални пари:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Използвай запазените настройки за входа</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Промени настройките за входа...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Време за действие на играча:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> сек</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Парола:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Създай игра</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Персонализиран ред за входа</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Изтрий</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добави</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>След това:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Винаги удвоявай входа</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Винаги качвай с:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Пази последния вход</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Персонализиран ред на входа</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Не можете да сложите повече от 30 персонализирани входа.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Моля изберете си аватар</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Избор на аватар</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Хора</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Други</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Зареди аватара от външен файл</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Грешка във файла на аватара</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Моля изберете аватар от листата!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Размера на файла с избраната картинка е много голям (максимално 30кб)
+Моля изберете по-малка картинка!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Въведената картинка за аватар не съществува
+Моля изберете валидна картинка за аватар!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Изберете външна картинка за аватар</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Картинки (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Изображението за аватар не може да се използва</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Избраното изображение надвишава приеманото от сървъра – по размер на файла или по размери. Другите играчи не биха го виждали.
+
+Да го намали ли PokerTH вместо теб?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Изображението не можа да бъде преобразувано.
+Избери по-малко изображение!</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Относно</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Проект</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Превод</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Благодарим на</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Лиценз</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Затвори</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Относно PokerTH %1</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>разработка на уеб клиент</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Създай игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Настройки за игра в мрежа</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимален брой играчи:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Първоначални пари:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Използвай запазените настройки за входа</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Промени настройките за входа...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Време за действие на играча:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> сек</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Създай игра</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Присъедини се към игра в мрежа</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Свържи се към игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Профили на сървърите</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Име</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Адрес</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Порт</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Запази</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Изтрий</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Използвай SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Какво е това ?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Използвай IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Какво е това?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Порт:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP адрес / Име на домейн:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Име на профила:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>МоятСървърПрофил1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Свържи се</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Затвори</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Грешка при зареждането на профила на сървъра</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Грешка при запазването на сървър профила</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>Профил с името: %1 вече съществува.
+Искате ли да запишете новия върху вече съществуващия ?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Грешка при четенето на листата с прфилите на сървърите</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Четенето на файла с листата с прфилите на сървърите е невъзможно</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Грешка при запазването на листата с прфилите на сървърите</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Започни игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Свързани играчи</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Попълни играта с компютърни играчи</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимален брой играчи:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Изгони играч</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Започни играта</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Грешка със сървъра</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Не се самоизгонвайте от играта!</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>Добре</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Запазване</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Отваряне</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Затваряне</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Прилагане</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Помощ</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Да</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Да за &amp;всички</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Не</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Н&amp;е за всички</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Прекъсване</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Повторен опит</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Пренебрегване</translation>
     </message>
 </context>
 </TS>

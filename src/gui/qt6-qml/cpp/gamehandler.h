@@ -151,6 +151,9 @@ class GameHandler : public QObject
 	// client shows the winner label on every player who has not folded and who has won
 	// the main pot – side pot winners get NO badge.
 	Q_PROPERTY(QVariantList winnerSeatIds READ winnerSeatIds NOTIFY winnerSeatIdsChanged)
+	// every money winner who has not folded, side pot winners included
+	// (their names blink in gameTableImpl::postRiverRunAnimation5)
+	Q_PROPERTY(QVariantList potWinnerSeatIds READ potWinnerSeatIds NOTIFY winnerSeatIdsChanged)
 	Q_PROPERTY(QString winningHandText READ winningHandText NOTIFY winningHandTextChanged)
 	// Showdown spotlight: 5 bool values (one per board card). true = this board card
 	// does NOT belong to the best hand of the winner and is dimmed at the
@@ -227,6 +230,10 @@ public:
 
 	// Called from QML to start a local game
 	Q_INVOKABLE void startLocalGame();
+	// As startLocalGame(), but config keys (NumberOfPlayers, StartCash, GameSpeed,
+	// FirstSmallBlind, ..., ManualBlindsList as a list) are taken from overrides
+	// where given – without saving them (classic new game dialog).
+	Q_INVOKABLE void startLocalGameWith(const QVariantMap &overrides);
 	Q_INVOKABLE void endLocalGame();
 	Q_INVOKABLE bool isLocalGameRunning() const;
 	// Changes whenever a local game is started or left. The delayed
@@ -236,10 +243,16 @@ public:
 	// leaving during the showdown, which then runs a second engine chain in
 	// parallel and makes the engine throw.
 	int localGameGeneration() const { return m_localGameGeneration.load(); }
+	// The pacing unit of a local game, as gameTableImpl::setSpeeds() in the widgets
+	// client: gameSpeed = (11 - GameSpeed) * 10 ms. Every step of the local game
+	// loop waits a multiple of it (speed 11 = no pause at all).
+	int localGameSpeedUnit() const;
 	// Is an internet game running (a network client, the game type internet)? Only then
 	// does reporting an avatar make sense – as in the Qt widgets client, which shows
 	// "Report inappropriate avatar" exclusively for internet games.
 	Q_INVOKABLE bool isInternetGameRunning() const;
+	// The game on the table (local, LAN or internet), for the classic table.
+	boost::shared_ptr<Game> currentGame() const { return m_game; }
 	// Reports the avatar of the player at the given seat as inappropriate to
 	// the server (a port of MyAvatarLabel::reportBadAvatar). The avatar hash
 	// follows – as in the widgets client – from the base name of the avatar file.
@@ -312,6 +325,10 @@ public:
 	QVariantList winnerSeatIds() const
 	{
 		return m_winnerSeatIds;
+	}
+	QVariantList potWinnerSeatIds() const
+	{
+		return m_potWinnerSeatIds;
 	}
 	QString winningHandText() const
 	{
@@ -415,6 +432,10 @@ public:
 	// In-game chat: append a received message / send one to the table.
 	Q_INVOKABLE void appendChat(const QString &playerName, const QString &message);
 	Q_INVOKABLE void sendChat(const QString &message);
+	// Classic mode: the colours of chat and history from the widget table style
+	// ({ text, accent, winner, winnerSide, board }); an empty map returns to the
+	// colours of the QML table theme.
+	Q_INVOKABLE void setChatPaletteOverride(const QVariantMap &colors);
 
 	// Called from QmlGuiInterface callbacks (must be Q_INVOKABLE for invokeMethod)
 	Q_INVOKABLE void onRefreshSet();
@@ -492,6 +513,10 @@ public:
 	Q_INVOKABLE void showMyCards();
 	// Local game: start the next hand after a pause between hands.
 	Q_INVOKABLE void continueToNextHand();
+	// Local game: pause once after the current hand (the classic table's
+	// Stop button, gameTableImpl::breakAfterCurrentHand); continueToNextHand()
+	// goes on.
+	Q_INVOKABLE void setBreakAfterCurrentHand(bool on) { m_breakAfterCurrentHand = on; }
 
 signals:
 	void playersChanged();
@@ -553,6 +578,9 @@ signals:
 	// the winner message (a new game / back to the menu). winnerSeatId == 0
 	// means: the human player has won.
 	void localGameFinished(const QString &winnerName, int winnerSeatId);
+	// The cards of this seat have just been turned over (showdown, all-in
+	// runout, shown voluntarily) – the classic table animates the flip.
+	void holeCardsRevealed(int seatId);
 
 protected:
 	// An app-wide filter: real user activity (mouse/keyboard) → a ResetTimeout
@@ -630,6 +658,7 @@ private:
 	void setWaitingForNextHand(bool waiting);
 	// Local game: clear the table and deal the next hand.
 	void startNextLocalHand();
+	QVariantMap m_localGameOverrides;
 
 	boost::shared_ptr<Session> m_session;
 	boost::shared_ptr<Game> m_game;
@@ -669,6 +698,7 @@ private:
 	int m_boardCardCount = 0;
 	QVariantList m_boardCards;  // 5 slots: card index (0-51) or -1 if not dealt
 	QVariantList m_winnerSeatIds;
+	QVariantList m_potWinnerSeatIds;
 	QString m_winningHandText;  // The name of the winning hand (only during the showdown)
 	// The showdown spotlight (see the boardCardFade property). m_boardCardFade has 5
 	// bool entries; m_holeFade0/1 contain the seats whose hole card 0/1
@@ -676,6 +706,10 @@ private:
 	QVariantList m_boardCardFade = {false, false, false, false, false};
 	QSet<int> m_holeFade0;
 	QSet<int> m_holeFade1;
+	// Revealed losers (not folded, no pot won): the classic table fades both
+	// of their cards like gameTableImpl::postRiverRunAnimation3 (key fadeAll).
+	QSet<int> m_holeFadeAll;
+	QSet<int> m_revealedSeats;  // seats whose cards are turned over (holeCardsRevealed)
 	int m_timeoutSeatId = -1;   // The seat with a running action timeout (−1 = none)
 	int m_timeoutSec = 0;       // The duration of the action timeout in seconds
 	GameLogModel m_gameLogModel; // The live action log (game history) for the overlay
@@ -684,6 +718,7 @@ private:
 	// lives in main() and can die before this handler → QPointer.
 	QPointer<StyleProvider> m_styleProvider;
 	TableChatColors::Palette m_tableChatPalette;
+	QVariantMap m_chatPaletteOverride;
 	// Is a bundled chatLogChanged notification already running? (notifyChatLogChanged)
 	bool m_chatLogNotifyPending = false;
 	ChatTranslator *m_chatTranslator = nullptr; // it appends the translate symbols and translates them
@@ -767,6 +802,7 @@ private:
 	// The local game is finished (only one player with chips left). It prevents
 	// checkLocalGameOver() from reporting the end of the game several times.
 	bool m_localGameOver = false;
+	bool m_breakAfterCurrentHand = false;
 };
 
 #endif // GAMEHANDLER_H

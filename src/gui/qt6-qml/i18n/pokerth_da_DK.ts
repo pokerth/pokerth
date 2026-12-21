@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Foreslå spillere i dine egne fællesskabsspil</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Layout:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderne</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klassisk (widget-klient)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Kun moderne layout:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Softwaregengivelse – til ældre grafikhardware (efter genstart)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Genstart venligst PokerTH, så logfilerne bliver gemt der.</translation>
         <source>Send</source>
         <translation>Send</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Samtaler</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Samtale med %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Ingen samtale valgt</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Beskeder</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Beskeder (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,2012 @@ og gå tilbage til lobbyen?</translation>
 and disconnect from the server?</source>
         <translation>Advarsel! Ønsker du virkelig at forlade lobbyen
 og afbryde forbindelsen til serveren?</translation>
+    </message>
+</context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kort-bagside fejl</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Kunne ikke indlæse kort-bagsiden: %1 
+
+Undersøg venligst filen eller vælg en anden kort-bagside!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Et pokerbord-skin var valgt i stedet for en kort-bagside.
+Vælg venligst en kort-bagside og prøv igen!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Pokerbord-skin fejl</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Kan ikke indlæse pokerbord-skin fil: %1 
+
+Undersøg venligst filen eller vælg et andet skin!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>En kort-bagside var valgt i stedet for et pokerbord-skin.
+Vælg venligst et pokerbord-skin og prøv igen!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Skift blinds-indstillinger</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Første small blind:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Forhøj blinds:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Hvert:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hænder</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutter</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Raise-måde:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Altid dobbelt-blinds</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuel blinds-orden:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Slet</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Tilføj</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Bagefter:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Altid forøg med:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behold sidste blind</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Du kan ikke indstille mere end 30 manuelle blinds.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Hænder</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Væk</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Manuel handling (standart)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Auto-check / Auto-fold</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Auto-check / Auto-call-alle</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Hastighed:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Start lokalt spil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Afslut</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Om PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Indstillinger ...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Opret netværksspil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Tilslut netværksspil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Fuldskærm</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Vis/skjul chatvindue</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Vis/skjul hænder-vindue</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Vis/skjul logvindue</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetspil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Vis/skjul væk-vindue</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Smid ud</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Stem tidsudløb:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nej</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Skift</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Konfigurér PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Afstemning startet af:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Vis/skjul chance-vindue</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Vis</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Indstillinger</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Genvejstast: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Start lokalt spil</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Lokalt spil indstillinger</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Antal spillere:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Start beløb:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Brug gemte blind-indstillinger</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Skift blinds-indstillinger ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Spilhastighed:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Tilbyd chatoversættelse (globussymbol ved siden af beskeder)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Viser et globussymbol ved siden af indgående chatbeskeder. Når du trykker på det, oversættes beskeden til dit valgte sprog via en ekstern tjeneste (Google Oversæt, eller MyMemory som reserve). Der sendes intet, før du trykker på det.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Indstillinger</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Grænseflade</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Sprog:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Vis fade-ud animation for ikke-vindende kort</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Vis flip-kort animation</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Vis knapper for small blind og big blind</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Vis kun egne kort ved museklik</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Byt rundt på rækkefølgen på F-knapper(F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Notifikation når der deles nye kort</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Netværk / Internet-spil</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Skift tastatur-fokus til bet-inputfelt hvis det er din tur</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Lyd</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Deaktiver splashscreen under opstart</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Spil-bord</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Spillekort</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Kortbagside</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Benyt kort-bagside fra kort-stil</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Benyt brugerdefineret bagside billede:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Afspil lydeffekter</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Lydstyrke:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Lydkatagorier </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Afspil spil-handlingslyde som &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Afspil lobby-chat notifikationer</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Afspil netværk/internet-spil notifikationer som &quot;player joined the game&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Lokale spilindstillinger</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Antal deltagere:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Start beløb:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Første small blind:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Forhøj blinds:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Hvert:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hænder</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutter</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Raise-måde:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Altid dobbelt-blinds</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuel blinds-orden:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Rediger ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Spilhastighed:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Pause mellem hænder (tryk &quot;start&quot;-knappen for at fortsætte)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Vis spilindstillings-dialog under hvert nyt spil</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Netværk-spil indstillinger</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum antal deltagere:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Tidsudløb for spillerhandling:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Netværks-server indstillinger</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Server port:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Benyt SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Benyt IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Hvad er dette?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Hvad er dette?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internet-spil indstillinger</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Standard &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Spilindstillinger&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; som &quot;maksimalt antal spillere&quot;, &quot;Start beløb&quot; og &quot;Small blind&quot; vil blive brugt &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;fra netværk-spil indstillinger.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Server adresse:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Benyt adgangskode for privat spil:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Computer motor</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Modstander 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Modstander 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Modstander 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Modstander 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Modstander 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Modstander 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Bedste avatar-kvalitet ved billed-størrelse omkring &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;bredde=50, højde=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Slå til/fra logning</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Logfil sti: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Skriv log efter hvert: </translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Få nye PokerTH pokerbord-skins ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Få nye PokerTH kortbagsider ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>handling (højt-forekommende disk-adgang)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>hånd (mellem-forekommende disk-adgang)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>spil (lavt-forekommende disk-adgang)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>log beskeder</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Spiller navn/avatars</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Udseende:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Vis højre værktøjskasse</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automatisk (System)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Lys</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mørk</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Vis venstre værktøjskasse</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Vis indsatsknapper for 33%/50%/100% af puljen</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Automatisk server konfiguration URL</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Serverliste adresse:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Manuel serverkonfiguration</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> Dag(e)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Lokalt spil</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Netværksspil</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetspil</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Navn/avatars</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Vis kort-chance</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Avatar-server:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Stil</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Tilføj ...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Forhåndsvisning - Information:</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Modstander 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Modstander 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Modstander 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Indstillingsfejl</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Det indtastede bagside-billede eksiterer ikke.
+Indtast venligts et brugbart billede!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Log-filens sti eksisterer ikke.
+Vælge venligst en brugbar sti!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Sprog ændret</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Du har ændret programmets sprog til %1.
+Genstart venligst PokerTH for at indlæse det nye sprog!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Vælg dit bagside-billede</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Billeder (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Åben sti</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Blinds-fejl</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Det første element i din manuel-blinds-liste 
+er mindre end det nuværende første-small-blind!
+Dene første-small-blind-værdi vil blive sat to den maksimale tiladte værdi.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Den indtastede serverlise adresse er ikke en brugbar URL.
+Indtast venligst en brugbar serverliste adresse!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Vedligeholders navn</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Vedligeholders email</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Oprettelsesdato</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Vinduernes adfærd</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>Skalérbar</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fast</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Mindste størrelse</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Største størrelse</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Fast størrelse</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Vælg venligst din pokerbord-skin</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH pokerbord-skins(*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Pokerbord-skin fejl</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Det valgte pokerbord-skin er allerede på listen.
+Vælg venligst et andet at tilføje!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Pokerbord-skin fil-fejl</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Kunne ikke indlæse pokerbord-skin filen korrekt.
+Skin&apos;et vil ikke blive tilføjet til listen!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Vælg venligst din kort-bagside</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH kort-bagsider(*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kort-bagside fejl</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Den valgte kort-bagsidefil er allerede på listen.
+Vælg venligst en anden for at tilføje!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Kort-bagside-filfejl</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Kunne ikke indlæse kort-bagsidefilen korrekt.
+Kortbagsiden vil ikke blive tilføjet til listen!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Internetspil</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Opret netværksspil</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Tilslut netværksspil</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Start lokalt spil</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Netværksspil</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Start lokalt spil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetspil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Om PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Konfigurer PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Afslut</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Opret netværksspil ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Tilslut netværksspil ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Indstillinger</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Netværksfejl</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Server adressen er ikke blevet sat.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>En invalid port var sat (port 0-1023 er ikke tilladt).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Kunne ikke oprette en adgang til TCP kommunikation.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Kunne ikke sætte IP adressen.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Kunne ikke sætte porten for denne type adresse.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Servernavnet kunne ikke slås op.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Binding af porten mislykkedes - vælg venligst en anden port.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>En netværksfejl: &quot;listen&quot; fejlede.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Serverkørslen blev afbrudt.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Netværksfejl: &quot;select&quot; fejlet.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Netværksfejl: &quot;send&quot; fejlede.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Netværksfejl: Dobbelt TCP-tilslutning.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>En invalid netværkspakke blev modtaget.
+Undersøg venligst, at alle spillere benytter den samme version af PokerTH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Tilstandsfejl.
+Undersøg venligst, at alle spillere benytter den samme version af PokerTH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Invalid serverliste URL.
+Ret venligst adressen under indstillinger.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>PokerTH internet serverlisten indeholder invalide data.
+Hvis du benytter en brugerdefineret serverliste bedes du venligst undersøge, om formatet er korrekt.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Kunne ikke udpakke PokerTH internet serverliste.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Kunne ikke downloade PokerTH serverlisten.
+Undersøg venligst, at du er direkte tilsluttet til internettet.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Kunne ikke åbne målfilen under download af serverliste.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH-server understøtter ikke denne version af spillet.&lt;br&gt;Gå venligst ind på &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; og download den seneste version.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Undskyld, denne server er allerede fyldt op.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Invalid adgangskode under tilslutning til spil.
+Indtast venligst adgangskoden igen.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>En ny udgave af PokerTH er tilgængelig.&lt;br&gt;Gå venligst til &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; og download den nyeste version.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Denne beta-udgave af PokerTH er udløbet.&lt;br&gt;Gå venligst til &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; og download den nyeste version.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Adgangskoden er for lang. Vælg venligst en anden.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Spil-navnet er enten for kort eller for langt. Vælg venligst et andet.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Spillet kunne ikke findes.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Chat-teksten er ugyldig.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Serveren henviser til en ukendt spiller. Afbryder.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Fejl: Den nuværende spiller kunne ikke findes.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Fejl: Den nuværende spiller er ikke aktiv.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Du er blevet smidt ud fra serveren.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Du er blevet midlertidigt udelukket fra serveren.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Din servertilslutning udløb pga. inaktivitet. Du er meget velkommen til at tilslutte igen!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Klient spillerantallet er ugyldigt.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>For mange manuelle blinds var indstillet. Konfigurér venligst de manuelle blinds igen.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>En ugyldig avatarfil var konfigureret. Vælg venligst en anden avatar.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Den valgte avatarfil er for stor. Vælg venligst en anden avatar.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>En avatarfejl opstod. Rapportér venligst dette til en admin i lobby-chatten.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Kunne ikke starte spil: Synkronisering fejlede.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Serveren er nede pga. vedligeholdelse. Prøv venligst igen senere.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>En fejl opstod.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Netværksnotifikation</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Du er blevet smidt ud af spillet.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Undskyld, dette spil er allerede fyldt.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Ikke muligt at tilslutte - serveren har allerede startet spillet.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Server-besked</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Ikke leveret: %1 spiller stadig og har allerede ventende beskeder fra dig. Du kan skrive igen, når %1 er tilbage i lobbyen.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 spiller lige nu. Dine beskeder bliver leveret, når %1 er tilbage i lobbyen.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Netværksfejl</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Navn:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Tilslut til server</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Tilslutter til server...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Bestemmer adresse...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Tilslutter til server...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Starter session...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Tilslutning oprettet!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Indlæser serverliste...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internet-spil lobby</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spilinformation</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Tilsluttede spillere</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Fyld op med computermodstandere</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Start spil</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Smid spiller ud</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Manuel blinds-liste:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Forlad spillet</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Opret spil</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Deltag i spil</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Intet spillelist-filter</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Vis åbne spil</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Vis åbne &amp; ledige spil</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 -Vis åbne, ledige og ikke-private spil</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Vis åbne, ledige og private spil</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobby-chat</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Starter spil. Vent venligst ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Tilslut et privat spil</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Du er ved at tilslutte et privat spil. Indtast venligst adgangskode!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>åben</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spilinformation</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spil</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spillere</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>igangværende</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>igangværende spil: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>åbne spil: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>tilsluttede spillere: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hænder</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutter</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>dobbelt blinds</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Server fejl</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du skal ikke smide dig selv ud af dette spil!</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Din avatar vises ikke længere</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Andre spillere kan ikke længere se din avatar: billedet overskrider, hvad serveren accepterer – i filstørrelse eller i mål.
+
+Skal PokerTH formindske det for dig? Den nye avatar træder i kraft ved næste login.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fil fejl</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Billedet kunne ikke konverteres.
+Vælg en anden avatar i indstillingerne!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar justeret</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Din avatar er blevet formindsket. Andre spillere kan se den igen efter dit næste login.</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Start internet-spil</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internet spil-indstillinger</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum antal spillere:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Start beløb:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Brug gemte blind-indstillinger</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Skift blinds-indstillinger ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Tidsudløb for spillerhandling:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Adgangskode:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Opret spil</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Slet</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Tilføj</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Bagefter:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Altid dobbelt-blinds</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Altid forøg med:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behold sidste blind</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Du kan ikke indstille mere end 30 manuelle blinds.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Vælg venligst en avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Vælg en avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Mennesker</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Andet</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Indlæs avatar fra ekstern fil</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fil fejl</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Vælg venligst en avatar fra listen!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Filstørrelsen af det valgte billede er for stort. (max 30KB)
+Vælg venligst et mindre billede!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Det indtastede avatar-billede eksisterer ikke.
+Vælg venligst et gyldigt billede!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Vælg et eksternt avatar-billede</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Billeder (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarbilledet kan ikke bruges</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Det valgte billede overskrider, hvad serveren accepterer – i filstørrelse eller i mål. Andre spillere ville ikke kunne se det.
+
+Skal PokerTH formindske det for dig?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Billedet kunne ikke konverteres.
+Vælg et mindre billede!</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Om</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projekt</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Oversættelse</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Tak til</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licens</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Om PokerTH %1</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>udvikling af webklient</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Opret netværksspil</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Netværks spil-instillinger</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum antal deltagere:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Start beløb:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Benyt gemte blinds-indstillinger</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Skift blinds-indstilliger ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Tidsudløb for spillerhandling:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Opret spil</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Tilslut netværksspil</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Tilslut til netværksspil</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Serverprofiler</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Slet</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Benyt SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hvad er dette?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Benyt IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hvad er dette?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP adresse / Domænenavn:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profilnavn:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>minServerProfil1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Tilslut</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>fejl under indlæsning af serverprofil-fil</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Fejl unde lagring af serverprofil</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>En profil med navnet: %1 eksisterer allerede.
+Ønsker du at overskrive den?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Fejl under læsning af serverprofil-liste</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Kunne ikke læse serverprofilers liste</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Fejl under lagring af serverprofil-fil</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Start netværksspil</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Tilsluttede spillere</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Fyld op med computermodstandere</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum antal deltagere:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Smid spiller ud</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Start spil</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverfejl</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du skal ikke smide dig selv ud af dette spil!</translation>
+    </message>
+</context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - The Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Lobby</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Lukker PokerTH under et netværksspil</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Du er vært for serveren. Ønsker du stadig at afslutte PokerTH?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internet-spil besked</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Advarsel! Ønsker du virkelig at forlade spillet
+og gå tilbage til lobby&apos;en?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Chance</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Smid ud</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Ønsker du at smide &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;ud fra dette spil?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sekunder tilbage</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>Stem</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>Stemmer</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Spiller &lt;b&gt;%1&lt;/b&gt; er &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;imod ham. &lt;b&gt;%4&lt;/b&gt; stemme(r) nødvendige for udsmidning.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Du har &lt;b&gt;%1&lt;/b&gt; %2 imod dig.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; stemme(r) nødvendige for udsmid.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gem</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Åbn</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Luk</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Anvend</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hjælp</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ja til &amp;alle</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nej</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Ne&amp;j til alle</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Afbryd</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Prøv igen</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorer</translation>
     </message>
 </context>
 </TS>

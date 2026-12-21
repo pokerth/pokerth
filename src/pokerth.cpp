@@ -58,6 +58,8 @@
 #include "gui/qt6-qml/cpp/screenhelper.h"
 #include "gui/qt6-qml/cpp/texttranslator.h"
 #include "gui/qt6-qml/cpp/webnetworkfactory.h"
+#include "gui/qt6-qml/classic/cpp/classicmode.h"
+#include "gui/qt6-qml/classic/cpp/classicstyle.h"
 #include <soundevents.h>
 #include <memory>
 #include <core/loghelper.h>
@@ -282,6 +284,15 @@ int main(int argc, char *argv[])
 	// captured for after-the-fact analysis of the rare leave-game freeze.
 	loghelper_init(myConfig->readConfigString("LogDir"), 1);
 	qInstallMessageHandler(pokerthQmlMessageHandler);
+
+	// Software rendering for old graphics hardware (classic mode only: it uses
+	// no shader effects, the modern layout does). Has to be set before the
+	// first window; an explicit QT_QUICK_BACKEND in the environment wins.
+	if (ClassicMode::available() && qEnvironmentVariableIsEmpty("QT_QUICK_BACKEND")
+			&& myConfig->readConfigInt("QmlClassicMode") && myConfig->readConfigInt("QmlSoftwareRendering")) {
+		QQuickWindow::setGraphicsApi(QSGRendererInterface::Software);
+		qInfo() << "Scene graph: software rendering (QmlSoftwareRendering)";
+	}
 	// Install the crash handler right after the log – it writes into its
 	// file. From here on a SIGSEGV/abort() leaves a [CRASH] line including a
 	// backtrace, instead of letting the log simply break off mid-sentence; the
@@ -402,7 +413,18 @@ int main(int argc, char *argv[])
 	engine.rootContext()->setContextProperty("GameTable", gameHandler);
 	engine.rootContext()->setContextProperty("LogStore", logHandler);
 	engine.rootContext()->setContextProperty("NetworkGame", networkGameHandler);
-	engine.load(QUrl(QStringLiteral("qrc:/pokerth.qml")));
+	// Modern layout (qrc:/pokerth.qml) or classic mode (classic/, the layout of
+	// the widget client); ClassicMode loads the root and swaps it on a switch.
+	// Parented to the app: it has to outlive the engine and its root objects.
+	ClassicMode *classicMode = new ClassicMode(&engine, myConfig, &app);
+	engine.rootContext()->setContextProperty("ClassicMode", classicMode);
+	engine.rootContext()->setContextProperty("ClassicStyle", classicMode->style());
+	engine.rootContext()->setContextProperty("ClassicTable", classicMode->table());
+	classicMode->table()->setGameProvider([gameHandler]() { return gameHandler->currentGame(); });
+	classicMode->setRootLoadedCallback([](QQuickWindow *w) {
+		new ResizeRepaintGuard(w);
+	});
+	classicMode->loadRoot();
 
 	if (engine.rootObjects().isEmpty()) {
 		// Session owns log – do NOT delete log here.
@@ -412,12 +434,8 @@ int main(int argc, char *argv[])
 		return -1;
 	}
 
-	// A repaint safeguard for resizes (see ResizeRepaintGuard). The
-	// guard hangs off the window and is destroyed with it.
-	for (QObject *root : engine.rootObjects()) {
-		if (auto *w = qobject_cast<QQuickWindow *>(root))
-			new ResizeRepaintGuard(w);
-	}
+	// The repaint safeguard for resizes (see ResizeRepaintGuard) is attached
+	// by ClassicMode to every root window (callback above).
 
 	int result = app.exec();
 
@@ -431,6 +449,14 @@ int main(int argc, char *argv[])
 		if (auto *w = qobject_cast<QQuickWindow *>(root))
 			w->hide();
 	}
+	// Then destroy the QML tree while its context objects (settingsMgr,
+	// styleProvider, langMgr – locals declared after the engine, so destroyed
+	// before it) are still alive: otherwise its bindings re-evaluate against
+	// null context properties during the unwind ("Cannot call method
+	// 'readConfigInt' of null").
+	const QList<QObject *> roots = engine.rootObjects();
+	for (QObject *root : roots)
+		delete root;
 
 	// Cleanup order matters:
 	// 1. Stop network thread first (before any owned objects are freed).
@@ -452,6 +478,7 @@ int main(int argc, char *argv[])
 	connectionHandler->setSession(boost::shared_ptr<Session>());
 	lobbyHandler->setSession(boost::shared_ptr<Session>());
 	gameHandler->setSession(boost::shared_ptr<Session>());
+	classicMode->table()->setGameProvider(nullptr);
 	// Terminate + release the embedded network server (its ServerGuiWrapper
 	// references guiInterface) before guiInterface is deleted below.
 	networkGameHandler->shutdown();
@@ -528,6 +555,7 @@ int main(int argc, char *argv[])
 #include "startsplash.h"
 #include "game_defs.h"
 #include "darkmodehelper.h"
+#include "appstylesheet.h"
 #include <net/socket_startup.h>
 
 
@@ -691,11 +719,8 @@ int main( int argc, char **argv )
 	// system FreeType version (COLRv1 only from 2.13 on).
 	QFontDatabase::addApplicationFont (myAppDataPath +"fonts/NotoColorEmoji.ttf");
 
-#ifdef _WIN32
-	QString font1String("QApplication, QWidget, QDialog { font-size: 12px; }");
-#elif __APPLE__
-	//            QString font1String("font-family: \"Lucida Grande\";");
-	QString font1String("QApplication, QWidget, QDialog { font-size: 11px; }");
+#if defined(_WIN32) || defined(__APPLE__)
+	QString font1String(AppStyleSheet::desktopFont());
 #elif ANDROID
 	// Auto-scale fonts for high-DPI Android screens.
 	// The 800×480 mobile layout was designed with 26px base font at exactly
@@ -751,11 +776,11 @@ int main( int argc, char **argv )
 	p.setColor(QPalette::LinkVisited, QColor::fromRgb(192,192,255));
 	a.setPalette(p);
 #else
-	QString font1String("QApplication, QWidget, QDialog { font-family: \"Nimbus Sans L\"; font-size: 12px; }");
+	QString font1String(AppStyleSheet::desktopFont());
 	// Apply dark mode palette based on config setting
 	DarkModeHelper::applyPalette(myConfig);
 #endif
-	qApp->setStyleSheet(font1String + " QDialogButtonBox, QMessageBox { dialogbuttonbox-buttons-have-icons: 1; dialog-ok-icon: url(:/gfx/dialog_ok_apply.png); dialog-cancel-icon: url(:/gfx/dialog_close.png); dialog-close-icon: url(:/gfx/dialog_close.png); dialog-yes-icon: url(:/gfx/dialog_ok_apply.png); dialog-no-icon: url(:/gfx/dialog_close.png) }");
+	qApp->setStyleSheet(font1String + AppStyleSheet::dialogButtons());
 
 #ifdef ANDROID
 	//check if custom background pictures for the resolution are there. Otherwise create them!

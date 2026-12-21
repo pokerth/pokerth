@@ -13,6 +13,8 @@
 #include "configfile.h"
 #include <session.h>
 #include <game.h>
+#include <handinterface.h>
+#include <playerinterface.h>
 #include <gamedata.h>
 #include <game_defs.h>
 #include <cardsvalue.h>
@@ -728,37 +730,45 @@ void QmlGuiInterface::scheduleLocalStep(int delayMs, const char *slot)
 	});
 }
 
-void QmlGuiInterface::nextPlayerAnimation()
+// The delays are those of the widgets client (gameTableImpl::setSpeeds), in
+// units of gameSpeed = (11 - GameSpeed) * 10 ms – see speedUnit().
+int QmlGuiInterface::speedUnit() const
 {
-	// After a player acts: trigger switchRounds() with a short delay
-	scheduleLocalStep(300, "onSwitchRounds");
+	return m_gameHandler ? m_gameHandler->localGameSpeedUnit() : 70;
 }
 
-void QmlGuiInterface::beRoAnimation2(int /*myBeRoID*/)
+void QmlGuiInterface::nextPlayerAnimation()
 {
-	// CPU player's turn: advance to nextPlayer() with a short delay
-	scheduleLocalStep(300, "onNextPlayerBeRo");
+	// After a player acts: switchRounds() after nextPlayerSpeed1
+	scheduleLocalStep(speedUnit() * 10, "onSwitchRounds");
+}
+
+void QmlGuiInterface::beRoAnimation2(int myBeRoID)
+{
+	// CPU player's turn: nextPlayer() after preflopNextPlayerSpeed (preflop) or
+	// nextPlayerSpeed3 (flop, turn, river)
+	scheduleLocalStep(speedUnit() * (myBeRoID == GAME_STATE_PREFLOP ? 10 : 7), "onNextPlayerBeRo");
 }
 
 void QmlGuiInterface::preflopAnimation1()
 {
-	// Start of preflop betting: call BeRo::run()
-	scheduleLocalStep(300, "onRunBeRo");
+	// Start of preflop betting: BeRo::run() after nextPlayerSpeed2
+	scheduleLocalStep(speedUnit() * 4, "onRunBeRo");
 }
 
 void QmlGuiInterface::flopAnimation1()
 {
-	scheduleLocalStep(300, "onRunBeRo");
+	scheduleLocalStep(speedUnit() * 4, "onRunBeRo");
 }
 
 void QmlGuiInterface::turnAnimation1()
 {
-	scheduleLocalStep(300, "onRunBeRo");
+	scheduleLocalStep(speedUnit() * 4, "onRunBeRo");
 }
 
 void QmlGuiInterface::riverAnimation1()
 {
-	scheduleLocalStep(300, "onRunBeRo");
+	scheduleLocalStep(speedUnit() * 4, "onRunBeRo");
 }
 
 void QmlGuiInterface::flipHolecardsAllIn()
@@ -780,7 +790,7 @@ void QmlGuiInterface::SignalNetClientPostRiverShowCards(unsigned playerId)
 void QmlGuiInterface::postRiverAnimation1()
 {
 	// Show-down: call BeRo::postRiverRun() which distributes the pot
-	scheduleLocalStep(500, "onPostRiverRunBeRo");
+	scheduleLocalStep(speedUnit() * 4, "onPostRiverRunBeRo");
 }
 
 void QmlGuiInterface::postRiverRunAnimation1()
@@ -803,30 +813,37 @@ void QmlGuiInterface::postRiverRunAnimation1()
 	// hand in the showdown/game history.
 	QMetaObject::invokeMethod(gh, "captureShowdownSnapshot", Qt::DirectConnection);
 
-	QMetaObject::invokeMethod(gh, "onShowdown", Qt::QueuedConnection);
-
-	// Start the next hand after a pause so the user can see the result
-	// (show the winner + the revealed cards + the winning hand a bit longer).
-	//
-	// ATTENTION: in a NETWORK game the SERVER starts the next hand via
-	// `Type_HandStartMessage` (see clientstate.cpp:initHand/startHand).
-	// If we additionally call `onNextRoundCleanGui` + initHand +
-	// startHand here after 5.5s, we duplicate the hand setup. Worse:
-	// `onNextRoundCleanGui` calls `onDisableMyButtons()` synchronously
-	// (gamehandler.cpp:1040). If the server starts the new hand faster
-	// than the timer expires (a UTG spot → our own action lies almost
-	// always within 5.5s after the showdown), this timer fires IN THE MIDDLE of
-	// our own turn, sets `m_myTurn = false` and kills the action
-	// buttons. The result: the user cannot click, the server timeout
-	// leads to an auto-fold ("the hand before my BB does not react to
-	// actions"). Therefore: in network games the client leaves the
-	// hand transition entirely to the server.
 	boost::shared_ptr<Session> sessionForTimer = session;
 	const bool isNetwork = sessionForTimer && sessionForTimer->isNetworkClientRunning();
 	if (isNetwork) {
+		QMetaObject::invokeMethod(gh, "onShowdown", Qt::QueuedConnection);
+		// ATTENTION: in a NETWORK game the SERVER starts the next hand via
+		// `Type_HandStartMessage` (see clientstate.cpp:initHand/startHand).
+		// If we additionally called `onNextRoundCleanGui` + initHand +
+		// startHand here, we would duplicate the hand setup. Worse:
+		// `onNextRoundCleanGui` calls `onDisableMyButtons()` synchronously.
+		// If the server starts the new hand faster than a timer expires (a
+		// UTG spot), such a timer fires IN THE MIDDLE of our own turn, sets
+		// `m_myTurn = false` and kills the action buttons, and the server
+		// timeout auto-folds. Therefore: in network games the client leaves the
+		// hand transition entirely to the server.
 		return;
 	}
-	scheduleLocalStep(5500, "onLocalHandFinished");
+
+	// Local game: the post river chain of the widgets client
+	// (gameTableImpl::postRiverRunAnimation1-6). The cards are turned over after
+	// postRiverRunAnimationSpeed (18g); with a real showdown the winner follows
+	// another 18g later, then 9g, the pot distribution (11 x 3g), g and
+	// newRoundSpeed (35g) until the next hand: 114g, or 96g if all but one folded.
+	int nonFold = 0;
+	if (session && session->getCurrentGame() && session->getCurrentGame()->getCurrentHand()) {
+		PlayerList active = session->getCurrentGame()->getCurrentHand()->getActivePlayerList();
+		for (auto it = active->begin(); it != active->end(); ++it)
+			if ((*it)->getMyAction() != PLAYER_ACTION_FOLD) ++nonFold;
+	}
+	const int g = speedUnit();
+	scheduleLocalStep(g * 18, "onShowdown");
+	scheduleLocalStep(g * (nonFold > 1 ? 114 : 96), "onLocalHandFinished");
 }
 
 void QmlGuiInterface::dealBeRoCards(int beRoID)
@@ -836,16 +853,32 @@ void QmlGuiInterface::dealBeRoCards(int beRoID)
 	if (!m_gameHandler) return;
 	GameHandler *gh = m_gameHandler;
 
-	// Reveal the appropriate board cards
+	// The deal timing of the widgets client (gameTableImpl::dealFlopCards0-6,
+	// dealTurnCards0-2, dealRiverCards0-2) with dealCardsSpeed d = 5g: the flop
+	// is turned over from 5d on and the round goes on after 10d (all-in: 11d);
+	// turn and river are turned over after 3d, the round goes on after 6d (7d).
+	const int d = speedUnit() * 5;
+	bool allIn = false;
+	if (m_session && m_session->getCurrentGame() && m_session->getCurrentGame()->getCurrentHand())
+		allIn = m_session->getCurrentGame()->getCurrentHand()->getAllInCondition();
+	int revealAt = 3 * d, continueAt = (allIn ? 7 : 6) * d;
+	const char *reveal = nullptr;
 	if (beRoID == GAME_STATE_FLOP) {
-		QMetaObject::invokeMethod(gh, "onDealFlopCards", Qt::QueuedConnection);
+		reveal = "onDealFlopCards";
+		revealAt = 5 * d;
+		continueAt = (allIn ? 11 : 10) * d;
 	} else if (beRoID == GAME_STATE_TURN) {
-		QMetaObject::invokeMethod(gh, "onDealTurnCard", Qt::QueuedConnection);
+		reveal = "onDealTurnCard";
 	} else if (beRoID == GAME_STATE_RIVER) {
-		QMetaObject::invokeMethod(gh, "onDealRiverCard", Qt::QueuedConnection);
+		reveal = "onDealRiverCard";
 	}
+	if (reveal)
+		scheduleLocalStep(revealAt, reveal);
+	else
+		scheduleLocalStep(0, "onAfterDealCards");
 
 	// After the reveal, continue the round. In an all-in condition this advances
 	// to the next street/showdown (no betting); otherwise it starts the betting.
-	scheduleLocalStep(300, "onAfterDealCards");
+	if (reveal)
+		scheduleLocalStep(continueAt, "onAfterDealCards");
 }

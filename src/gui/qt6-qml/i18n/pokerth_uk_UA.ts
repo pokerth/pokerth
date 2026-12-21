@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Пропонувати гравців у власних іграх спільноти</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Оформлення</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Оформлення:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Сучасне</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Класичне (віджет-клієнт)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Лише для сучасного оформлення:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Програмний рендеринг – для старого графічного обладнання (після перезапуску)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <source>Send</source>
         <translation>Надіслати</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Розмови</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Розмова з %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Розмову не вибрано</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Повідомлення</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Повідомлення (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,65 @@ and go back to the lobby?</source>
 and disconnect from the server?</source>
         <translation>Увага! Справді покинути лобі
 й від&apos;єднатися від сервера?</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Зберегти</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Відкрити</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Закрити</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Застосувати</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Довідка</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>Т&amp;ак</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Так &amp;для всіх</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ні</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Ні для вс&amp;іх</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Перервати</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Повторити</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ігнорувати</translation>
     </message>
 </context>
 </TS>

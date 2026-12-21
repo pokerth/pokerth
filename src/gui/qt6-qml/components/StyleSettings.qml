@@ -109,6 +109,18 @@ Rectangle {
         }
     }
 
+
+    // the classic layout's choices (ClassicMode.settings, widget style files)
+    readonly property var classicSettings: (typeof ClassicMode !== "undefined" && ClassicMode && ClassicMode.available) ? ClassicMode.settings : null
+    function classicNames(list) { var r = []; for (var i = 0; i < list.length; ++i) r.push(list[i].description); return r }
+    function classicIndex(list, key) {
+        var f = SettingsManager ? SettingsManager.readConfigString(key) : ""
+        for (var i = 0; i < list.length; ++i) if (list[i].file === f) return i
+        return -1
+    }
+    readonly property var classicTables: classicSettings ? classicSettings.tableStyles() : []
+    readonly property var classicDecks: classicSettings ? classicSettings.cardDeckStyles() : []
+
     ColumnLayout {
         id: styleSettingsContent
         anchors.fill: parent
@@ -212,6 +224,13 @@ Rectangle {
                             onClicked: styleSettings.handleImportResult(
                                            SettingsManager.importTableStyle())
                         }
+
+                        ClassicOnlyChoice {
+                            objectName: "classicTableStyleChoice"
+                            text: qsTr("Classic layout:")
+                            model: styleSettings.classicNames(styleSettings.classicTables)
+                            currentIndex: styleSettings.classicIndex(styleSettings.classicTables, "CurrentGameTableStyle")
+                        }
                     }
                 }
 
@@ -268,6 +287,13 @@ Rectangle {
                             onClicked: styleSettings.handleImportResult(
                                            SettingsManager.importCardDeckStyle())
                         }
+
+                        ClassicOnlyChoice {
+                            objectName: "classicCardDeckStyleChoice"
+                            text: qsTr("Classic layout:")
+                            model: styleSettings.classicNames(styleSettings.classicDecks)
+                            currentIndex: styleSettings.classicIndex(styleSettings.classicDecks, "CurrentCardDeckStyle")
+                        }
                     }
                 }
 
@@ -323,6 +349,14 @@ Rectangle {
                             text: qsTr("Add Style...")
                             onClicked: styleSettings.handleImportResult(
                                            SettingsManager.importCardBackStyle())
+                        }
+
+                        ClassicOnlyChoice {
+                            objectName: "classicCardBackChoice"
+                            text: qsTr("Classic layout:")
+                            model: [qsTranslate("settingsDialog", "Use card back from card style"), qsTranslate("settingsDialog", "Use separate card back style:").replace(/:$/, ""), qsTranslate("settingsDialog", "Use custom card back picture:").replace(/:$/, "")]
+                            currentIndex: !SettingsManager ? 0 : SettingsManager.readConfigInt("FlipsideOwn") ? 2
+                                          : SettingsManager.readConfigInt("FlipsideStyle") ? 1 : 0
                         }
                     }
                 }

@@ -22,14 +22,33 @@ Rectangle {
         (typeof SettingsManager !== "undefined" && SettingsManager)
             ? SettingsManager.disableSplashScreen : false
 
+    // A switch from the classic layout at run time: no splash, and a running
+    // local game is taken over (StartPage → GamePage; leaving the game pops
+    // back to the StartPage, see performLeaveGame).
+    readonly property bool liveSwitch:
+        (typeof ClassicMode !== "undefined" && ClassicMode) ? ClassicMode.liveSwitch : false
+
     Component.onCompleted: {
-        if (preLoaderPage.splashDisabled) {
+        if (preLoaderPage.splashDisabled || preLoaderPage.liveSwitch) {
             preLoaderProgressInfoTextTimer.running = false
             preLoaderDoneTimer.running = false
             // Rebuild the stack only after construction has finished (not synchronously
             // in onCompleted of the initialItem).
+            var resumeGame = preLoaderPage.liveSwitch
+                    && typeof GameTable !== "undefined" && GameTable && GameTable.isLocalGameRunning()
+            // switched during an internet session (connected to the server):
+            // the lobby, the waiting room of the joined game, the running table
+            var resumeLobby = preLoaderPage.liveSwitch
+                    && typeof GameTable !== "undefined" && GameTable && GameTable.isInternetGameRunning()
             Qt.callLater(function() {
                 mainStackView.replaceCurrentItem(mainWindow.startPage)
+                if (resumeGame) {
+                    mainStackView.push("GamePage.qml")
+                } else if (resumeLobby) {
+                    mainStackView.push("LobbyPage.qml")
+                    if (Lobby.isInGame) mainStackView.push("GameWaitPage.qml")
+                    if (Lobby.atRunningTable) mainStackView.push("GamePage.qml")
+                }
             })
         }
     }

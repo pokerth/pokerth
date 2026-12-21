@@ -1,0 +1,169 @@
+import QtQuick
+import QtQuick.Controls.Fusion
+
+// QTreeWidget/QTreeView as a flat list with header (Fusion): rows of columns,
+// optional icons, one current row.
+// rows: [{ cols: ["a", "b"], icons: [url, ...] (or icon0/icon2),
+//          bg: color, fg: color, italic: bool, bold: bool, tip: "" }, ...]
+Rectangle {
+    id: tv
+    property var headers: []
+    property var columnWidths: []
+    property var rows: []
+    property int currentRow: -1
+    property int sortColumn: 0
+    property bool sortIndicator: true
+    property bool sortAscending: true
+    property bool headerVisible: true
+    // the header sorts on click (QHeaderView sectionClicked); the owner sorts
+    property bool sortOnHeaderClick: false
+    signal activated(int row)
+    signal doubleClicked(int row)
+    signal headerClicked(int column)
+    // right click on a row (x/y in the tree's coordinates)
+    signal contextMenuRequested(int row, real x, real y)
+    color: enabled ? palette.base : palette.window
+    border.color: Qt.darker(palette.window, 1.3)
+    clip: true
+
+    // QTreeWidget::resizeColumnToContents() for every column when the rows
+    // change: the widest of header section and cells (icon 16 + 4, margins 3)
+    property bool resizeToContents: false
+    FontMetrics { id: tfm; font: tv.Window.window ? tv.Window.window.font : Qt.application.font }
+    function fitColumns() {
+        var w = []
+        for (var c = 0; c < headers.length; ++c) {
+            // QHeaderView::sectionSizeFromContents(): with the sort indicator
+            // shown every section gets room for it (height + margin)
+            var m = sortIndicator ? Math.round(tfm.boundingRect(headers[c]).width) + 30
+                                  : Math.ceil(tfm.advanceWidth(headers[c])) + 6
+            for (var r = 0; r < rows.length; ++r) {
+                var cell = ((rows[r].cols || [])[c] || "")
+                var ic = iconOf(rows[r], c)
+                m = Math.max(m, Math.ceil(tfm.advanceWidth(cell)) + 6 + (ic ? 20 : 0))
+            }
+            w.push(m)
+        }
+        columnWidths = w
+    }
+    onRowsChanged: if (resizeToContents) fitColumns()
+    onCurrentRowChanged: if (currentRow >= 0) view.positionViewAtIndex(currentRow, ListView.Contain)
+    onHeadersChanged: if (resizeToContents) fitColumns()
+
+    function iconOf(row, c) {
+        if (row.icons) return row.icons[c] || ""
+        return c === 0 ? (row.icon0 || "") : c === 2 ? (row.icon2 || "") : ""
+    }
+    readonly property int headerHeight: headerVisible ? 18 : 0
+    // 18 with icons; QTreeWidget rows without a decoration are 14 px high
+    property int rowHeight: 18
+    // QTreeView root decoration (rootIsDecorated): the rows start further in
+    property int indent: 0
+
+    function colX(i) { var x = 0; for (var k = 0; k < i; ++k) x += (columnWidths[k] || 100); return x }
+
+    readonly property int totalWidth: colX(headers.length)
+    Row {
+        id: header
+        x: 1 - view.contentX; y: 1
+        visible: tv.headerVisible
+        Repeater {
+            model: tv.headers
+            Rectangle {
+                width: index === tv.headers.length - 1 ? Math.max(tv.columnWidths[index] || 100, tv.width - 2 - tv.colX(index))
+                                                       : (tv.columnWidths[index] || 100)
+                height: tv.headerHeight
+                gradient: Gradient {
+                    GradientStop { position: 0; color: Qt.lighter(tv.palette.button, 1.05) }
+                    GradientStop { position: 1; color: Qt.darker(tv.palette.button, 1.02) }
+                }
+                Rectangle { anchors.right: parent.right; width: 1; height: parent.height; color: Qt.darker(tv.palette.window, 1.2) }
+                Rectangle { anchors.bottom: parent.bottom; width: parent.width; height: 1; color: Qt.darker(tv.palette.window, 1.2) }
+                Text {
+                    x: 3; anchors.verticalCenter: parent.verticalCenter
+                    text: modelData
+                    font: tv.Window.window ? tv.Window.window.font : Qt.application.font
+                    color: tv.enabled ? tv.palette.buttonText : tv.palette.disabled.buttonText
+                    width: parent.width - 6; elide: Text.ElideRight
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    enabled: tv.sortOnHeaderClick
+                    onClicked: tv.headerClicked(index)
+                }
+                Canvas {   // sort indicator
+                    visible: tv.sortIndicator && index === tv.sortColumn
+                    width: 9; height: 5
+                    anchors.right: parent.right; anchors.rightMargin: 6
+                    anchors.verticalCenter: parent.verticalCenter
+                    onPaint: { var c = getContext("2d"); c.reset(); c.fillStyle = tv.enabled ? "#505050" : "#b0b0b0"
+                               c.beginPath(); if (tv.sortAscending) { c.moveTo(0, 0); c.lineTo(9, 0); c.lineTo(4.5, 5) }
+                               else { c.moveTo(0, 5); c.lineTo(9, 5); c.lineTo(4.5, 0) } c.closePath(); c.fill() }
+                }
+            }
+        }
+    }
+    ListView {
+        id: view
+        x: 1; y: 1 + tv.headerHeight
+        width: tv.width - 2; height: tv.height - 2 - tv.headerHeight
+        clip: true
+        model: tv.rows
+        boundsBehavior: Flickable.StopAtBounds
+        flickableDirection: Flickable.AutoFlickIfNeeded
+        // QAbstractScrollArea: a scroll bar stays visible while the content
+        // overflows and takes its room from the viewport
+        readonly property int vbarWidth: contentHeight > height ? 14 : 0
+        contentWidth: Math.max(width - vbarWidth, tv.totalWidth)
+        ScrollBar.vertical: WScrollBar { policy: view.vbarWidth > 0 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        ScrollBar.horizontal: WScrollBar { policy: view.contentWidth > view.width - view.vbarWidth ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        delegate: Rectangle {
+            id: rowItem
+            required property int index
+            required property var modelData
+            // (ListView places its delegates at x 0: the indentation moves the
+            // first cell's content; the row background spans the full width)
+            width: view.contentWidth; height: tv.rowHeight
+            readonly property bool sel: index === tv.currentRow
+            color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : (modelData.bg || "transparent")
+            Repeater {
+                model: tv.headers.length
+                Item {
+                    x: index === 0 ? tv.indent : tv.colX(index)
+                    // stretchLastSection: the last column reaches the right edge
+                    width: (index === tv.headers.length - 1 ? Math.max(tv.columnWidths[index] || 100, view.contentWidth - tv.colX(index))
+                                                            : (tv.columnWidths[index] || 100)) - (index === 0 ? tv.indent : 0)
+                    height: rowItem.height
+                    readonly property url ic: tv.iconOf(rowItem.modelData, index)
+                    Image { id: icon; x: 3; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16
+                            sourceSize.width: 16; sourceSize.height: 16
+                            source: parent.ic; visible: parent.ic != ""; opacity: tv.enabled ? 1 : 0.4 }
+                    Text {
+                        x: icon.visible ? 23 : 3
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: (rowItem.modelData.cols || [])[index] || ""
+                        font.family: (tv.Window.window ? tv.Window.window.font : Qt.application.font).family
+                        font.pixelSize: (tv.Window.window ? tv.Window.window.font : Qt.application.font).pixelSize
+                        font.italic: !!rowItem.modelData.italic
+                        font.bold: !!rowItem.modelData.bold
+                        width: parent.width - x - 3; elide: Text.ElideRight
+                        color: rowItem.sel ? tv.palette.highlightedText
+                             : (rowItem.modelData.fg || (tv.enabled ? tv.palette.text : tv.palette.disabled.text))
+                    }
+                }
+            }
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: function(mouse) {
+                    tv.currentRow = rowItem.index; tv.activated(rowItem.index)
+                    if (mouse.button === Qt.RightButton) {
+                        var p = mapToItem(tv, mouse.x, mouse.y)
+                        tv.contextMenuRequested(rowItem.index, p.x, p.y)
+                    }
+                }
+                onDoubleClicked: tv.doubleClicked(rowItem.index)
+            }
+        }
+    }
+}

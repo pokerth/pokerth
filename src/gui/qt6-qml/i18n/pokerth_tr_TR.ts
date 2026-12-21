@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Kendi topluluk oyunlarınızda oyuncu öner</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Düzen</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Düzen:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klasik (widget istemcisi)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Yalnızca modern düzen:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Yazılımsal işleme – eski grafik donanımı için (yeniden başlatmadan sonra)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Günlük dosyalarının oraya kaydedilmesi için lütfen PokerTH&apos;yi yeniden
         <source>Send</source>
         <translation>Gönder</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Konuşmalar</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>%1 ile konuşma</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Seçili konuşma yok</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Mesajlar</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Mesajlar (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,1713 @@ lobiye dönmek istiyor musunuz?</translation>
 and disconnect from the server?</source>
         <translation>Dikkat! Lobiden gerçekten ayrılıp
 sunucu bağlantısını kesmek istiyor musunuz?</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Teklif Ayarlarını Değiştir</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>İlk küçük teklif:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Teklifleri yükselt:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Her:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>eller</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>dakika</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Değer yükselt:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Daime çifte teklif</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>El ile teklif istemi:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Sonradan:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Herzaman Yükselt:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Son teklifi sakla</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>El ile teklif istemi</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>30 dan fazla elle teklif yapamazsınız.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>Speed:</source>
+        <translation>Hız:</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Çık</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>PokerTH Hakkında...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Ayarlar...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Ağ Oyunu Oluştur...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Ağ Oyununa Katıl...</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Tam Ekran</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Eller</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sohbet</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Günlük</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Yerel Oyun Başlat...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Söyleşi Penceresini Göster/Gizle</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>El Penceresini Göster/Gizle</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Günlük Penceresini Göster/Gizle</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>İnternet Oyunu ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Uzak</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>El İle Hamle (ön tanımlı)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Oto-Denetim / Oto-Katla</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Oto-Denetim / Oto-Çağrı-Herhangi bir</translation>
+    </message>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - Açık-Kaynak Texas Holdem Motoru</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Uzakta penceresini Göster/Gizle</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Tekmele</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Kalan oylama süresi:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Evet</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Hayır</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Şans</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH&apos;ı ayarla...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Oylamayı başlatan:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Şans Penceresini Göster/Gizle</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Yerel Oyun Başlat</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Yerel Oyun Ayarları</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Oyun Hızı:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Ödemeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Oyuncu Sayısı:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Teklifler</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Kayıtlı teklif ayarlarını kullan</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Teklif ayarlarını değiştir ...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Sohbet çevirisi sun (mesajların yanında küre simgesi)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Gelen sohbet mesajlarının yanında bir küre simgesi gösterir. Simgeye dokunduğunuzda mesaj, harici bir hizmet (Google Çeviri veya yedek olarak MyMemory) kullanılarak seçtiğiniz dile çevrilir. Dokunmadığınız sürece hiçbir şey gönderilmez.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Arayüz</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Ödemeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Sunucu Bağlantı Noktası:</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>IPv6 Kullan</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Bilgisayar Motoru</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Rakip 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Rakip 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Rakip 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Rakip 1:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Rakip 4:</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Günlük Dosyası Dizini:  </translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Günlük Mesajları</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Yerel Oyun Ayarları</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Ağ Oyunu Ayarları</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Kart-çevirme canlandırmasını göster</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Kazanmayan kartlar için kararma canlandırmasını göster</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Görünüm:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Sağ araç çubuğunu göster</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Otomatik (Sistem)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Açık</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Karanlık</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Sol araç çubuğunu göster</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>%33/%50/%100 pot bahis boyutlandırma düğmelerini göster</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Yeni kartlar dağıtıldığında bildirim</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Her yeni oyunda, oyun ayarları diyaloğunu göster</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Oyuncu sayısı:</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Oyun Hızı:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Eller arasında durakla (devam etmek için başla tuşuna basın)</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Günlük Tutmayı Etkinleştir/Edilginleştir</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Herseferinde son olarak günlük yaz: </translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Vis knapper for &quot;small blind&quot; og &quot;big blind&quot;</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Ses etkilerini oynat</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>SCTP Kullan</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://no.wikipedia.org/wiki/Ipv6&quot;&gt;Bu nedir?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Bu nedir?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Ayarlar</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>En fazla oyuncu sayısı:</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Ses Oranı:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Rakip 6:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>Faaliyet (yüksek sıklıkta disk geçişi)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>El (orta derecede disk geçişi)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>oyun (düşük disk geçişi)</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Sadece fare tıklamasıyla kendi karlarımı göster</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Ses</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>İlk küçük teklif:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Teklifleri yükselt:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Her:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>eller</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>dakika</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Değer yükselt:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Daime çifte teklif</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>El ile teklif istemi:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Düzenle ...</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Ağ Sunucusu Ayarları</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>İnternet Oyun Ayarları</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Sunucu Adresi:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Özel oyun için parola kullan: </translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Dil:</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Ses Kategorileri </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>&quot;denetle&quot;, &quot;çağır&quot;, &quot;yükselt&quot; gibi hamle sesleri olan oyun oyna</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Kulis sohbet bildirimlerini oynat</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>&quot;Oyuncu oyuna girdi&quot; gibi ağ/internet oyunu bildirimleri ile oyna</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Oyuncu Takma İsimleri/Avatarları</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>F-Tuşlarının (F1 - F4) ters işlemleri</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Ağ / İnternet Oyunu</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Eğer senin sıransa klavyeden bahis giriş alanını değiştirin</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Oyuncu hamlesi için zaman bitti:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Not: Öntanımlı &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Oyun Ayarları&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; örneğin &quot;En fazla oyuncu sayısı&quot;, &quot;Başlangıç Parası&quot; ve &quot;En az Teklif&quot; &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Ağ Oyunu Ayarlarında kullanılabilir.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Not: En iyi kalitede resim oranı &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;genişlik=50, yükseklik=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Otomatik Sunucu Ayarları Adresi</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Sunucu Listesi Adresi:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>El ile Ayarlanmış Sunucu Ayarları</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation>Gün(ler)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Yerel Oyun</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Ağ Oyunu</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>İnternet Oyunu</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Takma İsimler/Avatarlar</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Şans Penceresini Göster</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Ayar Hatası</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Kıvrık taraf resminizi seçin</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Dizin Aç</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Resimler (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Teklif Hatası</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Elle teklif listesindeki ilk öğe, ilk küçük tekliften 
+küçük! İlk küçük teklif değeri, izin verilen en 
+yüksek değer olarak ayarlanacaktır.</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Dil Değiştirildi</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Uygulama dilini %1 olarak değiştirdiniz.
+Yeni dilde yüklenmesi için lütfen PokerTH programını yeniden başlatınız!</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Girilen resmin ters tarafı mevcut değil.
+Lütfen geçerli bir resim giriniz!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Günlük dosyasının dizini mevcut değil.
+Lütfen geçerli bir dizin seçiniz!</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Girilen sunucu listesi adresi geçerli değil.
+Lütfen geçerli bir adres girin!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 İnternet Oyunu</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Ağ Oyunu Oluştur</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Ağ Oyununa Katıl</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Yerel Oyun Başlat</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Ağ Oyunu</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Yerel Oyun Başlat...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>İnternet Oyunu ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>PokerTH Hakkında</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH&apos;ı ayarla...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Çık</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Ağ Oyunu Oluştur...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Ağ Oyununa Katıl...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Ağ Hatası</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Sunucu adresi belirtilmedi.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Geçersiz bağlantı noktası belirtilmiş (0-1023 arasındaki bağlantı noktaları kullanılamaz).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>TCP iletişimi için bir yuva oluşturulamadı.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>IP adresi ayarlanamadı.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Bu çeşit bir adres için bağlantı noktası ayarlanamadı.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Sunucu ismi çözümlenemedi.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Bağlama başarısız - lütfen farklı bir bağlantı noktası seçin.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Dahili ağ hatası - &quot;dinleme&quot; başarısız.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Sunucu işletimi sonlandırıldı.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Dahili ağ hatası - &quot;seçim&quot; başarısız.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Dahili ağ hatası - &quot;gönder&quot; başarısız.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Dahili ağ hatası: yinelenen TCP bağlantısı.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Geçersiz bir ağ paketi alındı.
+Lütfen bütün oyuncuların PokerTH ın aynı sürümünü kullandığından emin olun.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Dahili durum hatası.
+Lütfen bütün oyuncuların PokerTH ın aynı sürümünü kullandığından emin olun.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Geçersiz sunucu listesi.
+Lütfen ayarlardan adresi düzeltin.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>PokerTH İnternet sunucu listesi geçersiz veriler içeriyor.
+Eğer özel bir sunucu listesi kullanıyorsanız lütfen dosya biçiminin doğru olduğundan emin olun.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Sıkıştırılmış durumdaki PokerTH İnternet sunucu listesi açılamadı.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>PokerTH sunucu listesi indirilemedi.
+Lütfen doğrudan İnternet&apos;e bağlı olduğunuzdan emin olun.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Sunucu listesi indirilirken hedef dosya açılamadı.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH sunucu, oyunun bu sürümünü desteklemiyor.&lt;br&gt;Lütfen &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net/&lt;a/&gt; adresinden son sürümü indirin.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Üzgünüm, bu sunucu dolu.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Oyuna girişte geçersiz parola.
+Lütfen parolanızı girin ve yeniden deneyin.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH ın yeni bir yayını hazır.&lt;br&gt;Lütfen &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net/&lt;a/&gt; adresinden son sürümü indirin.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH ara sürümü artık geçersiz.&lt;br&gt;Lütfen &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net/&lt;a/&gt; adresinden son sürümü indiriniz.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Parola çok uzun. Lütfen başka bir tane deneyin.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Oyun ismi ya çok uzun ya da çok kısa. Lütfen başka birini seçiniz.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Oyun bulunamadı.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Söyleşi metni geçersiz.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Sunucu bilinmeyen bir oyuncuya atıfta bulundu. İptal ediliyor.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Dahili hata: Bu oyuncu bulunamadı.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Dahili Hata: Bu oyuncu aktif değil.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Sunucudan atıldınız.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Sunucuya erişiminiz geçici olarak yasaklandı.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Bir etkinlik olmadığından sunucu ile kurduğunuz bağlantı zamanaşımına uğradı. Tabii ki yeniden bağlanabilirsiniz!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>İstemci oyuncu sayısı yanlış.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Çok fazla elle teklif ayarlı. Lütfen elle teklifleri yeniden yapılandırınız.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Geçersiz bir avatar dosyası yapılandırıldı. Lütfen farklı bir avatar seçiniz.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Seçili avatar dosyası çok büyük. Lütfen farklı bir avatar seçiniz.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Dahili bir avatar hatası oluştu. Lütfen bunu lobi sohbetinde bir yöneticiye bildirin.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Oyun başlatılamadı: Eşzamanlama yapılamadı.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Sunucu bakım sebebiyle kapalı. Lütfen sonra tekrar deneyin.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Dahili bir hata oluştu.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Ağ Bildirimi</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Oyundan atıldınız.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Üzgünüm, oyun zaten dolu.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Girilemiyor - sunucu zaten oyuna başladı.</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>İletilmedi: %1 hâlâ oynuyor ve sizden bekleyen mesajları zaten var. %1 lobiye döndüğünde yeniden yazabilirsiniz.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 şu anda oynuyor. Mesajlarınız %1 lobiye döndüğünde iletilecek.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Ağ Hatası</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>İsim:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Sunucuya Bağlan</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Sunucuya Bağlanılıyor...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Adres çözümleniyor...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Sunucuya bağlanılıyor...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Oturum Başlatılıyor...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Bağlantı kuruldu!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Sunucu listesi okunuyor...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Game Info</source>
+        <translation>Oyun Bilgisi</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Bağlı Oyuncular</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Ödemeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Bilgisayar rakipleri ile doldur</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Kulis-Söyleşisi</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Elle yapılan teklif listesi:</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>İnternet Oyun Kulisi</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Özel bir oyuna giriliyor</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Özel bir oyuna girmek üzeresiniz. Lütven parolanızı giriniz!</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Oyun Bilgisi</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Sunucu Hatası</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Bu oyunda kendi kendinizi tekmeleyemezsiniz!</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>çalışıyor</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>aç</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>eller</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>dakika</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>çifte teklif</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>el ile teklif istemi</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Oyun başlatılıyor. Lütfen bekleyin...</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>Çalışan oyunlar: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>açık oyunlar: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>bağlı oyuncular: %1</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Avatarın artık gösterilmiyor</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Diğer oyuncular avatarını artık görmüyor: görsel, sunucunun kabul ettiğini aşıyor – dosya boyutunda ya da görsel boyutlarında.
+
+PokerTH senin için küçültsün mü? Yeni avatar bir sonraki girişinde etkin olur.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar Dosyası Hatası</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Görsel dönüştürülemedi.
+Ayarlardan başka bir avatar seç!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar düzenlendi</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Avatarın küçültüldü. Diğer oyuncular bir sonraki girişinden sonra onu yeniden görecek.</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>İnternet Oyunu Oluştur</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>İnternet Oyunu Ayarları</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>En fazla oyuncu sayısı:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Ödemeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Teklifler</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Kayıtlı teklif ayarlarını kullan</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Teklif ayarlarını değiştir ...</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Parola:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Oyun Yarat</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Oyuncu hamlesi için zaman bitti:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>El ile Teklif İstemi</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Ekle</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Daime çifte teklif</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Sonradan:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Herzaman Yükselt:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Son teklifi sakla</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>El ile Teklif İstemi</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>30 dan fazla elle teklif yapamazsınız.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Lütfen bir avatar seçiniz</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Bir avatar seçin</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Harici bir dosyadan avatar yükle</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Kişiler</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Muhtelif</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar Dosyası Hatası</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Lütfen listeden bir avatar seçin!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Harici avatar resmi seç</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Seçili resmin dosya boyutu çok büyük. (en fazla 30 KB)
+Lütfen daha küçük bir resim seçiniz!</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Resimler (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Girilen avatar resmi mevcut değil.
+Lütfen geçerli bir resim girin!</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatar görseli kullanılamıyor</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Seçilen görsel, sunucunun kabul ettiğini aşıyor – dosya boyutunda ya da görsel boyutlarında. Diğer oyuncular onu göremezdi.
+
+PokerTH senin için küçültsün mü?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Görsel dönüştürülemedi.
+Daha küçük bir görsel seç!</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Hakkında</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Proje</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Lisans</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Teşekkürler</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Çeviri</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>About PokerTH %1</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>web istemcisi geliştirme</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Ağ Oyunu Oluştur</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Ağ Oyunu Ayarları</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Paraya Çevirmeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Oyun Yarat</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>En fazla oyuncu sayısı:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Teklifler</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Kayıtlı teklif ayarlarını kullan</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Teklif ayarlarını değiştir ...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Oyuncu hamlesi için zaman bitti:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Ağ Oyununa Katıl</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Ağ Oyununa Bağlan</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>IPv6 Kullan</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>SunucuProfilim1</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profil İsmi:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP-adresi / Alan Adı:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Bağlantı Noktası:</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Sunucu Profilleri</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydet</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Bağlan</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>İsim</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Bağlantı Noktası</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>SCTP Kullan</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Bu nedir?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Bu nedir?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Sunucu-Profili-Dosya Hatası Yükle</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Sunucu Profil Hatasını Kaydet</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Sunucu-Profil Listesi Hatasını Oku </translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Sunucu-profilleri listesini okuyamadı</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Sunucu-Profil-Dosyası Hatsını Kaydet</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>%1 isimli bir profil zaten mevcut.
+Üzerine yazmak ister misiniz ?</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Ağ Oyunu Başlat</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>En fazla oyuncu sayısı:</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Oyunu Başlat</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Bağlı Oyuncular</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Bilgisayar rakipleri ile doldur</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Oyuncu At</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sohbet</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Sunucu Hatası</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Bu oyunda kendi kendinizi tekmeleyemezsiniz!</translation>
+    </message>
+</context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Start</source>
+        <translation>Başlat</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Dur</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sohbet</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Ağ oyunu sırasında PokerTH kapatılıyor</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Siz ana sunucusunuz. Yinede PokerTH programını kapatmak istiyor musunuz? </translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Açık-Kaynak Texas Holdem Motoru</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Kulis</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internet Oyunu Mesajı</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Dikkat! Bu oyunu gerçekten bırakmak 
+ve lobiye dönmek istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Şans</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Tekmele</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation> &lt;b&gt;%1&lt;/b&gt;&lt;br&gt; kişisini oyundan atmak istiyormusunuz?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; saniye kaldı</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>oy</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>oylar</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Kaydet</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Aç</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Kapat</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Uygula</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Yardım</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Evet</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>&amp;Tümüne Evet</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Hayır</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>&amp;Tümüne Hayır</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>İptal Et</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Yeniden Dene</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Yok Say</translation>
     </message>
 </context>
 </TS>

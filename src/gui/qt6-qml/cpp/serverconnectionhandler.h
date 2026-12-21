@@ -105,6 +105,11 @@ public slots:
 	// Called from QML to start connection
 	void connectToServer(const QString &username, const QString &password, bool isGuest, bool rememberPassword = false);
 	void cancelConnection();
+	// The widget client's order (classic layout): connect first, ask for the
+	// login only when the server requests it (loginRequested), then hand the
+	// credentials over with submitLogin().
+	void connectAskingLogin();
+	void submitLogin(const QString &username, const QString &password, bool isGuest, bool rememberPassword);
 	void loadCredentials();
 	void saveCredentials(const QString &username, const QString &password, bool rememberPassword);
 
@@ -115,6 +120,10 @@ signals:
 	void connectionSucceeded();
 	void connectionFailed(const QString &errorMessage);
 	void showLobby();
+	// connectAskingLogin(): the server wants a login (internetGameLoginDialog)
+	void loginRequested();
+	// every MSG_SOCK_* step of the connection (connectToServerDialogImpl::refresh)
+	void connectStep(int actionID);
 	void savedUsernameChanged();
 	void savedPasswordChanged();
 	void rememberPasswordChanged();
@@ -137,6 +146,8 @@ public slots:
 	void onConnectionStalled(bool stalled);
 
 private:
+	// connectToServer() without saving the credentials
+	void startConnection(const QString &username, const QString &password, bool isGuest);
 	void updateProgress(int progress, const QString &message);
 	void handleLoginDialog();
 	// Only transport errors justify a silent reconnect. On kick, ban, block,

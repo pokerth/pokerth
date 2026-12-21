@@ -455,13 +455,16 @@ public slots:
 	// Player actions (QML-invokable)
 	// manualBlinds: only relevant with raiseMode == MANUAL_BLINDS_ORDER (2);
 	// a fixed blind list, e.g. for the community templates (BBC steps).
+	// afterManualBlindsMode: AFTERMB_* (the classic dialog sets it as the
+	// widget client does), 0 = from the network game options.
 	Q_INVOKABLE void createGame(const QString &name, const QString &password,
 								int gameType, bool allowSpectators, int maxPlayers,
 								int startCash, int firstSmallBlind,
 								int raiseIntervalMode, int raiseEveryHands,
 								int raiseEveryMinutes, int raiseMode,
 								int playerActionTimeout, int delayBetweenHands,
-								const QVariantList &manualBlinds = QVariantList());
+								const QVariantList &manualBlinds = QVariantList(),
+								int afterManualBlindsMode = 0, int afterMBRaiseValue = 0);
 	Q_INVOKABLE void kickPlayer(unsigned playerId);
 	Q_INVOKABLE void invitePlayer(unsigned playerId);
 	Q_INVOKABLE bool isPlayerInAnyGame(unsigned playerId) const;
@@ -494,6 +497,15 @@ public slots:
 	Q_INVOKABLE QVariantList playingPlayerEntries() const;
 	Q_INVOKABLE QString playerCountryByName(const QString &name) const;
 	Q_INVOKABLE QVariantList gamePlayersInGame(unsigned gameId) const;
+	// The spectators of a game: { playerId, playerName } (classic lobby).
+	Q_INVOKABLE QVariantList gameSpectatorsInGame(unsigned gameId) const;
+	// All lobby players unfiltered, in model order: { playerId, playerName,
+	// countryCode, isGuest, isAdmin, gameId } – the classic lobby sorts and
+	// filters them as the widget client does (re-read on playerListRevision).
+	// The chat history coloured for a light or dark background (classic: the
+	// background is the widget palette, not the QML theme). Depends on chatLog.
+	Q_INVOKABLE QStringList chatLogFor(bool dark) const;
+	Q_INVOKABLE QVariantList allPlayers() const;
 	Q_INVOKABLE bool canJoinGame(unsigned gameId) const;
 	Q_INVOKABLE bool canSpectateGame(unsigned gameId) const;
 	Q_INVOKABLE bool openExternalUrl(const QString &url) const;

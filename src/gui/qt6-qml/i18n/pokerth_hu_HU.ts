@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Játékosok ajánlása a saját közösségi játékaidban</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Elrendezés</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Elrendezés:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klasszikus (widget kliens)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Csak modern elrendezés:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Szoftveres renderelés – régi grafikus hardverhez (újraindítás után)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Kérlek indítsd újra a PokerTH-t, hogy a naplófájlok oda kerüljenek.</trans
         <source>Send</source>
         <translation>Küldés</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Beszélgetések</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Beszélgetés: %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Nincs kiválasztott beszélgetés</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Üzenetek</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Üzenetek (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,2476 @@ and go back to the lobby?</source>
 and disconnect from the server?</source>
         <translation>Figyelem! Biztosan elhagyod a lobbit,
 és bontod a kapcsolatot a kiszolgálóval?</translation>
+    </message>
+</context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kártyapakli stílus hiba</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Nem sikerült betölteni a következő pakli stílus fájlt: %1
+
+Ellenőrizd a fájlt vagy válassz egy másikat!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Kártyapakli stílus helyet pókerasztal stílust jelöltél ki.
+Válassz egy pakli stílust és próbáld újra!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Pókerasztal stílus hiba</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>A kiválasztott „%1” nevű pókerasztal stílus hibás vagy nem teljes.
+A következő értékek hiányoznak:
+%2
+
+Ennek ellenére használható a stílus, a hiányzó elemek helyén az alapértelmezett stílus fog megjelenni.
+
+Kérlek vedd fel a kapcsolatot a készítővel: „%3”.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Pókerasztal stílus hiba – Hiányzó tartalom</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>A kiválasztott „%1” nevű pókerasztal stílusból egy vagy több kép hiányzik:
+
+%2 
+
+Ennek ellenére használható a stílus, a hiányzó elemek helyén az alapértelmezett stílus fog megjelenni.
+
+Kérlek vedd fel a kapcsolatot a készítővel: „%3”.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Pókerasztal stílus hiba – Hiányzó képek</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>A kiválasztott „%1” nevű pókerasztal stílus elavult.
+A jelenleg használt verzió „%2”, a választott stílus verziója ellenben „%3” 
+
+Ennek ellnére használható a stílus, a hiányzó elemek helyén az alapértelmezett stílus fog megjelenni.
+
+Kérlek vedd fel a kapcsolatot a készítővel: „%4”.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Pókerasztal stílus hiba – Elavult</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Minden rendben!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Néhány kép hiányzik, vedd fel a kapcsolatot a stílus készítőjével.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Néhány mezőadat hiányzik, vedd fel a kapcsolatot a stílus készítőjével.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Ez a stílus elavult, vedd fel a kapcsolatot a stílus készítőjével.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Nem sikerült betölteni a következő asztal stílus fájlt: %1
+
+Ellenőrizd a fájlt vagy válassz egy másikat!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Pókerasztal stílus helyet kártyapakli stílust jelöltél ki.
+Válassz egy asztal stílust és próbáld újra!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Vaktétek beállítása</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Első kis vak:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Vaktétek emelése:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Minden:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>osztást követően</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>perc után</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Emelés módja:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vaktétek kétszerezése</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Vaktétek megadása:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hozzáadás</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Ez után:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Mindig ennyivel emel:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Utolsó vaktét megtartása</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Vaktétek megadása</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Nem állíthatsz be 30-nál nagyobb vaktétet.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>Speed:</source>
+        <translation>Sebesség:</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Kilépés</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>A PokerTH -ról …</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Beállítások …</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Hálózati játék létrehozása …</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Belépés hálózati játékba …</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Teljes képernyő</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Sorrend</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Társalgó</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Napló</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Helyi játék indítása…</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Társalgó mutatása/elrejtése</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Napló mutatása/elrejtése</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Sorrend mutatása/elrejtése</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetes játék …</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Távollét</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Egyéni akció (alapértelmezés)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Auto-Passz / Auto-Eldobás</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Auto-Passz / Auto-Bármi-tartás</translation>
+    </message>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - A nyílt forráskódú Texas Holdem játék</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Távollét mutatása/elrejtése</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kidobás</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Szavazás időkorlátja:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>igen</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>nem</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Esélyek</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH beállítása …</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl-X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>A szavazást kezdeményezte:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Esélyek mutatása/elrejtése</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Nézet</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Beállítások</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Billentyűparancs: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Helyi játék indítása</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Helyi játék beállításai</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Játék sebessége:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Játékosok száma:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Vaktétek</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Elmentett vakbeállítások használata</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Vaktétek beállítása…</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Csevegésfordítás felajánlása (földgömb ikon az üzenetek mellett)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Földgömb ikont jelenít meg a beérkező csevegőüzenetek mellett. Rá koppintva az üzenet lefordul a kiválasztott nyelvre egy külső szolgáltatással (Google Fordító, illetve tartalékként a MyMemory). Semmi sem kerül elküldésre, amíg rá nem koppint.</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Felület</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Kiszolgáló port:</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>IPv6 használata</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Gépi ellenfelek</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Ellenfél 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Ellenfél 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Ellenfél 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Ellenfél 1:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Ellenfél 4:</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Naplófájl: </translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Naplózott üzenetek</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Helyi játék beállításai</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Hálózati játék beállításai</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Kártya animáció mutatása</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>A nem nyertes kártyák animált eltűnése</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Megjelenés:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Jobboldali panel mutatása</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automatikus (Rendszer)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Világos</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Sötét</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Baloldali panel mutatása</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>33%/50%/100% lét méretű tét gombok mutatása</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Értesítés új lapok osztásakor</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Játékbeállítások mutatása minden új játék indításánál</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Játékosok száma:</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Játék sebessége:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Szünet az osztások között („Indítás” gomb lenyomására megy tovább)</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Naplózás engedélyezése/tiltása</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Naplózás minden esemény után:</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Kis vak és Nagy vak gombok mutatása</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Hangok lejátszása</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>SCTP használata</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Mi ez?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Mi ez?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Beállítások</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Játékosok maximális száma:</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Hangerő:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Ellenfél 6:</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>Akció (magas lemezhasználat)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>Kör (közepes lemezhasználat)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>Játék (alacsony lemezhasználat)</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Saját kártyákat csak egér kattintásra mutat</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Hang</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Leírás</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Készítő</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Tipp: a legjobb minőség a következő arányokkal érhető el: &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;szélesség=48, magasság=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Szünet az osztások között:</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Hálózati kiszolgáló beállításai</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internetes játék beállításai</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Kiszolgáló</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Kiszolgáló címe:</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Játék</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Alapértelmezett játéknév:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Alapértelmezett játéktípus:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Csak regisztrált játékosok</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Csak meghívott játékosok</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Ranglistás játék</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Jelszó privát játékhoz:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Első kis vak:</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Indítóképernyő elrejtése a játék indításakor</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Pókerasztal</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Kártyapakli</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Kártya hátlap</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>A kártyapakli stílus hátlapjának használata</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Saját kártya hátlap használata:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Vaktétek emelése:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Minden:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>osztást követően</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>perc után</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Emelés módja:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vaktétek duplázása</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Vaktétek megadása:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Szerkesztés…</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Nyelv:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Még több pókerasztal stílus letöltése ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Még több kártyapakli stílus letöltése ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Hang típusok</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Hangok lejátszása minden lépésnél (pl. „passz”, „tartás”, „emelés”)</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Figyelmeztető hangok a társalgóba</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Figyelmeztető hangok hálózati/internetes játék alatt (pl. „játékos csatlakozott”)</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Társalgó csevegés megjelenítése</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Tiltott játékosok</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Játékos</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Eltávolított játékos</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Játékos becenév/avatar</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>F-gombok fordított sorrendje (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Hálózati / Internetes játék</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Ha te vagy soron, a billentyűzet fókusza az emelés beviteli mezőre áll</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Játékos rendelkezésére álló idő:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> mp</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Tipp: a legjobb avatar minőség a következő arányokkal érhető el: &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;szélesség=50, magasság=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>Automatikus kiszolgáló beállítások URL címe</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Kiszolgálólista címe:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Kézi kiszolgáló beállítás</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Játékos neve:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Ez a becenév fog mejelenni az internetes játéknál is)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> napig</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Helyi játék</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Hálózati játék</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetes játék</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Becenév/Avatar</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Kártyakombináció esélyek megjelenítése</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Avatar kiszolgáló:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Stílus</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Játék lehetőségek (check – passz, call – hívás, raise – emelés) fordításának mellőzése</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Hozzáadás …</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Eltávolítás</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Előnézet – Információ:</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Ellenfél 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Ellenfél 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Ellenfél 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Beállítási hiba</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Válaszd ki a kártya hátoldalának képét</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Mappa megnyitása</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Képek (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Hiba a vaktétekben</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>A vak listád első eleme kisebb a megadott &quot;Első kis vak&quot;-nál.
+Az első kis vak a legnagyobb megengedett értékre módosul.</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Nyelv módosítva</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Az alkalmazás új nyelve: %1.
+A beállítás a PokerTH újraindítása után jut érvényre!</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>A kért kártya hátoldal kép nem létezik.
+Kérlek válassz egy valós képet!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>A naplófájl mappája nem elérhető.
+Kérlek válassz egy valós mappát!</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>A megadott kiszolgálólista URL-je érvénytelen.
+Kérlek adj meg egy valós kiszolgálólista címet!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Készítette</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>E-mail cím</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Dátum</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Ablak viselkedése</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>alkalmazkodó</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>rögzített</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Legkisebb méret</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Legnagyobb méret</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Rögzített méret</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Válaszd ki a pókerasztal stílusát</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH pókerasztal stílus (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Pókerasztal stílus hiba</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>A kiválasztott asztal stílus már szerepel a listán 
+Válassz másikat!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Pókerasztal stílus fájl hiba</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Nem sikerült az asztal stílus betöltése.
+A stílus nem kerül a listára!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Válaszd ki a kártyapakli stílusát</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH kártyapakli stílus (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kártyapakli stílus hiba</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>A kiválasztott pakli stílus már szerepel a listán 
+Válassz másikat!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Kártyapakli stílus fájl hiba</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Nem sikerült a pakli stílus betöltése.
+A stílus nem kerül a listára!</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Internetes játék</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Hálózati játék létrehozása</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Belépés hálózati játékba</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Helyi játék</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Hálózati játék</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Helyi játék …</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetes játék …</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>A PokerTH névjegye</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH beállítása …</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Kilépés</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Hálózati játék létrehozása …</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Belépés hálózati játékba …</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Beállítások</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Hálózati hiba</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Kiszolgáló cím nincs beállítva.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>Hibás port van beállítva (A portok 0-1023-ig nem engedélyezettek).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Nem lehet létrehozni socket-et a TCP kommunikációhoz.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Nem lehet beállítani az IP címet.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Nem lehet beállítani a portot ehhez a cím típushoz. </translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>A kiszolgáló név feloldása nem lehetséges.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>A port lefoglalása sikertelen – kérlek válassz másik portot.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Belső hálózati hiba: sikertelen &quot;fülelés&quot;.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Kiszolgáló futtatása befejezve.</translation>
+    </message>
+    <message>
+        <source>Could not connect to the server.
+
+The server might still be processing a previous connection attempt.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, the server might be temporarily unavailable.</source>
+        <translation>Nem lehet kapcsolódni a kiszolgálóhoz.
+
+A kiszolgáló még feldolgozhatja az előző csatlakozási kísérletet.
+Kérlek várj egy pillanatig és próbáld újra körülbelül 1 perc múlva.
+
+Ha a probléma továbbra is fennáll, a kiszolgáló ideiglenesen nem elérhető.</translation>
+    </message>
+    <message>
+        <source>Connection timed out.
+
+The server might be busy or still processing a previous connection.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, please check the server address or try again later.</source>
+        <translation>Kapcsolat időtúllépése.
+
+A kiszolgáló foglalt lehet vagy még feldolgozza az előző kapcsolatot.
+Kérlek várj egy pillanatig és próbáld újra körülbelül 1 perc múlva.
+
+Ha a probléma továbbra is fennáll, ellenőrizd a kiszolgáló címét vagy próbáld újra később.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Belső hálózati hiba: sikertelen &quot;kiválasztás&quot;.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Belső hálózati hiba: sikertelen &quot;küldés&quot;.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>A PokerTH kiszolgáló nem támogatja ezt a verziót.&lt;br&gt;Kérlek látogass el a következő címre &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; és töltsd le a legfrissebb verziót.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Ez a PokerTH béta verzió már idejétmúlt. &lt;br&gt;Kérlek látodass el a &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; oldalra és töltsd le a legfrissebb verziót.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Belső hálózati hiba: Duplikált TCP kapcsolat.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Érvénytelen hálózati csomag került fogadásra.
+Kérlek bizonyosodj meg róla, hogy az összes játékos ugyanazt a verziót használja.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Belső hiba.
+Kérlek bizonyosodj meg róla, hogy az összes játékos ugyanazt a verziót használja.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Érvénytelen kiszolgálólista URL.
+Kérlek javítsd a címet a beállításoknál.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>A PokerTH internetes kiszolgálólistája hibás adatot tartalmaz.
+Ha egyéni listát használsz, kérlek győződj meg a formátum érvényességéről.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Nem sikerült a PokerTH internetes kiszolgálólista kicsomagolása.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Nem sikerült a PokerTH internetes kiszolgálólista letöltése.
+Kérlek ellenőrizd az internetes kapcsolatodat.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>A kiszolgálólista letöltése közben a cél fájlt nem sikerült megnyitni.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Sajnáljuk, de ez a kiszolgáló jelenleg tele van.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Hibás bejelentkezés.
+Ellenőrizd a felhasználónevet és a jelszót.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Most nem jelentkezhetsz be. Próbáld meg kicsit később.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>A játék meghívásos. Csak akkor tudsz csatlakozni, ha valaki meghívott.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Hibás jelszó a játékhoz való csatlakozáskor.
+Kérlek írd be a jelszót még egyszer és próbáld újra.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>A jelszó túl hosszú. Kérlek válassz egy rövidebbet.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>A játék neve vagy túl rövid, vagy túl hosszú. Kérlek válassz egy másik nevet.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>A játék nem található.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>A csevegő üzenet érvénytelen.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>A kiszolgáló egy ismeretlen játékosra hivatkozott. Megszakítás.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Belső hiba: az aktuális játékos nem található.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Belső hiba: az aktuális játékos nem aktív.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Kidobtak a kiszolgálóról.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Ideiglenesen ki vagy tiltva a kiszolgálóról.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>A kiszolgáló kapcsolat inaktivitás miatt megszakadt. Bármikor újra csatlakozhatsz!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>A kliens játékosok száma érvénytelen.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Túl sok vaktét van megadva. Kérlek módosítsd a vakbeállításokat.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>Érvénytelen avatar fájl lett megadva. Kérlek válassz másik avatart.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>A kiválasztott avatar fájl túl nagy. Kérlek válassz másik avatart.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Belső avatar hiba lépett fel. Kérlek jelezd ezt egy adminnak a társalgóban.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>A játék indítása sikertelen: szinkronizációs hiba.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>A kiszolgáló karbantartás miatt nem üzemel. Kérlek próbáld újra később.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Belső hiba lépett fel.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Hálózati figyelmeztetés</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Kidobtak a játékból.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Elnézést, ez a játék jelenleg tele van.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Csatlakozás sikertelen – a kiszolgáló már elindította a játékot.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Nem csatlakozhatsz vendégként ehhez a játékhoz.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Érvénytelen beállítások ehhez a játékhoz.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Kiszolgáló üzenet</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Nem kézbesítve: %1 még játszik, és már várakoznak nála tőled üzenetek. Újra írhatsz, amint %1 visszatér a lobbiba.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 éppen játszik. Az üzeneteidet kézbesítjük, amint %1 visszatér a lobbiba.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Hálózati hiba</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Név:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Konfiguráció mentése</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Nem csatlakozhatsz az internetes játék társalgójába „Játékos” névvel.
+Kérlek válassz másik nevet.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Becenév:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>A választott nevet már használja valaki.
+Kérlek válassz másikat.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>A választott név túl rövid vagy érvénytelen. Kérlek válassz másikat.</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Játéknév:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Kapcsolódás a kiszolgálóhoz</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Kapcsolódás a kiszolgálóhoz …</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Cím feloldása…</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Csatlakozás a kiszolgálóhoz…</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Kapcsolat létrehozása…</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Sikeres csatlakozás!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Kiszolgáló lista beolvasása…</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Társalgó</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Játék infó</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Csatlakozott játékosok</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Első kis vak:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Vakemelés gyakorisága:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Vakemelés módja:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Feltöltés számítógépes ellenfelekkel</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Rendezés betűrendben</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Rendezés ország szerint</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Tétlen játékosok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Vaktétek listája:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Játéktípus:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>Játék &amp;elhagyása</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>Játék &amp;létrehozása</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>Belépés a &amp;játékba</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 – Minden játék megjelenítése</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>játékos keresése …</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 – Nyitott játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 – Nyitott &amp; nem teli játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 – Nyitott &amp; nem teli &amp; nem privát játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 – Nyitott &amp; nem teli  &amp; privát játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Belépés internetes játékba</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>Játék &amp;indítása</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>Játékos &amp;kidobása</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Game Info</source>
+        <translation>Játék infó</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Kiszolgáló hiba</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Nem tudod saját magadat kirúgni a játékból! </translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Csatlakozás
+ privát játékhoz</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Játék</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Játékosok</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Egy privát játékot választottál. A csatlakozáshoz add meg a jelszót!</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>fut</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>nyitott</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>osztás</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>perc</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>vakok duplázása</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>egyéni vaksorrend</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Játék indítása. Kérlek várj…</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Elérhető játékosok</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Játékos meghívás</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Játékos tiltása</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Játékos információk …</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Csak regisztrált játékosok</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Csak meghívott játékosok</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Ranglistás játék</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>futó játékok: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>nyitott játékok: %1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>%1 meghívása</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>%1 tiltása</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 elutasította a meghívást a(z) %2 játékba.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 nem tud csatlakozni a(z) %2 játékba, mert elfoglalt.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>A játék &lt;br&gt;&lt;b&gt;%1&lt;/b&gt;  másodperc múlva indul.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Csatlakoztál egy „csak meghívásos” játékhoz.
+Lehetőséged van bárkit meghívni, csak kattints a játékos nevére jobb gombbal és meghívás.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>&lt;b&gt;%2&lt;/b&gt; meghívott a(z) &lt;b&gt;%1&lt;/b&gt; nevű játékba.&lt;br&gt;Szeretnél csatlakozni?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Többé nem fogod megkapni az üzeneteket és a játék meghívásokat ettől a felhasználótól. &lt;br&gt; Biztosan tiltani szeretnéd &lt;b&gt;%1&lt;/b&gt; nevű felhasználót?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>csatlakozott játékosok: %1</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>játékos keresése …</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>A csevegés csak regisztrált játékosoknak érhető el.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Játékos meghívása …</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Játékos tiltása …</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 a következő szobában játszik:  %2.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 jelenleg nem játszik.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH – Információk</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH – Kérdés</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Az avatarod már nem jelenik meg</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>A többi játékos már nem látja az avatarodat: a kép meghaladja azt, amit a kiszolgáló elfogad – fájlméretben vagy képméretben.
+
+Kicsinyítse le a PokerTH helyetted? Az új avatar a következő bejelentkezéskor lép életbe.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fájl hiba</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>A képet nem sikerült átalakítani.
+Válassz másik avatart a beállításokban!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar módosítva</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Az avatarodat lekicsinyítettük. A többi játékos a következő bejelentkezésed után újra látni fogja.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Internetes játék bejelentkezés</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Regisztrált felhasználó</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Felhasználónév:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Jelszó:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Jelszó megjegyzése (nem ajánlott)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Bejelentkezés vendégként</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Bejelentkezés</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Játék létrehozása</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Játékosok maximális száma:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Jelszó:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Osztások közti szünet:</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Internetes játék létrehozása</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internetes játék beállításai</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Alapértelmezett játéknév:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Játéktípus:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Csak regisztrált játékosok</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Csak meghívott játékosok</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Ranglistás játék</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Vaktétek</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Elmentett vakbeállítások használata</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Vaktétek beállítása…</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Játékos rendelkezésére álló idő:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> mp</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Első kis vak: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Vak duplázás minden %1. kör után&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 játéka</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Vaktétek megadása</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hozzáadás</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vaktétek duplázása</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Ez után:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Mindig ennyivel emel:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Utolsó vaktét megtartása</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Vaktétek megadása</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Nem állíthatsz be 30-nál több vaktétet.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Kérlek válassz avatart</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Avatar választása</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Avatar betöltése külső fájlból</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Emberek</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Egyéb</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fájl hiba</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Kérlek válassz egy avatart a listából!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Avatar kép választása külső forrásból</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>A kiválasztott fájl mérete túl nagy (max. 30KB)
+Válassz kisebb képet!</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Képek (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>A választott avatar kép nem létezik.
+Kérlek válassz egy valós képet!</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Az avatarkép nem használható</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>A választott kép meghaladja azt, amit a kiszolgáló elfogad – fájlméretben vagy képméretben. A többi játékos nem látná.
+
+Kicsinyítse le a PokerTH helyetted?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>A képet nem sikerült átalakítani.
+Válassz kisebb képet!</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Infó</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projekt</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licenc</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Köszönet</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Fordítás</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>A PokerTH %1 névjegye</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>webkliens fejlesztése</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Hálózati játék létrehozása</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Hálózati játék beállításai</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Játék létrehozása</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Játékosok maximális száma:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Vaktétek</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Elmentett vakbeállítások használata</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Vaktétek beállítása…</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Játékos rendelkezésére álló idő:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Osztások közti szünet:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> mp</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Belépés hálózati játékba</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Kapcsolódás hálózati játékhoz</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>IPv6 használata</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>sajatKiszolgálóProfil1</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profil neve:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP cím / Domain név:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Kiszolgáló profilok</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Kapcsolódás</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Név</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Cím</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>SCTP használata</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Mi ez?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Mi ez?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Hiba a kiszolgáló profil-fájl betöltésekor</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Hiba a kiszolgáló profil mentése közben</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Hiba a kiszolgáló profil olvasása közben</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Nem sikerült beolvasni a kiszolgáló profil listát</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Hiba a kiszolgáló profil-fájl mentése közben</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>%1 nevű profil már létezik.
+Át szeretnéd nevezni?</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Hálózati játék indítása</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Játékosok maximális száma:</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Játék indítása</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Csatlakozott játékosok</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Feltöltés számítógépes ellenfelekkel</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Játékos kidobása</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Csevegés</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Kiszolgáló hiba</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Nem tudod saját magadat kirúgni a játékból!</translation>
+    </message>
+</context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Start</source>
+        <translation>Indítás</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Leállítás</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Csevegés</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>PokerTH bezárása hálózati játék alatt</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Te vagy a hálózati kiszolgáló. Biztosan bezárod az alkalmazást?</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - A nyílt forrású Texas Holdem motor</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Társalgó</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH – Internetes játék üzenetei</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Figyelem! Biztosan elhagyod az aktuális játékot,
+és kilépsz a társalgóba?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Esélyek</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kidobás</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Ki akarod dobni &lt;b&gt;%1&lt;/b&gt;-t&lt;br&gt;a játékból?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; mp. maradt</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>szavazat</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>szavazat</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>A csevegés csak regisztrált játékosok számára érhető el.</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; játékos elllen &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;gyűlt össze. &lt;b&gt;%4&lt;/b&gt; szavat kell a kidobáshoz.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; %2 gyűlt össze ellened.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; szavazat kell a kidobáshoz.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Megnyitás</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Alkalmaz</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Súgó</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Igen</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Igen, &amp;mindre</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nem</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Nem, min&amp;dre</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Megszakítás</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Újra</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Mellőzés</translation>
     </message>
 </context>
 </TS>

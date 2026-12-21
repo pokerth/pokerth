@@ -248,6 +248,11 @@ ConfigFile::ConfigFile(char *argv0, bool readonly) : noWriteAccess(readonly)
 	configList.push_back(ConfigInfo("ShowCardsChanceMonitor", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("DontTranslateInternationalPokerStringsFromStyle", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("DisableSplashScreenOnStartup", CONFIG_TYPE_INT, "0"));
+	// QML client: classic mode, the layout of the widget client (src/gui/qt6-qml/classic).
+	configList.push_back(ConfigInfo("QmlClassicMode", CONFIG_TYPE_INT, "0"));
+	// QML client, classic mode: software scene graph for old graphics hardware
+	// (takes effect at the next start, see main()).
+	configList.push_back(ConfigInfo("QmlSoftwareRendering", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("AccidentallyCallBlocker", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("DontHideAvatarsOfIgnored", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("DisableEmojiReactions", CONFIG_TYPE_INT, "0"));
@@ -413,7 +418,7 @@ ConfigFile::ConfigFile(char *argv0, bool readonly) : noWriteAccess(readonly)
 	// (In the QML client showCommunityContent additionally controls the ranking pages –
 	// which do not exist in the widget, hence exactly one switch here.) Off by default:
 	// only relevant for the few BBC/WEC admins.
-	configList.push_back(ConfigInfo("ShowCommunityContent", CONFIG_TYPE_INT, "0"));
+	configList.push_back(ConfigInfo("ShowCommunityContent", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("UseLobbyChat", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("UseChatCleaner", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("ChatCleanerHostAddress", CONFIG_TYPE_STRING, "localhost"));

@@ -1,0 +1,396 @@
+import QtQuick
+import QtQuick.Window
+import QtQuick.Controls.Fusion
+
+import "components"
+import "pages"
+import "dialogs"
+import "dialogs/internet"
+import "dialogs/network"
+import "widgets"
+import "components/classic.js" as C
+import "../config" as Config
+
+// Classic mode: the start window of the widget client (startwindow.ui,
+// startWindowImpl). Further windows (game table, lobby, dialogs) are
+// separate windows as in the widget client.
+ApplicationWindow {
+    id: startWindow
+    PaletteSync { window: startWindow }
+    // One translation source: the QML client's .qm (the widget strings are
+    // imported there), installed for the configured language as pokerth.qml does.
+    Component.onCompleted: {
+        LanguageManager.switchLanguage(
+            Config.StaticData.configLanguageToLocale(SettingsManager ? SettingsManager.language : ""))
+        // switched from the modern layout during a local game: take it over
+        if (ClassicMode.liveSwitch && GameTable.isLocalGameRunning())
+            Qt.callLater(function() {
+                gameTableLoader.active = true
+                startWindow.hide()
+            })
+        // … or during an internet session: the lobby, or the running table
+        else if (ClassicMode.liveSwitch && GameTable.isInternetGameRunning())
+            Qt.callLater(function() {
+                startWindow.lobbyUp = true
+                startWindow.hide()
+                if (Lobby.atRunningTable) gameTableLoader.active = true
+                else lobbyDialog.start()
+            })
+    }
+    objectName: "classicStartWindow"
+
+    width: 450
+    height: 350
+    minimumWidth: 450; maximumWidth: 450
+    minimumHeight: 350; maximumHeight: 350
+    visible: true
+    title: qsTranslate("startWindowImpl", "PokerTH %1").arg(SettingsManager ? SettingsManager.appVersion() : "")
+    font.family: C.fontFamily
+    font.pixelSize: C.fontPx
+
+    // startWindowImpl::callNewGameDialog(): the dialog only if
+    // ShowGameSettingsDialogOnNewGame, otherwise the stored values.
+    function startLocalGame() {
+        if (SettingsManager.readConfigInt("ShowGameSettingsDialogOnNewGame")) {
+            // from the table (Start after game over) the start window is hidden:
+            // a window with a hidden transient parent is not shown
+            newGameDialog.transientParent = startWindow.visible ? startWindow : (gameTableLoader.item || null)
+            newGameDialog.open()
+        }
+        else
+            startNewLocalGame(({}))
+    }
+    function startNewLocalGame(values) {
+        GameTable.startLocalGameWith(values)
+        gameTableLoader.active = true
+        startWindow.hide()
+    }
+    NewGameDialog {
+        id: newGameDialog
+        onAccepted: startWindow.startNewLocalGame(values())
+    }
+    function closeGameTable() {
+        if (gameTableLoader.item) gameTableLoader.item.saveGeometry()
+        if (startWindow.lanGame) {
+            // network (LAN) table: back to the start window, client and
+            // embedded server stopped (startWindowImpl::showNetworkStartDialog)
+            startWindow.leaveLanGame()
+            gameTableLoader.active = false
+            startWindow.show()
+            return
+        }
+        if (GameTable.isInternetGameRunning()) {
+            // network table: back into the lobby (gameLobbyDialogImpl)
+            Lobby.leaveGame()
+            gameTableLoader.active = false
+            lobbyDialog.start()
+            return
+        }
+        GameTable.endLocalGame()
+        gameTableLoader.active = false
+        startWindow.show()
+    }
+
+    Loader {
+        id: gameTableLoader
+        active: false
+        sourceComponent: GameTableWindow {
+            // a top-level window of its own: with the start window as transient
+            // parent it would only appear once the (hidden) start window shows
+            transientParent: null
+            visible: true
+            netMode: startWindow.lanGame ? 1 : GameTable.isInternetGameRunning() ? 2 : 0
+            onCloseRequested: startWindow.closeGameTable()
+            onSettingsRequested: settingsDialog.openDialog(true)
+            onNewGameRequested: startWindow.startLocalGame()
+        }
+    }
+    // ---- Internet game (startWindowImpl::callGameLobbyDialog/joinGameLobby)
+    function internetGame() {
+        if (SettingsManager.readConfigString("MyName") === "Human Player") {
+            nickDialog.ask(qsTranslate("changeContentDialog", "Change Content"),
+                           qsTranslate("changeContentDialogImpl", "You cannot join Internet-Game-Lobby with \"Human Player\" as nickname.\nPlease choose another one."),
+                           false, function(name) {
+                               if (name.trim() === "" || name === "Human Player") return
+                               ClassicMode.settings.writeString("MyName", name.trim())
+                               SettingsManager.saveConfig()
+                               startWindow.joinGameLobby()
+                           }, SettingsManager.readConfigString("MyName"), 12)
+        } else {
+            joinGameLobby()
+        }
+    }
+    function joinGameLobby() {
+        connectDialog.start()
+        ServerConnection.connectAskingLogin()
+    }
+    WInputDialog { id: nickDialog }
+    ConnectToServerDialog {
+        id: connectDialog
+        onRejected: {
+            if (startWindow.lanGame) {
+                // callJoinNetworkGameDialog(): cancelled → the join dialog again
+                startWindow.leaveLanGame()
+                startWindow.dialog(joinNetworkLoader).start()
+            } else if (!startWindow.lobbyUp) {
+                ServerConnection.cancelConnection()
+            }
+        }
+    }
+    InternetLoginDialog {
+        id: loginDialog
+        onLogin: function(name, password, guest, remember) {
+            ServerConnection.submitLogin(name, password, guest, remember)
+        }
+        onRejected: if (!startWindow.lobbyUp) { connectDialog.close(); ServerConnection.cancelConnection() }
+    }
+    property bool lobbyUp: false
+    Connections {
+        target: ServerConnection
+        function onLoginRequested() { loginDialog.start() }
+        function onShowLobby() { startWindow.lanGame ? startWindow.showLanWaitingRoom() : startWindow.showLobby() }
+        function onConnectionSucceeded() { startWindow.lanGame ? startWindow.showLanWaitingRoom() : startWindow.showLobby() }
+        function onConnectionFailed(message) {
+            connectDialog.close(); loginDialog.close()
+            if (startWindow.lanGame) {
+                startWindow.leaveLanGame()
+                if (startNetworkLoader.item) startNetworkLoader.item.close()
+                if (gameTableLoader.active) { gameTableLoader.active = false; startWindow.show() }
+            }
+            if (startWindow.lobbyUp) { lobbyDialog.hide(); startWindow.lobbyUp = false; startWindow.show() }
+            netError.warning(qsTranslate("MyMessageDialog", "Error"), message)
+        }
+    }
+    function showLobby() {
+        if (lobbyUp) return
+        lobbyUp = true
+        connectDialog.close(); loginDialog.close()
+        startWindow.hide()
+        lobbyDialog.start()
+    }
+    function leaveLobby() {
+        if (!lobbyUp) return
+        lobbyUp = false
+        Lobby.leaveServer()
+        mailbox.close()
+        startWindow.show()
+    }
+    LobbyDialog {
+        id: lobbyDialog
+        onClosed: startWindow.leaveLobby()
+        onMailboxRequested: function(playerName) { mailbox.openWith(playerName) }
+    }
+    MailboxWindow { id: mailbox }
+    WMessageBox { id: netError }
+    // startWindowImpl::showClientDialog(): the network game is over (or we
+    // were removed) – the table gives way to the waiting room / the lobby
+    function leaveNetworkTable() {
+        if (!gameTableLoader.active) return false
+        if (gameTableLoader.item) gameTableLoader.item.saveGeometry()
+        gameTableLoader.active = false
+        return true
+    }
+    WMessageBox { id: netNotice }
+    Connections {
+        target: Lobby
+        function onReturnToWaitRoom() {
+            if (!startWindow.leaveNetworkTable()) return
+            if (startWindow.lanGame) { startWindow.show(); startWindow.showLanWaitingRoom() }
+            else if (startWindow.lobbyUp) lobbyDialog.start()
+        }
+        function onRemovedFromGame(reason) {
+            var tableWasUp = startWindow.leaveNetworkTable()
+            if (startWindow.lanGame) {
+                // the only game of the network server: back to the start window
+                startWindow.leaveLanGame()
+                if (startNetworkLoader.item) startNetworkLoader.item.close()
+                startWindow.show()
+            } else if (tableWasUp && startWindow.lobbyUp) {
+                lobbyDialog.start()
+            }
+        }
+        // startWindowImpl::networkNotification()
+        function onNetworkMessageReceived(message) {
+            netNotice.warning(qsTranslate("startWindowImpl", "Network Notification"), message)
+        }
+        // MSG_NET_GAME_CLIENT_START: the lobby gives way to the table
+        function onGameStarted() {
+            if (startWindow.lanGame) {
+                // startNetworkGameDialogImpl::refresh(MSG_NET_GAME_CLIENT_START)
+                var d = startWindow.dialog(startNetworkLoader)
+                d.gameStarting = true
+                d.accept()
+                startWindow.hide()
+                gameTableLoader.active = true
+                return
+            }
+            if (!startWindow.lobbyUp) return
+            lobbyDialog.hide()
+            gameTableLoader.active = true
+        }
+    }
+    // ---- Network (LAN) game (callCreateNetworkGameDialog / callJoinNetworkGameDialog)
+    // These dialogs (and about/logs) are created when first needed.
+    property bool lanGame: false
+    function dialog(loader) { loader.active = true; return loader.item }
+    function createNetworkGame() { dialog(createNetworkLoader).start() }
+    function joinNetworkGame() { dialog(joinNetworkLoader).start() }
+    function leaveLanGame() {
+        if (!lanGame) return
+        lanGame = false
+        Lobby.leaveServer()
+        NetworkGame.stopHosting()
+    }
+    function showLanWaitingRoom() {
+        connectDialog.close()
+        var d = dialog(startNetworkLoader)
+        if (!d.visible) d.start()
+    }
+    Loader {
+        id: createNetworkLoader
+        active: false
+        sourceComponent: CreateNetworkGameDialog {
+            onAccepted: {
+                startWindow.lanGame = true
+                NetworkGame.hostGame(values())
+                startWindow.showLanWaitingRoom()
+            }
+        }
+    }
+    Loader {
+        id: joinNetworkLoader
+        active: false
+        sourceComponent: JoinNetworkGameDialog {
+            onAccepted: {
+                var v = values()
+                startWindow.lanGame = true
+                NetworkGame.stopHosting()
+                NetworkGame.joinGame(v.address, v.port, v.ipv6, v.sctp)
+                connectDialog.start()
+            }
+        }
+    }
+    Loader {
+        id: startNetworkLoader
+        active: false
+        sourceComponent: StartNetworkGameDialog {
+            property bool gameStarting: false
+            // cancelled or closed: leave the game, stop client and server
+            onVisibleChanged: {
+                if (visible) { gameStarting = false; return }
+                if (!gameStarting && !gameTableLoader.active) startWindow.leaveLanGame()
+            }
+        }
+    }
+
+    function showLogs() { dialog(logLoader).start() }
+    function showSettings() { settingsDialog.openDialog(false) }
+    function showAbout() { dialog(aboutLoader).start() }
+    Loader { id: aboutLoader; active: false; sourceComponent: AboutDialog { } }
+    Loader { id: logLoader; active: false; sourceComponent: LogFileDialog { } }
+
+    menuBar: StartMenuBar {
+        Menu {
+            title: qsTranslate("startWindow", "&PokerTH")
+            Action {
+                text: qsTranslate("startWindow", "Start Local Game ...")
+                icon.source: "qrc:/gfx/swbuttonlocalgame.png"
+                shortcut: "Ctrl+N"
+                onTriggered: startWindow.startLocalGame()
+            }
+            Action {
+                text: qsTranslate("startWindow", "Internet Game ...")
+                icon.source: "qrc:/gfx/swbuttoninternetgame.png"
+                shortcut: "Ctrl+I"
+                onTriggered: startWindow.internetGame()
+            }
+            Menu {
+                title: qsTranslate("startWindow", "Network Game")
+                Action {
+                    text: qsTranslate("startWindow", "Create Network Game ...")
+                    icon.source: "qrc:/gfx/swbuttoncreatenetworkgame.png"
+                    onTriggered: startWindow.createNetworkGame()
+                }
+                Action {
+                    text: qsTranslate("startWindow", "Join Network Game ...")
+                    icon.source: "qrc:/gfx/swbuttonjoinnetworkgame.png"
+                    onTriggered: startWindow.joinNetworkGame()
+                }
+            }
+            Action {
+                text: qsTranslate("startWindow", "About PokerTH")
+                onTriggered: startWindow.showAbout()
+            }
+            Action {
+                text: qsTranslate("startWindow", "Quit")
+                icon.source: "qrc:/gfx/application_exit.png"
+                shortcut: "Ctrl+Q"
+                onTriggered: Qt.quit()
+            }
+        }
+        Menu {
+            title: qsTranslate("startWindow", "&Settings")
+            Action {
+                text: qsTranslate("startWindow", "Configure PokerTH ...")
+                icon.source: "qrc:/gfx/systemsettings.png"
+                onTriggered: startWindow.showSettings()
+            }
+        }
+    }
+
+    // centralwidget: background picture at the bottom centre, not scaled.
+    Item {
+        id: central
+        anchors.fill: parent
+
+        Image {
+            anchors.bottom: parent.bottom
+            anchors.horizontalCenter: parent.horizontalCenter
+            source: ClassicStyle.appDataDir + "gfx/gui/misc/startwindowbg10_desktop.png"
+        }
+
+        Column {
+            x: 121
+            y: 53
+            spacing: 6
+
+            StartButton {
+                objectName: "pushButtonStart_Local_Game"
+                iconSource: "qrc:/gfx/swbuttonlocalgame.png"
+                label: qsTranslate("startWindow", "&1 Start Local Game")
+                onClicked: startWindow.startLocalGame()
+            }
+            StartButton {
+                objectName: "pushButtonInternet_Game"
+                iconSource: "qrc:/gfx/swbuttoninternetgame.png"
+                label: qsTranslate("startWindow", "&2 Internet Game")
+                onClicked: startWindow.internetGame()
+            }
+            StartButton {
+                objectName: "pushButton_Create_Network_Game"
+                iconSource: "qrc:/gfx/swbuttoncreatenetworkgame.png"
+                label: qsTranslate("startWindow", "&3 Create Network Game")
+                onClicked: startWindow.createNetworkGame()
+            }
+            StartButton {
+                objectName: "pushButton_Join_Network_Game"
+                iconSource: "qrc:/gfx/swbuttonjoinnetworkgame.png"
+                label: qsTranslate("startWindow", "&4 Join Network Game")
+                onClicked: startWindow.joinNetworkGame()
+            }
+            StartButton {
+                objectName: "pushButton_Logs"
+                iconSource: "qrc:/gfx/text-x-log.png"
+                label: qsTranslate("startWindow", "&5 Logs")
+                onClicked: startWindow.showLogs()
+            }
+        }
+    }
+
+    // settingsDialogImpl (the start window's "Configure PokerTH ...")
+    SettingsDialog {
+        id: settingsDialog
+        onSettingsSaved: if (gameTableLoader.item) gameTableLoader.item.applySettings()
+    }
+
+}

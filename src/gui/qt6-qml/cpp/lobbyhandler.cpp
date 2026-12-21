@@ -1367,6 +1367,40 @@ QVariantList LobbyHandler::playingPlayerEntries() const
 	return entries;
 }
 
+QVariantList LobbyHandler::allPlayers() const
+{
+	QVariantList players;
+	const PlayerListModel *model = &m_playerListModel;
+	const int n = model->rowCount();
+	for (int row = 0; row < n; ++row) {
+		const QModelIndex idx = model->index(row, 0);
+		players.append(QVariantMap {
+			{ "playerId", model->data(idx, PlayerListModel::PlayerIdRole) },
+			{ "playerName", model->data(idx, PlayerListModel::PlayerNameRole) },
+			{ "countryCode", model->data(idx, PlayerListModel::CountryCodeRole) },
+			{ "isGuest", model->data(idx, PlayerListModel::IsGuestRole) },
+			{ "isAdmin", model->data(idx, PlayerListModel::IsAdminRole) },
+			{ "gameId", model->data(idx, PlayerListModel::GameIdRole) } });
+	}
+	return players;
+}
+
+QVariantList LobbyHandler::gameSpectatorsInGame(unsigned gameId) const
+{
+	QVariantList spectators;
+	if (!m_session || gameId == 0)
+		return spectators;
+	const ::GameInfo gameInfo = m_session->getClientGameInfo(gameId);
+	for (unsigned playerId : gameInfo.spectators) {
+		if (playerId == 0)
+			continue;
+		const PlayerInfo info = m_session->getClientPlayerInfo(playerId);
+		spectators.append(QVariantMap { { "playerId", playerId },
+										{ "playerName", QString::fromStdString(info.playerName) } });
+	}
+	return spectators;
+}
+
 QVariantList LobbyHandler::gamePlayersInGame(unsigned gameId) const
 {
 	QVariantList players;
@@ -2448,6 +2482,15 @@ QStringList LobbyHandler::chatLog() const
 	return out;
 }
 
+QStringList LobbyHandler::chatLogFor(bool dark) const
+{
+	QStringList out;
+	out.reserve(m_chatLog.size());
+	for (const QString &line : m_chatLog)
+		out.append(ChatColors::expand(line, dark));
+	return out;
+}
+
 void LobbyHandler::pushChatLine(const QString &line)
 {
 	m_chatLog.append(line);
@@ -2555,7 +2598,8 @@ void LobbyHandler::createGame(const QString &name, const QString &password,
 							  int raiseIntervalMode, int raiseEveryHands,
 							  int raiseEveryMinutes, int raiseMode,
 							  int playerActionTimeout, int delayBetweenHands,
-							  const QVariantList &manualBlinds)
+							  const QVariantList &manualBlinds,
+							  int afterManualBlindsMode, int afterMBRaiseValue)
 {
 	if (!m_session) {
 		emit errorOccurred(tr("Not connected to server"));
@@ -2579,7 +2623,13 @@ void LobbyHandler::createGame(const QString &name, const QString &password,
 	// The behaviour after the manual blind list and the GUI speed
 	// have no controls on the create page; as in the
 	// widget client they come from the options.
-	if (m_config) {
+	if (afterManualBlindsMode >= AFTERMB_DOUBLE_BLINDS && afterManualBlindsMode <= AFTERMB_STAY_AT_LAST_BLIND) {
+		gameData.afterManualBlindsMode = static_cast<AfterManualBlindsMode>(afterManualBlindsMode);
+		if (gameData.afterManualBlindsMode == AFTERMB_RAISE_ABOUT)
+			gameData.afterMBAlwaysRaiseValue = afterMBRaiseValue;
+		if (m_config)
+			gameData.guiSpeed = m_config->readConfigInt("GameSpeed");
+	} else if (m_config) {
 		if (m_config->readConfigInt("NetAfterMBAlwaysRaiseAbout")) {
 			gameData.afterManualBlindsMode   = AFTERMB_RAISE_ABOUT;
 			gameData.afterMBAlwaysRaiseValue = m_config->readConfigInt("NetAfterMBAlwaysRaiseValue");

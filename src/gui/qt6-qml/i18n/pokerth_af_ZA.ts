@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Stel spelers voor in jou eie gemeenskapspelle</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Uitleg</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Uitleg:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klassiek (widget-kliënt)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Slegs moderne uitleg:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Sagteware-weergawe – vir ou grafiese hardeware (na herbegin)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Herbegin asseblief PokerTH sodat die loglêers daar gestoor word.</translation>
         <source>Send</source>
         <translation>Stuur</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Gesprekke</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Gesprek met %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Geen gesprek gekies nie</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Boodskappe</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Boodskappe (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,4177 @@ en na die voorkamer terugkeer?</translation>
 and disconnect from the server?</source>
         <translation>Let op! Wil jy regtig die voorkamer verlaat
 en van die bediener ontkoppel?</translation>
+    </message>
+</context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kaartpakstyl-fout</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Alles is oukei!</translation>
+    </message>
+    <message>
+        <source>Some cards pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Sommige kaarte word vermis. Kontak asseblief die styl se onderhouer oor hierdie probleem.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Sommige stylvelde word vermis. Kontak asseblief die styl se onderhouer oor hierdie probleem.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Hierdie styl is verouderd. Kontak asseblief die styl se onderhouer oor hierdie probleem.</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Gekose kaartpakstyl &quot;%1&quot; is moontlik onvolledig of gebreek. 
+
+Die waarde(s) van: 
+%2 
+ontbreek. 
+
+Jy kan egter wel met hierdie pak bly speel, want die vermiste inhoud sal deur PokerTH se verstek pak aangevul word. 
+
+Kontak asseblief die kaartpakstyl-bouer via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Fields content missing</source>
+        <translation>Kaartpakstyl-fout: veldinhoud word vermis</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current card deck style &quot;%1&quot; were not found: 
+
+%2 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Kon een of meer prente uit die huidige kaartpakstyl &quot;%1&quot; nie vind nie: 
+
+%2 
+
+Kontak asseblief die kaartpakstyl-bouer via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Pictures missing</source>
+        <translation>Kaartpakstyl-fout: prente word vermis</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be outdated. 
+The current PokerTH card deck style version is &quot;%2&quot;, but this deck has version &quot;%3&quot; set. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%4&quot;.</source>
+        <translation>Gekose kaartpakstyl &quot;%1&quot; is moontlik verouderd. 
+Die huidige PokerTH-kaartpakstyl is weergawe &quot;%2&quot;, maar dié styl is weergawe &quot;%3&quot;. 
+
+Jy kan egter wel met hierdie pak bly speel, want die vermiste inhoud sal deur PokerTH se verstek pak aangevul word. 
+
+Kontak asseblief die kaartpakstyl-bouer via &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Outdated</source>
+        <translation>Kaartpakstyl-fout: verouderd</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Kon nie kaartpakstyl-lêer laai nie: %1 
+
+Kontroleer dus die styllêer, of kies &apos;n ander styl!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>&apos;n Speltafelstyl is gekies in plaas van &apos;n kaartpakstyl.
+Kies asseblief &apos;n kaartpakstyl en probeer weer!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Speltafelstyl-fout</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Gekose speltafelstyl &quot;%1&quot; is moontlik onvolledig of gebreek. 
+
+Die waarde(s) van: 
+%2 
+ontbreek. 
+
+Jy kan egter wel met hierdie styl bly speel, want die vermiste inhoud sal deur PokerTH se verstek styl aangevul word. 
+
+Kontak asseblief die speltafelstyl-bouer via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Speltafelstyl-fout: veldinhoud word vermis</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Kon een of meer prente uit die huidige speltafelstyl &quot;%1&quot; nie vind nie: 
+
+%2 
+
+Jy kan egter wel met hierdie styl bly speel, want die vermiste inhoud sal deur PokerTH se verstek styl aangevul word. 
+
+Kontak asseblief die speltafelstyl-bouer via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Speltafelstyl-fout: prente word vermis</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Gekose speltafelstyl &quot;%1&quot; is moontlik verouderd. 
+Die huidige PokerTH-speltafelstyl is weergawe &quot;%2&quot;, maar dié styl is weergawe &quot;%3&quot;. 
+
+Jy kan egter wel met hierdie styl bly speel, want die vermiste inhoud sal deur PokerTH se verstek styl aangevul word. 
+
+Kontak asseblief die speltafelstyl-bouer via &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Speltafelstyl-fout: verouderd</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Alles is oukei!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Sommige prente word vermis. Kontak asseblief die styl se onderhouer oor hierdie probleem.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Sommige stylvelde word vermis. Kontak asseblief die styl se onderhouer oor hierdie probleem.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Hierdie styl is verouderd. Kontak asseblief die styl se onderhouer oor hierdie probleem.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Kon nie speltafelstyl-lêer laai nie: %1 
+
+Kontroleer dus die styllêer, of kies &apos;n ander styl!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>&apos;n Kaartpakstyl is gekies in plaas van &apos;n speltafelstyl.
+Kies asseblief &apos;n speltafelstyl en probeer weer!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Verander blindesinstellings</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Eerste klein blinde:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Verhoog blindes:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Elke:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hande</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minute</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Verhoogmodus:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blindes altyd verdubbel</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Handmatige blindesvolgorde:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Byvoeg</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Daarna:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Verhoog altyd met:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behou vorige blinde</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> Oukei </translation>
+    </message>
+    <message>
+        <source>Ctrl+S</source>
+        <translation>Ctrl+S</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Handmatige blindesvolgorde</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Jy kan nie meer as 30 handmatige blindes opstel nie.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - Die oopbron-Texas Holdem-enjin</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Hande</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klets</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Stoor</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Log</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Weg</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Handmatige aksie (verstek)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Outo-inhou / outo-uitsit</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Outo-inhou / outo-roep enige</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Spoed:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Begin plaaslike spel...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Verlaat</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Aangaande PokerTH...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Instellings...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Netwerkspel skep...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>By netwerkspel aansluit...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Volskerm</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Wys/versteek kletsvenster</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Wys/versteek handevenster</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Wys/versteek logvenster</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetspel...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Wys/versteek wegweesvenster</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Skop</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Stem vir uittelling:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nee</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Speler-info</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Kans</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH opstel...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Toemaak</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Stemming begin deur:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Wys/versteek kansvenster</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Bekyk</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Instellings</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Kortpad: &lt;Shift&gt;</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Instellings</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Stel PokerTH op</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Begin plaaslike spel</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Plaaslikespel-instellings</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Getal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blindes</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Gebruik gestoorde blindesinstellings</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> Oukei </translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Verander blindesinstellings...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Spelspoed:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Bied kletsvertaling aan (wêreldbol-simbool langs boodskappe)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Wys &apos;n wêreldbol-simbool langs inkomende kletsboodskappe. Deur daarop te tik word daardie boodskap na jou gekose taal vertaal met &apos;n eksterne diens (Google Translate, of MyMemory as bystand). Niks word gestuur totdat jy daarop tik nie.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Instellings</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Koppelvlak</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Taal:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Wys uitdoof-animasie vir niewen-kaarte</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Wys kaartomdraai-animasie</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Wys knoppies vir klein blinde en groot blinde</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Wys eie kaarte net met muiskliek</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Keer F-sleutels (F1-F4) se volgorde om</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Netwerk-/internetspel</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Skakel sleutelbordfokus oor na wed-intikveld as dit jou beurt is</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Klank</translation>
+    </message>
+    <message>
+        <source>Factory Settings</source>
+        <translation>Fabrieksinstellings</translation>
+    </message>
+    <message>
+        <source>Common</source>
+        <translation>Algemeen</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Deaktiveer splatskerm aan begin</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Wys landsvlag in hoek van avatar</translation>
+    </message>
+    <message>
+        <source>Activate the &quot;accidentally call after big raise&quot; blocker</source>
+        <translation>Aktiveer die blokker vir &quot;per abuis roep ná groot verhoging&quot;</translation>
+    </message>
+    <message>
+        <source>Do not hide avatars of players which are on the ignore list</source>
+        <translation>Moenie avatars van spelers versteek wat op die ignoreerlys isnie</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Speltafel</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Kry nuwe PokerTH-speltafelstyle...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beskrywing</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Onderhouer</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staat</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Kaartpak</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Kry nuwe PokerTH-kaartpakstyle...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Kaartagterkant</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Gebruik kaartagterkant van kaartstyl</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Gebruik eie kaartagterkant-prent:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Speel klankeffekte</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Klankvolume:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Klankkategorieë </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Speel spelaksieklanke soos &quot;inhou&quot;, &quot;roep&quot;, &quot;verhoog&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Speel voorkamerklets-berigte</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Speel netwerk/internetspel-berigte soos &quot;speler het by spel aangesluit&quot;</translation>
+    </message>
+    <message>
+        <source>Server Password:</source>
+        <translation>Bedienerwagwoord:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Laat toeskouers toe om die spel te kyk</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> Oukei </translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Plaaslikespel-instellings</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Getal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Eerste klein blinde:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Verhoog blindes:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Elke:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hande</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minute</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Verhoogmodus:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blindes altyd verdubbel</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Handmatige blindesvolgorde:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Redigeer...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Spelspoed:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Wag tussen hande (druk &quot;begin&quot;-knop om voort te gaan)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Wys spelinstellings-dialoog by elke nuwe spel</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Netwerkspel-instellings</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Uittelling vir speleraksie:</translation>
+    </message>
+    <message>
+        <source>Reset all settings to default ...</source>
+        <translation>Stel alle instellings terug na verstek...</translation>
+    </message>
+    <message>
+        <source>Note: You can not reset all settings to default during a running game!</source>
+        <translation>Let wel: Jy kan nie tydens &apos;n aktiewe spel alle instellings terugstel na verstek nie!</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Netwerkbediener-instellings</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Bedienerpoort:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Gebruik SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Gebruik IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Wat is dit?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Wat is dit?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internetspel-instellings</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Let wel: verstek-&lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;spelinstellings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; soos &quot;Maksimum getal spelers&quot;, &quot;Begingeld&quot; en &quot;Klein blinde&quot; sal gebruik word &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;uit die netwerkspel-instellings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Bedieneradres:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Gebruik wagwoord vir private spel:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Rekenaarenjin</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Opponent 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Opponent 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Opponent 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Opponent 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Opponent 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Opponent 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Let wel: Beste avatargehalte met prentratio soos &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Aktiveer/deaktiveer logskryf</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Loglêer-gids: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Skryf loglêer na elke: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>aksie (baie gereelde skyftoegang)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>hand (medium skyftoegang)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>spel (min skyftoegang)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Logboodskappe</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Speler-kenname/avatars</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Wys regter nutskas</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Wys linker nutskas</translation>
+    </message>
+    <message>
+        <source>Play blind raise notification</source>
+        <translation>Speel blindeverhoog-berig</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Kennisgewing wanneer nuwe kaarte gedeel word</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>URL vir outomatiese bedieneropstelling</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Bedienerlys-adres:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Handmatige bedieneropstelling</translation>
+    </message>
+    <message>
+        <source>Human Player:</source>
+        <translation>Mensspeler:</translation>
+    </message>
+    <message>
+        <source>(This nick will also be used for the online game login)</source>
+        <translation>(Hierdie kennaam sal ook gebruik word vir die aanlynspel-aanmeld)</translation>
+    </message>
+    <message>
+        <source>Note: Best avatar quality with image ratio like width=50, height=50.</source>
+        <translation>Let wel: Beste avatargehalte met prentratio soos wydte=50, hoogte=50.</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Stoor loglêers vir:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> Dag(e)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Plaaslike spel</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Netwerkspel</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetspel</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Kenname/avatars</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Wys kaartkansmonitor</translation>
+    </message>
+    <message>
+        <source>Note: Best quality with image ratio like width=48, height=76.</source>
+        <translation>Let wel: Beste avatargehalte met prentratio soos wydte=48, hoogte=76.</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Avatarbediener:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Styl</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Moenie pokerwoorde soos check, call en raise op die speltafelstyl vertaal nie</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Byvoeg...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Verwyder</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Voorskou - inligting:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Let wel: Beste avatargehalte met prentratio soos &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Wagtyd tussen hande:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Bediener</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <source>Note: Default Game Settings like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used from Network Game Settings.</source>
+        <translation>Let wel: Verstek-spelinstellings soos &quot;Maksimum getal spelers&quot;, &quot;Begingeld&quot; en &quot;Klein blinde&quot; sal gebruik word uit die netwerkspel-instellings.</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Verstek spelnaam:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Verstek speltipe:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Net geregistreerde spelers</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Net genooide spelers</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Gradeerspel</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Wys voorkamerklets</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Verlaat tafel outomaties sodra spel afgehandel is</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Geïgnoreerde spelers</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Speler</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Verwyder speler</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Mensspeler:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Hierdie kennaam sal ook gebruik word vir die aanlynspel-aanmeld)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Opponent 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Opponent 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Opponent 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Instellingsfout</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Die ingetikte omkeerkantprent bestaan nie.
+Tik asseblief &apos;n geldige prent in!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Die loglêer-gids bestaan nie.
+Kies asseblief &apos;n geldige gids!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Taal verander</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Jy het die program se taal na %1 verander.
+Herbegin asseblief PokerTH om nuwe taal te laai.</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Kies jou omkeerkantprent</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Prente (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Maak gids oop</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Blindes-fout</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Die eerste element in jou handmatige-blindes-lys 
+is kleiner as huidige eerste-klein-blinde!
+Hierdie eerste-klein-blinde-waarde sal na die maksimum toegelate waarde gestel word.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Die ingetikte bedienerlysadres is nie &apos;n geldige URL nie.
+Tik asseblief &apos;n geldige bedienerlysadres in.</translation>
+    </message>
+    <message>
+        <source>The opponent names are not unique.
+Please choose different names for each Opponent!</source>
+        <translation>Die opponentname is nie uniek nie.
+Kies asseblief verskillende name vir die opponente!</translation>
+    </message>
+    <message>
+        <source>Settings Information</source>
+        <translation>Instellingsinligting</translation>
+    </message>
+    <message>
+        <source>You have changed the log file directory.
+Please restart PokerTH to use the new directory for the log files!</source>
+        <translation>Jy het die loglêer-gids verander.
+Herbegin asseblief PokerTH om die nuwe gids vir loglêers te laai!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Onderhouer se naam</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Onderhouer se posadres</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Skep datum</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Venstergedrag</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>vergroot/kleinbaar</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>vasgestel</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Minimumgrootte</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Maksimumgrootte</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Vaste grootte</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staat</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Kies asseblief jou speltafelstyl</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH-speltafelstyle (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Speltafelstyl-fout</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Gekose speltafelstyl-lêer is reeds in die lys. 
+Kies asseblief &apos;n ander om by te voeg.</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Speltafelstyl-lêerfout</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Kon nie speltafelstyl-lêer korrek laai nie. 
+Styl sal nie by lys gevoeg word nie.</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Kies asseblief jou kaartpakstyl.</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH-kaartpakstyle (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Kaartpakstyl-fout</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Gekose kaartpakstyl-lêer is reeds in die lys. 
+Kies asseblief &apos;n ander om by te voeg.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Kaartpakstyl-lêerfout</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Kon nie kaartpakstyl-lêer korrek laai nie. 
+Styl sal nie by lys gevoeg word nie.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Settings</source>
+        <translation>PokerTH - Instellings</translation>
+    </message>
+    <message>
+        <source>Attention: this will delete all your personal settings and close PokerTH!
+Do you really want to reset factory settings?</source>
+        <translation>Let op! Dit sal al jou persoonlike instellings skrap en PokerTH verlaat!
+Wil jy regtig terugstel na die fabrieksinstellings?</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Internetspel</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Skep netwerkspel</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Sluit by netwerkspel aan</translation>
+    </message>
+    <message>
+        <source>&amp;5 Logs</source>
+        <translation>&amp;5 Logs</translation>
+    </message>
+    <message>
+        <source>Logs ...</source>
+        <translation>Logs...</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Begin plaaslike spel</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Netwerkspel</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Begin plaaslike spel...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetspel...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Aangaande PokerTH</translation>
+    </message>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Skep netwerkspel</translation>
+    </message>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Sluit by netwerkspel aan</translation>
+    </message>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Begin plaaslike spel</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Stel PokerTH op</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Keer terug</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetspel</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Logs</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>PokerTH opstel...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Verlaat</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Netwerkspel skep...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>By netwerkspel aansluit...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH - Die oopbron-Texas Holdem-enjin</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Instellings</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Netwerkfout</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Bedieneradres is nie gestel nie.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>&apos;n Ongeldige poort is gestel (poorte 0-1023 word nie toegelaat nie).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Kon nie &apos;n sok vir TCP-kommunikasie skep nie.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Kon nie die IP-adres stel nie.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Kon nie die poort vir hierdie tipe adres stel nie.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Kon nie die bedienernaam oplos nie.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Kon nie bind nie - kies asseblief &apos;n ander poort.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Interne netwerkfout: kon nie &quot;luister&quot; nie.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Bedienerlopie is beëindig.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Interne netwerkfout: kon nie &quot;kies&quot; nie.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Interne netwerkfout: kon nie &quot;stuur&quot; nie.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Interne netwerkfout: Duplikaat-TCP-verbinding.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>&apos;n Ongeldige netwerkpakkie is ontvang.
+Maak asseblief dat alle spelers dieselfde weergawe van PokerTH gebruik.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Interne staatfout.
+Maak asseblief dat alle spelers dieselfde weergawe van PokerTH gebruik.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Ongeldige bedienerlys-URL.
+Korrigeer asseblief die adres in die instellings.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>Die PokerTH-internetbedienerlys bevat ongeldige data.
+As jy &apos;n doelgemaakte bedienerlys gebruik, maak asseblief seker dat dit in die regte formaat is.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Kon nie die PokerTH-internetbedienerlys uitpak nie.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Kon nie die PokerTH-internetbedienerlys aflaai nie.
+Maak asseblief seker adt jy direk aan die internet gekoppel is.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Kon nie die teikenlêer oopmaak toe die bedienerlys afgelaai is nie.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Jammer, hierdie bediener is reeds vol.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Ongeldige aanmeld.
+Kontroleer asseblief jou gebruikernaam en wagwoord.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Jou rekening is onbepaald geblokkeer.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Jy kan nie nou aanmeld nie. Probeer asseblief weer oor &apos;n paar sekondes.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Jy kan nie by hierdie spel aansluit nie omdat &apos;n ander speler in daardie spel dieselfde netwerkadres as jy het.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Jou verbinding met die bediener is baie stadig, en daarom het die spel sonder jou begin.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Hierdie spel is van die tipe nooi-alleen. Jy kan nie by hierdie spel aansluit as jy nie genooi is nie.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Ongeldige wagwoord toe by die spel aansluit.
+Tik asseblief weer die wagwoord in, en probeer weer.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>&apos;n Nuwe weergawe van PokerTH is beskikbaar.&lt;br&gt;Besoek asseblief &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; en laai die jongste weergawe af.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Hierdie betaweergawe van PokerTH is verouderd.&lt;br&gt;Besoek asseblief &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; en laai die jongste weergawe af.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Die avatarrapport is deur die bediener aanvaar. Dankie.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Hierdie avatar is reeds deur &apos;n ander speler gerapporteer.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>&apos;n Interne fout het voorgekom toe avatar gerapporteer is.</translation>
+    </message>
+    <message>
+        <source>The game name report was accepted by the server. Thank you.</source>
+        <translation>Die spelnaamrapport is deur die bediener aanvaar. Dankie.</translation>
+    </message>
+    <message>
+        <source>This game name was already reported by another player.</source>
+        <translation>Hierdie spelnaam is reeds deur &apos;n ander speler gerapporteer.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the game name.</source>
+        <translation>&apos;n Interne fout het voorgekom toe spelnaam gerapporteer is.</translation>
+    </message>
+    <message>
+        <source>The game was closed.</source>
+        <translation>Die spel is toegemaak.</translation>
+    </message>
+    <message>
+        <source>The game could not be closed.</source>
+        <translation>Kon nie die spel toemaak nie.</translation>
+    </message>
+    <message>
+        <source>The player was kicked and banned permanently.</source>
+        <translation>Die speler is geskop en permanent verban.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned because it was a guest player.</source>
+        <translation>Die speler is geskop, maar kon nie verban word nie want dit is &apos;n gasspeler.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned, 
+because the nick could not be found in the database</source>
+        <translation>Die speler is geskop, maar kon nie verban word nie want die kennaam was nie in die databasis nie.</translation>
+    </message>
+    <message>
+        <source>The player could not be found.</source>
+        <translation>Kon nie die speler vind nie.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Die wagwoord is te lank. Kies asseblief &apos;n ander wagwoord.</translation>
+    </message>
+    <message>
+        <source>Rejoin possible!</source>
+        <translation>Heraansluit is moontlik!</translation>
+    </message>
+    <message>
+        <source>There is an existing session with a previous game.</source>
+        <translation>Daar is &apos;n bestaande sessie met &apos;n vorige spel.</translation>
+    </message>
+    <message>
+        <source>Do you want to rejoin this game?</source>
+        <translation>Wil jy by daardie spel aansluit?</translation>
+    </message>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Begin netwerkspel</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>Die verbinding met die bediener is laat val.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Die PokerTH-bediener werk nie met hierdie weergawe van die spel nie.&lt;br&gt;Besoek asseblief &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; en laai die jongste weergawe af.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Die spelnaam is óf te kort óf te lank. Kies asseblief &apos;n ander naam.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Kon nie die spel vind nie.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Die kletsteks is ongeldig.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Die bediener verwys na &apos;n onbekende speler. Ons staak dus.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Interne fout: Kon nie die huidige speler vind nie.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Interne fout: Die huidige speler is nie aktief nie.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Jy is van die bediener af geskop.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Jy is tydelik van die bediener af verban.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Jou bedienerverbinding het uitgetel vanweë geen aktiwiteit. Jy is welkom om weer te koppel!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Die kliëntspelertelling is ongeldig.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>Te veel handmatige blindes is gestel. Stel asseblief weer die handmatige blindes op.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>&apos;n Ongeldige avatarlêer is opgestel. Kies asseblief &apos;n ander avatar.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Die gekose avatarlêer is te groot. Kies asseblief &apos;n ander avatar.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>&apos;n Interne avatarfout het voorgekom. Rapporteer dit asseblief aan &apos;n admin in die voorkamerklets.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Kon nie spel begin nie: sinchronisering het misluk.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Die bediener is af vir onderhoud. Probeer asseblief later weer.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>&apos;n Interne fout het voorgekom.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Netwerkberigte</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Jy is uit die spel geskop.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Jammer, hierdie spel is reeds vol.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Kan nie aansluit nie - die bediener het reeds met die spel begin.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Jy kan nie by hierdie tipe spel as &apos;n gas aansluit nie.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Die instellings is ongeldig vir hierdie tipe spel.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Bedienerboodskap</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>private message sent to player: %1</source>
+        <translation>private boodskap gestuur aan speler: %1</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Nie afgelewer nie: %1 speel nog en daar wag reeds boodskappe van jou. Jy kan weer skryf sodra %1 terug in die voorkamer is.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 speel tans. Jou boodskappe sal afgelewer word sodra %1 terug in die voorkamer is.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Netwerkfout</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Naam:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Stoor in opstelling</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> Oukei </translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Jy kan nie met &quot;Human Player&quot; as kennaam by internetspel-voorkamer aangesluit nie.
+Kies asseblief &apos;n ander naam.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Kennaam:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Jou spelernaam word reeds deur &apos;n ander speler gebruik.
+Kies asseblief &apos;n ander naam.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Die spelernaam is te kort, te lank of ongeldig. Kies asseblief &apos;n ander naam.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Daar is reeds &apos;n spel met jou gekose spelnaam.
+Kies asseblief &apos;n ander naam.</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>Daar is &apos;n verbode woord in jou gekose spelnaam.
+Kies asseblief &apos;n ander naam.</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Spelnaam:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Koppel aan bediener</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Koppel tans aan bediener...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Los tans adres op...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Koppel tans aan bediener...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Begin tans sessie...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Gekoppel!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Lees tans bedienerlys...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internetspel-voorkamer</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spelinfo</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltipe:</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Gekoppelde spelers</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>soek vir speler...</translation>
+    </message>
+    <message>
+        <source>5 - Show open &amp; non-full &amp; ranking games</source>
+        <translation>5 - Wys oop &amp; halfvol &amp; gradeerspelle</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spelers</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Toeskouers</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Eerste klein blinde:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Blindesverhoog-interval:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Blindesverhoog-modus:</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>Speletjies</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Vul aan met rekenaaropponente</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Begin spel</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Skop speler</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Rangskik alfabeties</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Rangskik volgens land</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Wys niksdoenspelers</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Handmatige blindeslys:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Verlaat spel</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Skep spel</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Sluit by spel aan</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Geen spellysfilter nie</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Wys oop spelle</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Wys oop &amp; halfvol spelle</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Wys oop &amp; halfvol &amp; nieprivate spelle</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Wys oop &amp; halfvol &amp; private spelle</translation>
+    </message>
+    <message>
+        <source>Timing:</source>
+        <translation>Tydneem:</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Voorkamer-klets</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Spel begin. Wag asseblief...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>By &apos;n privaat spel aansluit</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Jy gaan nou by &apos;n privaat spel aansluit. Tik asseblief die wagwoord in!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>maak oop</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spelinfo</translation>
+    </message>
+    <message>
+        <source>Spectate</source>
+        <translation>Toeskou</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spelers</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staat</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Beskikbare spelers</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Nooi speler</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Ignoreer speler</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Spelers se info...</translation>
+    </message>
+    <message>
+        <source>Report inappropriate game name</source>
+        <translation>Rapporteer onvanpaste spelnaam</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Net geregistreerde spelers</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Net genooide spelers</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Gradeerspel</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>sec (action)</source>
+        <translation>sek (aksie)</translation>
+    </message>
+    <message>
+        <source>sec (hand delay)</source>
+        <translation>sek (handvertraging)</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>aan die gang</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>spelle aan die gang: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>oop spelle: %1</translation>
+    </message>
+    <message>
+        <source>Players (%1)</source>
+        <translation>Spelers (%1)</translation>
+    </message>
+    <message>
+        <source>Spectators (%1)</source>
+        <translation>Toeskouers (%1)</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Nooi %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Ignoreer %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 het die uitnodiging na %2 van die hand gewys.&lt;/span&gt;;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 kan nie by %2 aansluit nie want hy of sy is besig.&lt;/span&gt;;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Die spel begin oor&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; sekondes.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Jy het by &apos;n spel aangesluit met die tipe &quot;nooi-alleen&quot;.
+Nooi gerus ander spelers uit deur op hul kenname in die lys beskikbare spelers te regskliek.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Jy is deur &lt;b&gt;%2&lt;/b&gt; na die spel &lt;b&gt;%1&lt;/b&gt; genooi.&lt;br&gt;Wil jy by daardie spel aansluit?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Jy sal nie meer kletsboodskappe of speluitnodigings van hierdie gebruiker kry nie.&lt;br&gt;Wil jy regtig speler &lt;b&gt;%1&lt;/b&gt; op jou ignoreerlys sit?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>gekoppelde spelers: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the start of the next hand to rejoin the game ...</source>
+        <translation>Wag tans vir die begin van die volgende hand om weer by die spel aan te sluit...</translation>
+    </message>
+    <message>
+        <source>Click here to view the online rankings</source>
+        <translation>Kliek hier om die aanlyn graderings te bekyk</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tyd</translation>
+    </message>
+    <message>
+        <source>Show player stats</source>
+        <translation>Wys spelerstatistiek</translation>
+    </message>
+    <message>
+        <source>Admin action ...</source>
+        <translation>Adminhandeling...</translation>
+    </message>
+    <message>
+        <source>Total kickban</source>
+        <translation>Totale skopverban</translation>
+    </message>
+    <message>
+        <source>Close game</source>
+        <translation>Maak spel toe</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hande</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minute</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>dubbelblindes</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>handmatige blindesvolgorde</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Bedienerfout</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Jy moenie jouself uit hierdie spel skop nie!</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>soek vir speler...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Klets werk net vir geregistreerde spelers.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Nooi speler...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Ignoreer speler...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 speel in &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 speel nie op die oomblik nie.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Inligtingsboodskap</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Vraag</translation>
+    </message>
+    <message>
+        <source>Afghanistan</source>
+        <translation>Afghanistan</translation>
+    </message>
+    <message>
+        <source>ALand Islands</source>
+        <translation>Alandeilande</translation>
+    </message>
+    <message>
+        <source>Albania</source>
+        <translation>Albanië</translation>
+    </message>
+    <message>
+        <source>Algeria</source>
+        <translation>Algerië</translation>
+    </message>
+    <message>
+        <source>American Samoa</source>
+        <translation>Amerikaanse Samoa</translation>
+    </message>
+    <message>
+        <source>Andorra</source>
+        <translation>Andorra</translation>
+    </message>
+    <message>
+        <source>Angola</source>
+        <translation>Angola</translation>
+    </message>
+    <message>
+        <source>Anguilla</source>
+        <translation>Anguilla</translation>
+    </message>
+    <message>
+        <source>Antarctica</source>
+        <translation>Antarktika</translation>
+    </message>
+    <message>
+        <source>Antigua And Barbuda</source>
+        <translation>Antigua en Barbuda</translation>
+    </message>
+    <message>
+        <source>Argentina</source>
+        <translation>Argentinië</translation>
+    </message>
+    <message>
+        <source>Armenia</source>
+        <translation>Armenië</translation>
+    </message>
+    <message>
+        <source>Aruba</source>
+        <translation>Aruba</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>Australië</translation>
+    </message>
+    <message>
+        <source>Austria</source>
+        <translation>Oostenryk</translation>
+    </message>
+    <message>
+        <source>Azerbaijan</source>
+        <translation>Azerbeidjans</translation>
+    </message>
+    <message>
+        <source>Bahamas</source>
+        <translation>Bahamas</translation>
+    </message>
+    <message>
+        <source>Bahrain</source>
+        <translation>Bahrein</translation>
+    </message>
+    <message>
+        <source>Bangladesh</source>
+        <translation>Bangladesj</translation>
+    </message>
+    <message>
+        <source>Barbados</source>
+        <translation>Barbados</translation>
+    </message>
+    <message>
+        <source>Belarus</source>
+        <translation>Belarus</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>België</translation>
+    </message>
+    <message>
+        <source>Belize</source>
+        <translation>Belize</translation>
+    </message>
+    <message>
+        <source>Benin</source>
+        <translation>Benin</translation>
+    </message>
+    <message>
+        <source>Bermuda</source>
+        <translation>Bermuda</translation>
+    </message>
+    <message>
+        <source>Bhutan</source>
+        <translation>Bhoetan</translation>
+    </message>
+    <message>
+        <source>Bolivia</source>
+        <translation>Bolivia</translation>
+    </message>
+    <message>
+        <source>Bosnia And Herzegovina</source>
+        <translation>Bosnië en Herzegowina</translation>
+    </message>
+    <message>
+        <source>Botswana</source>
+        <translation>Botswana</translation>
+    </message>
+    <message>
+        <source>Bouvet Island</source>
+        <translation>Bouveteiland</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>Brasilië</translation>
+    </message>
+    <message>
+        <source>British Indian Ocean Territory</source>
+        <translation>Britse Indiese Oseaangebied</translation>
+    </message>
+    <message>
+        <source>Brunei Darussalam</source>
+        <translation>Broenei Darussalam</translation>
+    </message>
+    <message>
+        <source>Bulgaria</source>
+        <translation>Bulgarye</translation>
+    </message>
+    <message>
+        <source>Burkina Faso</source>
+        <translation>Burkina Faso</translation>
+    </message>
+    <message>
+        <source>Burundi</source>
+        <translation>Burundi</translation>
+    </message>
+    <message>
+        <source>Cambodia</source>
+        <translation>Kambodja</translation>
+    </message>
+    <message>
+        <source>Cameroon</source>
+        <translation>Kameroen</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Kanada</translation>
+    </message>
+    <message>
+        <source>Cape Verde</source>
+        <translation>Kaap Verde</translation>
+    </message>
+    <message>
+        <source>Cayman Islands</source>
+        <translation>Kaaimaneilande</translation>
+    </message>
+    <message>
+        <source>Central African Republic</source>
+        <translation>Sentraal-Afrikaanse Republiek</translation>
+    </message>
+    <message>
+        <source>Chad</source>
+        <translation>Tsjad</translation>
+    </message>
+    <message>
+        <source>Chile</source>
+        <translation>Chili</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>Sjina</translation>
+    </message>
+    <message>
+        <source>Christmas Island</source>
+        <translation>Christmaseiland</translation>
+    </message>
+    <message>
+        <source>Cocos (Keeling) Islands</source>
+        <translation>Kokoseilande</translation>
+    </message>
+    <message>
+        <source>Colombia</source>
+        <translation>Colombia</translation>
+    </message>
+    <message>
+        <source>Comoros</source>
+        <translation>Comore</translation>
+    </message>
+    <message>
+        <source>Congo</source>
+        <translation>Kongo</translation>
+    </message>
+    <message>
+        <source>Congo, The Democratic Republic Of The</source>
+        <translation>Kongo, Demokratiese Republiek van die</translation>
+    </message>
+    <message>
+        <source>Cook Islands</source>
+        <translation>Cookeilande</translation>
+    </message>
+    <message>
+        <source>Costa Rica</source>
+        <translation>Costa Rica</translation>
+    </message>
+    <message>
+        <source>Cote D&apos;Ivoire</source>
+        <translation>Ivoorkus</translation>
+    </message>
+    <message>
+        <source>Croatia</source>
+        <translation>Kroasië</translation>
+    </message>
+    <message>
+        <source>Cuba</source>
+        <translation>Kuba</translation>
+    </message>
+    <message>
+        <source>Cyprus</source>
+        <translation>Ciprus</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>Tsjeggiese Republiek</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>Denemarke</translation>
+    </message>
+    <message>
+        <source>Djibouti</source>
+        <translation>Djiboeti</translation>
+    </message>
+    <message>
+        <source>Dominica</source>
+        <translation>Dominica</translation>
+    </message>
+    <message>
+        <source>Dominican Republic</source>
+        <translation>Dominikaanse Republiek</translation>
+    </message>
+    <message>
+        <source>Ecuador</source>
+        <translation>Ecuador</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>Egipte</translation>
+    </message>
+    <message>
+        <source>El Salvador</source>
+        <translation>El Salvador</translation>
+    </message>
+    <message>
+        <source>Equatorial Guinea</source>
+        <translation>Ekwatoriaal-Guinee</translation>
+    </message>
+    <message>
+        <source>Eritrea</source>
+        <translation>Eritrea</translation>
+    </message>
+    <message>
+        <source>Estonia</source>
+        <translation>Estland</translation>
+    </message>
+    <message>
+        <source>Ethiopia</source>
+        <translation>Etiopië</translation>
+    </message>
+    <message>
+        <source>Falkland Islands (Malvinas)</source>
+        <translation>Falklandeilande</translation>
+    </message>
+    <message>
+        <source>Faroe Islands</source>
+        <translation>Faroër-eilande</translation>
+    </message>
+    <message>
+        <source>Fiji</source>
+        <translation>Fidji</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>Finland</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>Frankryk</translation>
+    </message>
+    <message>
+        <source>French Guiana</source>
+        <translation>Frans-Guinee</translation>
+    </message>
+    <message>
+        <source>French Polynesia</source>
+        <translation>Frans-Polinesië</translation>
+    </message>
+    <message>
+        <source>French Southern Territories</source>
+        <translation>Franse Suidelike Gebiede</translation>
+    </message>
+    <message>
+        <source>Gabon</source>
+        <translation>Gaboen</translation>
+    </message>
+    <message>
+        <source>Gambia</source>
+        <translation>Gambië</translation>
+    </message>
+    <message>
+        <source>Georgia</source>
+        <translation>Georgië</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>Duitsland</translation>
+    </message>
+    <message>
+        <source>Ghana</source>
+        <translation>Ghana</translation>
+    </message>
+    <message>
+        <source>Gibraltar</source>
+        <translation>Gibraltar</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>Griekeland</translation>
+    </message>
+    <message>
+        <source>Greenland</source>
+        <translation>Groenland</translation>
+    </message>
+    <message>
+        <source>Grenada</source>
+        <translation>Grenada</translation>
+    </message>
+    <message>
+        <source>Guadeloupe</source>
+        <translation>Guadeloupe</translation>
+    </message>
+    <message>
+        <source>Guam</source>
+        <translation>Guam</translation>
+    </message>
+    <message>
+        <source>Guatemala</source>
+        <translation>Guatemala</translation>
+    </message>
+    <message>
+        <source>Guernsey</source>
+        <translation>Guernsey</translation>
+    </message>
+    <message>
+        <source>Guinea</source>
+        <translation>Guinee</translation>
+    </message>
+    <message>
+        <source>Guinea-Bissau</source>
+        <translation>Guinee-Bissau</translation>
+    </message>
+    <message>
+        <source>Guyana</source>
+        <translation>Guyana</translation>
+    </message>
+    <message>
+        <source>Haiti</source>
+        <translation>Haïti</translation>
+    </message>
+    <message>
+        <source>Heard Island And Mcdonald Islands</source>
+        <translation>Heard- en McDonald-eilande</translation>
+    </message>
+    <message>
+        <source>Holy See (Vatican City State)</source>
+        <translation>Vatikaanstad</translation>
+    </message>
+    <message>
+        <source>Honduras</source>
+        <translation>Honduras</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>Hongkong</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>Hongarye</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Ysland</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>Indië</translation>
+    </message>
+    <message>
+        <source>Indonesia</source>
+        <translation>Indonesië</translation>
+    </message>
+    <message>
+        <source>Iran, Islamic Republic Of</source>
+        <translation>Iran, Islamitiese Republiek van</translation>
+    </message>
+    <message>
+        <source>Iraq</source>
+        <translation>Irak</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>Ierland</translation>
+    </message>
+    <message>
+        <source>Isle Of Man</source>
+        <translation>Eiland Man</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>Israel</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>Italië</translation>
+    </message>
+    <message>
+        <source>Jamaica</source>
+        <translation>Jamaika</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>Japan</translation>
+    </message>
+    <message>
+        <source>Jersey</source>
+        <translation>Jersey</translation>
+    </message>
+    <message>
+        <source>Jordan</source>
+        <translation>Jordanië</translation>
+    </message>
+    <message>
+        <source>Kazakhstan</source>
+        <translation>Kazakhstan</translation>
+    </message>
+    <message>
+        <source>Kenya</source>
+        <translation>Kenia</translation>
+    </message>
+    <message>
+        <source>Kiribati</source>
+        <translation>Kiribati</translation>
+    </message>
+    <message>
+        <source>Korea, Democratic People&apos;S Republic Of</source>
+        <translation>Korea, Demokratiese Volksrepubliek van</translation>
+    </message>
+    <message>
+        <source>Korea, Republic Of</source>
+        <translation>Korea, Republiek van</translation>
+    </message>
+    <message>
+        <source>Kuwait</source>
+        <translation>Koeweit</translation>
+    </message>
+    <message>
+        <source>Kyrgyzstan</source>
+        <translation>Kirgisistan</translation>
+    </message>
+    <message>
+        <source>Lao People&apos;S Democratic Republic</source>
+        <translation>Lao Volks- Demokratiese Republiek</translation>
+    </message>
+    <message>
+        <source>Latvia</source>
+        <translation>Letland</translation>
+    </message>
+    <message>
+        <source>Lebanon</source>
+        <translation>Libanon</translation>
+    </message>
+    <message>
+        <source>Lesotho</source>
+        <translation>Lesotho</translation>
+    </message>
+    <message>
+        <source>Liberia</source>
+        <translation>Liberië</translation>
+    </message>
+    <message>
+        <source>Libyan Arab Jamahiriya</source>
+        <translation>Libië</translation>
+    </message>
+    <message>
+        <source>Liechtenstein</source>
+        <translation>Liechtenstein</translation>
+    </message>
+    <message>
+        <source>Lithuania</source>
+        <translation>Litaus</translation>
+    </message>
+    <message>
+        <source>Luxembourg</source>
+        <translation>Luxemburg</translation>
+    </message>
+    <message>
+        <source>Macao</source>
+        <translation>Macao</translation>
+    </message>
+    <message>
+        <source>Macedonia, The Former Yugoslav Republic Of</source>
+        <translation>Masedonië (FYROM)</translation>
+    </message>
+    <message>
+        <source>Madagascar</source>
+        <translation>Madagaskar</translation>
+    </message>
+    <message>
+        <source>Malawi</source>
+        <translation>Malawi</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>Maleisië</translation>
+    </message>
+    <message>
+        <source>Maldives</source>
+        <translation>Maledive</translation>
+    </message>
+    <message>
+        <source>Mali</source>
+        <translation>Mali</translation>
+    </message>
+    <message>
+        <source>Malta</source>
+        <translation>Malta</translation>
+    </message>
+    <message>
+        <source>Marshall Islands</source>
+        <translation>Marshalleilande</translation>
+    </message>
+    <message>
+        <source>Martinique</source>
+        <translation>Martinique</translation>
+    </message>
+    <message>
+        <source>Mauritania</source>
+        <translation>Mauritanië</translation>
+    </message>
+    <message>
+        <source>Mauritius</source>
+        <translation>Mauritius</translation>
+    </message>
+    <message>
+        <source>Mayotte</source>
+        <translation>Mayotte</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Meksiko</translation>
+    </message>
+    <message>
+        <source>Micronesia, Federated States Of</source>
+        <translation>Mikronesië, Federale State van</translation>
+    </message>
+    <message>
+        <source>Moldova, Republic Of</source>
+        <translation>Moldowa, Republiek van</translation>
+    </message>
+    <message>
+        <source>Monaco</source>
+        <translation>Monaco</translation>
+    </message>
+    <message>
+        <source>Mongolia</source>
+        <translation>Mongolië</translation>
+    </message>
+    <message>
+        <source>Montserrat</source>
+        <translation>Montserrat</translation>
+    </message>
+    <message>
+        <source>Morocco</source>
+        <translation>Marokko</translation>
+    </message>
+    <message>
+        <source>Mozambique</source>
+        <translation>Mosambiek</translation>
+    </message>
+    <message>
+        <source>Myanmar</source>
+        <translation>Birma</translation>
+    </message>
+    <message>
+        <source>Namibia</source>
+        <translation>Namibië</translation>
+    </message>
+    <message>
+        <source>Nauru</source>
+        <translation>Nauru</translation>
+    </message>
+    <message>
+        <source>Nepal</source>
+        <translation>Nepal</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>Nederland</translation>
+    </message>
+    <message>
+        <source>Netherlands Antilles</source>
+        <translation>Nederlandse Antille</translation>
+    </message>
+    <message>
+        <source>New Caledonia</source>
+        <translation>Nieu-Caledonië</translation>
+    </message>
+    <message>
+        <source>New Zealand</source>
+        <translation>Nieu-Seeland</translation>
+    </message>
+    <message>
+        <source>Nicaragua</source>
+        <translation>Nicaragua</translation>
+    </message>
+    <message>
+        <source>Niger</source>
+        <translation>Niger</translation>
+    </message>
+    <message>
+        <source>Nigeria</source>
+        <translation>Nigerië</translation>
+    </message>
+    <message>
+        <source>Niue</source>
+        <translation>Niue</translation>
+    </message>
+    <message>
+        <source>Norfolk Island</source>
+        <translation>Norfolkeiland</translation>
+    </message>
+    <message>
+        <source>Northern Mariana Islands</source>
+        <translation>Noordelike Marianaeilande</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>Noorweë</translation>
+    </message>
+    <message>
+        <source>Oman</source>
+        <translation>Oman</translation>
+    </message>
+    <message>
+        <source>Pakistan</source>
+        <translation>Pakistan</translation>
+    </message>
+    <message>
+        <source>Palau</source>
+        <translation>Palau</translation>
+    </message>
+    <message>
+        <source>Palestinian Territory, Occupied</source>
+        <translation>Palesteinse Gebied, Besette</translation>
+    </message>
+    <message>
+        <source>Panama</source>
+        <translation>Panama</translation>
+    </message>
+    <message>
+        <source>Papua New Guinea</source>
+        <translation>Papoea-Nieu-Guinee</translation>
+    </message>
+    <message>
+        <source>Paraguay</source>
+        <translation>Paraguay</translation>
+    </message>
+    <message>
+        <source>Peru</source>
+        <translation>Peru</translation>
+    </message>
+    <message>
+        <source>Philippines</source>
+        <translation>Filippyne</translation>
+    </message>
+    <message>
+        <source>Pitcairn</source>
+        <translation>Pitcairn</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>Pole</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>Portugal</translation>
+    </message>
+    <message>
+        <source>Puerto Rico</source>
+        <translation>Puerto Rico</translation>
+    </message>
+    <message>
+        <source>Qatar</source>
+        <translation>Katar</translation>
+    </message>
+    <message>
+        <source>Reunion</source>
+        <translation>Reunion</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>Roemenië</translation>
+    </message>
+    <message>
+        <source>Russian Federation</source>
+        <translation>Russiese Federasie</translation>
+    </message>
+    <message>
+        <source>Rwanda</source>
+        <translation>Rwanda</translation>
+    </message>
+    <message>
+        <source>Saint Helena</source>
+        <translation>Sint Helena</translation>
+    </message>
+    <message>
+        <source>Saint Kitts And Nevis</source>
+        <translation>Sint Kitts en Nevis</translation>
+    </message>
+    <message>
+        <source>Saint Lucia</source>
+        <translation>Sint Lucia</translation>
+    </message>
+    <message>
+        <source>Saint Pierre And Miquelon</source>
+        <translation>Sint Pierre en Miquelon</translation>
+    </message>
+    <message>
+        <source>Saint Vincent And The Grenadines</source>
+        <translation>Sint Vincent en die Grenadine</translation>
+    </message>
+    <message>
+        <source>Samoa</source>
+        <translation>Samoa</translation>
+    </message>
+    <message>
+        <source>San Marino</source>
+        <translation>San Marino</translation>
+    </message>
+    <message>
+        <source>Sao Tome And Principe</source>
+        <translation>Sao Tome en Principe</translation>
+    </message>
+    <message>
+        <source>Saudi Arabia</source>
+        <translation>Saoedi-Arabië</translation>
+    </message>
+    <message>
+        <source>Senegal</source>
+        <translation>Senegal</translation>
+    </message>
+    <message>
+        <source>Serbia And Montenegro</source>
+        <translation>Serwië en Montenegro</translation>
+    </message>
+    <message>
+        <source>Seychelles</source>
+        <translation>Seychelle</translation>
+    </message>
+    <message>
+        <source>Sierra Leone</source>
+        <translation>Sierra Leone</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>Singapoer</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>Slowakye</translation>
+    </message>
+    <message>
+        <source>Slovenia</source>
+        <translation>Slowenië</translation>
+    </message>
+    <message>
+        <source>Solomon Islands</source>
+        <translation>Salomonseilande</translation>
+    </message>
+    <message>
+        <source>Somalia</source>
+        <translation>Somalië</translation>
+    </message>
+    <message>
+        <source>South Africa</source>
+        <translation>Suid-Afrika</translation>
+    </message>
+    <message>
+        <source>South Georgia And The South Sandwich Islands</source>
+        <translation>Suid-Georgië en die Suid-Sandwich-eilande</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>Spanje</translation>
+    </message>
+    <message>
+        <source>Sri Lanka</source>
+        <translation>Sri Lanka</translation>
+    </message>
+    <message>
+        <source>Sudan</source>
+        <translation>Soedan</translation>
+    </message>
+    <message>
+        <source>Suriname</source>
+        <translation>Suriname</translation>
+    </message>
+    <message>
+        <source>Svalbard And Jan Mayen</source>
+        <translation>Svalbard en Jan Mayen</translation>
+    </message>
+    <message>
+        <source>Swaziland</source>
+        <translation>Swaziland</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>Swede</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>Switserland</translation>
+    </message>
+    <message>
+        <source>Syrian Arab Republic</source>
+        <translation>Sirië, Arabiese Republiek van</translation>
+    </message>
+    <message>
+        <source>Taiwan, Province Of China</source>
+        <translation>Taiwan (Republiek van Sjina)</translation>
+    </message>
+    <message>
+        <source>Tajikistan</source>
+        <translation>Tadjikistan</translation>
+    </message>
+    <message>
+        <source>Tanzania, United Republic Of</source>
+        <translation>Tanzanië, Verenigde Republiek van</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>Thailand</translation>
+    </message>
+    <message>
+        <source>Timor-Leste</source>
+        <translation>Oos-Timor</translation>
+    </message>
+    <message>
+        <source>Togo</source>
+        <translation>Togo</translation>
+    </message>
+    <message>
+        <source>Tokelau</source>
+        <translation>Tokelau</translation>
+    </message>
+    <message>
+        <source>Tonga</source>
+        <translation>Tongaans</translation>
+    </message>
+    <message>
+        <source>Trinidad And Tobago</source>
+        <translation>Trinidad en Tobago</translation>
+    </message>
+    <message>
+        <source>Tunisia</source>
+        <translation>Tunisië</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>Turkye</translation>
+    </message>
+    <message>
+        <source>Turkmenistan</source>
+        <translation>Turkmenistan</translation>
+    </message>
+    <message>
+        <source>Turks And Caicos Islands</source>
+        <translation>Turkse en Caicos-eilande</translation>
+    </message>
+    <message>
+        <source>Tuvalu</source>
+        <translation>Tuvalu</translation>
+    </message>
+    <message>
+        <source>Uganda</source>
+        <translation>Uganda</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>Oekraïne</translation>
+    </message>
+    <message>
+        <source>United Arab Emirates</source>
+        <translation>Verenigde Arabiese Emirate</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>Verenigde Koninkryk</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>Verenigde State</translation>
+    </message>
+    <message>
+        <source>United States Minor Outlying Islands</source>
+        <translation>Verenigde State se Klein Buite-eilande</translation>
+    </message>
+    <message>
+        <source>Uruguay</source>
+        <translation>Uruguay</translation>
+    </message>
+    <message>
+        <source>Uzbekistan</source>
+        <translation>Oesbekistan</translation>
+    </message>
+    <message>
+        <source>Vanuatu</source>
+        <translation>Vanuatu</translation>
+    </message>
+    <message>
+        <source>Venezuela</source>
+        <translation>Venezuela</translation>
+    </message>
+    <message>
+        <source>Viet Nam</source>
+        <translation>Viëtnam</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, British</source>
+        <translation>Britse Maagde-eilande</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, U.S.</source>
+        <translation>Amerikaanse Maagde-eilande</translation>
+    </message>
+    <message>
+        <source>Wallis And Futuna</source>
+        <translation>Wallis en Futuna</translation>
+    </message>
+    <message>
+        <source>Western Sahara</source>
+        <translation>Wes-Sahara</translation>
+    </message>
+    <message>
+        <source>Yemen</source>
+        <translation>Jemen</translation>
+    </message>
+    <message>
+        <source>Zambia</source>
+        <translation>Zambië</translation>
+    </message>
+    <message>
+        <source>Zimbabwe</source>
+        <translation>Zimbabwe</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to report the game name:
+&quot;%1&quot; as inappropriate?</source>
+        <translation>Is jy seker jy wil die spelnaam &quot;%1&quot; as onvanpas rapporteer?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to close the game:
+&quot;%1&quot;?</source>
+        <translation>Is jy seker jy wil die spel &quot;%1&quot; toemaak?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to total kickban the player: &quot;%1&quot;?</source>
+        <translation>Is jy seker jy wil die speler &quot;%1&quot; totaal skopverban?</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Jou avatar word nie meer gewys nie</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Ander spelers sien jou avatar nie meer nie: die prent oorskry wat die bediener aanvaar – in lêergrootte of in afmetings.
+
+Moet PokerTH dit vir jou verklein? Die nuwe avatar tree by jou volgende aanmelding in werking.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatarlêer-fout</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Die prent kon nie omgeskakel word nie.
+Kies asseblief &apos;n ander avatar in die instellings!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar aangepas</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Jou avatar is verklein. Ander spelers sal dit ná jou volgende aanmelding weer sien.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Internetspel-aanmeld</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Geregistreerde gebruiker</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Gebruikernaam:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Wagwoord:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Onthou wagwoord (nie aanbeveel nie)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Meld aan as gas</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Meld aan</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialogImpl</name>
+    <message>
+        <source>Create new user account</source>
+        <translation>Skep nuwe gebruikerrekening</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Internetspel skep</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internetspel-instellings</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Verstek spelnaam:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltipe:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Net geregistreerde spelers</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Net genooide spelers</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Gradeerspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blindes</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Gebruik gestoorde blindesinstellings</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Verander blindesinstellings...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Uittelling vir speleraksie:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Wagwoord:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Wagtyd tussen hande:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Laat toeskouers toe om die spel te kyk</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skep spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Eerste klein blinde: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Dubbelblindes elke %1&apos;e hand&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 se spel</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Handmatige blindesvolgorde</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Byvoeg</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Daarna:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blindes altyd verdubbel</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Verhoog altyd met:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behou vorige blinde</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> Oukei </translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Handmatige blindesvolgorde</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Jy kan nie meer as 30 handmatige blindes opstel nie.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Kies asseblief &apos;n avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Kies &apos;n avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Mense</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Diverse</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Laai avatar uit eksterne lêer</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatarlêer-fout</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Kies asseblief &apos;n avatar uit die lys!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Die lêergrootte van die gekose prent is te groot. (maks 30 KB)
+Kies asseblief &apos;n kleiner prent!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Die ingetikte avatarprent bestaan nie.
+Tik asseblief &apos;n geldige prent in!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Kies eksterne avatarprent</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Prente (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarprent kan nie gebruik word nie</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Die gekose prent oorskry wat die bediener aanvaar – in lêergrootte of in afmetings. Ander spelers sou dit nie sien nie.
+
+Moet PokerTH dit vir jou verklein?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Die prent kon nie omgeskakel word nie.
+Kies asseblief &apos;n kleiner prent!</translation>
+    </message>
+</context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialoog</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>Voer uit as HTML</translation>
+    </message>
+    <message>
+        <source>Export as txt</source>
+        <translation>Voer uit as TXT</translation>
+    </message>
+    <message>
+        <source>Save as ...</source>
+        <translation>Stoor as...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>Preview:</source>
+        <translation>Voorskou:</translation>
+    </message>
+    <message>
+        <source>Game:</source>
+        <translation>Spel:</translation>
+    </message>
+    <message>
+        <source>Log File</source>
+        <translation>Loglêer</translation>
+    </message>
+    <message>
+        <source>Analyse Logfile ...</source>
+        <translation>Ontleed loglêer...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Delete log files</source>
+        <translation>PokerTH – Skrap loglêers</translation>
+    </message>
+    <message>
+        <source>Do you really want to delete the selected log files?</source>
+        <translation>Wil jy regtig die gekose loglêers skrap?</translation>
+    </message>
+    <message>
+        <source>Remove log file</source>
+        <translation>Verwyder loglêer</translation>
+    </message>
+    <message>
+        <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
+        <translation>PokerTH kan nie hierdie loglêer verwyder nie. Bevestig dat jy skryftoegang tot hierdie lêer het!</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to HTML</source>
+        <translation>Voer PokerTH-loglêer uit na HTML</translation>
+    </message>
+    <message>
+        <source>PokerTH HTML log (*.html)</source>
+        <translation>PokerTH se HTML-log (*.html)</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to plain text</source>
+        <translation>Voer PokerTH-loglêer uit na skoonteks</translation>
+    </message>
+    <message>
+        <source>PokerTH plain text log (*.txt)</source>
+        <translation>PokerTH se skoonteks-log (*.txt)</translation>
+    </message>
+    <message>
+        <source>Save PokerTH log file</source>
+        <translation>Stoor PokerTH-loglêer</translation>
+    </message>
+    <message>
+        <source>PokerTH SQL log (*.pdb)</source>
+        <translation>PokerTH-SQL-log (*.pdb)</translation>
+    </message>
+    <message>
+        <source>No file received.</source>
+        <translation>Geen lêer ontvang nie.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many uploads.</source>
+        <translation>Lêer is verwerp weens te veel oplaaie.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many recent uploads. Please try again later.</source>
+        <translation>Lêer is verwerp weens te veel onlangse oplaaie. Probeer asseblief later weer.</translation>
+    </message>
+    <message>
+        <source>The file is too large.</source>
+        <translation>Die lêer is te groot.</translation>
+    </message>
+    <message>
+        <source>This file is not a valid and current PokerTH log file.</source>
+        <translation>Hierdie lêer is nie &apos;n geldige, huidige PokerTH-loglêer nie.</translation>
+    </message>
+    <message>
+        <source>Internal error. Please try again later. ID: </source>
+        <translation>Interne fout. Probeer asseblief later weer. ID: </translation>
+    </message>
+    <message>
+        <source>Uploading log file</source>
+        <translation>Oplaai van loglêer</translation>
+    </message>
+    <message>
+        <source>Upload failed. Please check your internet connection!
+Uploading log files may fail if you are using an http proxy.</source>
+        <translation>Kon nie oplaai nie. Kontroleer asseblief jou internetverbinding!
+Om loglêers op te laai, kan misluk as jy &apos;n HTTP-instaanbediener gebruik.</translation>
+    </message>
+    <message>
+        <source>Processing of the log file on the web server failed.
+Please verify that you are uploading a valid PokerTH log file.</source>
+        <translation>Die webbediener kon nie die loglêer verwerk nie.
+Bevestig asseblief dat jy &apos;n geldige PokerTH-loglêer oplaai.</translation>
+    </message>
+    <message>
+        <source>Failure reason: </source>
+        <translation>Rede vir mislukking: </translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Aangaande</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projek</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Vertaling</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Samuel Murray, afrikaans[at]gmail[dot]com&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Dankie aan</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Lisensie</translation>
+    </message>
+    <message>
+        <source>Third party libs</source>
+        <translation>Derdeparty-biblioteke</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Toemaak</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Samuel Murray, afrikaans[at]gmail[dot]com&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1 for Android (API%2)</source>
+        <translation>PokerTH %1 vir Android (API%2)</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Aangaande PokerTH %1</translation>
+    </message>
+    <message>
+        <source>- Wikimedia Commons: for a variety of avatar images</source>
+        <translation>- Wikimedia Commons: vir &apos;n verskeidenheid gewilde avatarprente</translation>
+    </message>
+    <message>
+        <source>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people</source>
+        <translation>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: vir mensavatar-prente</translation>
+    </message>
+    <message>
+        <source>- ZeiZei: for miscellaneous avatar images</source>
+        <translation>- ZeiZei: vir diverse avatarprente</translation>
+    </message>
+    <message>
+        <source>- kde-look.org: for various GPL-licensed sounds</source>
+        <translation>- kde-look.org: vir &apos;n verskeidenheid GPL-gelisensieerde klanke</translation>
+    </message>
+    <message>
+        <source>- doc_dos: for self-recorded chip sounds</source>
+        <translation>- doc_dos: vir selfopgeneemde skyfieklanke</translation>
+    </message>
+    <message>
+        <source>- thiger, dunkanx, BerndA, coldz, drull: for various patches</source>
+        <translation>- thiger, dunkanx, BerndA, coldz, drull: vir &apos;n verskeidenheid pleisters</translation>
+    </message>
+    <message>
+        <source>- kraut: for hosting and administering the internet game server</source>
+        <translation>- kraut: vir huisvesting en administrasie van internetspelbediener</translation>
+    </message>
+    <message>
+        <source>- danuxi: for the start-window background and danuxi1 table background</source>
+        <translation>- danuxi: vir beginvenster-agtergrondprent en Danuxi1-tafel se agtergrond</translation>
+    </message>
+    <message>
+        <source>- heyn: for moderating the forum and organizing the bug tracker and feature requests</source>
+        <translation>- heyn: vir modereer van forum en hantering van foutopsporing en wenslys</translation>
+    </message>
+    <message>
+        <source>- texas_outlaw: for new table sounds</source>
+        <translation>- texas_outlaw: vir nuwe tafelklanke</translation>
+    </message>
+    <message>
+        <source>- Poker engine for the popular Texas Hold&apos;em Poker</source>
+        <translation>- Poker-enjin vir die gewilde Texas Holdem-poker</translation>
+    </message>
+    <message>
+        <source>- Single-player games with up to 9 computer opponents</source>
+        <translation>- Enkelspeler-spelle met tot 9 rekenaaropponente</translation>
+    </message>
+    <message>
+        <source>- Multiplayer network games</source>
+        <translation>- Multispeler-netwerkspelle</translation>
+    </message>
+    <message>
+        <source>- Online games</source>
+        <translation>- Internetspelle aanlyn</translation>
+    </message>
+    <message>
+        <source>- Customizable GUI with an online style gallery</source>
+        <translation>- Aanknip-GUI met aanlyn stylgalery</translation>
+    </message>
+    <message>
+        <source>- Online ranking website with result tables</source>
+        <translation>- Aanlyn gradeer-webwerf met resultaattabelle</translation>
+    </message>
+    <message>
+        <source>Project page:</source>
+        <translation>Projekbladsy:</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Outeurs:</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, GUI implementation, graphics editing, Linux package</source>
+        <translation>aanvanklike idee, basiese argitektuur, GUI-werking, GUI-grafikawerk, Linux-pakket</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, engine development</source>
+        <translation>aanvanklike idee, basiese argitektuur, enjinontwikkeling</translation>
+    </message>
+    <message>
+        <source>basic architecture, network development, Windows package, macOS package</source>
+        <translation>basiese argitektuur, netwerkontwikkeling, Windows-pakket, MacOS-pakket</translation>
+    </message>
+    <message>
+        <source>initial GUI graphics design</source>
+        <translation>aanvanklike GUI-grafikaontwerp</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>ontwikkeling van webkliënt</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Skep netwerkspel</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Netwerkspel-instellings</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blindes</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Gebruik gestoorde blindesinstellings</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Verander blindesinstellings...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Uittelling vir speleraksie:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Wagtyd tussen hande:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skep spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Sluit by netwerkspel aan</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Koppel aan netwerkspel</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Bedienerprofiele</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Poort</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Stoor</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Gebruik SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Wat is dit hierdie?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Gebruik IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Wat is dit hierdie?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Poort:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP-adres / domeinnaam:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profielnaam:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>myServerProfile1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Koppel</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Toemaak</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Kon nie bedienerprofiellêer laai nie</translation>
+    </message>
+    <message>
+        <source>Could not load server-profiles-file:
+%1</source>
+        <translation>Kon nie bedienerprofielelêer laai nie:
+%1</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Kon nie bedienerprofiel stoor nie</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>&apos;n Profiel genaamd %1 bestaan reeds.
+Wil jy dit oorheenskryf?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Kon nie bedienerprofiellys lees nie</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Kon nie bedienerprofielelys lees nie</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Kon nie bedienerprofiellêer stoor nie</translation>
+    </message>
+    <message>
+        <source>Could not save server-profiles-file:
+%1</source>
+        <translation>Kon nie bedienerprofielelêer stoor nie:
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Begin netwerkspel</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Gekoppelde spelers</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Vul aan met rekenaaropponente</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Skop speler</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klets</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Begin spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Bedienerfout</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Jy moenie jouself uit hierdie spel skop nie!</translation>
+    </message>
+</context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Die oopbron-Texas Holdem-enjin</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Begin</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Voorkamer</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klets</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>PokerTH tydens netwerkspel toemaak</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Jy is die gasheerbediener. Wil jy nog steeds PokerTH toemaak?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internetspelboodskap</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Let op! Wil jy regtig die huidige spel verlaat en na die voorkamer terugkeer?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Klets werk net vir geregistreerde spelers.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Toeskouers</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Kans</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Skop</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Wil jy &lt;b&gt;%1&lt;/b&gt;&lt;br&gt; uit hierdie spel skop?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sek oor</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>stem</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>stemme</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Speler &lt;b&gt;%1&lt;/b&gt; het &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt; teen hom. &lt;b&gt;%4&lt;/b&gt; stem(e) nodig om te skop.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Jy het &lt;b&gt;%1&lt;/b&gt; %2 teen jou.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; stem(e) nodig om te skop.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Stoor</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluit</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Pas toe</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hulp</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ja vir &amp;almal</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nee</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;ee vir almal</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Staak</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Probeer weer</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoreer</translation>
     </message>
 </context>
 </TS>

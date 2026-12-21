@@ -1,0 +1,9 @@
+Copyright (C) pokerth development team (see the pokerth software and/or pokerth.net for details)
+and
+Copyright (C) 2009 doc_dos (doc@neverchangearunningsystem.de)
+
+These style files are based on the pokerth default table licensed under the GPLv2. The modifications, including the Golden Palms graphic and lettering are original and created from scratch by doc_dos who releases these files under the terms of the same license as the original pokerth style files: the GPLv2 *.
+
+doc_dos denies any association with any organization or person that might be called Golden Palms, and denies having based any element of the designs on (material of) such an organization or person. doc_dos considers Golden Palms in this context to be a generic metaphor for a luxurious tropical environment in which one may like to play poker.
+
+* These files are free software; you can redistribute them and/or modify them under the terms of the GNU General Public License v2 as published by the Free Software Foundation (also found in the pokerth software under About Pokerth -> License)

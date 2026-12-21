@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Πρόταση παικτών στα δικά σας παιχνίδια κοινότητας</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Διάταξη</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Διάταξη:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Μοντέρνα</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Κλασική (widget client)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Μόνο μοντέρνα διάταξη:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Απόδοση μέσω λογισμικού – για παλιό υλικό γραφικών (μετά από επανεκκίνηση)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <source>Send</source>
         <translation>Αποστολή</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Συνομιλίες</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Συνομιλία με %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Δεν έχει επιλεγεί συνομιλία</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Μηνύματα</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Μηνύματα (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,1177 @@ and go back to the lobby?</source>
 and disconnect from the server?</source>
         <translation>Προσοχή! Θέλετε πράγματι να αποχωρήσετε από το λόμπι
 και να αποσυνδεθείτε από τον διακομιστή;</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Αλλαγή Τυφλού Πονταρίσματος (Blinds)</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Αρχικό blind:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Αύξηση blind:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Κάθε:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>μοιρασιές</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>λεπτά</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Τύπος αύξησης:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Πάντα διπλό blind</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Χειροκίνητη σειρά blinds:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Πρόσθεση</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Μετά:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Αύξηση κατά:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Κράτησε το τελευταίο blind</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Χειροκίνητη σειρά blinds</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Δεν μπορείς να ορίσεις πάνω απο 30 χειροκίνητα blinds.</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Έναρξη Τοπικού Παιχνιδιού (1 Παίχτης)</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Επιλογές Τοπικού Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Αρχικό Ποσό:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Αποθηκευμένες επιλογές για τα blinds</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Αλλαγή επιλογών για τα blinds ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Ταχύτητα:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Προσφορά μετάφρασης συνομιλίας (σύμβολο υδρογείου δίπλα στα μηνύματα)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Εμφανίζει ένα σύμβολο υδρογείου δίπλα στα εισερχόμενα μηνύματα συνομιλίας. Πατώντας το, το μήνυμα μεταφράζεται στη γλώσσα που έχετε επιλέξει μέσω εξωτερικής υπηρεσίας (Google Μετάφραση ή εναλλακτικά MyMemory). Δεν αποστέλλεται τίποτα μέχρι να το πατήσετε.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Επιλογές</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Εμφάνιση</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Γλώσσα:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Εμφάνιση animation για τις κάρτες που χάνουν</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Εμφάνιση animation όταν γυρίζουν τα φύλλα</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Εμφάνιση δεικτών για το μικρό και το μεγάλο blind</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Εμφάνιση των φύλλων μου μόνο με το πάτημα του ποντικιού</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Αντιστροφή σειράς των κουμπιών F (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Παιχνίδι Δικτύου / Internet</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Απευθείας ενεργοποίηση του πεδίου πονταρίσματος όταν έρχεται η σειρά μου</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Ήχος</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Ηχητικά Εφέ</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Ένταση ήχου:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Κατηγορίες Ήχου </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Αναπαραγωγή ήχων σε ενέργειες όπως &quot;ντούκου&quot;, &quot;μέσα&quot;, &quot;ρελάνς&quot;</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Αναπαραγωγή ειδοποιήσεων στο lobby chat</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Αναπαραγωγή ειδοποιήσεων σε παιχνίδι δικτύου/internet, όπως &quot;παίχτης εισήλθε στο παιχνίδι&quot;</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Επιλογές Τοπικού Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Αρχικό Ποσό:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Αρχικό blind:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Αύξηση blind:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Κάθε:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>μοιρασιές</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>λεπτά</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Τύπος αύξησης:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Πάντα διπλό blind</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Χειροκίνητη σειρά blinds:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Επεξεργασία...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Ταχύτητα Παιχνιδιού:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Παύση μεταξύ ανοίγματος φύλλων (επιλογή κουμπιού &quot;έναρξη&quot; για να συνεχίσεις)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Εμφάνιση μενού επιλογών παιχνιδιού σε κάθε καινούργιο παιχνίδι</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Επιλογές Παιχνιδιού Δικτύου</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Μέγιστος αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Χρόνος αναμονής για τον παίχτη:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Επιλογές Server Δικτύου</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Server Port:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Use SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Use IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;Τί είναι αυτό;&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Τί είναι αυτό;&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Επιλογές Παιχνιδιού στο Internet</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Επιλογές Παιχνιδιού&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; όπως &quot;Μέγιστος Αριθμός Παιχτών&quot;, &quot;Αρχικό Ποσό&quot; και &quot;Μικρό Blind&quot; θα χρησιμοποιηθούν &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;όπως στις επιλογές Παιχνιδιού Δικτύου.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Server Address:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Κωδικός για πριβέ παιχνίδι:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Computer Engine</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Αντίπαλος 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Αντίπαλος 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Αντίπαλος 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Αντίπαλος 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Αντίπαλος 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Αντίπαλος 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;(new line)
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Σημείωση: Η καλύτερη ποιότητα εικόνας είναι αυτή με ratio: &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Ενεργοποίηση/Απενεργοποίηση Logging</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Διεύθυνση Αρχείου Log: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Κράτα log σε κάθε: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>ενέργεια (πολύ συχνή πρόσβαση στο δίσκο)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>μοίρασμα (μέτρια πρόσβαση στο δίσκο)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>παιχνίδι (χαμηλή πρόσβαση στο δίσκο)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Μηνύματα Log</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Ψευδώνυμα/Εικόνα Παίχτη</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Εμφάνιση:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Εμφάνιση δεξιού toolbox </translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Αυτόματο (Σύστημα)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ανοιχτό</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Σκούρο</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Εμφάνιση κουμπιών πονταρίσματος 33%/50%/100% του pot</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Ειδοποίηση όταν μοιράζονται νέα φύλλα</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Λάθος Επιλογές</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Η επιλεγμένη εικόνα για την τράπουλα δεν υπάρχει.
+Παρακαλώ επιλέξτε μια σωστή εικόνα!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Η διεύθυνση του αρχείου log δεν υπάρχει.
+Παρακαλώ επιλέξτε μια σωστή διεύθυνση!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Η γλώσσα άλλαξε</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Έχετε επιλέξει την γλώσσα %1.
+Παρακαλώ επανεκκινήστε το PokerTH για να &quot;φορτωθεί&quot; η νέα γλώσσα!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Επιλέξτε την εικόνα της τράπουλας</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Εικόνες (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Άνοιγμα φακέλου</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Λάθος Blinds</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Το πρώτο στοιχείο της λίστας με τα χειροκίνητα blind
+είναι μικρότερο απ&apos; το τρέχων πρώτο-μικρό-blind!
+Το πρώτο-μικρό-blind θα τεθεί στην μέγιστη επιτρεπόμενη τιμή.</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Λάθος Δικτύου</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Μια νέα έκδοση του PokerTH είναι διαθέσιμη.&lt;br&gt;Παρακαλώ επισκεφθείτε την διεύθυνση &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; και &quot;κατεβάστε&quot; την τελευταία έκδοση.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Αυτή η δοκιμαστική έκδοση του PokerTH έχει ξεπερασθεί.&lt;br&gt;Παρακαλώ επισκεφθείτε την διεύθυνση &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; και &quot;κατεβάστε&quot; την τελευταία έκδοση.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Ο server του PokerTH δεν υποστηρίζει αυτή την έκδοση του παιχνιδιού.&lt;br&gt;Παρακαλώ επισκεφθείτε την διεύθυνση &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; και &quot;κατεβάστε&quot; την τελευταία έκδοση.</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Δεν παραδόθηκε: ο/η %1 παίζει ακόμη και έχει ήδη μηνύματά σας σε αναμονή. Μπορείτε να γράψετε ξανά μόλις ο/η %1 επιστρέψει στο λόμπι.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>Ο/Η %1 παίζει αυτή τη στιγμή. Τα μηνύματά σας θα παραδοθούν μόλις ο/η %1 επιστρέψει στο λόμπι.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Λάθος Δικτύου</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Όνομα:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Σύνδεση με το Server</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Γίνεται σύνδεση με το Server ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Αναζήτηση διεύθυνσης...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Γίνεται σύνδεση με το server...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Έναρξη συνεδρίας...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Σύνδεση επιτυχής!</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internet Game Lobby</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Πληροφορίες Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Συνδεδεμένοι Παίχτες</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Συμπλήρωση με παίχτες-υπολογιστή</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Λίστα Χειροκίνητων Blinds:</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobby-Chat</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Έναρξη παιχνιδιού. Παρακαλώ περιμένετε...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Είσοδος σε πριβέ Παιχνίδι</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Επιχειρείτε να εισέλθετε σε ένα πριβέ παιχνίδι. Παρακαλώ δώστε τον κωδικό!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>ανοιχτό</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Πληροφορίες Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>σε εξέλιξη</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>παιχνίδια σε εξέλιξη: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>Ανοιχτά παιχνίδια: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>Συνδεδεμένοι παίχτες: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>μοιρασιές</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>λεπτά</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>διπλά blinds</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>Σειρά χειροκίνητων blinds</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Πρόβλημα στον Server</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Δεν χρειάζεται να διώξεις τον εαυτό σου απ&apos; το παιχνίδι!</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Το άβαταρ σου δεν εμφανίζεται πλέον</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Οι άλλοι παίκτες δεν βλέπουν πια το άβαταρ σου: η εικόνα ξεπερνά όσα δέχεται ο διακομιστής – στο μέγεθος αρχείου ή στις διαστάσεις.
+
+Να τη σμικρύνει το PokerTH για σένα; Το νέο άβαταρ θα ισχύσει από την επόμενη σύνδεση.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Λάθος Αρχείου Εικόνας</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Η εικόνα δεν ήταν δυνατό να μετατραπεί.
+Επίλεξε άλλο άβαταρ στις ρυθμίσεις!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Το άβαταρ προσαρμόστηκε</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Το άβαταρ σου σμικρύνθηκε. Οι άλλοι παίκτες θα το δουν ξανά μετά την επόμενη σύνδεσή σου.</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Νέο Παιχνίδι στο Internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Επιλογές Παιχνιδιού στο Internet</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Μέγιστος αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Αρχικό Ποσό:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Αποθηκευμένες επιλογές για τα blinds</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Αλλαγή επιλογών για τα blinds ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Χρόνος αναμονής για τον παίχτη:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Κωδικός:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Δημιουργία Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Σειρά Χειροκίνητων Blinds</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Πρόσθεση</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Μετά:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Πάντα διπλό blind</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Αύξηση κατά:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Κράτησε το τελευταίο blind</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Χειροκίνητη σειρά blinds</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Δεν μπορείς να ορίσεις πάνω απο 30 χειροκίνητα blinds.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Παρακαλώ επιλέξτε μια εικόνα</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Επιλέξτε μια εικόνα</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>People</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Miscellaneous</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Επιλογή εικόνας από αρχείο</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Λάθος Αρχείου Εικόνας</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Παρακαλώ επιλέξτε μια εικόνα απ&apos; τη λίστα!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Το μέγεθος του αρχείου της εικόνας είναι πολύ μεγάλο. (μέγιστο 30KB)
+Παρακαλώ επιλέξτε μια μικρότερη εικόνα!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Η εικόνα που επιλέξατε δεν υπάρχει.
+Παρακαλώ επιλέξτε μια σωστή εικόνα!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Επιλέξτε την εικόνα</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Εικόνες (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Η εικόνα άβαταρ δεν μπορεί να χρησιμοποιηθεί</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Η εικόνα που επέλεξες ξεπερνά όσα δέχεται ο διακομιστής – στο μέγεθος αρχείου ή στις διαστάσεις. Οι άλλοι παίκτες δεν θα την έβλεπαν.
+
+Να τη σμικρύνει το PokerTH για σένα;</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Η εικόνα δεν ήταν δυνατό να μετατραπεί.
+Επίλεξε μικρότερη εικόνα!</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Σχετικά</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Έργο</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Translation</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Ευχαριστίες</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Άδεια χρήσης</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>About PokerTH %1</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>ανάπτυξη διαδικτυακού πελάτη</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Δημιουργία Παιχνιδιού Δικτύου</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Επιλογές Παιχνιδιού Δικτύου</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Μέγιστος αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Αρχικό Ποσό:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Αποθηκευμένες επιλογές για τα blinds</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Αλλαγή επιλογών για τα blinds ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Χρόνος αναμονής για τον παίχτη:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Δημιουργία Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Είσοδος σε Παιχνίδι Δικτύου</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Σύνδεση με Παιχνίδι Δικτύου</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Προφίλ του Server</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Name</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Address</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Use SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Use IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP Address / Domain Name:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profile Name:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>myServerProfile1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Σύνδεση</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Load Server-Profile-File Error</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Save Server Profile Error</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>Ένα προφίλ με το όνομα: %1 υπάρχει ήδη.
+Θέλετε να το αντικαταστήσετε ?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Read Server-Profile List Error</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Could not read server-profiles list</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Save Server-Profile-File Error</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Έναρξη Παιχνιδιού Δικτύου</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Συνδεδεμένοι Παίχτες</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Συμπλήρωση με παίχτες-υπολογιστή</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Μέγιστος αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>&quot;Διώξε&quot; τον Παίχτη</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Έναρξη Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Πρόβλημα στον Server</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Δεν χρειάζεται να διώξεις τον εαυτό σου απ&apos; το παιχνίδι!</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Άκυρο</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Βοήθεια</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ναι</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ναι σε &amp;όλα</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>Ό&amp;χι</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Όχ&amp;ι σε όλα</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Ματαίωση</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Επανάληψη</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Παράβλεψη</translation>
     </message>
 </context>
 </TS>

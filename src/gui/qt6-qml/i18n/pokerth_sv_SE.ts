@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Föreslå spelare i dina egna community-spel</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Layout</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Layout:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klassisk (widget-klient)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Endast modern layout:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Programvarurendering – för äldre grafikhårdvara (efter omstart)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Starta om PokerTH så att loggfilerna sparas där.</translation>
         <source>Send</source>
         <translation>Skicka</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Konversationer</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Konversation med %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Ingen konversation vald</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Meddelanden</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Meddelanden (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,4409 @@ och återvända till lobbyn?</translation>
 and disconnect from the server?</source>
         <translation>OBS! Vill du verkligen lämna lobbyn
 och koppla från servern?</translation>
+    </message>
+</context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Fel i kortlekstema</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Allt OK!</translation>
+    </message>
+    <message>
+        <source>Some cards pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Vissa kortbilder saknas. Kontakta den som underhåller temat om problemet.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Vissa temafält saknas. Kontakta den som underhåller temat om problemet.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Det här temat är föråldrat. Kontakta den som underhåller temat om problemet.</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>Det valda kortlekstemat &quot;%1&quot; verkar vara ofullständigt eller felaktigt. 
+
+Följande fält: 
+%2 
+saknar värden. 
+
+Du kan ändå spela med den här kortleken, eftersom det som saknas ersätts med innehåll från PokerTH:s standardkortlek. 
+
+Kontakta kortlekstemats skapare via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Fields content missing</source>
+        <translation>Fel i kortlekstema – fältinnehåll saknas</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current card deck style &quot;%1&quot; were not found: 
+
+%2 
+
+Please contact the card deck style builder via &quot;%3&quot;.</source>
+        <translation>En eller flera bilder i det aktuella kortlekstemat &quot;%1&quot; hittades inte: 
+
+%2 
+
+Kontakta kortlekstemats skapare via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Pictures missing</source>
+        <translation>Fel i kortlekstema – bilder saknas</translation>
+    </message>
+    <message>
+        <source>Selected card deck style &quot;%1&quot; seems to be outdated. 
+The current PokerTH card deck style version is &quot;%2&quot;, but this deck has version &quot;%3&quot; set. 
+
+Anyway you can play with this deck, because the missing content will be filled up by PokerTH default card deck. 
+
+Please contact the card deck style builder via &quot;%4&quot;.</source>
+        <translation>Det valda kortlekstemat &quot;%1&quot; verkar vara föråldrat. 
+Den aktuella versionen av PokerTH:s kortleksteman är &quot;%2&quot;, men den här kortleken har version &quot;%3&quot; angiven. 
+
+Du kan ändå spela med den här kortleken, eftersom det som saknas ersätts med innehåll från PokerTH:s standardkortlek. 
+
+Kontakta kortlekstemats skapare via &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error - Outdated</source>
+        <translation>Fel i kortlekstema – föråldrat</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Det går inte att läsa in kortlekstemat från filen: %1 
+
+Kontrollera temafilen eller välj ett annat tema!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>Du har valt ett spelbordstema i stället för ett kortlekstema.
+Välj ett kortlekstema och försök igen!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Fel i spelbordstema</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be incomplete or defective. 
+
+The value(s) of: 
+%2 
+is/are missing. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>Det valda spelbordstemat &quot;%1&quot; verkar vara ofullständigt eller felaktigt. 
+
+Följande fält: 
+%2 
+saknar värden. 
+
+Du kan ändå spela med det här temat, eftersom det som saknas ersätts med innehåll från PokerTH:s standardtema. 
+
+Kontakta spelbordstemats skapare via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Fields content missing</source>
+        <translation>Fel i spelbordstema – fältinnehåll saknas</translation>
+    </message>
+    <message>
+        <source>One or more pictures from current game table style &quot;%1&quot; were not found: 
+
+%2 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder via &quot;%3&quot;.</source>
+        <translation>En eller flera bilder i det aktuella spelbordstemat &quot;%1&quot; hittades inte: 
+
+%2 
+
+Du kan ändå spela med det här temat, eftersom det som saknas ersätts med innehåll från PokerTH:s standardtema. 
+
+Kontakta spelbordstemats skapare via &quot;%3&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Pictures missing</source>
+        <translation>Fel i spelbordstema – bilder saknas</translation>
+    </message>
+    <message>
+        <source>Selected game table style &quot;%1&quot; seems to be outdated. 
+The current PokerTH game table style version is &quot;%2&quot;, but this style has version &quot;%3&quot; set. 
+
+Anyway you can play with this style, because the missing content will be filled up by PokerTH default style. 
+
+Please contact the game table style builder  via &quot;%4&quot;.</source>
+        <translation>Det valda spelbordstemat &quot;%1&quot; verkar vara föråldrat. 
+Den aktuella versionen av PokerTH:s spelbordsteman är &quot;%2&quot;, men det här temat har version &quot;%3&quot; angiven. 
+
+Du kan ändå spela med det här temat, eftersom det som saknas ersätts med innehåll från PokerTH:s standardtema. 
+
+Kontakta spelbordstemats skapare via &quot;%4&quot;.</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error - Outdated</source>
+        <translation>Fel i spelbordstema – föråldrat</translation>
+    </message>
+    <message>
+        <source>Everything OK!</source>
+        <translation>Allt OK!</translation>
+    </message>
+    <message>
+        <source>Some pictures are missing, please contact style maintainer for this issue.</source>
+        <translation>Vissa bilder saknas. Kontakta den som underhåller temat om problemet.</translation>
+    </message>
+    <message>
+        <source>Some style fields are missing, please contact style maintainer for this issue.</source>
+        <translation>Vissa temafält saknas. Kontakta den som underhåller temat om problemet.</translation>
+    </message>
+    <message>
+        <source>This style is outdated, please contact style maintainer for this issue.</source>
+        <translation>Det här temat är föråldrat. Kontakta den som underhåller temat om problemet.</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>Det går inte att läsa in spelbordstemat från filen: %1 
+
+Kontrollera temafilen eller välj ett annat tema!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>Du har valt ett kortlekstema i stället för ett spelbordstema.
+Välj ett spelbordstema och försök igen!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>Ändra mörkinställningar</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Första lilla mörken:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Höj mörkarna:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Intervall:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>händer</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuter</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Höjningssätt:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Dubbla alltid mörkarna</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuell mörkordning:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lägg till</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Efteråt:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Höj alltid med:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behåll den sista mörken</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>Ctrl+S</source>
+        <translation>Ctrl+S</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuell mörkordning</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Du kan inte ange fler än 30 manuella mörkar.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH 0.6-beta - Den öppna pokermotorn för Texas Hold&apos;em</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>Kombinationer</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chatt</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>33%</source>
+        <translation>33%</translation>
+    </message>
+    <message>
+        <source>50%</source>
+        <translation>50%</translation>
+    </message>
+    <message>
+        <source>100%</source>
+        <translation>100%</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>Logg</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>Frånvarande</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>Manuellt agerande (standard)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>Passa/lägg dig automatiskt</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>Passa/syna allt automatiskt</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>Hastighet:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Starta lokalt spel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Avsluta</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>Om PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>Inställningar ...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Skapa nätverksspel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+O</source>
+        <translation>Ctrl+O</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Anslut till nätverksspel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+J</source>
+        <translation>Ctrl+J</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>Helskärm</translation>
+    </message>
+    <message>
+        <source>Ctrl+F</source>
+        <translation>Ctrl+F</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>Visa/dölj chattfönstret</translation>
+    </message>
+    <message>
+        <source>Ctrl+T</source>
+        <translation>Ctrl+T</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>Visa/dölj fönstret med handkombinationer</translation>
+    </message>
+    <message>
+        <source>Ctrl+H</source>
+        <translation>Ctrl+H</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>Visa/dölj loggfönstret</translation>
+    </message>
+    <message>
+        <source>Ctrl+L</source>
+        <translation>Ctrl+L</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetspel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>Visa/dölj frånvarofönstret</translation>
+    </message>
+    <message>
+        <source>Ctrl+A</source>
+        <translation>Ctrl+A</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kasta ut</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>Tidsgräns för omröstning:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>Ja</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>Nej</translation>
+    </message>
+    <message>
+        <source>Player info</source>
+        <translation>Spelarinformation</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Sannolikhet</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Inställningar</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Anpassa PokerTH</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Anpassa PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>Ctrl+X</source>
+        <translation>Ctrl+X</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>Omröstningen startades av:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>Visa/dölj sannolikhetsfönstret</translation>
+    </message>
+    <message>
+        <source>Ctrl+C</source>
+        <translation>Ctrl+C</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Visa</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Inställningar</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>Tangentgenväg: &lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Starta lokalt spel</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Inställningar för lokalt spel</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Antal spelare:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Mörkar</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Använd sparade mörkinställningar</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Ändra mörkinställningar ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Hastighet:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Offer chat translation (globe symbol next to messages)</source>
+        <translation>Erbjud chattöversättning (jordglobssymbol bredvid meddelanden)</translation>
+    </message>
+    <message>
+        <source>Shows a globe symbol next to incoming chat messages. Tapping it translates that message into your selected language using an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap it.</source>
+        <translation>Visar en jordglobssymbol bredvid inkommande chattmeddelanden. Om du trycker på den översätts meddelandet till ditt valda språk via en extern tjänst (Google Översätt, eller MyMemory som reserv). Ingenting skickas förrän du trycker på den.</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <translation>Inställningar</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>Gränssnitt</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>Språk:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>Visa animering där kort som inte vinner tonas ut</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>Visa animering när kort vänds</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>Visa knappar för lilla och stora mörken</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>Visa egna kort enbart vid musklick</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>Vänd på ordningen för funktionstangenterna (F1–F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>Nätverks-/internetspel</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>Flytta tangentbordsfokus till insatsfältet när det är din tur</translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>Ljud</translation>
+    </message>
+    <message>
+        <source>Factory Settings</source>
+        <translation>Fabriksinställningar</translation>
+    </message>
+    <message>
+        <source>Common</source>
+        <translation>Allmänt</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>Visa inte startbild vid programstart</translation>
+    </message>
+    <message>
+        <source>Show country flag in the corner of avatar</source>
+        <translation>Visa landsflagga i avatarens hörn</translation>
+    </message>
+    <message>
+        <source>Activate the &quot;accidentally call after big raise&quot; blocker</source>
+        <translation>Aktivera skyddet mot att syna av misstag efter en stor höjning</translation>
+    </message>
+    <message>
+        <source>Do not hide avatars of players which are on the ignore list</source>
+        <translation>Dölj inte avatarer för spelare på ignoreringslistan</translation>
+    </message>
+    <message>
+        <source>Show network state color on the avatar</source>
+        <translation>Visa nätverksstatus med en färg på avataren</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>Spelbord</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Beskrivning</translation>
+    </message>
+    <message>
+        <source>Maintainer</source>
+        <translation>Ansvarig</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>Kortlek</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>Kortbaksida</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>Använd kortbaksida från korttemat</translation>
+    </message>
+    <message>
+        <source>Use separate card back style:</source>
+        <translation>Använd separat tema för kortbaksidan:</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>Använd egen bild på kortbaksidan:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>Spela ljudeffekter</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>Volym:</translation>
+    </message>
+    <message>
+        <source>10</source>
+        <translation>10</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>Ljudkategorier </translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>Spela ljud för handlingar som ”passa”, ”syna” och ”höja”</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>Spela upp aviseringar från lobbychatten</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>Spela upp aviseringar från nätverks-/internetspel, t.ex. ”spelare anslöt till spelet”</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Tillåt åskådare att titta på spelet</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>Inställningar för lokalt spel</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>Antal spelare:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Första lilla mörken:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>Höj mörkarna:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>Intervall:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>händer</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuter</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>Höjningssätt:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Dubbla alltid mörkarna</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>Manuell mörkordning:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>Redigera ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>Hastighet:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>Pausa mellan händerna (tryck på startknappen för att fortsätta)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>Visa inställningsrutan vid varje nytt spel</translation>
+    </message>
+    <message>
+        <source>Computer player strength:</source>
+        <translation>Datorspelarnas styrka:</translation>
+    </message>
+    <message>
+        <source>Classic</source>
+        <translation>Klassisk</translation>
+    </message>
+    <message>
+        <source>Strong</source>
+        <translation>Stark</translation>
+    </message>
+    <message>
+        <source>Applies to local games. In network games the server decides how strong its computer players are.</source>
+        <translation>Gäller lokala spel. I nätverksspel bestämmer servern hur starka dess datorspelare är.</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Inställningar för nätverksspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>Reset all settings to default ...</source>
+        <translation>Återställ alla inställningar till standardvärden ...</translation>
+    </message>
+    <message>
+        <source>Note: You can not reset all settings to default during a running game!</source>
+        <translation>Obs: Du kan inte återställa alla inställningar till standardvärden under ett pågående spel!</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Betänketid:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>Inställningar för nätverksserver</translation>
+    </message>
+    <message>
+        <source>Server Password:</source>
+        <translation>Serverlösenord:</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>Serverport:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Använd SCTP</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Använd IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://sv.wikipedia.org/wiki/Ipv6&quot;&gt;Vad är det här?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://sv.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;Vad är det här?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Show network state color in the corner of the avatar</source>
+        <translation>Visa nätverksstatus med en färg i avatarens hörn</translation>
+    </message>
+    <message>
+        <source>Enables the official community tournament templates (BBC Steps, Monthly Cup, WEC) in the create-game dialog and the &quot;Suggest players&quot; button in the waiting room of your own BBC/WEC invite game. Only relevant for the few BBC/WEC hosts.</source>
+        <translation>Aktiverar de officiella community-turneringsmallarna (BBC Steps, Monthly Cup, WEC) i dialogrutan för att skapa spel och knappen ”Föreslå spelare” i väntrummet för ditt eget BBC-/WEC-spel med inbjudan. Gäller bara de få som är värdar för BBC-/WEC-spel.</translation>
+    </message>
+    <message>
+        <source>Community tournaments (BBC/WEC templates + player suggestion)</source>
+        <translation>Community-turneringar (BBC-/WEC-mallar och spelarförslag)</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Inställningar för internetspel</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Obs: Standardinställningar för &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;spelet&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; som ”Maximalt antal spelare”, ”Startkapital” och ”Lilla mörken” hämtas &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;från inställningarna för nätverksspel.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>Serveradress:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>Använd lösenord för privat spel:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>Datormotståndare</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>Motståndare 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>Motståndare 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>Motståndare 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>Motståndare 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>Motståndare 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>Motståndare 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Obs: Bäst avatarkvalitet med bildförhållandet &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;bredd=50, höjd=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Human Player:</source>
+        <translation>Mänsklig spelare:</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>Aktivera/inaktivera loggning</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>Katalog för loggar: </translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>Skriv till loggen efter varje: </translation>
+    </message>
+    <message>
+        <source>Note: Best quality with image ratio like width=48, height=76.</source>
+        <translation>Obs: Bäst kvalitet med bildförhållandet bredd=48, höjd=76.</translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>handling (många skrivningar till disk)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>hand (medelmånga skrivningar till disk)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>parti (få skrivningar till disk)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>Loggmeddelanden</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>Spelarnamn/avatarer</translation>
+    </message>
+    <message>
+        <source>Appearance:</source>
+        <translation>Utseende:</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>Visa höger verktygsruta</translation>
+    </message>
+    <message>
+        <source>Auto (System)</source>
+        <translation>Automatiskt (system)</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <translation>Ljus</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <translation>Mörk</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>Visa vänster verktygsruta</translation>
+    </message>
+    <message>
+        <source>Show 33%/50%/100% pot bet sizing buttons</source>
+        <translation>Visa insatsknappar för 33 %/50 %/100 % av potten</translation>
+    </message>
+    <message>
+        <source>Disable emoji reactions</source>
+        <translation>Inaktivera emojireaktioner</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hämta nya spelbordsteman för PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hämta nya kortleksteman för PokerTH ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Play blind raise notification</source>
+        <translation>Spela upp avisering vid höjning av mörkar</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>Avisering när nya kort delas ut</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>URL för automatisk serverkonfiguration</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>Serverlistans adress:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>Manuell serverkonfiguration</translation>
+    </message>
+    <message>
+        <source>Use TLS</source>
+        <translation>Använd TLS</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Transport_Layer_Security&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Transport_Layer_Security&quot;&gt;Vad är det här?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>(This nick will also be used for the online game login)</source>
+        <translation>(Det här spelarnamnet används också för inloggning till internetspel)</translation>
+    </message>
+    <message>
+        <source>Note: Best avatar quality with image ratio like width=50, height=50.</source>
+        <translation>Obs: Bäst avatarkvalitet med bildförhållandet bredd=50, höjd=50.</translation>
+    </message>
+    <message>
+        <source>Store log files for:</source>
+        <translation>Spara loggfiler i:</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> dygn</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>Lokalt spel</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Nätverksspel</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetspel</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>Spelarnamn/avatarer</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>Visa sannolikheter för korthänder</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>Avatarserver:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>Översätt inte pokertermer som ”check”, ”call” och ”raise” i spelbordets tema</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>Lägg till ...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>Förhandsvisning - information:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Obs: Bäst kvalitet med bildförhållandet &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;bredd=48, höjd=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Paus mellan händer:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>Server</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <source>Note: Default Game Settings like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used from Network Game Settings.</source>
+        <translation>Obs: Standardinställningar för spelet, som ”Maximalt antal spelare”, ”Startkapital” och ”Lilla mörken”, hämtas från inställningarna för nätverksspel.</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Standardnamn för spel:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>Standardtyp av spel:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Endast registrerade spelare</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Endast inbjudna spelare</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Rankningsspel</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>Visa lobbychatt</translation>
+    </message>
+    <message>
+        <source>Automatically leave the table after the game finished</source>
+        <translation>Lämna bordet automatiskt när spelet är slut</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>Ignorerade spelare</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>Spelare</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>Ta bort spelare</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Mänsklig spelare:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(Det här spelarnamnet används också för inloggning till internetspel)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>Motståndare 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>Motståndare 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>Motståndare 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>Inställningsfel</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Den angivna bilden för kortbaksidan finns inte.
+Välj en giltig bild!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>Den angivna mappen finns inte.
+Välj en giltig mapp för loggfiler.</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>Nytt språk valt</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>Du har bytt språk till %1.
+Starta om PokerTH för att se förändringen.</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>Välj bild för kortens baksida</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Bilder (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>Öppna mapp</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>Fel på mörkar</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>Det första värdet i din manuella lista över mörkar 
+är mindre än den nuvarande första lilla mörken!
+Den första lilla mörken kommer att ställas in på det högsta tillåtna värdet.</translation>
+    </message>
+    <message>
+        <source>UI Scale (0 = Auto):</source>
+        <translation>Gränssnittsskala (0 = automatiskt):</translation>
+    </message>
+    <message>
+        <source>Auto</source>
+        <translation>Automatiskt</translation>
+    </message>
+    <message>
+        <source>0 = automatic scaling to fit screen.
+50-150 = manual percentage (requires restart).</source>
+        <translation>0 = automatisk skalning för att passa skärmen.
+50–150 = manuell procentsats (kräver omstart).</translation>
+    </message>
+    <message>
+        <source>The opponent names are not unique.
+Please choose different names for each Opponent!</source>
+        <translation>Motståndarnas namn är inte unika.
+Välj olika namn för varje motståndare!</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>Den angivna adressen till serverlistan är inte en giltig URL.
+Ange en giltig adress till serverlistan!</translation>
+    </message>
+    <message>
+        <source>Settings Information</source>
+        <translation>Information om inställningar</translation>
+    </message>
+    <message>
+        <source>You have changed the log file directory.
+Please restart PokerTH to use the new directory for the log files!</source>
+        <translation>Du har ändrat katalogen för loggfiler.
+Starta om PokerTH för att använda den nya katalogen för loggfilerna!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>Ansvarigs namn</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>Ansvarigs e-postadress</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>Skapad</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>Fönsterbeteende</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>skalbart</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fast</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>Minsta storlek</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>Största storlek</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>Fast storlek</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>Välj tema för spelbordet</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>PokerTH-teman för spelbord (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>Fel i spelbordstema</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Den valda filen med spelbordstema finns redan i listan. 
+Välj en annan att lägga till!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>Fel på fil med spelbordstema</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Kunde inte läsa in filen med spelbordstema korrekt. 
+Temat läggs inte till i listan!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>Välj tema för kortleken</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>PokerTH-teman för kortlekar (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>Fel i kortlekstema</translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>Den valda filen med kortlekstema finns redan i listan. 
+Välj en annan att lägga till!</translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>Fel på fil med kortlekstema</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>Kunde inte läsa in filen med kortlekstema korrekt. 
+Temat läggs inte till i listan!</translation>
+    </message>
+    <message>
+        <source>PokerTH - Settings</source>
+        <translation>PokerTH - inställningar</translation>
+    </message>
+    <message>
+        <source>Attention: this will delete all your personal settings and close PokerTH!
+Do you really want to reset factory settings?</source>
+        <translation>Obs: Detta raderar alla dina personliga inställningar och stänger PokerTH!
+Vill du verkligen återställa fabriksinställningarna?</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 Internetspel</translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 Skapa nätverksspel</translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 Anslut till nätverksspel</translation>
+    </message>
+    <message>
+        <source>&amp;5 Logs</source>
+        <translation>&amp;5 Loggar</translation>
+    </message>
+    <message>
+        <source>Logs ...</source>
+        <translation>Loggar ...</translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 Starta lokalt spel</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>Nätverksspel</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>Starta lokalt spel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>Internetspel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>Om PokerTH</translation>
+    </message>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Skapa nätverksspel</translation>
+    </message>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Anslut till nätverksspel</translation>
+    </message>
+    <message>
+        <source>Start Local Game</source>
+        <translation>Starta lokalt spel</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH</source>
+        <translation>Anpassa PokerTH</translation>
+    </message>
+    <message>
+        <source>Return</source>
+        <translation>Return</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>Internetspel</translation>
+    </message>
+    <message>
+        <source>Logs</source>
+        <translation>Loggar</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>Anpassa PokerTH ...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Avsluta</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>Skapa nätverksspel ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>Anslut till nätverksspel ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>PokerTH - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH - Texas Holdem-motorn med öppen källkod</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;PokerTH</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Inställningar</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Nätverksfel</translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>Ingen serveradress har angetts.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>En ogiltig port har angetts (portarna 0–1023 är inte tillåtna).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>Kunde inte skapa en socket för TCP-kommunikation.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>Kunde inte ställa in IP-adressen.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>Kunde inte ställa in porten för den här typen av adress.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>Kunde inte koppla servernamnet till en IP-adress.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>Kunde inte binda till porten – välj en annan port.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>Internt nätverksfel: &quot;listen&quot; misslyckades.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>Serverkörningen avslutades.</translation>
+    </message>
+    <message>
+        <source>Could not connect to the server.
+
+The server might still be processing a previous connection attempt.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, the server might be temporarily unavailable.</source>
+        <translation>Kunde inte ansluta till servern.
+
+Servern kan fortfarande bearbeta ett tidigare anslutningsförsök.
+Vänligen vänta ett ögonblick och försök igen om cirka 1 minut.
+
+Om problemet kvarstår kan servern vara tillfälligt otillgänglig.</translation>
+    </message>
+    <message>
+        <source>Connection timed out.
+
+The server might be busy or still processing a previous connection.
+Please wait a moment and try again in about 1 minute.
+
+If the problem persists, please check the server address or try again later.</source>
+        <translation>Anslutningstiden överskreds.
+
+Servern kan vara upptagen eller fortfarande bearbeta en tidigare anslutning.
+Vänligen vänta ett ögonblick och försök igen om cirka 1 minut.
+
+Om problemet kvarstår, vänligen kontrollera serveradressen eller försök senare.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>Internt nätverksfel: &quot;select&quot; misslyckades.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>Internt nätverksfel: &quot;send&quot; misslyckades.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>Internt nätverksfel: dubblerad TCP-anslutning.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Ett ogiltigt nätverkspaket har mottagits.
+Försäkra dig om att alla spelare använder samma version av PokerTH.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>Internt programfel.
+Försäkra dig om att alla spelare använder samma version av PokerTH.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>Ogiltig URL till serverlistan.
+Korrigera adressen i inställningarna.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>PokerTH:s internetserverlista innehåller ogiltiga data.
+Om du använder en egen serverlista, kontrollera att dess format är korrekt.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>Kunde inte packa upp PokerTH:s internetserverlista.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>Kunde inte hämta PokerTH:s internetserverlista.
+Kontrollera att du är direkt ansluten till internet.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>Kunde inte öppna målfilen vid hämtning av serverlistan.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>Tyvärr, den här servern är fullsatt.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>Ogiltig inloggning.
+Kontrollera ditt användarnamn och lösenord.</translation>
+    </message>
+    <message>
+        <source>Your account is blocked indefinitely.</source>
+        <translation>Ditt konto är blockerat på obestämd tid.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>Du kan inte logga in just nu. Försök igen om några sekunder.</translation>
+    </message>
+    <message>
+        <source>You cannot join this game, because another player in that game has your network address.</source>
+        <translation>Du kan inte ansluta till det här spelet eftersom en annan spelare i spelet har samma nätverksadress som du.</translation>
+    </message>
+    <message>
+        <source>Your connection to the server is very slow, the game had to start without you.</source>
+        <translation>Din anslutning till servern är mycket långsam, så spelet behövde starta utan dig.</translation>
+    </message>
+    <message>
+        <source>This game is of type invite-only. You cannot join this game without being invited.</source>
+        <translation>Det här spelet kräver en inbjudan. Du kan inte ansluta till spelet utan att vara inbjuden.</translation>
+    </message>
+    <message>
+        <source>You were removed due to inactivity.</source>
+        <translation>Du togs bort på grund av inaktivitet.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>Ogiltigt lösenord för det här spelet.
+Ange lösenordet på nytt och försök igen.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>En ny version av PokerTH är tillgänglig. &lt;br&gt;Vänligen gå till &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; och ladda ner den senaste versionen.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>Den här betaversionen av PokerTH är för gammal. &lt;br&gt;Vänligen gå till &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; och ladda ner den senaste versionen.</translation>
+    </message>
+    <message>
+        <source>The avatar report was accepted by the server. Thank you.</source>
+        <translation>Servern tog emot anmälan av avataren. Tack.</translation>
+    </message>
+    <message>
+        <source>This avatar was already reported by another player.</source>
+        <translation>Den här avataren har redan anmälts av en annan spelare.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the avatar.</source>
+        <translation>Ett fel inträffade när avataren anmäldes.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>Lösenordet är för långt. Vänligen välj ett nytt lösenord.</translation>
+    </message>
+    <message>
+        <source>Rejoin possible!</source>
+        <translation>Det går att återansluta!</translation>
+    </message>
+    <message>
+        <source>There is an existing session with a previous game.</source>
+        <translation>Det finns en befintlig session med ett tidigare spel.</translation>
+    </message>
+    <message>
+        <source>Do you want to rejoin this game?</source>
+        <translation>Vill du återansluta till det här spelet?</translation>
+    </message>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Starta nätverksspel</translation>
+    </message>
+    <message>
+        <source>Connection Lost</source>
+        <translation>Anslutningen bröts</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.
+Please reconnect to continue.</source>
+        <translation>Anslutningen till servern bröts.
+Anslut på nytt för att fortsätta.</translation>
+    </message>
+    <message>
+        <source>The connection to the server was lost.</source>
+        <translation>Anslutningen till servern bröts.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>PokerTH-servern stöder inte den här versionen av spelet.&lt;br&gt;Gå till &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; och hämta den senaste versionen.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>Namnet på partiet är antingen för kort eller för långt. Vänligen ange ett nytt namn.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>Partiet kunde inte hittas.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>Chatttexten är ogiltig.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>Servern hänvisade till en okänd spelare. Avbryter.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>Internt fel: Den aktuella spelaren kunde inte hittas.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>Internt fel: Den aktuella spelaren är inte aktiv.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>Du kastades ut från servern.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>Du stängdes tillfälligt av från servern.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>Din serveranslutning avbröts på grund av inaktivitet. Anslut på nytt.</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>Klientens spelarantal är ogiltigt.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>För många manuella mörkar har angetts. Ställ in de manuella mörkarna på nytt.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>En ogiltig avatarfil har angetts. Välj en annan avatar.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>Filstorleken på den valda avataren är för stor. Välj en annan avatar.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>Ett internt avatarfel inträffade. Rapportera det till en administratör i lobbychatten.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>Kunde inte starta spelet: synkroniseringen misslyckades.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>Servern är avstängd för underhåll. Försök igen senare.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>Ett internt fel har inträffat.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>Nätverksmeddelande</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>Du kastades ut från spelet.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>Tyvärr, det här spelet är fullsatt.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>Kan inte ansluta - servern har redan påbörjat spelet.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>Du kan inte ansluta till den här typen av spel som gäst.</translation>
+    </message>
+    <message>
+        <source>The settings are invalid for this type of game.</source>
+        <translation>Inställningarna är ogiltiga för den här typen av spel.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>Servermeddelande</translation>
+    </message>
+    <message>
+        <source>The game name report was accepted by the server. Thank you.</source>
+        <translation>Servern tog emot anmälan av spelnamnet. Tack.</translation>
+    </message>
+    <message>
+        <source>This game name was already reported by another player.</source>
+        <translation>Det här spelnamnet har redan anmälts av en annan spelare.</translation>
+    </message>
+    <message>
+        <source>An error occurred while reporting the game name.</source>
+        <translation>Ett fel inträffade när spelnamnet anmäldes.</translation>
+    </message>
+    <message>
+        <source>The game was closed.</source>
+        <translation>Spelet stängdes.</translation>
+    </message>
+    <message>
+        <source>The game could not be closed.</source>
+        <translation>Spelet kunde inte stängas.</translation>
+    </message>
+    <message>
+        <source>The player was kicked and banned permanently.</source>
+        <translation>Spelaren kastades ut och stängdes av permanent.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned because it was a guest player.</source>
+        <translation>Spelaren kastades ut men kunde inte stängas av eftersom det var en gästspelare.</translation>
+    </message>
+    <message>
+        <source>The player was kicked, but could not be banned, 
+because the nick could not be found in the database</source>
+        <translation>Spelaren kastades ut men kunde inte stängas av, 
+eftersom spelarnamnet inte kunde hittas i databasen</translation>
+    </message>
+    <message>
+        <source>The player could not be found.</source>
+        <translation>Spelaren kunde inte hittas.</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Insert emoji</source>
+        <translation>Infoga emoji</translation>
+    </message>
+    <message>
+        <source>Guests cannot receive private messages.</source>
+        <translation>Gäster kan inte ta emot privata meddelanden.</translation>
+    </message>
+    <message>
+        <source>private message sent to player: %1</source>
+        <translation>privat meddelande skickat till spelaren: %1</translation>
+    </message>
+    <message>
+        <source>Translation is currently unavailable. Please try again later.</source>
+        <translation>Översättning är inte tillgänglig just nu. Försök igen senare.</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Inte levererat: %1 spelar fortfarande och har redan väntande meddelanden från dig. Du kan skriva igen när %1 är tillbaka i lobbyn.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 spelar just nu. Dina meddelanden levereras när %1 är tillbaka i lobbyn.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Nätverksfel</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Namn:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Spara i konfigurationen</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Du kan inte gå in i internetspelslobbyn med smeknamnet &quot;Human Player&quot;.
+Välj ett annat namn.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Smeknamn:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Ditt spelarnamn används redan av en annan spelare.
+Vänligen välj ett nytt namn.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Spelarnamnet är för kort, för långt eller ogiltigt. Välj ett annat namn.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Det finns redan ett spel med det namn du har valt.
+Välj ett annat namn!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>Spelnamnet du har valt innehåller ett förbjudet ord.
+Välj ett annat namn!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Spelnamn:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Anslut till server</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Ansluter till server ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Söker efter serveradress...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Ansluter till server...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Startar session...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Anslutning etablerad!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Läser serverlista...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internetspelslobby</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spelare</translation>
+    </message>
+    <message>
+        <source>5 - Show open &amp; non-full &amp; ranking games</source>
+        <translation>5 - Visa öppna &amp; ej fullsatta &amp; rankade spel</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spelinformation</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Anslutna spelare</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Åskådare</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Första lilla mörken:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Intervall för mörkhöjning:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Metod för mörkhöjning:</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Fyll ut med datormotståndare</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Sortera alfabetiskt</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Sortera efter land</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Visa inaktiva spelare</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Starta spel</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Kasta ut spelare</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Manuell mörklista:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltyp:</translation>
+    </message>
+    <message>
+        <source>Timing:</source>
+        <translation>Tidsinställningar:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Lämna spel</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>Skapa sp&amp;el</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Gå med i spel</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Inget filter för spellistan</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>sök efter spelare ...</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Visa öppna spel</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Visa öppna &amp; ej fullsatta spel</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Visa öppna &amp; ej fullsatta &amp; ej privata spel</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Visa öppna &amp; ej fullsatta &amp; privata spel</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobbychatt</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Startar spel. Vänligen vänta ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Ansluter till privat spel</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Du ansluter till ett privat parti. Vänligen ange lösenordet.</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>öppet</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spelinformation</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spelare</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Tillgängliga spelare</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Bjud in spelare</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Ignorera spelare</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Spelarinformation ...</translation>
+    </message>
+    <message>
+        <source>Report inappropriate game name</source>
+        <translation>Anmäl olämpligt spelnamn</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Endast registrerade spelare</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Endast inbjudna spelare</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Rankningsspel</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>Waiting for the start of the next hand to rejoin the game ...</source>
+        <translation>Väntar på att nästa hand ska börja för att återansluta till spelet ...</translation>
+    </message>
+    <message>
+        <source>Click here to view the online rankings</source>
+        <translation>Klicka här för att visa rankningen på nätet</translation>
+    </message>
+    <message>
+        <source>Spectate</source>
+        <translation>Titta på</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tid</translation>
+    </message>
+    <message>
+        <source>Suggest players</source>
+        <translation>Föreslå spelare</translation>
+    </message>
+    <message>
+        <source>Unignore player</source>
+        <translation>Sluta ignorera spelare</translation>
+    </message>
+    <message>
+        <source>Show player stats</source>
+        <translation>Visa spelarstatistik</translation>
+    </message>
+    <message>
+        <source>Admin action ...</source>
+        <translation>Administratörsåtgärd ...</translation>
+    </message>
+    <message>
+        <source>Total kickban</source>
+        <translation>Kasta ut och stäng av permanent</translation>
+    </message>
+    <message>
+        <source>Close game</source>
+        <translation>Stäng spel</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>aktivt</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>aktiva spel: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>öppna spel: %1</translation>
+    </message>
+    <message>
+        <source>Players (%1)</source>
+        <translation>Spelare (%1)</translation>
+    </message>
+    <message>
+        <source>Spectators (%1)</source>
+        <translation>Åskådare (%1)</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Bjud in %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Ignorera %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 har avböjt inbjudan till %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 kan inte gå med i %2 eftersom spelaren är upptagen.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Spelet börjar om&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; sekunder.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Du har gått med i ett spel endast för inbjudna.
+Du kan bjuda in andra spelare genom att högerklicka på deras smeknamn i listan över tillgängliga spelare.</translation>
+    </message>
+    <message>
+        <source>sec (action)</source>
+        <translation>s (betänketid)</translation>
+    </message>
+    <message>
+        <source>sec (hand delay)</source>
+        <translation>s (paus mellan händer)</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Du har bjudits in till spelet &lt;b&gt;%1&lt;/b&gt; av &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Vill du gå med i spelet?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Du kommer inte längre att få chattmeddelanden eller spelinbjudningar från den här användaren.&lt;br&gt;Vill du verkligen lägga till spelaren &lt;b&gt;%1&lt;/b&gt; i din ignoreringslista?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>Anslutna spelare: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>händer</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuter</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>dubbla mörkarna</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>manuell mörkordning</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverfel</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du bör inte kasta ut dig själv från det här spelet!</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>sök efter spelare ...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chatten är endast tillgänglig för registrerade spelare.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Bjud in spelare ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Ignorera spelare ...</translation>
+    </message>
+    <message>
+        <source>Unignore %1</source>
+        <translation>Sluta ignorera %1</translation>
+    </message>
+    <message>
+        <source>Unignore player ...</source>
+        <translation>Sluta ignorera spelare ...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 spelar i &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 spelar inte just nu.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH – information</translation>
+    </message>
+    <message>
+        <source>%1 has been invited to %2 by %3.</source>
+        <translation>%1 har bjudits in till %2 av %3.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH – fråga</translation>
+    </message>
+    <message>
+        <source>You will receive chat messages and game invitations from this user again!&lt;br&gt;Do you really want to remove player &lt;b&gt;%1&lt;/b&gt; from your ignore list?</source>
+        <translation>Du kommer att få chattmeddelanden och spelinbjudningar från den här användaren igen!&lt;br&gt;Vill du verkligen ta bort spelaren &lt;b&gt;%1&lt;/b&gt; från din ignoreringslista?</translation>
+    </message>
+    <message>
+        <source>Afghanistan</source>
+        <translation>Afghanistan</translation>
+    </message>
+    <message>
+        <source>ALand Islands</source>
+        <translation>Åland</translation>
+    </message>
+    <message>
+        <source>Albania</source>
+        <translation>Albanien</translation>
+    </message>
+    <message>
+        <source>Algeria</source>
+        <translation>Algeriet</translation>
+    </message>
+    <message>
+        <source>American Samoa</source>
+        <translation>Amerikanska Samoa</translation>
+    </message>
+    <message>
+        <source>Andorra</source>
+        <translation>Andorra</translation>
+    </message>
+    <message>
+        <source>Angola</source>
+        <translation>Angola</translation>
+    </message>
+    <message>
+        <source>Anguilla</source>
+        <translation>Anguilla</translation>
+    </message>
+    <message>
+        <source>Antarctica</source>
+        <translation>Antarktis</translation>
+    </message>
+    <message>
+        <source>Antigua And Barbuda</source>
+        <translation>Antigua och Barbuda</translation>
+    </message>
+    <message>
+        <source>Argentina</source>
+        <translation>Argentina</translation>
+    </message>
+    <message>
+        <source>Armenia</source>
+        <translation>Armenien</translation>
+    </message>
+    <message>
+        <source>Aruba</source>
+        <translation>Aruba</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>Australien</translation>
+    </message>
+    <message>
+        <source>Austria</source>
+        <translation>Österrike</translation>
+    </message>
+    <message>
+        <source>Azerbaijan</source>
+        <translation>Azerbajdzjan</translation>
+    </message>
+    <message>
+        <source>Bahamas</source>
+        <translation>Bahamas</translation>
+    </message>
+    <message>
+        <source>Bahrain</source>
+        <translation>Bahrain</translation>
+    </message>
+    <message>
+        <source>Bangladesh</source>
+        <translation>Bangladesh</translation>
+    </message>
+    <message>
+        <source>Barbados</source>
+        <translation>Barbados</translation>
+    </message>
+    <message>
+        <source>Belarus</source>
+        <translation>Belarus</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>Belgien</translation>
+    </message>
+    <message>
+        <source>Belize</source>
+        <translation>Belize</translation>
+    </message>
+    <message>
+        <source>Benin</source>
+        <translation>Benin</translation>
+    </message>
+    <message>
+        <source>Bermuda</source>
+        <translation>Bermuda</translation>
+    </message>
+    <message>
+        <source>Bhutan</source>
+        <translation>Bhutan</translation>
+    </message>
+    <message>
+        <source>Bolivia</source>
+        <translation>Bolivia</translation>
+    </message>
+    <message>
+        <source>Bosnia And Herzegovina</source>
+        <translation>Bosnien och Hercegovina</translation>
+    </message>
+    <message>
+        <source>Botswana</source>
+        <translation>Botswana</translation>
+    </message>
+    <message>
+        <source>Bouvet Island</source>
+        <translation>Bouvetön</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>Brasilien</translation>
+    </message>
+    <message>
+        <source>British Indian Ocean Territory</source>
+        <translation>Brittiska territoriet i Indiska oceanen</translation>
+    </message>
+    <message>
+        <source>Brunei Darussalam</source>
+        <translation>Brunei Darussalam</translation>
+    </message>
+    <message>
+        <source>Bulgaria</source>
+        <translation>Bulgarien</translation>
+    </message>
+    <message>
+        <source>Burkina Faso</source>
+        <translation>Burkina Faso</translation>
+    </message>
+    <message>
+        <source>Burundi</source>
+        <translation>Burundi</translation>
+    </message>
+    <message>
+        <source>Cambodia</source>
+        <translation>Kambodja</translation>
+    </message>
+    <message>
+        <source>Cameroon</source>
+        <translation>Kamerun</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Kanada</translation>
+    </message>
+    <message>
+        <source>Cape Verde</source>
+        <translation>Kap Verde</translation>
+    </message>
+    <message>
+        <source>Cayman Islands</source>
+        <translation>Caymanöarna</translation>
+    </message>
+    <message>
+        <source>Central African Republic</source>
+        <translation>Centralafrikanska republiken</translation>
+    </message>
+    <message>
+        <source>Chad</source>
+        <translation>Tchad</translation>
+    </message>
+    <message>
+        <source>Chile</source>
+        <translation>Chile</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>Kina</translation>
+    </message>
+    <message>
+        <source>Christmas Island</source>
+        <translation>Julön</translation>
+    </message>
+    <message>
+        <source>Cocos (Keeling) Islands</source>
+        <translation>Kokosöarna (Keelingöarna)</translation>
+    </message>
+    <message>
+        <source>Colombia</source>
+        <translation>Colombia</translation>
+    </message>
+    <message>
+        <source>Comoros</source>
+        <translation>Komorerna</translation>
+    </message>
+    <message>
+        <source>Congo</source>
+        <translation>Kongo</translation>
+    </message>
+    <message>
+        <source>Congo, The Democratic Republic Of The</source>
+        <translation>Demokratiska republiken Kongo</translation>
+    </message>
+    <message>
+        <source>Cook Islands</source>
+        <translation>Cooköarna</translation>
+    </message>
+    <message>
+        <source>Costa Rica</source>
+        <translation>Costa Rica</translation>
+    </message>
+    <message>
+        <source>Cote D&apos;Ivoire</source>
+        <translation>Elfenbenskusten</translation>
+    </message>
+    <message>
+        <source>Croatia</source>
+        <translation>Kroatien</translation>
+    </message>
+    <message>
+        <source>Cuba</source>
+        <translation>Kuba</translation>
+    </message>
+    <message>
+        <source>Cyprus</source>
+        <translation>Cypern</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>Tjeckien</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>Danmark</translation>
+    </message>
+    <message>
+        <source>Djibouti</source>
+        <translation>Djibouti</translation>
+    </message>
+    <message>
+        <source>Dominica</source>
+        <translation>Dominica</translation>
+    </message>
+    <message>
+        <source>Dominican Republic</source>
+        <translation>Dominikanska republiken</translation>
+    </message>
+    <message>
+        <source>Ecuador</source>
+        <translation>Ecuador</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>Egypten</translation>
+    </message>
+    <message>
+        <source>El Salvador</source>
+        <translation>El Salvador</translation>
+    </message>
+    <message>
+        <source>Equatorial Guinea</source>
+        <translation>Ekvatorialguinea</translation>
+    </message>
+    <message>
+        <source>Eritrea</source>
+        <translation>Eritrea</translation>
+    </message>
+    <message>
+        <source>Estonia</source>
+        <translation>Estland</translation>
+    </message>
+    <message>
+        <source>Ethiopia</source>
+        <translation>Etiopien</translation>
+    </message>
+    <message>
+        <source>Falkland Islands (Malvinas)</source>
+        <translation>Falklandsöarna (Malvinerna)</translation>
+    </message>
+    <message>
+        <source>Faroe Islands</source>
+        <translation>Färöarna</translation>
+    </message>
+    <message>
+        <source>Fiji</source>
+        <translation>Fiji</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>Finland</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>Frankrike</translation>
+    </message>
+    <message>
+        <source>French Guiana</source>
+        <translation>Franska Guyana</translation>
+    </message>
+    <message>
+        <source>French Polynesia</source>
+        <translation>Franska Polynesien</translation>
+    </message>
+    <message>
+        <source>French Southern Territories</source>
+        <translation>Franska sydterritorierna</translation>
+    </message>
+    <message>
+        <source>Gabon</source>
+        <translation>Gabon</translation>
+    </message>
+    <message>
+        <source>Gambia</source>
+        <translation>Gambia</translation>
+    </message>
+    <message>
+        <source>Georgia</source>
+        <translation>Georgien</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>Tyskland</translation>
+    </message>
+    <message>
+        <source>Ghana</source>
+        <translation>Ghana</translation>
+    </message>
+    <message>
+        <source>Gibraltar</source>
+        <translation>Gibraltar</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>Grekland</translation>
+    </message>
+    <message>
+        <source>Greenland</source>
+        <translation>Grönland</translation>
+    </message>
+    <message>
+        <source>Grenada</source>
+        <translation>Grenada</translation>
+    </message>
+    <message>
+        <source>Guadeloupe</source>
+        <translation>Guadeloupe</translation>
+    </message>
+    <message>
+        <source>Guam</source>
+        <translation>Guam</translation>
+    </message>
+    <message>
+        <source>Guatemala</source>
+        <translation>Guatemala</translation>
+    </message>
+    <message>
+        <source>Guernsey</source>
+        <translation>Guernsey</translation>
+    </message>
+    <message>
+        <source>Guinea</source>
+        <translation>Guinea</translation>
+    </message>
+    <message>
+        <source>Guinea-Bissau</source>
+        <translation>Guinea-Bissau</translation>
+    </message>
+    <message>
+        <source>Guyana</source>
+        <translation>Guyana</translation>
+    </message>
+    <message>
+        <source>Haiti</source>
+        <translation>Haiti</translation>
+    </message>
+    <message>
+        <source>Heard Island And Mcdonald Islands</source>
+        <translation>Heardön och McDonaldöarna</translation>
+    </message>
+    <message>
+        <source>Holy See (Vatican City State)</source>
+        <translation>Heliga stolen (Vatikanstaten)</translation>
+    </message>
+    <message>
+        <source>Honduras</source>
+        <translation>Honduras</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>Hongkong</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>Ungern</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Island</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>Indien</translation>
+    </message>
+    <message>
+        <source>Indonesia</source>
+        <translation>Indonesien</translation>
+    </message>
+    <message>
+        <source>Iran, Islamic Republic Of</source>
+        <translation>Islamiska republiken Iran</translation>
+    </message>
+    <message>
+        <source>Iraq</source>
+        <translation>Irak</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>Irland</translation>
+    </message>
+    <message>
+        <source>Isle Of Man</source>
+        <translation>Isle of Man</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>Israel</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>Italien</translation>
+    </message>
+    <message>
+        <source>Jamaica</source>
+        <translation>Jamaica</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>Japan</translation>
+    </message>
+    <message>
+        <source>Jersey</source>
+        <translation>Jersey</translation>
+    </message>
+    <message>
+        <source>Jordan</source>
+        <translation>Jordanien</translation>
+    </message>
+    <message>
+        <source>Kazakhstan</source>
+        <translation>Kazakstan</translation>
+    </message>
+    <message>
+        <source>Kenya</source>
+        <translation>Kenya</translation>
+    </message>
+    <message>
+        <source>Kiribati</source>
+        <translation>Kiribati</translation>
+    </message>
+    <message>
+        <source>Korea, Democratic People&apos;S Republic Of</source>
+        <translation>Demokratiska folkrepubliken Korea</translation>
+    </message>
+    <message>
+        <source>Korea, Republic Of</source>
+        <translation>Republiken Korea</translation>
+    </message>
+    <message>
+        <source>Kuwait</source>
+        <translation>Kuwait</translation>
+    </message>
+    <message>
+        <source>Kyrgyzstan</source>
+        <translation>Kirgizistan</translation>
+    </message>
+    <message>
+        <source>Lao People&apos;S Democratic Republic</source>
+        <translation>Demokratiska folkrepubliken Laos</translation>
+    </message>
+    <message>
+        <source>Latvia</source>
+        <translation>Lettland</translation>
+    </message>
+    <message>
+        <source>Lebanon</source>
+        <translation>Libanon</translation>
+    </message>
+    <message>
+        <source>Lesotho</source>
+        <translation>Lesotho</translation>
+    </message>
+    <message>
+        <source>Liberia</source>
+        <translation>Liberia</translation>
+    </message>
+    <message>
+        <source>Libyan Arab Jamahiriya</source>
+        <translation>Libyen</translation>
+    </message>
+    <message>
+        <source>Liechtenstein</source>
+        <translation>Liechtenstein</translation>
+    </message>
+    <message>
+        <source>Lithuania</source>
+        <translation>Litauen</translation>
+    </message>
+    <message>
+        <source>Luxembourg</source>
+        <translation>Luxemburg</translation>
+    </message>
+    <message>
+        <source>Macao</source>
+        <translation>Macao</translation>
+    </message>
+    <message>
+        <source>Macedonia, The Former Yugoslav Republic Of</source>
+        <translation>Före detta jugoslaviska republiken Makedonien</translation>
+    </message>
+    <message>
+        <source>Madagascar</source>
+        <translation>Madagaskar</translation>
+    </message>
+    <message>
+        <source>Malawi</source>
+        <translation>Malawi</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>Malaysia</translation>
+    </message>
+    <message>
+        <source>Maldives</source>
+        <translation>Maldiverna</translation>
+    </message>
+    <message>
+        <source>Mali</source>
+        <translation>Mali</translation>
+    </message>
+    <message>
+        <source>Malta</source>
+        <translation>Malta</translation>
+    </message>
+    <message>
+        <source>Marshall Islands</source>
+        <translation>Marshallöarna</translation>
+    </message>
+    <message>
+        <source>Martinique</source>
+        <translation>Martinique</translation>
+    </message>
+    <message>
+        <source>Mauritania</source>
+        <translation>Mauretanien</translation>
+    </message>
+    <message>
+        <source>Mauritius</source>
+        <translation>Mauritius</translation>
+    </message>
+    <message>
+        <source>Mayotte</source>
+        <translation>Mayotte</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Mexiko</translation>
+    </message>
+    <message>
+        <source>Micronesia, Federated States Of</source>
+        <translation>Mikronesiens federerade stater</translation>
+    </message>
+    <message>
+        <source>Moldova, Republic Of</source>
+        <translation>Republiken Moldavien</translation>
+    </message>
+    <message>
+        <source>Monaco</source>
+        <translation>Monaco</translation>
+    </message>
+    <message>
+        <source>Mongolia</source>
+        <translation>Mongoliet</translation>
+    </message>
+    <message>
+        <source>Montserrat</source>
+        <translation>Montserrat</translation>
+    </message>
+    <message>
+        <source>Morocco</source>
+        <translation>Marocko</translation>
+    </message>
+    <message>
+        <source>Mozambique</source>
+        <translation>Moçambique</translation>
+    </message>
+    <message>
+        <source>Myanmar</source>
+        <translation>Myanmar</translation>
+    </message>
+    <message>
+        <source>Namibia</source>
+        <translation>Namibia</translation>
+    </message>
+    <message>
+        <source>Nauru</source>
+        <translation>Nauru</translation>
+    </message>
+    <message>
+        <source>Nepal</source>
+        <translation>Nepal</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>Nederländerna</translation>
+    </message>
+    <message>
+        <source>Netherlands Antilles</source>
+        <translation>Nederländska Antillerna</translation>
+    </message>
+    <message>
+        <source>New Caledonia</source>
+        <translation>Nya Kaledonien</translation>
+    </message>
+    <message>
+        <source>New Zealand</source>
+        <translation>Nya Zeeland</translation>
+    </message>
+    <message>
+        <source>Nicaragua</source>
+        <translation>Nicaragua</translation>
+    </message>
+    <message>
+        <source>Niger</source>
+        <translation>Niger</translation>
+    </message>
+    <message>
+        <source>Nigeria</source>
+        <translation>Nigeria</translation>
+    </message>
+    <message>
+        <source>Niue</source>
+        <translation>Niue</translation>
+    </message>
+    <message>
+        <source>Norfolk Island</source>
+        <translation>Norfolkön</translation>
+    </message>
+    <message>
+        <source>Northern Mariana Islands</source>
+        <translation>Nordmarianerna</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>Norge</translation>
+    </message>
+    <message>
+        <source>Oman</source>
+        <translation>Oman</translation>
+    </message>
+    <message>
+        <source>Pakistan</source>
+        <translation>Pakistan</translation>
+    </message>
+    <message>
+        <source>Palau</source>
+        <translation>Palau</translation>
+    </message>
+    <message>
+        <source>Palestinian Territory, Occupied</source>
+        <translation>Ockuperade palestinska territoriet</translation>
+    </message>
+    <message>
+        <source>Panama</source>
+        <translation>Panama</translation>
+    </message>
+    <message>
+        <source>Papua New Guinea</source>
+        <translation>Papua Nya Guinea</translation>
+    </message>
+    <message>
+        <source>Paraguay</source>
+        <translation>Paraguay</translation>
+    </message>
+    <message>
+        <source>Peru</source>
+        <translation>Peru</translation>
+    </message>
+    <message>
+        <source>Philippines</source>
+        <translation>Filippinerna</translation>
+    </message>
+    <message>
+        <source>Pitcairn</source>
+        <translation>Pitcairn</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>Polen</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>Portugal</translation>
+    </message>
+    <message>
+        <source>Puerto Rico</source>
+        <translation>Puerto Rico</translation>
+    </message>
+    <message>
+        <source>Qatar</source>
+        <translation>Qatar</translation>
+    </message>
+    <message>
+        <source>Reunion</source>
+        <translation>Réunion</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>Rumänien</translation>
+    </message>
+    <message>
+        <source>Russian Federation</source>
+        <translation>Ryska federationen</translation>
+    </message>
+    <message>
+        <source>Rwanda</source>
+        <translation>Rwanda</translation>
+    </message>
+    <message>
+        <source>Saint Helena</source>
+        <translation>Sankta Helena</translation>
+    </message>
+    <message>
+        <source>Saint Kitts And Nevis</source>
+        <translation>Saint Kitts och Nevis</translation>
+    </message>
+    <message>
+        <source>Saint Lucia</source>
+        <translation>Saint Lucia</translation>
+    </message>
+    <message>
+        <source>Saint Pierre And Miquelon</source>
+        <translation>Saint-Pierre och Miquelon</translation>
+    </message>
+    <message>
+        <source>Saint Vincent And The Grenadines</source>
+        <translation>Saint Vincent och Grenadinerna</translation>
+    </message>
+    <message>
+        <source>Samoa</source>
+        <translation>Samoa</translation>
+    </message>
+    <message>
+        <source>San Marino</source>
+        <translation>San Marino</translation>
+    </message>
+    <message>
+        <source>Sao Tome And Principe</source>
+        <translation>São Tomé och Príncipe</translation>
+    </message>
+    <message>
+        <source>Saudi Arabia</source>
+        <translation>Saudiarabien</translation>
+    </message>
+    <message>
+        <source>Senegal</source>
+        <translation>Senegal</translation>
+    </message>
+    <message>
+        <source>Serbia And Montenegro</source>
+        <translation>Serbien och Montenegro</translation>
+    </message>
+    <message>
+        <source>Seychelles</source>
+        <translation>Seychellerna</translation>
+    </message>
+    <message>
+        <source>Sierra Leone</source>
+        <translation>Sierra Leone</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>Singapore</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>Slovakien</translation>
+    </message>
+    <message>
+        <source>Slovenia</source>
+        <translation>Slovenien</translation>
+    </message>
+    <message>
+        <source>Solomon Islands</source>
+        <translation>Salomonöarna</translation>
+    </message>
+    <message>
+        <source>Somalia</source>
+        <translation>Somalia</translation>
+    </message>
+    <message>
+        <source>South Africa</source>
+        <translation>Sydafrika</translation>
+    </message>
+    <message>
+        <source>South Georgia And The South Sandwich Islands</source>
+        <translation>Sydgeorgien och Sydsandwichöarna</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>Spanien</translation>
+    </message>
+    <message>
+        <source>Sri Lanka</source>
+        <translation>Sri Lanka</translation>
+    </message>
+    <message>
+        <source>Sudan</source>
+        <translation>Sudan</translation>
+    </message>
+    <message>
+        <source>Suriname</source>
+        <translation>Surinam</translation>
+    </message>
+    <message>
+        <source>Svalbard And Jan Mayen</source>
+        <translation>Svalbard och Jan Mayen</translation>
+    </message>
+    <message>
+        <source>Swaziland</source>
+        <translation>Swaziland</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>Sverige</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>Schweiz</translation>
+    </message>
+    <message>
+        <source>Syrian Arab Republic</source>
+        <translation>Syriska arabiska republiken</translation>
+    </message>
+    <message>
+        <source>Taiwan, Province Of China</source>
+        <translation>Taiwan, provins i Kina</translation>
+    </message>
+    <message>
+        <source>Tajikistan</source>
+        <translation>Tadzjikistan</translation>
+    </message>
+    <message>
+        <source>Tanzania, United Republic Of</source>
+        <translation>Förenade republiken Tanzania</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>Thailand</translation>
+    </message>
+    <message>
+        <source>Timor-Leste</source>
+        <translation>Östtimor</translation>
+    </message>
+    <message>
+        <source>Togo</source>
+        <translation>Togo</translation>
+    </message>
+    <message>
+        <source>Tokelau</source>
+        <translation>Tokelau</translation>
+    </message>
+    <message>
+        <source>Tonga</source>
+        <translation>Tonga</translation>
+    </message>
+    <message>
+        <source>Trinidad And Tobago</source>
+        <translation>Trinidad och Tobago</translation>
+    </message>
+    <message>
+        <source>Tunisia</source>
+        <translation>Tunisien</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>Turkiet</translation>
+    </message>
+    <message>
+        <source>Turkmenistan</source>
+        <translation>Turkmenistan</translation>
+    </message>
+    <message>
+        <source>Turks And Caicos Islands</source>
+        <translation>Turks- och Caicosöarna</translation>
+    </message>
+    <message>
+        <source>Tuvalu</source>
+        <translation>Tuvalu</translation>
+    </message>
+    <message>
+        <source>Uganda</source>
+        <translation>Uganda</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>Ukraina</translation>
+    </message>
+    <message>
+        <source>United Arab Emirates</source>
+        <translation>Förenade Arabemiraten</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>Storbritannien</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>USA</translation>
+    </message>
+    <message>
+        <source>United States Minor Outlying Islands</source>
+        <translation>USA:s mindre öar i Oceanien och Västindien</translation>
+    </message>
+    <message>
+        <source>Uruguay</source>
+        <translation>Uruguay</translation>
+    </message>
+    <message>
+        <source>Uzbekistan</source>
+        <translation>Uzbekistan</translation>
+    </message>
+    <message>
+        <source>Vanuatu</source>
+        <translation>Vanuatu</translation>
+    </message>
+    <message>
+        <source>Venezuela</source>
+        <translation>Venezuela</translation>
+    </message>
+    <message>
+        <source>Viet Nam</source>
+        <translation>Vietnam</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, British</source>
+        <translation>Brittiska Jungfruöarna</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, U.S.</source>
+        <translation>Amerikanska Jungfruöarna</translation>
+    </message>
+    <message>
+        <source>Wallis And Futuna</source>
+        <translation>Wallis och Futuna</translation>
+    </message>
+    <message>
+        <source>Western Sahara</source>
+        <translation>Västsahara</translation>
+    </message>
+    <message>
+        <source>Yemen</source>
+        <translation>Jemen</translation>
+    </message>
+    <message>
+        <source>Zambia</source>
+        <translation>Zambia</translation>
+    </message>
+    <message>
+        <source>Zimbabwe</source>
+        <translation>Zimbabwe</translation>
+    </message>
+    <message>
+        <source>Catalonia</source>
+        <translation>Katalonien</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to report the game name:
+&quot;%1&quot; as inappropriate?</source>
+        <translation>Vill du verkligen anmäla spelnamnet:
+&quot;%1&quot; som olämpligt?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to close the game:
+&quot;%1&quot;?</source>
+        <translation>Vill du verkligen stänga spelet:
+&quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to total kickban the player: &quot;%1&quot;?</source>
+        <translation>Vill du verkligen kasta ut och permanent stänga av spelaren: &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Send private message</source>
+        <translation>Skicka privat meddelande</translation>
+    </message>
+    <message>
+        <source>Send private message to %1</source>
+        <translation>Skicka privat meddelande till %1</translation>
+    </message>
+    <message>
+        <source>Send private message ...</source>
+        <translation>Skicka privat meddelande ...</translation>
+    </message>
+    <message>
+        <source>Private message</source>
+        <translation>Privat meddelande</translation>
+    </message>
+    <message>
+        <source>Message to %1:</source>
+        <translation>Meddelande till %1:</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Din avatar visas inte längre</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Andra spelare ser inte längre din avatar: bilden överskrider vad servern godtar, i filstorlek eller i mått.
+
+Ska PokerTH förminska den åt dig? Den nya avataren börjar gälla vid nästa inloggning.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Fel i avatarfil</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Bilden kunde inte konverteras.
+Välj en annan avatar i inställningarna!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar justerad</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Din avatar har förminskats. Andra spelare ser den igen efter din nästa inloggning.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Inloggning till internetspel</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Registrerad användare</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Användarnamn:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Lösenord:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Kom ihåg lösenordet (rekommenderas inte)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Logga in som gäst</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Logga in</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialogImpl</name>
+    <message>
+        <source>Create new user account</source>
+        <translation>Skapa nytt användarkonto</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Skapa internetspel</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Inställningar för internetspel</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Standardnamn för spel:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltyp:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Endast registrerade spelare</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Endast inbjudna spelare</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Rankningsspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Mörkar</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Använd sparade mörkinställningar</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Ändra mörkinställningar ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Betänketid:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Lösenord:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Paus mellan händer:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Tillåt åskådare att titta på spelet</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skapa spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Första lilla mörken: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Antal händer mellan dubbleringar av mörkarna: %1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Community template:</source>
+        <translation>Community-mall:</translation>
+    </message>
+    <message>
+        <source>Own settings</source>
+        <translation>Egna inställningar</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Spel av %1</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuell mörkordning</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lägg till</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Efteråt:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Dubbla alltid mörkarna</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Höj alltid med:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behåll den sista mörken</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuell mörkordning</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Du kan inte ange fler än 30 manuella mörkar.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Vänligen välj en avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Välj en avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Människor</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Blandat</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Läs in avatar från extern fil</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Fel i avatarfil</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Vänligen välj en avatar från listan!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Den angivna bilden finns inte.
+Välj en giltig bild.</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Välj extern avatarbild</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Bilder (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarbilden går inte att använda</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Den valda bilden överskrider vad servern godtar, i filstorlek eller i mått. Andra spelare skulle inte se den.
+
+Ska PokerTH förminska den åt dig?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Bilden kunde inte konverteras.
+Välj en mindre bild!</translation>
+    </message>
+</context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialogruta</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>Exportera som HTML</translation>
+    </message>
+    <message>
+        <source>Export as txt</source>
+        <translation>Exportera som txt</translation>
+    </message>
+    <message>
+        <source>Save as ...</source>
+        <translation>Spara som ...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Preview:</source>
+        <translation>Förhandsvisning:</translation>
+    </message>
+    <message>
+        <source>Game:</source>
+        <translation>Spel:</translation>
+    </message>
+    <message>
+        <source>Log File</source>
+        <translation>Loggfil</translation>
+    </message>
+    <message>
+        <source>Analyse Logfile ...</source>
+        <translation>Analysera loggfil ...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Delete log files</source>
+        <translation>PokerTH – ta bort loggfiler</translation>
+    </message>
+    <message>
+        <source>Do you really want to delete the selected log files?</source>
+        <translation>Vill du verkligen ta bort de valda loggfilerna?</translation>
+    </message>
+    <message>
+        <source>Remove log file</source>
+        <translation>Ta bort loggfil</translation>
+    </message>
+    <message>
+        <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
+        <translation>PokerTH kan inte ta bort den här loggfilen. Kontrollera att du har skrivbehörighet till filen!</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to HTML</source>
+        <translation>Exportera PokerTH-loggfil till HTML</translation>
+    </message>
+    <message>
+        <source>PokerTH HTML log (*.html)</source>
+        <translation>PokerTH-logg i HTML-format (*.html)</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to plain text</source>
+        <translation>Exportera PokerTH-loggfil till vanlig text</translation>
+    </message>
+    <message>
+        <source>PokerTH plain text log (*.txt)</source>
+        <translation>PokerTH-logg i textformat (*.txt)</translation>
+    </message>
+    <message>
+        <source>Save PokerTH log file</source>
+        <translation>Spara PokerTH-loggfil</translation>
+    </message>
+    <message>
+        <source>PokerTH SQL log (*.pdb)</source>
+        <translation>PokerTH-logg i SQL-format (*.pdb)</translation>
+    </message>
+    <message>
+        <source>No file received.</source>
+        <translation>Ingen fil togs emot.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many uploads.</source>
+        <translation>Filen avvisades på grund av för många uppladdningar.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many recent uploads. Please try again later.</source>
+        <translation>Filen avvisades på grund av för många uppladdningar den senaste tiden. Försök igen senare.</translation>
+    </message>
+    <message>
+        <source>The file is too large.</source>
+        <translation>Filen är för stor.</translation>
+    </message>
+    <message>
+        <source>This file is not a valid and current PokerTH log file.</source>
+        <translation>Den här filen är inte en giltig PokerTH-loggfil i aktuellt format.</translation>
+    </message>
+    <message>
+        <source>Internal error. Please try again later. ID: </source>
+        <translation>Internt fel. Försök igen senare. ID: </translation>
+    </message>
+    <message>
+        <source>Uploading log file</source>
+        <translation>Laddar upp loggfil</translation>
+    </message>
+    <message>
+        <source>Upload failed. Please check your internet connection!
+Uploading log files may fail if you are using an http proxy.</source>
+        <translation>Uppladdningen misslyckades. Kontrollera din internetanslutning!
+Uppladdning av loggfiler kan misslyckas om du använder en HTTP-proxy.</translation>
+    </message>
+    <message>
+        <source>Processing of the log file on the web server failed.
+Please verify that you are uploading a valid PokerTH log file.</source>
+        <translation>Bearbetningen av loggfilen på webbservern misslyckades.
+Kontrollera att du laddar upp en giltig PokerTH-loggfil.</translation>
+    </message>
+    <message>
+        <source>Failure reason: </source>
+        <translation>Orsak till felet: </translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>Changelog</source>
+        <translation>Ändringslogg</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Om</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projekt</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Översättning</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Niklas Bolmdahl; Jonatan Nyberg&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Tack till</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licens</translation>
+    </message>
+    <message>
+        <source>Third party libs</source>
+        <translation>Tredjepartsbibliotek</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Niklas Bolmdahl; Jonatan Nyberg&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>- Texas Hold&apos;em poker engine</source>
+        <translation>- Pokermotor för Texas Hold&apos;em</translation>
+    </message>
+    <message>
+        <source>No changelog available.</source>
+        <translation>Ingen ändringslogg tillgänglig.</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 for Android (API%2)</source>
+        <translation>PokerTH %1 för Android (API%2)</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Om PokerTH %1</translation>
+    </message>
+    <message>
+        <source>- Wikimedia Commons: for a variety of avatar images</source>
+        <translation>- Wikimedia Commons: för en mängd avatarbilder</translation>
+    </message>
+    <message>
+        <source>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people</source>
+        <translation>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: för avatarbilder av personer</translation>
+    </message>
+    <message>
+        <source>- ZeiZei: for miscellaneous avatar images</source>
+        <translation>- ZeiZei: för diverse avatarbilder</translation>
+    </message>
+    <message>
+        <source>- kde-look.org: for various GPL-licensed sounds</source>
+        <translation>- kde-look.org: för diverse GPL-licensierade ljud</translation>
+    </message>
+    <message>
+        <source>- doc_dos: for self-recorded chip sounds</source>
+        <translation>- doc_dos: för egeninspelade markerljud</translation>
+    </message>
+    <message>
+        <source>- thiger, dunkanx, BerndA, coldz, drull: for various patches</source>
+        <translation>- thiger, dunkanx, BerndA, coldz, drull: för diverse patchar</translation>
+    </message>
+    <message>
+        <source>- kraut: for hosting and administering the internet game server</source>
+        <translation>- kraut: för drift och administration av internetspelservern</translation>
+    </message>
+    <message>
+        <source>- danuxi: for the start-window background and danuxi1 table background</source>
+        <translation>- danuxi: för startfönstrets bakgrund och bordsbakgrunden danuxi1</translation>
+    </message>
+    <message>
+        <source>- heyn: for moderating the forum and organizing the bug tracker and feature requests</source>
+        <translation>- heyn: för moderering av forumet och hantering av felrapporter och funktionsönskemål</translation>
+    </message>
+    <message>
+        <source>- texas_outlaw: for new table sounds</source>
+        <translation>- texas_outlaw: för nya bordsljud</translation>
+    </message>
+    <message>
+        <source>- Single-player games with up to 9 computer opponents</source>
+        <translation>- Enspelarspel med upp till 9 datormotståndare</translation>
+    </message>
+    <message>
+        <source>- Multiplayer network games</source>
+        <translation>- Nätverksspel med flera spelare</translation>
+    </message>
+    <message>
+        <source>- Online games</source>
+        <translation>- Onlinespel</translation>
+    </message>
+    <message>
+        <source>- Customizable GUI with an online style gallery</source>
+        <translation>- Anpassningsbart grafiskt gränssnitt med ett temagalleri på nätet</translation>
+    </message>
+    <message>
+        <source>- Online ranking website with result tables</source>
+        <translation>- Rankningswebbplats med resultattabeller</translation>
+    </message>
+    <message>
+        <source>Project page:</source>
+        <translation>Projektsida:</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Upphovspersoner:</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, GUI implementation, graphics editing, Linux package</source>
+        <translation>ursprungsidé, grundarkitektur, implementation av användargränssnittet, grafikredigering, Linux-paket</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, engine development</source>
+        <translation>ursprungsidé, grundarkitektur, utveckling av spelmotorn</translation>
+    </message>
+    <message>
+        <source>basic architecture, network development, Windows package, macOS package</source>
+        <translation>grundarkitektur, nätverksutveckling, Windows-paket, macOS-paket</translation>
+    </message>
+    <message>
+        <source>initial GUI graphics design</source>
+        <translation>ursprunglig grafisk formgivning av användargränssnittet</translation>
+    </message>
+    <message>
+        <source>code modernization, QML layout</source>
+        <translation>modernisering av koden, QML-layout</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>utveckling av webbklient</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Skapa nätverksspel</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Inställningar för nätverksspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Mörkar</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Använd sparade mörkinställningar</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Ändra mörkinställningar ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Betänketid:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Paus mellan händer:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skapa spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Anslut till nätverksspel</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Anslut till nätverksspel</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Serverprofiler</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Namn</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adress</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Använd SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://sv.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Vad är det här?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Använd IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://sv.wikipedia.org/wiki/IPv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Vad är det här?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP-adress/domännamn:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profilnamn:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>minServerProfil1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Anslut</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Fel vid inläsning av fil med serverprofiler</translation>
+    </message>
+    <message>
+        <source>Could not load server-profiles-file:
+%1</source>
+        <translation>Kunde inte läsa in filen med serverprofiler:
+%1</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Fel vid sparande av serverprofil</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>En profil med namnet %1 finns redan.
+Vill du skriva över den?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Fel vid inläsning av serverprofillista</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Kunde inte läsa listan med serverprofiler</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Fel vid sparande av fil med serverprofiler</translation>
+    </message>
+    <message>
+        <source>Could not save server-profiles-file:
+%1</source>
+        <translation>Kunde inte spara filen med serverprofiler:
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Starta nätverksspel</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Anslutna spelare</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Fyll ut med datormotståndare</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Kasta ut spelare</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chatt</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Starta spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverfel</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du bör inte kasta ut dig själv från det här spelet!</translation>
+    </message>
+</context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stoppa</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Texas Holdem-motorn med öppen källkod</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Starta</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Lobby</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chatt</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Stänger PokerTH under nätverksspel</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Du är värd för spelet. Vill du stänga PokerTH ändå?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - meddelande om internetspel</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>OBS! Vill du verkligen lämna det nuvarande spelet
+och återvända till lobbyn?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Sannolikhet</translation>
+    </message>
+    <message>
+        <source>Send reaction</source>
+        <translation>Skicka reaktion</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - lämna spelet?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Obs: Stänger du detta fönster lämnar du det aktuella spelet och återvänder till lobbyn.
+PokerTH stängs INTE.
+
+Vill du verkligen lämna spelet?</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kasta ut</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Vill du kasta ut &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;från det här spelet?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sekunder kvar</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>röst</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>röster</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Spelaren &lt;b&gt;%1&lt;/b&gt; har &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;emot sig. &lt;b&gt;%4&lt;/b&gt; röst(er) krävs för att kasta ut spelaren.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Du har &lt;b&gt;%1&lt;/b&gt; %2 emot dig.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; röst(er) krävs för att kasta ut dig.</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chatten är endast tillgänglig för registrerade spelare.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Åskådare</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Öppna</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Verkställ</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hjälp</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ja till &amp;alla</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nej</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;ej till alla</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Försök igen</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorera</translation>
     </message>
 </context>
 </TS>

@@ -144,9 +144,18 @@ QPalette DarkModeHelper::createDarkPalette()
 QPalette DarkModeHelper::createLightPalette()
 {
 	// Return the stored system palette for light mode
-	// This preserves the native look and feel
-	if (s_systemPaletteStored) {
+	// This preserves the native look and feel – unless the system itself is
+	// dark (e.g. a dark desktop theme): then "light" must not hand back the
+	// dark system palette, the light standard palette of Fusion is used.
+	if (s_systemPaletteStored && s_systemPalette.color(QPalette::Window).lightness() >= 128) {
 		return s_systemPalette;
+	}
+	if (s_systemPaletteStored) {
+		if (QStyle *fusion = QStyleFactory::create(QStringLiteral("Fusion"))) {
+			const QPalette fusionPalette = fusion->standardPalette();
+			delete fusion;
+			return fusionPalette;
+		}
 	}
 
 	// Fallback: create a standard light palette

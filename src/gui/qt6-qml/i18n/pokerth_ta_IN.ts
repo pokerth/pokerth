@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>உங்கள் சமூக விளையாட்டுகளில் வீரர்களை பரிந்துரை</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>தளவமைப்பு</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>தளவமைப்பு:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>நவீன</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>பாரம்பரிய (widget கிளையண்ட்)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>நவீன தளவமைப்புக்கு மட்டும்:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>மென்பொருள் ரெண்டரிங் – பழைய கிராஃபிக்ஸ் வன்பொருளுக்கு (மறுதொடக்கத்திற்குப் பிறகு)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <source>Send</source>
         <translation>அனுப்பு</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>உரையாடல்கள்</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>%1 உடன் உரையாடல்</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>உரையாடல் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>செய்திகள்</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>செய்திகள் (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -5672,6 +5716,2109 @@ and go back to the lobby?</source>
 and disconnect from the server?</source>
         <translation>கவனிக்க! வரவேற்பறையை விட்டு விலகி
 வழங்கியிலிருந்து துண்டிக்க நிச்சயமாக விரும்புகிறீர்களா?</translation>
+    </message>
+</context>
+<context>
+    <name>CardDeckStyleReader</name>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>சீட்டு-அட்டை கட்டின் வடிவம் தவறு</translation>
+    </message>
+    <message>
+        <source>Cannot load card deck style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>சீட்டு-அட்டை கட்டின் வடிவ கோப்பையை துவக்க முடியவில்லை: %1 
+
+தயவு செய்து அந்த கோப்பையை சரி பார்க்கவும் அல்லது வேறொரு சீட்டு-அட்டை வடிவத்தை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>A game table style was selected instead of a card deck style.
+Please select a card deck style and try again!</source>
+        <translation>சீட்டு அட்டை கட்டுகளின் வடிவம் தேர்ந்தெடுப்பதற்கு பதிலாக விளையாட்டு மேசை வடிவம் தேர்ந்தெடுக்கப்பட்டுள்ளது.
+தயவு செய்து சீட்டு அட்டை கட்டின் வடிவத்தை தேர்ந்தெடுத்து மீண்டும் முயற்சி செய்யவும்!</translation>
+    </message>
+</context>
+<context>
+    <name>GameTableStyleReader</name>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>விளையாட்டு மேசை வடிவம் தவறு</translation>
+    </message>
+    <message>
+        <source>Cannot load game table style file: %1 
+
+Please check the style file or choose another style!</source>
+        <translation>விளையாட்டு மேசை வடிவம் கொண்ட கோப்பையை துவக்க முடியவில்லை: %1 
+
+தயவு செய்து அந்த கோப்பையை சரி பார்க்கவும் அல்லது வேறொரு விளையாட்டு மேசை வடிவத்தை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>A card deck style was selected instead of a game table style.
+Please select a game table style and try again!</source>
+        <translation>விளையாட்டு மேசை வடிவத்தை தேர்ந்தெடுப்பதற்கு பதிலாக சீட்டு-அட்டை கட்டின் வடிவம் தேர்ந்தெடுக்கப்பட்டுள்ளது.
+தயவு செய்து விளையாட்டு மேசை வடிவத்தை தேர்ந்தெடுத்து மீண்டும் முயற்சி செய்யவும்!</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialog</name>
+    <message>
+        <source>Change Blinds Settings</source>
+        <translation>பந்தயம் கட்டுவதின் அமைப்பை மாற்றவும் </translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>குறைந்தபட்ச ஆரம்ப கட்டாய பந்தயத்தொகை:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>பந்தயத்தொகையை உயரத்துக:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>ஒவ்வொரு:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>சுற்றுகளுக்கும்</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>நொடிகளுக்கும்</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>பந்தயப்பணம் உயர்த்தும் விதி:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>எப்பொழுதும் பந்தயத்தொகையை இரட்டிப்பாக்குக</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>பந்தயத்தொகை உயர்த்தும் விதியை சுயமாக நிர்ணயம் செய்க:</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>அழித்துவிடுக</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>சேர்க்க</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>அதற்குப்பிறகு:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>எப்பொழுதும் உயர்த்தும் பணம்:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>பழைய பந்தயத்தொகையை வைத்துக்கொள்</translation>
+    </message>
+</context>
+<context>
+    <name>changeCompleteBlindsDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>சுய பந்தயத்தொகையின் வரிசை</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>நீங்கள் முற்பதுக்கு மேற்ப்பட்ட சுய பந்தயத்தொகை விதிகளை அமைக்க முடியாது.</translation>
+    </message>
+</context>
+<context>
+    <name>gameTable</name>
+    <message>
+        <source>PokerTH 0.6-beta - The Open-Source Texas Holdem Engine</source>
+        <translation>போகர்டேஹோ 0.6-பீட்டா - சுதந்திர-மூலநிரல் டெக்சாஸ் ஹோல்தேம் பொறி</translation>
+    </message>
+    <message>
+        <source>Hands</source>
+        <translation>சுற்றுகள்</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>உரையாடல்</translation>
+    </message>
+    <message>
+        <source>Log</source>
+        <translation>பதிவு</translation>
+    </message>
+    <message>
+        <source>Away</source>
+        <translation>தற்காலிகம்</translation>
+    </message>
+    <message>
+        <source>Manual Action (default)</source>
+        <translation>சுயமாக விளையாடுதல் (எப்பொழுதும் உபயோகிக்க)</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Fold</source>
+        <translation>தானாகவே பணயத்தை தள்ளி வை / இச்சுற்றில் சரணடை</translation>
+    </message>
+    <message>
+        <source>Auto-Check / Auto-Call-Any</source>
+        <translation>தானாகவே பணயத்தை தள்ளி வை / எவரேனும் செய்ததை செய்</translation>
+    </message>
+    <message>
+        <source>Speed:</source>
+        <translation>வேகம்:</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>உள்ளக கணினி விளையாட்டை தொடங்குக ....</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>வெளியேறு</translation>
+    </message>
+    <message>
+        <source>About PokerTH ...</source>
+        <translation>போகர்டெஹோ பற்றிய செய்தி ...</translation>
+    </message>
+    <message>
+        <source>Settings ...</source>
+        <translation>அமைப்பு ...</translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>கணினி விளையாட்டு வலை உருவாக்குக ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>கணினி விளையாட்டு வலையில் சேர்க ...</translation>
+    </message>
+    <message>
+        <source>Fullscreen</source>
+        <translation>முழு திரையில் காட்டு</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chat Window</source>
+        <translation>உரையாடல் விண்டோவை காண்பி / மறைத்து வை</translation>
+    </message>
+    <message>
+        <source>Show/Hide Hands Window</source>
+        <translation>ஜெயிக்கும் மாதிரியை காண்பி / மறைத்து வை</translation>
+    </message>
+    <message>
+        <source>Show/Hide Log Window</source>
+        <translation>பதிவு விண்டோவை காண்பி / மறைத்து வை</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>இணையதள விளையாட்டு ...</translation>
+    </message>
+    <message>
+        <source>Show/Hide Away Window</source>
+        <translation>தற்காலிகம் விண்டோவை காண்பி / மறைத்து வை </translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>துரத்து</translation>
+    </message>
+    <message>
+        <source>Vote Timeout:</source>
+        <translation>ஒட்டு போடும் காலவரம்பு:</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <translation>ஆம்</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <translation>இல்லை</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>ஜெயிக்கும் வாய்ப்பு</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>போகர்டெஹோ ஐ தேவைக்கேற்ப மாற்றியமைத்து கொள்க ...</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>மூடி விடு</translation>
+    </message>
+    <message>
+        <source>Vote started by:</source>
+        <translation>ஒட்டு ஆரம்பித்தவர்:</translation>
+    </message>
+    <message>
+        <source>Show/Hide Chance Window</source>
+        <translation>ஜெயிக்கும் வாய்ப்பு விண்டோவை காண்பி / மறைத்து வை</translation>
+    </message>
+    <message>
+        <source>&amp;View</source>
+        <translation>&amp;Vதோற்ற்றம்</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Sஅமைப்பு</translation>
+    </message>
+    <message>
+        <source>Shortcut: &lt;Shift&gt;</source>
+        <translation>குறுக்கு வழி:&lt;Shift&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>newGameDialog</name>
+    <message>
+        <source>Start Local Game</source>
+        <translation>உள்ளக கணினி விளையாட்டை தொடங்குக</translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>உள்ளக கணினி விளையாட்டின் அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>விளையாட்டு வீரர்களின் எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>பணம் செலுத்த ஆரம்பி:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>முன்பு பயன்படுத்திய பந்தயத்தொகை அமைப்பை உபயோகி</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>பந்தயத்தொகை அமைப்பை மாற்றுக ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>விளையாட்டின் வேகம்:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialog</name>
+    <message>
+        <source>Settings</source>
+        <translation>அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <translation>இடைமுகம்</translation>
+    </message>
+    <message>
+        <source>Language:</source>
+        <translation>மொழி:</translation>
+    </message>
+    <message>
+        <source>Show fade-out animation for non-winning cards</source>
+        <translation>வெற்றி பெறாத சீட்டு அட்டைகளுக்கு மறைந்து போகும் தோற்றம் தருக</translation>
+    </message>
+    <message>
+        <source>Show flip-card animation</source>
+        <translation>சீட்டு அட்டை-திருப்பும் தோற்ற்றம் காண்பி</translation>
+    </message>
+    <message>
+        <source>Show buttons for small blind and big blind</source>
+        <translation>குறைந்த பந்தயப்பனதிற்கும் பெரிய பந்தயப்பனத்திற்கும் பொத்தானை காண்பி</translation>
+    </message>
+    <message>
+        <source>Show own cards only on mouse click</source>
+        <translation>அவரவர் சீட்டு அட்டைகளை மௌசை அழுத்தும் பொழுது மட்டும் காண்பி</translation>
+    </message>
+    <message>
+        <source>Reverse order of F-Keys (F1 - F4)</source>
+        <translation>F-பொத்தான்களின் உபோயாக வரிசையை மாற்றி அமைக்க (F1 - F4)</translation>
+    </message>
+    <message>
+        <source>Network / Internet Game</source>
+        <translation>கணினி விளையாட்டு வலை / இணையதள விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
+        <translation>உங்களுடைய ஆட்டத்தின் பொழுது கீபோர்டின் பார்வையை பந்தயம் கட்டும் கட்டத்துக்கு தானாகவே மாற்றுக </translation>
+    </message>
+    <message>
+        <source>Sound</source>
+        <translation>சப்தம்</translation>
+    </message>
+    <message>
+        <source>Disable splashscreen on startup</source>
+        <translation>விளையாட்டு துவங்கும் பொழுது வரும் ச்ப்லாஸ் திரையை நிறுத்திவிடு</translation>
+    </message>
+    <message>
+        <source>Game Table</source>
+        <translation>விளையாட்டு மேசை</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH game table styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;போகர்டேஹோ வின் புதிய விளையாட்டு மேசை வடிவங்களை பெருக ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Deck</source>
+        <translation>சீட்டு அட்டைகளின் கட்டு</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Get new PokerTH card deck styles ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;போகர்டேஹோ வின் புதிய சீட்டு அட்டை கட்டின் வடிவம் பெருக ...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Card Back</source>
+        <translation>சீட்டு அட்டையின் பின்புறம்</translation>
+    </message>
+    <message>
+        <source>Use card back from card style</source>
+        <translation>சீட்டு அட்டையின் பின்புறத்தை அட்டை வடிவத்திலிருந்து உபயோகிக்கவும்</translation>
+    </message>
+    <message>
+        <source>Use custom card back picture:</source>
+        <translation>சுயமாக தயாரித்த சீட்டு அட்டை படத்தை உபயோகிக்கவும்:</translation>
+    </message>
+    <message>
+        <source>Play sound effects</source>
+        <translation>விளையாட்டு ஓசையுடன் விளையாடவும்</translation>
+    </message>
+    <message>
+        <source>Sound Volume:</source>
+        <translation>சப்த அளவு:</translation>
+    </message>
+    <message>
+        <source>Sound Categories </source>
+        <translation>சப்த பிரிவு</translation>
+    </message>
+    <message>
+        <source>Play game actions sounds like &quot;check&quot;, &quot;call&quot;, &quot;raise&quot;</source>
+        <translation>&quot;செக்&quot;, &quot;கால்&quot;, &quot;ரைஸ்&quot; போன்ற செயல்களுக்கு விளையாட்டு சப்தம் எழுப்பவும்</translation>
+    </message>
+    <message>
+        <source>Play lobby chat notifications</source>
+        <translation>வரவேற்ப்பறை உரையாடல் அறிவுப்புக்கு சப்தம் எழுப்பவும்</translation>
+    </message>
+    <message>
+        <source>Play network/internet game notifications like &quot;player joined the game&quot;</source>
+        <translation>&quot;விளையாட்டு வீரர் சேர்ந்துள்ளார்&quot; போன்ற கணினி வலை/இணையதள விளையாட்டு அறிவுப்புக்கு சப்தம் எழுப்பவும் </translation>
+    </message>
+    <message>
+        <source>Local Game Settings</source>
+        <translation>உள்விளையாட்டு அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Number of players:</source>
+        <translation>விளையாட்டு வீரர்களின் எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>பணம் செலுத்த ஆரம்பி:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>குறைந்தபட்ச ஆரம்ப கட்டாய பந்தயத்தொகை:</translation>
+    </message>
+    <message>
+        <source>Raise blinds:</source>
+        <translation>பந்தயத்தொகையை உயரத்துக:</translation>
+    </message>
+    <message>
+        <source>Every:</source>
+        <translation>ஒவ்வொரு:</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>சுற்றுக்கும்</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>நொடிகளுக்கும்</translation>
+    </message>
+    <message>
+        <source>Raise mode:</source>
+        <translation>பந்தயத்தொகை உயர்த்தும் விதி:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>எப்பொழுதும் பந்தயத்தொகையை இரட்டிப்பாக்குக</translation>
+    </message>
+    <message>
+        <source>Manual blinds order:</source>
+        <translation>பந்தயத்தொகையை உயர்த்தும் விதியை சுயமாக நிர்ணயம் செய்க:</translation>
+    </message>
+    <message>
+        <source>Edit ...</source>
+        <translation>திருத்தியமைக்க ...</translation>
+    </message>
+    <message>
+        <source>Game Speed:</source>
+        <translation>விளையாட்டின் வேகம்:</translation>
+    </message>
+    <message>
+        <source>Pause between hands (press &quot;start&quot; button to go on)</source>
+        <translation>ஒவ்வொரு சுற்றுக்கும் இடைவெளி தருக (தொடர்ந்து விளையாட &quot;ஆரம்பி&quot; பொத்தானை அழுத்தவும்)</translation>
+    </message>
+    <message>
+        <source>Show game settings dialog on every new game</source>
+        <translation>ஒவ்வொரு புது விளையாட்டின் பொழுதும் விளையாட்டு அமைப்பை காண்பி</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>கணினி விளையாட்டு வலை அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>விளையாட்டு வீரர்களின் அதிகபட்ச எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>விளையாட்டு வீரர் ஒரு செயல் செய்ய காலவரம்பு:</translation>
+    </message>
+    <message>
+        <source>Network Server Settings</source>
+        <translation>விளையாட்டு வலையின் விளையாட்டு வழங்கி அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Server Port:</source>
+        <translation>விளையாட்டு வழங்கியின் போர்ட்:</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>எஸ்சிதிபி ஐ உபயோகிக்கவும்</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>ஐபிவி6 ஐ உபயோகிக்கவும்</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;என்றால் என்ன?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;What is this?&lt;/a&gt;</source>
+        <translation>&lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;என்றால் என்ன?&lt;/a&gt;</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>இணையதள விளையாட்டு அமைப்பு</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Default &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;Game Settings&lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; like &quot;Maximum number of players&quot;, &quot;Start Cash&quot; and &quot;Small Blind&quot; will be used &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;from Network Game Settings.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;குறிப்பு: எப்பொழுதும் உபயோகிக்ககூடிய &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;விளையாட்டு அமைப்பு &lt;/span&gt;&lt;span style=&quot; font-style:italic;&quot;&gt; உதாரணத்திற்கு &quot;விளையாட்டு வீரர்களின் அதிகபட்ச எண்ணிக்கை&quot;, &quot;பணம் செலுத்த ஆரம்பி&quot; மற்றும் &quot;குறைந்த பந்தயத்தொகை&quot; &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;விளையாட்டு வலை அமைப்பிலிருந்து உபயோகிக்கப்படும்.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Server Address:</source>
+        <translation>விளையாட்டு வழங்கியின் முகவரி:</translation>
+    </message>
+    <message>
+        <source>Use password for private game:</source>
+        <translation>தனியார் விளையாட்டுக்கு இரகசிய வார்த்தையை உபயோகிக்கவும்:</translation>
+    </message>
+    <message>
+        <source>Computer Engine</source>
+        <translation>கணிப்பொறி</translation>
+    </message>
+    <message>
+        <source>Opponent 6:</source>
+        <translation>எதிராளி 6:</translation>
+    </message>
+    <message>
+        <source>Opponent 5:</source>
+        <translation>எதிராளி 5:</translation>
+    </message>
+    <message>
+        <source>Opponent 4:</source>
+        <translation>எதிராளி 4:</translation>
+    </message>
+    <message>
+        <source>Opponent 3:</source>
+        <translation>எதிராளி 3:</translation>
+    </message>
+    <message>
+        <source>Opponent 2:</source>
+        <translation>எதிராளி 2:</translation>
+    </message>
+    <message>
+        <source>Opponent 1:</source>
+        <translation>எதிராளி 1:</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best avatar quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=50, height=50.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot;font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;குறிப்பு: சிறந்த அவதார் படத்தை பெறுவதற்கு அதன் &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;
+அகலம்=50, உயரம்=50 ஆக இருக்க வேண்டும்.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Enable/Disable Logging</source>
+        <translation>பதிவு செய்வதற்கு அனுமதி வழங்கு/வழங்காதே</translation>
+    </message>
+    <message>
+        <source>Log File Directory: </source>
+        <translation>பதிவு கோப்பையின் முகவரி:</translation>
+    </message>
+    <message>
+        <source>Write log after every: </source>
+        <translation>செயல்களை பதிவு செய்க. ஒவ்வொரு: </translation>
+    </message>
+    <message>
+        <source>action (high frequent disc access)</source>
+        <translation>செயல்களுக்கும் (அதிகபட்ச கணினி உபயோகம்)</translation>
+    </message>
+    <message>
+        <source>hand (medium disc access)</source>
+        <translation>சுற்றுக்கும் (நடுத்தரமான கணினி உபயோகம்)</translation>
+    </message>
+    <message>
+        <source>game (low disc access)</source>
+        <translation>விளையாட்டிற்கும் (குறைந்தபட்ச கணினி உபயோகம்)</translation>
+    </message>
+    <message>
+        <source>Log Messages</source>
+        <translation>தகவல்களை பதிவு செய்க</translation>
+    </message>
+    <message>
+        <source>Player Nicks/Avatars</source>
+        <translation>விளையாட்டு வீரர்களின் புனைப்பெயர்/அவதாரங்கள்</translation>
+    </message>
+    <message>
+        <source>Show right toolbox</source>
+        <translation>வலது பக்கம் உள்ள கருவி பெட்டியை காட்டவும்</translation>
+    </message>
+    <message>
+        <source>Show left toolbox</source>
+        <translation>இடது பக்கம் உள்ள கருவி பெட்டியை காட்டவும்</translation>
+    </message>
+    <message>
+        <source>Play new cards notification</source>
+        <translation>புதிய சீட்டுகள் வழங்கப்படும்போது அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>Automatic Server Configuration URL</source>
+        <translation>தானாகவே அமைத்துக்கொள்ளும் விளையாட்டு வழங்கியின் முகவரி</translation>
+    </message>
+    <message>
+        <source>Serverlist Address:</source>
+        <translation>விளையாட்டு வழங்கிகளின் பட்டியல் முகவரி:</translation>
+    </message>
+    <message>
+        <source>Manual Server Configuration</source>
+        <translation>விளையாட்டு வழங்கியை தேவைக்கேற்ப மாற்றியமைத்து கொள்க</translation>
+    </message>
+    <message>
+        <source> Day(s)</source>
+        <translation> நாள்(கள்)</translation>
+    </message>
+    <message>
+        <source>Local Game</source>
+        <translation>கணினி உள் விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>கணினி விளையாட்டு வலை</translation>
+    </message>
+    <message>
+        <source>Internet Game</source>
+        <translation>இணையதள விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Nicks/Avatars</source>
+        <translation>புனைப்பெயர்/அவதாரங்கள்</translation>
+    </message>
+    <message>
+        <source>Show cards chance monitor</source>
+        <translation>சீட்டு அட்டை வாய்ப்பு கண்காணிப்பை காட்டவும்</translation>
+    </message>
+    <message>
+        <source>Avatar Server:</source>
+        <translation>அவதாரத்தின் வழங்கி:</translation>
+    </message>
+    <message>
+        <source>Style</source>
+        <translation>வடிவம்</translation>
+    </message>
+    <message>
+        <source>Don&apos;t translate poker strings like check, call, raise from game table style</source>
+        <translation>விளையாட்டு மேசை அமைப்பில் செக், கால், ரைஸ் போன்ற செயல் வார்த்தைகளை மொழிமாற்றம் செய்யாதே</translation>
+    </message>
+    <message>
+        <source>Add ...</source>
+        <translation>சேர்க்க ...</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>நீக்கவும்</translation>
+    </message>
+    <message>
+        <source>Preview - Information:</source>
+        <translation>முன்காட்சி - தகவல்:</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;Note: Best quality with image ratio like &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;width=48, height=76.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;குறிப்பு: சிறந்த படத்தை பெற அதன் &lt;/span&gt;&lt;span style=&quot; font-weight:600; font-style:italic;&quot;&gt;அகலம்=48, உயரம்=76 ஆக இருக்க வேண்டும்.&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>சுற்றுகளுக்கு இடையிலான காலதாமதம்:</translation>
+    </message>
+    <message>
+        <source>Server</source>
+        <translation>விளையாட்டு வழங்கி</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>எப்பொழுதும் பயன்படுத்தும் விளையாட்டு பெயர்:</translation>
+    </message>
+    <message>
+        <source>Default game type:</source>
+        <translation>எப்பொழுதும் பயன்படுத்தும் விளையாட்டு முறை:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>சாதாரண</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>பதிவு செய்யப்பட்ட விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>அழைக்கப்பட்ட விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>தரவரிசை விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Show lobby chat</source>
+        <translation>வரவேற்ப்பறை உரையாடலை காட்டவும்</translation>
+    </message>
+    <message>
+        <source>Ignored Players</source>
+        <translation>புறக்கணிக்கப்பட்ட விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>Player</source>
+        <translation>விளையாட்டு வீரர்</translation>
+    </message>
+    <message>
+        <source>Remove Player</source>
+        <translation>விளையாட்டு வீரரை நீக்கவும்</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;Human Player:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(This nick will also be used for the online game login)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p align=&quot;center&quot; style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;மனித விளையாட்டு வீரர்:&lt;br /&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;(இந்த புனைப்பெயர் இணையதள விளையாட்டு நுழைவுக்கும் உபயோக்கியப்படும்)&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Opponent 7:</source>
+        <translation>எதிராளி 7:</translation>
+    </message>
+    <message>
+        <source>Opponent 8:</source>
+        <translation>எதிராளி 8:</translation>
+    </message>
+    <message>
+        <source>Opponent 9:</source>
+        <translation>எதிராளி 9:</translation>
+    </message>
+</context>
+<context>
+    <name>settingsDialogImpl</name>
+    <message>
+        <source>Settings Error</source>
+        <translation>அமைப்பு பிழை</translation>
+    </message>
+    <message>
+        <source>The entered flipside picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>கொடுத்த சீட்டு அட்டையின் பின்புற படத்தை காணவில்லை.
+தயவு செய்து சரியான படத்தை தரவும்!</translation>
+    </message>
+    <message>
+        <source>The log file directory doesn&apos;t exist.
+Please select an valid directory!</source>
+        <translation>பதிவு கோப்பையின் முகவரியை காணவில்லை.
+தயவு செய்து சரியான முகவரியை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Language Changed</source>
+        <translation>மொழி மாற்றப்பட்டது</translation>
+    </message>
+    <message>
+        <source>You have changed application language to %1.
+Please restart PokerTH to load new language!</source>
+        <translation>நீங்கள் விளையாட்டை %1 என்ற மொழிக்கு மாற்றிவிட்டீர்கள்.
+புது மொழியின் செயர்ப்பாட்டை காண தயவு செய்து போகர்டேஹோ வை மீண்டும் துவக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Select your flipside picture</source>
+        <translation>சீட்டு அட்டையின் பின்புற படத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>வடிவங்கள் (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Open Directory</source>
+        <translation>திறந்த முகவரி</translation>
+    </message>
+    <message>
+        <source>Blinds Error</source>
+        <translation>பந்தயப்பண பிழை</translation>
+    </message>
+    <message>
+        <source>The first element in your manual-blinds-list 
+is smaller than current first-small-blind!
+This first-small-blind-value will be set to maximum allowed value.</source>
+        <translation>நீங்கள் சுயமாக தயாரித்த பந்தயப்பண அமைப்பில் 
+ஏற்கனவே உள்ள குறைந்தபட்ச ஆரம்ப கட்டாய பந்தயப்பணத்தை விட குறைவு!
+குறைந்தபட்ச ஆரம்ப கட்டாய பந்தயப்பணத்திற்கு அதிகப்படியான மதிப்பு வழங்கப்படும்.</translation>
+    </message>
+    <message>
+        <source>The entered server list address is not a valid URL.
+Please enter a valid server list address!</source>
+        <translation>கொடுக்கப்பட்ட விளையாட்டு வழங்கி பட்டியலின் முகவரி சரியல்ல.
+தயவு செய்து சரியான முகவரியை தரவும்!</translation>
+    </message>
+    <message>
+        <source>Maintainer Name</source>
+        <translation>பராமரிப்பாளரின் பெயர்</translation>
+    </message>
+    <message>
+        <source>Maintainer EMail</source>
+        <translation>பராமரிப்பாளரின் இமெயில்</translation>
+    </message>
+    <message>
+        <source>Create Date</source>
+        <translation>தயாரிக்கப்பட்ட தேதி</translation>
+    </message>
+    <message>
+        <source>Window behavior</source>
+        <translation>விண்டோவின் குணங்கள்</translation>
+    </message>
+    <message>
+        <source>scalable</source>
+        <translation>மாற்ற தக்கது</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>நிர்ணயிக்கப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Minimum Size</source>
+        <translation>குறைந்தபட்ச அளவு</translation>
+    </message>
+    <message>
+        <source>Maximum Size</source>
+        <translation>அதிகபட்ச அளவு</translation>
+    </message>
+    <message>
+        <source>Fixed Size</source>
+        <translation>நிர்ணயிக்கப்பட்ட அளவு</translation>
+    </message>
+    <message>
+        <source>Please select your game table style</source>
+        <translation>தயவு செய்து உங்கள் விளையாட்டு மேசை வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>PokerTH game table styles (*.xml)</source>
+        <translation>போகர்டேஹோ வின் விளையாட்டு மேசை வடிவங்கள் (*.xml)</translation>
+    </message>
+    <message>
+        <source>Game Table Style Error</source>
+        <translation>விளையாட்டு மேசை வடிவத்தின் பிழை</translation>
+    </message>
+    <message>
+        <source>Selected game table style file is already in the list. 
+Please select another one to add!</source>
+        <translation>தேர்ந்தெடுத்த விளையாட்டு மேசை வடிவத்தின் கோப்பை ஏற்கனவே பட்டியலில் உள்ளது.
+தயவு செய்து சேர்க்க வேறொன்றை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Game Table Style File Error</source>
+        <translation>விளையாட்டு மேசை வடிவ கோப்பையின் பிழை</translation>
+    </message>
+    <message>
+        <source>Could not load game table style file correctly. 
+Style will not be placed into list!</source>
+        <translation>விளையாட்டு மேசை வடிவ கோப்பையை சரியாக துவக்க முடியவில்லை. 
+வடிவம் பட்டியலில் சேர்க்கப்படாது!</translation>
+    </message>
+    <message>
+        <source>Please select your card deck style</source>
+        <translation>தயவு செய்து உங்கள் சீட்டு அட்டை வடிவத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>PokerTH card deck styles (*.xml)</source>
+        <translation>போகர்டேஹோ வின் சீட்டு அட்டை வடிவங்கள் (*.xml)</translation>
+    </message>
+    <message>
+        <source>Card Deck Style Error</source>
+        <translation>சீட்டு அட்டை வடிவம் பிழை </translation>
+    </message>
+    <message>
+        <source>Selected card deck style file is already in the list. 
+Please select another one to add!</source>
+        <translation>தேர்ந்தெடுத்த சீட்டு அட்டை வடிவத்தின் கோப்பை ஏற்கனவே பட்டியலில் உள்ளது. 
+தயவு செய்து சேர்க்க வேறொன்றை தேர்ந்தெடுக்கவும்! </translation>
+    </message>
+    <message>
+        <source>Card Deck Style File Error</source>
+        <translation>சீட்டு அட்டை வடிவ கோப்பை பிழை</translation>
+    </message>
+    <message>
+        <source>Could not load card deck style file correctly. 
+Style will not be placed into list!</source>
+        <translation>சீட்டு அட்டை வடிவ கோப்பையை சரியாக துவக்க முடியவில்லை.
+வடிவம் பட்டியலில் சேர்க்கப்படாது !</translation>
+    </message>
+</context>
+<context>
+    <name>startWindow</name>
+    <message>
+        <source>&amp;2 Internet Game</source>
+        <translation>&amp;2 இணையதள விளையாட்டு </translation>
+    </message>
+    <message>
+        <source>&amp;3 Create Network Game</source>
+        <translation>&amp;3 கணினி விளையாட்டு வலை உருவாக்குக </translation>
+    </message>
+    <message>
+        <source>&amp;4 Join Network Game</source>
+        <translation>&amp;4 கணினி விளையாட்டு வலையில் சேர்க </translation>
+    </message>
+    <message>
+        <source>&amp;1 Start Local Game</source>
+        <translation>&amp;1 உள்ளக கணினி  விளையாட்டை தொடங்குக </translation>
+    </message>
+    <message>
+        <source>Network Game</source>
+        <translation>கணினி விளையாட்டு வலை</translation>
+    </message>
+    <message>
+        <source>Start Local Game ...</source>
+        <translation>உள்ளக கணினி விளையாட்டை தொடங்குக ....</translation>
+    </message>
+    <message>
+        <source>Ctrl+N</source>
+        <translation>Ctrl+N</translation>
+    </message>
+    <message>
+        <source>Internet Game ...</source>
+        <translation>இணையதள விளையாட்டு ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+I</source>
+        <translation>Ctrl+I</translation>
+    </message>
+    <message>
+        <source>About PokerTH</source>
+        <translation>போகர்டெஹோ பற்றிய செய்தி</translation>
+    </message>
+    <message>
+        <source>Configure PokerTH ...</source>
+        <translation>போகர்டெஹோ ஐ தேவைக்கேற்ப மாற்றியமைத்து கொள்க ...</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>விளையாட்டை நிறுத்து </translation>
+    </message>
+    <message>
+        <source>Create Network Game ...</source>
+        <translation>கணினி விளையாட்டு வலை உருவாக்குக ...</translation>
+    </message>
+    <message>
+        <source>Join Network Game ...</source>
+        <translation>கணினி விளையாட்டு வலையில் சேர்க ...</translation>
+    </message>
+    <message>
+        <source>Ctrl+Q</source>
+        <translation>Ctrl+Q</translation>
+    </message>
+    <message>
+        <source>&amp;PokerTH</source>
+        <translation>&amp;Pபோகர்டெஹோ</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Sஅமைப்பு</translation>
+    </message>
+</context>
+<context>
+    <name>startWindowImpl</name>
+    <message>
+        <source>Network Error</source>
+        <translation>கணினி விளையாட்டு வலை செயல் இழந்தது </translation>
+    </message>
+    <message>
+        <source>Server address was not set.</source>
+        <translation>விளையாட்டு வழங்கி முகவரி நிர்ணயிக்கப்படவில்லை.</translation>
+    </message>
+    <message>
+        <source>An invalid port was set (ports 0-1023 are not allowed).</source>
+        <translation>ஒரு தவறான போர்ட் நிர்மாணிக்க பட்டுள்ளது (போர்ட் 0-1023 உபயோகிக்க அனுமதி இல்லை).</translation>
+    </message>
+    <message>
+        <source>Could not create a socket for TCP communication.</source>
+        <translation>திசிபி தொடர்புக்கு சாக்கெட் உருவாக்க இயலவில்லை.</translation>
+    </message>
+    <message>
+        <source>Could not set the IP address.</source>
+        <translation>ஐபி முகவரி உருவாக்க இயலவில்லை.</translation>
+    </message>
+    <message>
+        <source>Could not set the port for this type of address.</source>
+        <translation>இந்த வகை முகவரிக்கு போர்ட் உருவாக்க இயலவில்லை.</translation>
+    </message>
+    <message>
+        <source>The server name could not be resolved.</source>
+        <translation>கணினி வழங்கியின் பெயரை புரிந்துகொள்ள இயலவில்லை.</translation>
+    </message>
+    <message>
+        <source>Bind failed - please choose a different port.</source>
+        <translation>நிரல்களை புணைக்கும் செயல் தோற்றது - தயவு செய்து வேறொரு போர்டை தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;listen&quot; failed.</source>
+        <translation>விளையாட்டு வலையினுள் பிழை: &quot;சாக்கெட் உள்நோக்குதல் &quot; தோற்றது.</translation>
+    </message>
+    <message>
+        <source>Server execution was terminated.</source>
+        <translation>விளையாட்டு வழங்கியின் செயல் முடிவுக்கு கொண்டு வரப்பட்டுள்ளது.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;select&quot; failed.</source>
+        <translation>விளையாட்டு வலையினுள் பிழை: &quot;தேர்ந்தெடுத்தல்&quot; தோற்றது.</translation>
+    </message>
+    <message>
+        <source>Internal network error: &quot;send&quot; failed.</source>
+        <translation>விளையாட்டு வலையினுள் பிழை: &quot;அனுப்புதல்&quot; தோற்றது.</translation>
+    </message>
+    <message>
+        <source>Internal network error: Duplicate TCP connection.</source>
+        <translation>விளையாட்டு வலையினுள் பிழை: நகல் திசிபி இணைப்பு.</translation>
+    </message>
+    <message>
+        <source>An invalid network packet was received.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>தவறான விளையாட்டு வலை பொட்டலம் வந்துள்ளது.
+விளையாட்டு வீரர்கள் அனைவரும் சரியான போகர்டேஹோ பிரதியை உபயோகிக்கின்றனரா என தயவு செய்து சரி பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>Internal state error.
+Please make sure that all players use the same version of PokerTH.</source>
+        <translation>விளையாட்டின் உள்நிலை பிழை.
+விளையாட்டு வீரர்கள் அனைவரும் சரியான போகர்டேஹோ பிரதியை உபயோகிக்கின்றனரா என தயவு செய்து சரி பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>Invalid server list URL.
+Please correct the address in the settings.</source>
+        <translation>பட்டியலில் உள்ள விளையாட்டு வழங்கியின் முகவரி தவறு.
+தயவு செய்து விளையாட்டு வழங்கியின் அமைப்பில் முகவரியை மாற்றவும்.</translation>
+    </message>
+    <message>
+        <source>The PokerTH internet server list contains invalid data.
+If you use a custom server list, please make sure its format is correct.</source>
+        <translation>போகர்டேஹோ இன் இணையதள விளையாட்டு வழங்கியின் பட்டியலில் தவறான தகவல் உள்ளது.
+நீங்கள் உங்களுக்கென சிறப்பாக உருவாக்க பட்ட விளையாட்டு வழங்கி பட்டியலை உபயோகித்தால் தயவு செய்து அதன் வடிவமைப்பை சரி பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>Could not unzip the PokerTH internet server list.</source>
+        <translation>போகர்டேஹோ வின் இணையதள விளையாட்டு வழங்கியின் பட்டியலை அன்சிப் செய்ய முடியவில்லை.</translation>
+    </message>
+    <message>
+        <source>Could not download the PokerTH internet server list.
+Please make sure you are directly connected to the internet.</source>
+        <translation>போகர்டேஹோ இன் இணையதள விளையாட்டு வழங்கியின் பட்டியலை இணையதளத்தில் இருந்து இறக்குமதி செய்ய முடியவில்லை.
+தயவு செய்து நீங்கள் இணையதளத்துடன் நேரதியாக இணைந்துளீரா என சரி பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>Could not open the target file when downloading the server list.</source>
+        <translation>இணையதள விளையாட்டு வழங்கியின் பட்டியலை இணையதளத்தில் இருந்து இறக்குமதி செய்யும் பொழுது தேவையான கோப்பையை திறக்க முடியவில்லை.</translation>
+    </message>
+    <message>
+        <source>Sorry, this server is already full.</source>
+        <translation>மன்னிக்கவும் விளையாட்டு வழங்கி முன்னதாகவே நிரம்பி வழிகிறது.</translation>
+    </message>
+    <message>
+        <source>Invalid login.
+Please check your username and password.</source>
+        <translation>தவறான நுழைவு.
+தயவு செய்து உங்களின் உபயோகிக்கும் பெயர் மற்றும் இரகசிய வார்த்தையை சரி பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>You cannot log in at this time. Please try again in a few seconds.</source>
+        <translation>தற்சமயம் உங்களால் நுழைய முடியாது. தயவு செய்து சிறிது வினாடிகள் கழித்து முயற்ச்சி செய்து பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>Invalid password when joining the game.
+Please reenter the password and try again.</source>
+        <translation>விளையட்டினுள் நுழையும் பொழுது உபயோகித்த இரகசிய வார்த்தை தவறு.
+தயவு செய்து சரியான இரகசிய வார்த்தையை உபயோகித்து மீண்டும் முயற்ச்சி செய்யவும்.</translation>
+    </message>
+    <message>
+        <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>போகர்டேஹோ வின் புதிய பிரதி இணையதளத்தில் உள்ளது.&lt;br&gt;தயவு செய்து இந்த முகவரிக்கு &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; சென்று புதிய பிரதியை இறக்குமதி செய்யவும்.</translation>
+    </message>
+    <message>
+        <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>இந்த போகர்டேஹோ வின் பீட்டா வெளியீடு காலம் கடந்தது.&lt;br&gt;தயவு செய்து இந்த முகவரிக்கு &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; சென்று புதிய பிரதியை இறக்குமதி செய்யவும்.</translation>
+    </message>
+    <message>
+        <source>The password is too long. Please choose another one.</source>
+        <translation>இரகசிய வார்த்தையின் நீளம் அதிகமாக உள்ளது. தயவு செய்து வேறொன்றை தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
+        <translation>விளையாட்டின் இப்பிரதிக்கு போகர்டேஹோ இன் விளையாட்டு வழங்கி ஆதரவு தரவில்லை.&lt;br&gt;தயவு செய்து இந்த &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt;இந்த முகவரிக்கு சென்று புதிய பிரதியை இனையதளத்தில் இருந்து இறக்குமதி செய்யவும்.</translation>
+    </message>
+    <message>
+        <source>The game name is either too short or too long. Please choose another one.</source>
+        <translation>விளையாட்டின் பெயர் நீளம் மிகவும் குறைவாக உள்ளது அல்லது மிகவும் நீளமாக உள்ளது. தயவு செய்து வேறொன்றை தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>The game could not be found.</source>
+        <translation>விளையாட்டை கண்டுபிடிக்க முடியவில்லை.</translation>
+    </message>
+    <message>
+        <source>The chat text is invalid.</source>
+        <translation>கூறிய வார்த்தை செல்லாது.</translation>
+    </message>
+    <message>
+        <source>The server referred to an unknown player. Aborting.</source>
+        <translation>விளையாட்டு வழங்கி தவறான விளையாட்டு வீரரை குறிப்பிட்டுள்ளது. விளையாட்டு முடிவுக்கு கொண்டுவரபடுகின்றது.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player could not be found.</source>
+        <translation>உட்பிழை: தற்போதய விளையாட்டு வீரரை கண்டு பிடிக்க முடியவில்லை.</translation>
+    </message>
+    <message>
+        <source>Internal error: The current player is not active.</source>
+        <translation>உட்பிழை: தற்போதய விளையாட்டு வீரர் உபயோகத்தில் இல்லை.</translation>
+    </message>
+    <message>
+        <source>You were kicked from the server.</source>
+        <translation>விளையாட்டு வழங்கியினால் நீங்கள் வெளியேற்றப்பட்டுள்ளீர்.</translation>
+    </message>
+    <message>
+        <source>You were temporarily banned from the server.</source>
+        <translation>நீங்கள் தற்சமையம் விளையாட்டு வழங்கியை உபயோகிப்பதிலிருந்து தள்ளிவைக்கப்பட்டுளீர்.</translation>
+    </message>
+    <message>
+        <source>Your server connection timed out due to inactivity. Please reconnect.</source>
+        <translation>நீண்ட நேரம் விளையாடாமல் இருந்ததால் விளையாட்டு வளங்கியுடனான தொடர்பு துண்டிக்கப்பட்டுள்ளது. விளையட்டினுள் மீண்டும் சேர உங்களை வரவேற்கிறோம்!</translation>
+    </message>
+    <message>
+        <source>The client player count is invalid.</source>
+        <translation>விளையாட்டு வாடிக்கையாளர்களின் எண்ணிக்கை செல்லாது.</translation>
+    </message>
+    <message>
+        <source>Too many manual blinds were set. Please reconfigure the manual blinds.</source>
+        <translation>சுய பந்தயத்தொகைகளின் எண்ணிக்கை அதிகமாக நிர்ணயிக்கப்பட்டுள்ளது. தயவு செய்து அதன் எண்ணிக்கையை மாற்றியமைக்கவும்.</translation>
+    </message>
+    <message>
+        <source>An invalid avatar file was configured. Please choose a different avatar.</source>
+        <translation>அவதார் கோப்பின் அமைப்பு செல்லாது. தயவு செய்து வேறொரு அவதாரத்தை தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>The selected avatar file is too large. Please choose a different avatar.</source>
+        <translation>தேர்ந்தெடுத்த அவதார் எனப்படும் கோப்பையின் அளவு மிகவும் அதிகமாக உள்ளது. தயவு செய்து வேறொரு அவதார் கோப்பையை தேர்ந்தெடுக்கவும்.</translation>
+    </message>
+    <message>
+        <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
+        <translation>அவதார் கொப்பையினுள் பிழை ஏற்ப்பட்டுள்ளது. தயவு செய்து இதை பேசும் வரவேற்ப்பரையில் உள்ள நிர்வாகியிடம் கூறவும்.</translation>
+    </message>
+    <message>
+        <source>Could not start the game: synchronization failed.</source>
+        <translation>விளையாட்டை ஆரம்பிக்க முடியவில்லை: பிணைப்பு தோற்றது.</translation>
+    </message>
+    <message>
+        <source>The server is down for maintenance. Please try again later.</source>
+        <translation>விளையாட்டு வழங்கி பழுது பார்க்கப்பட்டுகொண்டிருக்கிறது. தயவு செய்து பின்னர் முயற்சி செய்து பார்க்கவும்.</translation>
+    </message>
+    <message>
+        <source>An internal error occurred.</source>
+        <translation>ஒரு உட்பிழை ஏற்ப்பட்டுள்ளது.</translation>
+    </message>
+    <message>
+        <source>Network Notification</source>
+        <translation>விளையாட்டு வலையினுல்லிருந்து அறிவிப்பு</translation>
+    </message>
+    <message>
+        <source>You were kicked from the game.</source>
+        <translation>நீங்கள் விளையாட்டிலிருந்து நீக்கப்பட்டுள்ளீர்.</translation>
+    </message>
+    <message>
+        <source>Sorry, this game is already full.</source>
+        <translation>மன்னிக்கவும், இந்த விளையாட்டு ஏற்கனவே நிரம்பிவிட்டது.</translation>
+    </message>
+    <message>
+        <source>Unable to join - the server has already started the game.</source>
+        <translation>விளையாட்டில் சேர முடியாய்வில்லையா - ஏற்கனவே விளையாட்டு வழங்கியில் விளையாட்டு ஆரம்பமாகிவிட்டது.</translation>
+    </message>
+    <message>
+        <source>You cannot join this type of game as guest.</source>
+        <translation>இவ்வகையான விளையாட்டில் ஒரு விருந்தாளியாக நீங்கள் சேர முடியாது.</translation>
+    </message>
+    <message>
+        <source>Server Message</source>
+        <translation>விளையாட்டு வழங்கியிடமிருந்து தகவல்</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>போகர்டேஹோ %1</translation>
+    </message>
+</context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>வழங்கப்படவில்லை: %1 இன்னும் விளையாடிக்கொண்டிருக்கிறார், உங்கள் செய்திகள் ஏற்கனவே காத்திருக்கின்றன. %1 வரவேற்பறைக்குத் திரும்பியதும் மீண்டும் எழுதலாம்.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 தற்போது விளையாடிக்கொண்டிருக்கிறார். %1 வரவேற்பறைக்குத் திரும்பியதும் உங்கள் செய்திகள் வழங்கப்படும்.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>கணினி விளையாட்டு வலை செயல் இழந்தது </translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>விளையாடும் பெயர்:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>விளையாட்டு வழங்கியுடன் சேர்க</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>விளையாட்டு வளங்கியுடனான சேர்க்கை நடைபெற்றுகொண்டிருக்கிறது ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>விளையாட்டு வழங்கியின் முகவரியை சரி பார்த்துக்கொண்டிருக்கிறது ...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>விளையாட்டு வழங்கியுடனான சேர்க்கை நடைபெற்றுகொண்டிருக்கிறது ...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>விளையாட்டு வழங்கியுடனான சேர்க்கை ஆரம்பமாகிறது ...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>விளையாட்டு வழங்கியுடனான சேர்க்கை உருவாகிவிட்டது!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>விளையாட்டு வழங்கிகளின் பட்டியலை படித்துக்கொண்டிருக்கிறது ...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>இணையதள விளையாட்டின் வரவேற்ப்பறை</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>விளையாட்டை பற்றிய செய்தி</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>விளையாட்டு முறை:</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>தொடர்பில் இருக்கும் விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>மீதமுள்ள இடங்களை கணினி விளையாட்டு வீரர்கள் ஆக மாற்றுக</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Sவிளையாட்டை தொடங்குக </translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Kவிளையாட்டு வீரரை துரத்துக</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>சுய பந்தயத்தொகையின் பட்டியல்:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Lவிளையாட்டை விட்டு வெளியேறு</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Cவிளையாட்டை உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Jவிளையாட்டில் சேர்க</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - விளையாட்டு பட்டியலின் வடிகட்டி இல்லை</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - ஓடிக்கொண்டிருக்கும் விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - ஓடிக்கொண்டிருக்கும் &amp; ஆட்டக்காரர்கள் நிரம்பாத விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - ஓடிக்கொண்டிருக்கும் &amp; ஆட்டக்காரர்கள் நிரம்பாத &amp; தனியார்-அல்லாத விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - ஓடிக்கொண்டிருக்கும் &amp; ஆட்டக்காரர்கள் நிரம்பாத &amp; தனியார் விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>வரவேற்பறை-உரையாடல்</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>விளையாட்டு ஆரம்பமாகிறது. தயவு செய்து காத்திருக்கவும் ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>ஒரு தனியார் விளையாட்டில் இணைந்துகொண்டிருக்கிறது</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>நீங்கள் ஒரு தனியார் விளையாட்டில் இணைய போகிறீர்கள். தயவு செய்து இரகசிய சொல்லை தரவும்!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>திற</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>விளையாட்டை பற்றிய செய்தி</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>வீரரின் தற்போதைய நிலவரம் </translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>விளையாட்டு வீரரை விளையாட அழையுங்கள்</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>விளையாட்டு வீரரை புறக்கணிக்கவும்</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>சாதாரண</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>பதிவு செய்த விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>அழைக்கப்பட்ட விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>தரவரிசை விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>நடைபெற்றுகொண்டிருக்கும்</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>நடைபெற்றுகொண்டிருக்கும் விளையாட்டு: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>ஆரம்பித்த விளையாட்டுகள்: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>இணைந்துள்ள விளையாட்டு வீரர்கள்: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>சுற்றுகள்</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>நொடிகள்</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>இரட்டிப்பு பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>சுய பந்தயத்தொகை வரிசை</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>விளையாட்டு வழங்கியில் பிழை</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>உங்களை நீங்களே விளையாட்டிலிருந்து வெளியே தள்ள கூடாது!</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>விளையாட்டு வீரரை அழையுங்கள் ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>விளையாட்டு வீரரை புறக்கணிக்கவும் ...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>போகர்டேஹோ - செய்தி தகவல்</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>போகர்டேஹோ - வினா</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>உங்கள் அவதார் இனி காட்டப்படாது</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>மற்ற வீரர்களுக்கு உங்கள் அவதார் இனி தெரியாது: படம் சேவையகம் அனுமதிக்கும் அளவை மீறுகிறது - கோப்பு அளவிலோ படப் பரிமாணங்களிலோ.
+
+PokerTH அதைச் சிறிதாக்கட்டுமா? புதிய அவதார் அடுத்த முறை உள்நுழையும்போது செயல்படும்.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>அவதார் கோப்பையின் பிழை</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>படத்தை மாற்ற முடியவில்லை.
+அமைப்புகளில் வேறு அவதாரைத் தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>அவதார் சரிசெய்யப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>உங்கள் அவதார் சிறிதாக்கப்பட்டது. அடுத்த முறை உள்நுழைந்த பிறகு மற்ற வீரர்கள் அதை மீண்டும் பார்ப்பார்கள்.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>இணையதள விளையாட்டு நுழைவு</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>பதிவான விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>உபயோகிக்கும் பெயர்:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>இரகசிய வார்த்தை:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>இரகசிய வார்த்தையை பதிவு செய் (தகுந்தது அல்ல)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>விருந்தாளியாக நுழைக</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>நுழைவு</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>வேண்டாம்</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>இணையதள விளையாட்டு உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>இணையதள விளையாட்டின் அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>விளையாட்டிற்கு தானாகவே உபயோகிக்க வேண்டிய பெயர் :</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>விளையாட்டு முறை:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>சாதாரண விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>பதிவான விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>அழைப்பு பெற்ற வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>தரவரிசை விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>விளையாட்டு வீரர்களின்  அதிகபட்ச எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>பணம் செலுத்த ஆரம்பி:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>முன்பு பயன்படுத்திய பந்தயத்தொகை அமைப்பை உபயோகி</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>பந்தயத்தொகையின் அமைப்பை மாற்றுக ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>விளையாட்டு வீரர் ஒரு செயல் செய்ய காலவரம்பு:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>இரகசிய சொல்:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>ஒவ்வொரு சுற்றுக்கும் இடையிலான கால வரம்பு:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>விளையாட்டை உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 இன் விளையாட்டு</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>சுய பந்தயத்தொகை கோரிக்கை</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>அழித்து விடு</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>சேர்க்க</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>அதற்க்கு பின்னர்:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>எப்பொழுதும் இரட்டிப்பு பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>எப்பொழுதும் உயர்த்தும் தொகை:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>முன்பு உபயோகித்த பந்தயத்தொகையை பயன்படுத்து</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>சுய பந்தயத்தொகை கோரிக்கை</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>நீங்கள் முற்பதுக்கு மேற்ப்பட்ட சுய பந்தயத்தொகை விதிகளை அமைக்க முடியாது.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>தயவு செய்து ஒரு அவதாரத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>ஒரு அவதாரத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>மக்கள்</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>மற்றவை</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>வெளி கோப்பையின் மூலம் அவதாரத்தை துவக்குக</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>அவதார் கோப்பையின் பிழை</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>தயவு செய்து ஒரு அவதாரத்தை பட்டியலில் இருந்து தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>தேர்ந்தெடுத்த படத்தின் கோப்பையளவு மிகவும் பெரியது. (அட்திகபட்சம். 30KB)
+தயவு செய்து ஒரு சிறிய படத்தை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>தேர்ந்தெடுத்த அவதாரத்தின் படம் இல்லை.
+தயவு செய்து பட்டியலில் இருக்கின்ற ஒரு படத்தை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>வெளி அவதாரத்தின் படத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>உருவங்கள் (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>அவதார் படத்தைப் பயன்படுத்த முடியாது</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>தேர்ந்தெடுத்த படம் சேவையகம் அனுமதிக்கும் அளவை மீறுகிறது - கோப்பு அளவிலோ படப் பரிமாணங்களிலோ. மற்ற வீரர்களுக்கு அது தெரியாது.
+
+PokerTH அதைச் சிறிதாக்கட்டுமா?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>படத்தை மாற்ற முடியவில்லை.
+சிறிய படத்தைத் தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+</context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Delete</source>
+        <translation>அழித்துவிடுக</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>அதைப்பற்றி</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>பணி திட்டம்</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>மொழிபெயர்ப்பு</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>நன்றிகள்</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>உரிமம்</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>மூடு</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>போகர்டேஹோ %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>போகர்டேஹோ வை பற்றிய தகவல் %1</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>விளையாட்டு வளையம் உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>விளையாட்டு வளையத்தின் அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>விளையாட்டு வீரர்களின்  அதிகபட்ச எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>பணம் செலுத்த ஆரம்பி:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>முன்பு பயன்படுத்திய பந்தயத்தொகை அமைப்பை உபயோகி</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>பந்தயத்தொகை அமைப்பை மாற்றுக ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>விளையாட்டு வீரர் ஒரு செயல் செய்ய காலவரம்பு:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>ஒவ்வொரு சுற்றுக்கும் இடையிலான கால வரம்பு:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>விளையாட்டை உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>கணினி விளையாட்டு வலையில் சேர்க</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>கணினி விளையாட்டு வலையில் இணைக</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>விளையாட்டு வழங்கி பற்றிய குறிப்பு</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>பெயர்</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>முகவரி</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>போர்ட்</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>ஐபிவி6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>எஸ்சிடிபி</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>பாதுகாத்து வை</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>அளித்து விடு</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>எஸ்சிடிபி ஐ உபயோகி</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;என்றால் என்ன?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>ஐபிவி6 ஐ உபயோகி</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;என்றால் என்ன?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>போர்ட்:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>ஐபி முகவரி / வழங்கியின் பெயர்:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>விளையாட்டு வழங்கியின் குறிப்பு பெயர்:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>எனது விளையாட்டு வழங்கியின் குறிப்பு1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>இணைக</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>மூடி விடு</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>விளையாட்டு வழங்கியின்-சிறு-குறிப்பு-கோப்பையை துவக்கும் பொழுது பிழை</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>விளையாட்டு வழங்கியின் சிறு குறிப்பு பிழையை சேர்த்து வைக்கவும்</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>%1: இப்பெயர் கொண்ட சிறு குறிப்பு ஏற்கனவே உபயோகத்தில் உள்ளது. நீங்கள் அதை அழித்து எழுத விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>விளையாட்டு வழங்கியின்-சிறு-குறிப்பு பட்டியலை படிக்கும் பொழுது பிழை</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>விளையாட்டு வழங்கியின்-சிறு குறிப்பு பட்டியலை படிக்க முடியவில்லை</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>விளையாட்டு வழங்கியின்-சிறு குறிப்பு-கோப்பையின் பிழையை சேர்த்து வை</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>கணினி விளையாட்டு வலை துவக்குக</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>இணைந்துள்ள விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>மீதமுள்ள எதிராளிக்கு கணினி வீரர்கள் கொண்டு நிரப்புக</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>விளையாட்டு வீரர்களின் குறைந்தபட்ச எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>விளையாட்டு வீரரை துரத்துக</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>உரையாடு</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>விளையாட்டை துவக்குக</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>விளையாட்டு வழங்கி பிழை</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>உங்களை நீங்களே இந்த விளையாட்டிலிருந்து நீக்க கூடாது!</translation>
+    </message>
+</context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>நிறுத்து</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>போகர்டெஹோ %1 - சுதந்திர-மூலநிரல் டெக்சாஸ் ஹோல்தேம் பொறி</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>ஆரம்பி</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>வரவேற்ப்பறை</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>உரையாடல்</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>விளையாட்டு வலையில் போகர்டேஹோ வை மூடும் பொழுது</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>நீங்கள்தான் இந்த விளையாட்டை ஆரம்பித்தீர்கள். நீங்கள் போகர்டேஹோ வை நிச்சயம் மூட வேண்டுமா?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>போகர்டேஹோ - இணையதள விளையாட்டு செய்தி</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>கவனிக்க! தற்சமயம் விளையாடும் விளையாட்டிலிருந்து நிச்சயம் நீங்கள் விலகி
+வரவேர்ப்பரைக்கு திரும்பி செல்ல விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>ஜெயிக்கும் வாய்ப்பு</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>துரத்து</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>நீங்கள் &lt;b&gt;%1&lt;/b&gt;என்பவரை &lt;br&gt;விளையாட்டிலிருந்து துரத்த விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; நொடிகள் மீதமுள்ளது</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>ஒட்டு</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>ஒட்டுகள்</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>விளையாட்டு வீரர் &lt;b&gt;%1&lt;/b&gt; என்பவருக்கு எதிராக &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;உள்ளது. அவரை துரத்த &lt;b&gt;%4&lt;/b&gt; ஓட்டுகள் தேவை.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>உங்களுக்கு எதிராக &lt;b&gt;%1&lt;/b&gt; %2 உள்ளது.&lt;br&gt;உங்களை வெளியேற்ற &lt;b&gt;%3&lt;/b&gt; ஓட்டுகள் தேவை.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>சரி</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>சேமி</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>திற</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ரத்துசெய்</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>மூடு</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>பயன்படுத்து</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>உதவி</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;ஆம்</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>அனைத்திற்கும் &amp;ஆம்</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;இல்லை</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>அனைத்திற்கும் இ&amp;ல்லை</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>கைவிடு</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>மீண்டும் முயல்</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>புறக்கணி</translation>
     </message>
 </context>
 </TS>

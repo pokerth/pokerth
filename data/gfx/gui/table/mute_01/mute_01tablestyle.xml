@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PokerTH>
+  <TableStyle>
+     <StyleDescription value="mute table 01" />
+     <StyleMaintainerName value="mute design" />
+     <StyleMaintainerEMail value="demainlespoulpes@gmail.com" />
+     <StyleCreateDate value="22.08.2009" />
+     <PokerTHStyleFileVersion value="3" />
+     <Preview value="preview.png" />
+     <IfFixedWindowSize value="1" />
+     <FixedWindowWidth value="1024" />
+     <FixedWindowHeight value="600" />
+     <MinimumWindowWidth value="1024" />
+     <MinimumWindowHeight value="600" />
+     <MaximumWindowWidth value="1980" />
+     <MaximumWindowHeight value="1200" />
+     <BigBlindPuck value="bigblindPuck.png" />
+     <SmallBlindPuck value="smallblindPuck.png" />
+     <DealerPuck value="dealerPuck.png" />
+     <DefaultAvatar value="genereticAvatar-01.png" />
+     <CardHolderFlop value="cardholder-01.png" />
+     <CardHolderTurn value="cardholder-02.png" />
+     <CardHolderRiver value="cardholder-03.png" />
+     <FoldButtonDefault value="playeraction-01.png" />
+     <FoldButtonHover value="playeraction-02.png" />
+     <FoldButtonChecked value="playeraction-03.png" />
+     <FoldButtonCheckedHover value="playeraction-04.png" />
+     <CheckCallButtonDefault value="playeraction-01.png" />
+     <CheckCallButtonHover value="playeraction-02.png" />
+     <CheckCallButtonChecked value="playeraction-03.png" />
+     <CheckCallButtonCheckedHover value="playeraction-04.png" />
+     <BetRaiseButtonDefault value="playeraction-01.png" />
+     <BetRaiseButtonHover value="playeraction-02.png" />
+     <BetRaiseButtonChecked value="playeraction-03.png" />
+     <BetRaiseButtonCheckedHover value="playeraction-04.png" />
+     <AllInButtonDefault value="playeraction_shove-01.png" />
+     <AllInButtonHover value="playeraction_shove-02.png" />
+     <AllInButtonChecked value="playeraction_shove-03.png" />
+     <AllInButtonCheckedHover value="playeraction_shove-04.png" />
+     <RadioButtonPressed value="radiobutton-01.png" />
+     <RadioButtonChecked value="radiobutton-02.png" />
+     <RadioButtonCheckedHover value="radiobutton-03.png" />
+     <RadioButtonUnchecked value="radiobutton-04.png" />
+     <RadioButtonUncheckedHover value="radiobutton-05.png" />  
+     <PlayerTopSeatInactive value="NULL" />
+     <PlayerTopSeatActive value="playerTopSeatActive.png" />
+     <PlayerBottomSeatInactive value="NULL" />
+     <PlayerBottomSeatActive value="playerBottomSeatActive.png" />
+     <Table value="table-01.png" />
+     <ToolBoxBackground value="toolboxbg.png" />
+     <HandRanking value="handranking-01.png" />
+     <ActionAllInI18NPic value="NULL" />
+     <ActionRaiseI18NPic value="NULL" />
+     <ActionBetI18NPic value="NULL" />
+     <ActionCallI18NPic value="NULL" />
+     <ActionCheckI18NPic value="NULL" />
+     <ActionFoldI18NPic value="NULL" />
+     <ActionWinnerI18NPic value="NULL" />
+     <ActionAllInI18NString value="NULL" />
+     <ActionRaiseI18NString value="NULL" />
+     <ActionBetI18NString value="NULL" />
+     <ActionCallI18NString value="NULL" />
+     <ActionCheckI18NString value="NULL" />
+     <ActionFoldI18NString value="NULL" />
+     <PotI18NString value="NULL" />
+     <TotalI18NString value="NULL" />
+     <BetsI18NString value="NULL" />
+     <GameI18NString value="NULL" />
+     <HandI18NString value="NULL" />
+     <PreflopI18NString value="NULL" />
+     <FlopI18NString value="NULL" />
+     <TurnI18NString value="NULL" />
+     <RiverI18NString value="NULL" />
+
+
+
+     <FKeyIndicatorColor value="FFFFFF" />
+     <ChanceLabelPossibleColor value="000000" />
+     <ChanceLabelImpossibleColor value="000000" />
+
+     <ChatTextNickNotifyColor value="000000" />
+     <ChatLogTextColor value="000000" />
+     <ChatLogBgColor value="ffffff" />
+     <ChatLogScrollBarBorderColor value="ffffff" />
+     <ChatLogScrollBarBgColor value="ffffff" />
+     <ChatLogScrollBarHandleBorderColor value="ffffff" />
+     <ChatLogScrollBarHandleBgColor value="858585" />
+     <ChatLogScrollBarArrowBorderColor value="ffffff" />
+     <ChatLogScrollBarArrowBgColor value="858585" />
+
+     <LogWinnerMainPotColor value="ff0000" />
+     <LogWinnerSidePotColor value="ff8000" />
+     <LogPlayerSitsOutColor value="858585" />
+     <LogNewGameAdminColor value="000000" />
+
+     <TabWidgetBorderColor value="858585" />
+     <TabWidgetBgColor value="ffffff" />
+     <TabWidgetTextColor value="000000" />
+
+     <MenuBgColor value="858585" />
+     <MenuTextColor value="ffffff" />
+
+     <BreakLobbyButtonBgColor value="858585" />
+     <BreakLobbyButtonTextColor value="ffffff" />
+     <BreakLobbyButtonBgDisabledColor value="858585" />
+     <BreakLobbyButtonTextDisabledColor value="null" />
+     <BreakLobbyButtonBgBlinkColor value="ffffff" />
+     <BreakLobbyButtonTextBlinkColor value="ffffff" />
+
+     <PlayerCashTextColor value="ffff00" />
+     <PlayerBetTextColor value="ffff99" />
+     <PlayerNickTextColor value="F0F0F0" />
+
+     <BoardBigTextColor value="FFFFFF" />
+     <BoardSmallTextColor value="FFFFFF" />
+
+     <SpeedTextColor value="ffffff" />
+     <VoteButtonBgColor value="1C7000" />
+     <VoteButtonTextColor value="000000" />
+
+     <BetInputTextColor value="000000" />
+     <BetInputBgColor value="ffffff" />
+     <BetInputDisabledTextColor value="6d7b5f" />
+     <BetInputDisabledBgColor value="ffffff" />
+     <FoldButtonTextColor value="ffffff" />
+     <FoldButtonCheckableTextColor value="ffffff" />
+     <CheckCallButtonTextColor value="ffffff" />
+     <CheckCallButtonCheckableTextColor value="ffffff" />
+     <BetRaiseButtonTextColor value="ffffff" />
+     <BetRaiseButtonCheckableTextColor value="ffffff" />
+     <AllInButtonTextColor value="ffffff" />
+     <AllInButtonCheckableTextColor value="ffffff" />
+
+     <BetSpeedSliderGrooveBgColor value="ffffff" />
+     <BetSpeedSliderGrooveBorderColor value="666666" />
+     <BetSpeedSliderHandleBgColor value="ffffff" />
+     <BetSpeedSliderHandleBorderColor value="666666" />
+
+     <ChatLogTextSize value="11" />
+
+     <ShowMyCardsButtonDefault value="playeraction_purple.png" />
+     <ShowMyCardsButtonHover value="playeraction_purple_hover.png" />
+     <ShowMyCardsButtonTextColor value="F0F0F0" />
+     <RatingStarsColor value="FFD700" />
+     <PlayerInfoHintTextColor value="FFFF00" />
+  </TableStyle>
+</PokerTH>
