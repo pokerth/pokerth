@@ -12,6 +12,8 @@ Item {
     property bool showBlindButtons: true
     property url flipside
     property int gameSpeed: 4            // guiGameSpeed
+    property bool nameHidden: false      // pot distribution: the winner's name blinks
+    property bool winner: false          // main pot winner: getActionPic(7)
     property bool flipAnimation: true    // ShowFlipCardsAnimation
     property bool fadeAnimation: true    // ShowFadeOutCardsAnimation
     property bool antiPeek: false        // AntiPeekMode
@@ -157,6 +159,7 @@ Item {
         color: st.PlayerNickTextColor || "#F0F0F0"
         opacity: player.offline ? 0.4 : 1.0
         text: seat.present ? player.name : ""
+        visible: !seat.nameHidden
     }
 
     // action picture (MyStatusLabel), centred in 111x40
@@ -164,14 +167,16 @@ Item {
         x: g.status[0]; y: g.status[1]; width: 111; height: 40
         fillMode: Image.Pad
         source: {
-            if (!seat.playerActive || seat.rawAction <= 0) return ""
-            var names = ["", "Fold", "Check", "Call", "Bet", "Raise", "AllIn"]
-            var key = "Action" + names[seat.rawAction] + "I18NPic"
+            // 1 fold, 2 check, 3 call, 4 bet, 5 raise, 6 allin, 7 winner
+            var a = seat.winner ? 7 : seat.rawAction
+            if (!seat.playerActive || a <= 0) return ""
+            var names = ["", "Fold", "Check", "Call", "Bet", "Raise", "AllIn", "Winner"]
+            var key = "Action" + names[a] + "I18NPic"
             var styled = st[key]
             if (styled && !ClassicStyle.dontTranslate)
                 return styled
-            var files = ["", "fold", "check", "call", "bet", "raise", "allin"]
-            return ClassicStyle.appDataDir + "gfx/gui/misc/actionpics/action_" + files[seat.rawAction] + ".png"
+            var files = ["", "fold", "check", "call", "bet", "raise", "allin", "winner"]
+            return ClassicStyle.appDataDir + "gfx/gui/misc/actionpics/action_" + files[a] + ".png"
         }
     }
 }

@@ -218,6 +218,26 @@ ApplicationWindow {
 
     Timer { id: callBlockTimer; interval: 1000; onTriggered: callCheckBtn.eatEvents = false }
 
+    // ---- pot distribution (gameTableImpl::postRiverRunAnimation3-5) ------
+    // After the winner badge (postRiverRunAnimationSpeed/2 + winnerBlinkSpeed)
+    // the "Pot" label and the names of the money winners blink: ten steps of
+    // winnerBlinkSpeed = gameSpeed*3, hidden on the even ones.
+    property bool potBlinkHidden: false
+    Timer {
+        id: potBlinkTimer
+        property int counter: 0
+        readonly property int g: (11 - speedSlider.value) * 10     // gameSpeed
+        repeat: true
+        onTriggered: {
+            if (counter >= 10) { stop(); table.potBlinkHidden = false; return }
+            table.potBlinkHidden = (counter % 2 === 0)
+            counter++
+            interval = g * 3
+        }
+        function begin() { stop(); counter = 0; table.potBlinkHidden = false; interval = g * 12; start() }
+        function end() { stop(); table.potBlinkHidden = false }
+    }
+
     // label_WinningCombination shown: the board grid re-lays out (showdown)
     readonly property bool sdLayout: GameTable.winningHandText !== ""
 
@@ -314,6 +334,8 @@ ApplicationWindow {
         }
         function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
         function onCanActChanged() { preActionTimer.restart() }
+        function onShowdownActiveChanged() { if (GameTable.showdownActive) potBlinkTimer.begin(); else potBlinkTimer.end() }
+        function onHandNumberChanged() { potBlinkTimer.end() }
         function onHoleCardsRevealed(seatId) { var s = seatBoxes.itemAt(seatId); if (s) s.reveal() }
         // the hand ended with Stop pressed (or PauseBetweenHands): Start blinks
         function onWaitingForNextHandChanged() {
@@ -463,6 +485,8 @@ ApplicationWindow {
                 x: canvas.seatPos[index][0] + canvas.ox(canvas.seatFx[index]); y: canvas.seatPos[index][1] + canvas.dSeat[index] + canvas.oy(canvas.seatFy[index])
                 seatId: index
                 player: table.players[index] || ({})
+                winner: GameTable.winnerSeatIds.indexOf(index) >= 0
+                nameHidden: table.potBlinkHidden && GameTable.potWinnerSeatIds.indexOf(index) >= 0
                 // network games: refreshGroupbox(id, 2) comes with the PlayersTurn
                 // message, together with the timeout animation
                 activeSeat: !!(table.players[index] && table.players[index].myTurn) || GameTable.timeoutSeatId === index
@@ -495,7 +519,7 @@ ApplicationWindow {
                                      + "/" + encodeURIComponent(GameTable.winningHandText) : ""
         }
         BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: table.sdLayout ? 20 : 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
-                    horizontalAlignment: Text.AlignHCenter; text: table.str.pot }
+                    horizontalAlignment: Text.AlignHCenter; text: table.potBlinkHidden ? "" : table.str.pot }
         BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
         BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 11 : 16; text: L.amount(GameTable.pot) }
         BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 10 : 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }

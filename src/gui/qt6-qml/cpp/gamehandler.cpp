@@ -320,6 +320,7 @@ void GameHandler::setGame(boost::shared_ptr<Game> game)
 	m_boardCardCount = 0;
 	m_boardCards = QVariantList{-1, -1, -1, -1, -1};
 	m_winnerSeatIds.clear();
+	m_potWinnerSeatIds.clear();
 	m_winningHandText.clear();
 	m_holeFade0.clear();
 	m_holeFade1.clear();
@@ -1878,8 +1879,9 @@ void GameHandler::onNextRoundCleanGui()
 	m_boardCards = QVariantList{-1, -1, -1, -1, -1};
 	emit boardCardCountChanged();
 	emit boardCardsChanged();
-	if (!m_winnerSeatIds.isEmpty()) {
+	if (!m_winnerSeatIds.isEmpty() || !m_potWinnerSeatIds.isEmpty()) {
 		m_winnerSeatIds.clear();
+		m_potWinnerSeatIds.clear();
 		emit winnerSeatIdsChanged();
 	}
 	if (!m_winningHandText.isEmpty()) {
@@ -2509,13 +2511,20 @@ void GameHandler::onShowdown()
 	// pot). Side pot winners get NO badge – as in the widgets client, which
 	// sets the "winner" label only for isMainPot winners.
 	QVariantList newWinners;
+	QVariantList newPotWinners;
 	if (activeList) {
-		for (auto it = activeList->begin(); it != activeList->end(); ++it)
+		for (auto it = activeList->begin(); it != activeList->end(); ++it) {
 			if (isMainPotWinner(*it))
 				newWinners.append((*it)->getMyID());
+			const bool isW = std::find(winners.begin(), winners.end(), (*it)->getMyUniqueID()) != winners.end();
+			if (isW && (*it)->getLastMoneyWon() > 0
+					&& !showdownFolded((*it)->getMyUniqueID(), (*it)->getMyAction() == PLAYER_ACTION_FOLD))
+				newPotWinners.append((*it)->getMyID());
+		}
 	}
-	if (newWinners != m_winnerSeatIds) {
+	if (newWinners != m_winnerSeatIds || newPotWinners != m_potWinnerSeatIds) {
 		m_winnerSeatIds = newWinners;
+		m_potWinnerSeatIds = newPotWinners;
 		emit winnerSeatIdsChanged();
 	}
 

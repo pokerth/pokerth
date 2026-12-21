@@ -151,6 +151,9 @@ class GameHandler : public QObject
 	// client shows the winner label on every player who has not folded and who has won
 	// the main pot – side pot winners get NO badge.
 	Q_PROPERTY(QVariantList winnerSeatIds READ winnerSeatIds NOTIFY winnerSeatIdsChanged)
+	// every money winner who has not folded, side pot winners included
+	// (their names blink in gameTableImpl::postRiverRunAnimation5)
+	Q_PROPERTY(QVariantList potWinnerSeatIds READ potWinnerSeatIds NOTIFY winnerSeatIdsChanged)
 	Q_PROPERTY(QString winningHandText READ winningHandText NOTIFY winningHandTextChanged)
 	// Showdown spotlight: 5 bool values (one per board card). true = this board card
 	// does NOT belong to the best hand of the winner and is dimmed at the
@@ -318,6 +321,10 @@ public:
 	QVariantList winnerSeatIds() const
 	{
 		return m_winnerSeatIds;
+	}
+	QVariantList potWinnerSeatIds() const
+	{
+		return m_potWinnerSeatIds;
 	}
 	QString winningHandText() const
 	{
@@ -687,6 +694,7 @@ private:
 	int m_boardCardCount = 0;
 	QVariantList m_boardCards;  // 5 slots: card index (0-51) or -1 if not dealt
 	QVariantList m_winnerSeatIds;
+	QVariantList m_potWinnerSeatIds;
 	QString m_winningHandText;  // The name of the winning hand (only during the showdown)
 	// The showdown spotlight (see the boardCardFade property). m_boardCardFade has 5
 	// bool entries; m_holeFade0/1 contain the seats whose hole card 0/1
