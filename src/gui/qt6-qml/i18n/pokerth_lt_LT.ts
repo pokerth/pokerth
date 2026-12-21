@@ -7644,4 +7644,122 @@ Nustatymuose pasirink kitą avatarą!</translation>
         <translation>%1 žaidimas</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Rankinių statymų tvarka</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Šalinti</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Pridėti</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Vėliau:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Visuomet dvigubinti statymus</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Visuomet didinti iki:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Išlaikyti paskutinį statymą</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Rankinių statymų tvarka</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Jūs negalite nustatyti daugiau nei 30 rankinių statymų.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Prašome pasirinkti avatarą</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Pasirinkti avatarą</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Žmonės</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Įvairūs</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Įkelti avatarą iš išorinio failo</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avataro failo klaida</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Prašome pasirinkti avatarą iš sąrašo!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Failo dydis pasirinkto paveikslėlio yra per didelis. (max. 30KB)
+Prašome pasirinkti mažesnį paveikslėlį!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Įvestas avataro paveikslėlis neegzistuoja.
+Prašome įvesti galiojantį paveikslėlį!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Pasirinkti išorinį avataro paveikslėlį</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Paveikslėliai (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avataro paveikslėlio naudoti negalima</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Pasirinktas paveikslėlis viršija tai, ką priima serveris – failo dydžiu arba matmenimis. Kiti žaidėjai jo nematytų.
+
+Ar PokerTH turi jį sumažinti?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Nepavyko konvertuoti paveikslėlio.
+Pasirink mažesnį paveikslėlį!</translation>
+    </message>
+</context>
 </TS>

@@ -19,6 +19,7 @@
 
 #include "configfile.h"
 #include "core/appimage_utils.h"
+#include "core/avatarimport.h"
 #include "net/socket_startup.h"
 #include "qt/styles/cardbackstylereader.h"
 
@@ -388,6 +389,18 @@ void ClassicSettings::resetAndQuit()
 	if (m_config)
 		m_config->deleteConfigFile();
 	std::exit(0);
+}
+
+bool ClassicSettings::avatarUsable(const QString &path) const
+{
+	return AvatarImport::isUsable(path);
+}
+
+QString ClassicSettings::importAvatar(const QString &path) const
+{
+	if (!m_config)
+		return QString();
+	return AvatarImport::importImage(path, QString::fromUtf8(m_config->readConfigString("UserDataDir").c_str()));
 }
 
 QPixmap ClassicIconProvider::requestPixmap(const QString &id, QSize *size, const QSize &requestedSize)

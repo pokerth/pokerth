@@ -27,11 +27,11 @@ Rectangle {
         contentHeight: edit.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
         clip: true
-        ScrollBar.vertical: ScrollBar { policy: flick.contentHeight > flick.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        ScrollBar.vertical: WScrollBar { policy: flick.contentHeight > flick.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
 
         TextEdit {
             id: edit
-            width: flick.width - (flick.contentHeight > flick.height ? 12 : 0)
+            width: flick.width - (flick.contentHeight > flick.height ? 14 : 0)
             padding: 4
             readOnly: true
             selectByMouse: true

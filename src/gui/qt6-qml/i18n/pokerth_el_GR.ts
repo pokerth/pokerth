@@ -6397,4 +6397,122 @@ Please choose a different avatar in the settings!</source>
         <translation>Ακύρωση</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Σειρά Χειροκίνητων Blinds</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Διαγραφή</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Πρόσθεση</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Μετά:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Πάντα διπλό blind</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Αύξηση κατά:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Κράτησε το τελευταίο blind</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Χειροκίνητη σειρά blinds</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Δεν μπορείς να ορίσεις πάνω απο 30 χειροκίνητα blinds.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Παρακαλώ επιλέξτε μια εικόνα</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Επιλέξτε μια εικόνα</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>People</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Miscellaneous</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Επιλογή εικόνας από αρχείο</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Λάθος Αρχείου Εικόνας</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Παρακαλώ επιλέξτε μια εικόνα απ&apos; τη λίστα!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Το μέγεθος του αρχείου της εικόνας είναι πολύ μεγάλο. (μέγιστο 30KB)
+Παρακαλώ επιλέξτε μια μικρότερη εικόνα!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Η εικόνα που επιλέξατε δεν υπάρχει.
+Παρακαλώ επιλέξτε μια σωστή εικόνα!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Επιλέξτε την εικόνα</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Εικόνες (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Η εικόνα άβαταρ δεν μπορεί να χρησιμοποιηθεί</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Η εικόνα που επέλεξες ξεπερνά όσα δέχεται ο διακομιστής – στο μέγεθος αρχείου ή στις διαστάσεις. Οι άλλοι παίκτες δεν θα την έβλεπαν.
+
+Να τη σμικρύνει το PokerTH για σένα;</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Η εικόνα δεν ήταν δυνατό να μετατραπεί.
+Επίλεξε μικρότερη εικόνα!</translation>
+    </message>
+</context>
 </TS>

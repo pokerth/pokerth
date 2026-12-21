@@ -8727,4 +8727,122 @@ Vui lòng chọn hình đại diện khác trong phần cài đặt!</translatio
         <translation>Ván của %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Thứ tự tăng tiền cược tự chỉnh</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Xóa</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Thêm</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Sau cùng:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Luôn tăng gấp đôi tiền cược</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Luôn tăng mỗi:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Giữ nguyên số tiền cược trước đó</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Thứ tự chỉnh tiền cược tự chỉnh</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Bạn không thể tăng số lượng lên 30.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Hãy lựa chọn một hình đại diện</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Lựa chọn một hình đại diện</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Người</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Tổng hợp</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Tải một hình đại diện từ trong máy tính</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Lỗi đối với tập tin hình đại diện</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Hãy lựa chọn một hình đại diện từ danh sách !</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Kích cỡ của hình đại diện được chọn quá lớn (tối đa là 30KB)
+Xin vui lòng chọn một hình đại diện có kích thước nhỏ hơn!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Hình đại diện tự chọn không tồn tại.
+Hãy chọn một hình đại diện đúng kiểu với hệ thống!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Lựa chọn hình đại diện tùy thích</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Hình ảnh (có kiểu tập tin là *png *jpg *gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Không dùng được ảnh đại diện</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Ảnh đã chọn vượt quá mức máy chủ chấp nhận – về dung lượng tệp hoặc kích thước ảnh. Người chơi khác sẽ không thấy ảnh này.
+
+PokerTH thu nhỏ ảnh giúp bạn nhé?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Không thể chuyển đổi ảnh.
+Vui lòng chọn ảnh nhỏ hơn!</translation>
+    </message>
+</context>
 </TS>

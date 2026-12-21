@@ -41,12 +41,15 @@
         <file>widgets/WTabWidget.qml</file>
         <file>widgets/WTreeWidget.qml</file>
         <file>widgets/WTextBrowser.qml</file>
+        <file>widgets/WScrollBar.qml</file>
         <file>widgets/WProgressBar.qml</file>
         <file>widgets/WScrollArea.qml</file>
         <file>widgets/WInputDialog.qml</file>
         <file>dialogs/internet/ConnectToServerDialog.qml</file>
         <file>dialogs/internet/InternetLoginDialog.qml</file>
         <file>dialogs/internet/LobbyDialog.qml</file>
+        <file>dialogs/ManualBlindsOrderDialog.qml</file>
+        <file>dialogs/SelectAvatarDialog.qml</file>
         <file>dialogs/internet/CreateInternetGameDialog.qml</file>
         <file>widgets/WIconComboBox.qml</file>
         <file>dialogs/internet/MailboxWindow.qml</file>

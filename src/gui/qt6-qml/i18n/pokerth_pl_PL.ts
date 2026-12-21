@@ -8709,4 +8709,126 @@ Wybierz inny awatar w ustawieniach!</translation>
         <translation>Gra %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Własna konfiguracja ciemnych</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Usuń</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Dodaj</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Podwajaj wartość ciemnych</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Później:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Zawsze zwiększaj o:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Pozostaw ostatnią ciemną</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Własna konfiguracja ciemnych</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Nie możesz ustawić więcej niż 30 wartości ciemnych</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Proszę wybierz swój avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Wybierz swój avatar</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Wczytaj avatar z pliku</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Ludzie</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Inne</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Błędny plik avatara</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Proszę wybrać avatar z listy!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Wybierz avatar z pliku</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Avatar jest za duży. (maksymalnie 30 KB)
+Proszę wybrać mniejsze!</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Pliki graficzne (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Wybrany avatar nie istnieje!
+Proszę wybrać inny!</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Obraz awatara nie nadaje się do użycia</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Wybrany obraz przekracza to, co akceptuje serwer – rozmiarem pliku lub wymiarami. Inni gracze by go nie zobaczyli.
+
+Czy PokerTH ma go zmniejszyć?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Nie udało się przekonwertować obrazu.
+Wybierz mniejszy obraz!</translation>
+    </message>
+</context>
 </TS>

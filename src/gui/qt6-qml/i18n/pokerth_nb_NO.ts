@@ -6023,4 +6023,52 @@ Velg en annen avatar i innstillingene!</translation>
         <translation>Avataren din er forminsket. Andre spillere ser den igjen etter neste innlogging.</translation>
     </message>
 </context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Velg en avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Velg en avatar</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Last avatar fra ekstern fil</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Feil i avatar-fil</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Vennligst velg en avatar fra listen!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Velg eksternt avatar-bilde</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarbildet kan ikke brukes</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Det valgte bildet overskrider det serveren godtar – i filstørrelse eller i mål. Andre spillere ville ikke se det.
+
+Skal PokerTH forminske det for deg?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Bildet kunne ikke konverteres.
+Velg et mindre bilde!</translation>
+    </message>
+</context>
 </TS>

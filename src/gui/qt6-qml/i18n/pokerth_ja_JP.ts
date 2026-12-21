@@ -7475,4 +7475,118 @@ Please choose a different avatar in the settings!</source>
         <translation>%1 のゲーム</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>手動ブラインド設定</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>追加</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>オプション：</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>常にブラインドが倍増</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>常に上昇する額：</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>前回のブラインドを保持</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>手動ブラインド設定</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>30 以上のブラインドは設定できません。</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>アバターを選択してください</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>アバターを選択</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>人々</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>その他</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>外部ファイルからアバターを読み込む</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>アバターファイルエラー</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>アバターをリストから選択して下さい。</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>選択された画像のファイルサイズが大きすぎます (最大 30KB)
+小さい画像を選択してください。</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>入力されたアバター画像が存在しません。
+正しい画像を入力してください。</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>外部アバター画像を選択</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>画像 (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>アバター画像を使用できません</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>選択した画像は、ファイルサイズまたは画像サイズがサーバーの許容範囲を超えています。他のプレイヤーには表示されません。
+
+PokerTH で縮小しますか？</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>画像を変換できませんでした。
+もっと小さい画像を選んでください！</translation>
+    </message>
+</context>
 </TS>

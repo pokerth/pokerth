@@ -12,6 +12,11 @@ Row {
     signal accepted()
     signal rejected()
     spacing: 6
+    // rightAlign: a box sized by Qt's layouts (FormLayout), wider than its
+    // buttons, keeps them right aligned as QDialogButtonBox does
+    property bool rightAlign: false
+    readonly property int buttonsWidth: (showOk ? 80 : 0) + (showCancel ? 80 : 0) + (showOk && showCancel ? spacing : 0)
+    leftPadding: rightAlign ? Math.max(0, width - buttonsWidth) : 0
     layoutDirection: Qt.LeftToRight
     WPushButton {
         visible: box.showOk

@@ -23,6 +23,8 @@
 #include "ui_connecttoserverdialog.h"
 #include "ui_internetgamelogindialog.h"
 #include "ui_createinternetgamedialog.h"
+#include "ui_manualblindsorderdialog.h"
+#include "ui_selectavatardialog.h"
 #include "qt/qttools/appstylesheet.h"
 
 #include <QComboBox>
@@ -149,6 +151,10 @@ QDialog *ClassicFormGeometry::form(const QString &name)
 		d = new UiForm<Ui::connectToServerDialog>;
 	else if (name == QLatin1String("internetGameLoginDialog"))
 		d = new UiForm<Ui::internetGameLoginDialog>;
+	else if (name == QLatin1String("manualBlindsOrderDialog"))
+		d = new UiForm<Ui::manualBlindsOrderDialog>;
+	else if (name == QLatin1String("selectAvatarDialog"))
+		d = new UiForm<Ui::selectAvatarDialog>;
 	else if (name == QLatin1String("createInternetGameDialog"))
 		d = new CreateInternetForm;
 	if (d) {

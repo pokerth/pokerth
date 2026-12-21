@@ -8520,4 +8520,118 @@ Please choose a different avatar in the settings!</source>
         <translation>%1 的游戏</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>手动盲注顺序</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>添加</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>之后:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>总是将盲注翻倍</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>总是加注:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>保持最后的盲注</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>手动盲注顺序</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>你不能设置超过 30 个手动盲注.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>请选择一个头像</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>选择一个头像</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>人物</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>杂项</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>从外部文件读取头像</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>头像文件出错</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>请从列表中选择一个头像!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>选择的图片过大. (上限 30KB)
+请另选一个小点的!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>输入的头像图片不存在.
+请重新输入!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>选择外部头像图片</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>图片文件 (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>头像图片无法使用</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>所选图片超出了服务器允许的范围——文件大小或图片尺寸。其他玩家将看不到它。
+
+要让 PokerTH 为你缩小吗？</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>无法转换该图片。
+请选择更小的图片！</translation>
+    </message>
+</context>
 </TS>

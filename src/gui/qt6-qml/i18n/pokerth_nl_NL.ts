@@ -7644,4 +7644,122 @@ Kies een andere avatar in de instellingen!</translation>
         <translation>Spel van %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Eigen lijst met blinds</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Toevoegen</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blinds blijven verdubbelen</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Hierna:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Blijven verhogen met:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Laatste blind houden</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Eigen lijst met blinds</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Er kunnen maximaal 30 eigen blinds worden ingevoerd.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Selecteer een avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Een avatar selecteren</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Een avatar uit een extern bestand laden</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Mensen</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Overig</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Bestandsfout bij het openen van de avatar</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Selecteer een avatar uit de lijst.</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Een externe avatar selecteren</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Het gekozen afbeeldingsbestand is te groot. (Max. 30 kB)
+Kies een kleinere afbeelding.</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Afbeeldingen (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>De ingestelde avatar bestaat niet.
+Stel een geldige afbeelding in.</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarafbeelding niet bruikbaar</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>De gekozen afbeelding overschrijdt wat de server accepteert, in bestandsgrootte of in afmetingen. Andere spelers zouden hem niet zien.
+
+Moet PokerTH de afbeelding voor je verkleinen?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>De afbeelding kon niet worden omgezet.
+Kies een kleinere afbeelding!</translation>
+    </message>
+</context>
 </TS>

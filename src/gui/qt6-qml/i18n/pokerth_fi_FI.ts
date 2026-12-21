@@ -7997,4 +7997,122 @@ Valitse asetuksista toinen avatar!</translation>
         <translation>Pelaajan %1 peli</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuaalinen sokkopanosjärjestys</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Poista</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>€</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lisää</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Jälkikäteen:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Tuplaa aina sokkopanokset</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Korota aina:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Pidä viimenen sokkopanos</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuaalinen sokkopanosjärjestys</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Voit asettaa enintään 30 manuaalista sokkopanosta.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Valitse avatarisi</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Valitse avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Ihmiset</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Sekalaiset</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Lataa avatari ulkoisesta tiedostosta</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatarissa tiedostovirhe</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Valitse avatari listasta!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Valitun kuvan koko on liian suuri. (max. 30Kb)
+Valitse pienempi kuva!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Haettua avataria ei ole olemassa.
+Valitse olemassa oleva kuva!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Valitse ulkoinen avatarikuva</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Kuvat (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatar-kuvaa ei voi käyttää</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Valittu kuva ylittää sen, minkä palvelin hyväksyy – tiedostokoossa tai mitoissa. Muut pelaajat eivät näkisi sitä.
+
+Pienentääkö PokerTH sen puolestasi?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Kuvaa ei voitu muuntaa.
+Valitse pienempi kuva!</translation>
+    </message>
+</context>
 </TS>

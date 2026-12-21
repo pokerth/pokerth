@@ -9215,4 +9215,126 @@ Please choose a different avatar in the settings!</source>
         <translation>Игра %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Самостоятельное управление ставками</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Удалить</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добавить</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Всегда удваивать ставки</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>После этого:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Всегда повышать на:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Придерживаться последней ставки</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Самостоятельное управление ставками</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Можно установить не более 30 самостоятельных ставок.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Выбор аватара</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Выбрать аватар</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Использовать аватар из внешнего файла</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Люди</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Разное</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Ошибка в файле аватара</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Выберите аватар из списка.</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Выберите внешнюю картинку аватара</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Размер файла выбранной картинки слишком велик. (максимум 30 КБ)
+Выберите картинку поменьше.</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Картинки (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Указанная картинка аватара не существует.
+Укажите правильную картинку.</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Изображение аватара непригодно</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Выбранное изображение превышает допустимое на сервере — по размеру файла или по размерам изображения. Другие игроки его не увидят.
+
+Уменьшить его средствами PokerTH?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Не удалось преобразовать изображение.
+Выберите изображение меньшего размера!</translation>
+    </message>
+</context>
 </TS>

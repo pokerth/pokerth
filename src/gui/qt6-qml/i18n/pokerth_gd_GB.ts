@@ -9049,4 +9049,126 @@ Tagh avatar eile anns na roghainnean!</translation>
         <translation>An geama aig %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Òrdugh nam blinds a làimh</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sguab às</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>£</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Cuir ris</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>An dèidh:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Blinds dùbailte an-còmhnaidh</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Tog (&quot;raise&quot;) an-còmhnaidh le:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Cùm am blind mu dheireadh</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation>Ceart ma-thà</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Òrdugh nam blinds a làimh</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Chan urrainn dhut barrachd air 30 blinds a làimh a shuidheachadh.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>An tagh thu avatar?</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Tagh avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Daoine</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Measgaichte</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Luchdaich avatar bho fhaidhle a-muigh</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Mearachd le faidhle an avatar</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Feuch an tagh thu avatar on liosta!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Tha meud an fhaidhle aig an dealbh a thagh thu ro mhòr. (30KB air a char as motha)
+Feuch an tagh thu dealbh nas lugha!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Chan eil dealbh an avatar a chuir thu a-steach ann.
+Feuch an cuir thu a-steach dealbh dligheach!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Tagh dealbh avatar bho thaobh a-muigh</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Dealbhan (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Cha ghabh dealbh an avatar a chleachdadh</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Tha an dealbh a thagh thu nas motha na ghabhas am frithealaiche ris – ann am meud faidhle no ann am meudan an deilbh. Chan fhaiceadh cluicheadairean eile e.
+
+Am bu chòir dha PokerTH a lughdachadh dhut?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Cha b&apos; urrainn dhuinn an dealbh iompachadh.
+Tagh dealbh nas lugha!</translation>
+    </message>
+</context>
 </TS>

@@ -7270,4 +7270,118 @@ Please choose a different avatar in the settings!</source>
         <translation>%1 இன் விளையாட்டு</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>சுய பந்தயத்தொகை கோரிக்கை</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>அழித்து விடு</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>சேர்க்க</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>அதற்க்கு பின்னர்:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>எப்பொழுதும் இரட்டிப்பு பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>எப்பொழுதும் உயர்த்தும் தொகை:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>முன்பு உபயோகித்த பந்தயத்தொகையை பயன்படுத்து</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>சுய பந்தயத்தொகை கோரிக்கை</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>நீங்கள் முற்பதுக்கு மேற்ப்பட்ட சுய பந்தயத்தொகை விதிகளை அமைக்க முடியாது.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>தயவு செய்து ஒரு அவதாரத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>ஒரு அவதாரத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>மக்கள்</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>மற்றவை</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>வெளி கோப்பையின் மூலம் அவதாரத்தை துவக்குக</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>அவதார் கோப்பையின் பிழை</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>தயவு செய்து ஒரு அவதாரத்தை பட்டியலில் இருந்து தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>தேர்ந்தெடுத்த படத்தின் கோப்பையளவு மிகவும் பெரியது. (அட்திகபட்சம். 30KB)
+தயவு செய்து ஒரு சிறிய படத்தை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>தேர்ந்தெடுத்த அவதாரத்தின் படம் இல்லை.
+தயவு செய்து பட்டியலில் இருக்கின்ற ஒரு படத்தை தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>வெளி அவதாரத்தின் படத்தை தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>உருவங்கள் (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>அவதார் படத்தைப் பயன்படுத்த முடியாது</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>தேர்ந்தெடுத்த படம் சேவையகம் அனுமதிக்கும் அளவை மீறுகிறது - கோப்பு அளவிலோ படப் பரிமாணங்களிலோ. மற்ற வீரர்களுக்கு அது தெரியாது.
+
+PokerTH அதைச் சிறிதாக்கட்டுமா?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>படத்தை மாற்ற முடியவில்லை.
+சிறிய படத்தைத் தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+</context>
 </TS>

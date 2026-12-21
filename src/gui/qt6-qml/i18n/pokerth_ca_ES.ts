@@ -8747,4 +8747,122 @@ Tria un altre avatar a la configuració!</translation>
         <translation>Partida de %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Ordre manual de cegues</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Elimina</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Afegeix</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Després:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Sempre duplica les cegues</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Sempre puja per:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Manté la cega anterior</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Ordre de cegues manuals</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>No podeu definir més de 30 cegues manuals.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Si us plau, seleccioneu un avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Seleccioneu un avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Persones</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Miscel·lani</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Carrega l&apos;avatar d&apos;un arxiu extern</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Error d&apos;arxiu d&apos;avatar</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Si us plau, seleccioneu un avatar de la llista!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>La mida de l&apos;arxiu seleccionat és massa gran (màxim 30KB)
+Si us plau, seleccioneu-ne una més petita!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>L&apos;imatge d&apos;avatar introduït no existeix.
+Si us plau, introduiu un imatge vàlid!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Seleccioneu un imatge d&apos;avatar extern</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Imatges (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>La imatge d&apos;avatar no es pot fer servir</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>La imatge triada supera el que accepta el servidor, en mida de fitxer o en dimensions. Els altres jugadors no la veurien.
+
+Vols que el PokerTH la redueixi?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>No s&apos;ha pogut convertir la imatge.
+Tria una imatge més petita!</translation>
+    </message>
+</context>
 </TS>

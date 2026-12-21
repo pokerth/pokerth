@@ -12,7 +12,40 @@ SettingsPage {
     // config bindings: [item, property, key, type] (settingsDialogImpl)
     bindings: [
         [groupBox_logOnOff, "checked", "LogOnOff", "int"],
+        [spinBox_logStoreDuration, "value", "LogStoreDuration", "int"],
     ]
+    function load(inGame) {
+        loadBindings()
+        lineEdit_logDir.text = SettingsManager.readConfigString("LogDir")
+        comboBox_logInterval.currentIndex = SettingsManager.readConfigInt("LogInterval")
+    }
+    // isAccepted(): with logging on, the directory must exist
+    function save() {
+        saveBindings()
+        if (!groupBox_logOnOff.checked) return true
+        cs.writeInt("LogInterval", comboBox_logInterval.currentIndex)
+        if (lineEdit_logDir.text !== "" && cs.dirExists(lineEdit_logDir.text)) {
+            cs.writeString("LogDir", lineEdit_logDir.text)
+            return true
+        }
+        warning(qsTranslate("settingsDialogImpl", "Settings Error"),
+                qsTranslate("settingsDialogImpl", "The log file directory doesn't exist.\nPlease select an valid directory!"))
+        return false
+    }
+    // setLogDir()
+    function chooseLogDir() {
+        var dir = cs.existingDirectory(qsTranslate("settingsDialogImpl", "Open Directory"), "")
+        if (dir === "") return
+        if (cs.dirExists(dir)) {
+            lineEdit_logDir.text = dir
+            info.information(qsTranslate("settingsDialogImpl", "Settings Information"),
+                             qsTranslate("settingsDialogImpl", "You have changed the log file directory.\nPlease restart PokerTH to use the new directory for the log files!"))
+        } else {
+            warning(qsTranslate("settingsDialogImpl", "Settings Error"),
+                    qsTranslate("settingsDialogImpl", "The log file directory doesn't exist.\nPlease select an valid directory!"))
+        }
+    }
+    WMessageBox { id: info }
     WLabel {
         id: label_6; objectName: "label_6"
         x: 9; y: 9; width: 549; height: 14
@@ -66,6 +99,7 @@ SettingsPage {
             id: pushButton_openLogDir; objectName: "pushButton_openLogDir"
             x: 510; y: 88; width: 27; height: 26
             icon.source: "qrc:/gfx/document-open-folder.png"
+            onClicked: page.chooseLogDir()
         }
     }
 }

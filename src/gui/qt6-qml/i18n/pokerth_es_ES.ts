@@ -9219,4 +9219,126 @@ Please choose a different avatar in the settings!</source>
         <translation>Partida de %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Orden manual de ciegas</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Añadir</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Duplicar ciegas siempre</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> Aceptar </translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Después:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Subir siempre:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Mantener última ciega</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Orden manual de ciegas</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>No puede fijar más de 30 ciegas manuales.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Seleccione un avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Seleccione un avatar</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Cargar avatar desde un archivo externo</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Gente</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Varios</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Error en el archivo del avatar</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Seleccione un avatar de la lista.</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Seleccione una imagen de avatar externa</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>El archivo de la imagen seleccionada en demasiado grande. (máx. 30KB)
+Seleccione otro más pequeño.</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Imágenes (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>La imagen de avatar introducida no existe.
+Introduzca una imagen válida.</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Imagen de avatar no utilizable</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>La imagen elegida supera lo que acepta el servidor, ya sea en tamaño de archivo o en dimensiones. Los demás jugadores no la verían.
+
+¿Quieres que PokerTH la reduzca?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>No se ha podido convertir la imagen.
+¡Elige una imagen más pequeña!</translation>
+    </message>
+</context>
 </TS>

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "../../widgets"
+import ".."
 
 // Generated from the widget client (settingsdialog.ui, page "page_2") by
 // uidriver/gen/settings_gen.py, then maintained by hand.
@@ -24,6 +25,53 @@ SettingsPage {
         [checkBox_pauseBetweenHands, "checked", "PauseBetweenHands", "int"],
         [checkBox_showGameSettingsDialogOnNewGame, "checked", "ShowGameSettingsDialogOnNewGame", "int"],
     ]
+
+    // the manual blinds of settingsDialogImpl (myManualBlindsList, myAfterMB*)
+    property var mb: ({ blinds: [], afterDouble: true, afterRaise: false, afterRaiseValue: 0, afterStay: false })
+    function loadManualBlinds() {
+        mb = { blinds: Array.from(SettingsManager.readConfigIntList("ManualBlindsList"), Number),
+               afterDouble: SettingsManager.readConfigInt("AfterMBAlwaysDoubleBlinds") !== 0,
+               afterRaise: SettingsManager.readConfigInt("AfterMBAlwaysRaiseAbout") !== 0,
+               afterRaiseValue: SettingsManager.readConfigInt("AfterMBAlwaysRaiseValue"),
+               afterStay: SettingsManager.readConfigInt("AfterMBStayAtLastBlind") !== 0 }
+    }
+    function saveManualBlinds() {
+        cs.writeIntList("ManualBlindsList", mb.blinds)
+        cs.writeInt("AfterMBAlwaysDoubleBlinds", mb.afterDouble ? 1 : 0)
+        cs.writeInt("AfterMBAlwaysRaiseAbout", mb.afterRaise ? 1 : 0)
+        cs.writeInt("AfterMBAlwaysRaiseValue", mb.afterRaiseValue)
+        cs.writeInt("AfterMBStayAtLastBlind", mb.afterStay ? 1 : 0)
+    }
+    // setFirstSmallBlindMargin(): with a manual list the first small blind
+    // must not exceed its first element
+    function firstSmallBlindMargin() {
+        if (radioButton_manualBlindsOrder.checked && mb.blinds.length > 0) {
+            var first = Math.min.apply(null, mb.blinds.map(Number))
+            if (spinBox_firstSmallBlind.value > first)
+                warning(qsTranslate("settingsDialogImpl", "Blinds Error"),
+                        qsTranslate("settingsDialogImpl", "The first element in your manual-blinds-list \nis smaller than current first-small-blind!\nThis first-small-blind-value will be set to maximum allowed value."))
+            spinBox_firstSmallBlind.to = first
+        } else {
+            spinBox_firstSmallBlind.to = 9999
+        }
+    }
+    function editManualBlinds() {
+        var v = Object.assign({}, mb); v.firstSmallBlind = spinBox_firstSmallBlind.value
+        manualBlindsDialog.edit(v, function(r) { page.mb = r; page.firstSmallBlindMargin() })
+    }
+    ManualBlindsOrderDialog { id: manualBlindsDialog }
+    function load(inGame) {
+        loadBindings()
+        comboBox_botStrength.currentIndex = SettingsManager.readConfigInt("EngineVersion") >= 4 ? 1 : 0
+        loadManualBlinds()
+        firstSmallBlindMargin()
+    }
+    function save() {
+        saveBindings()
+        cs.writeInt("EngineVersion", comboBox_botStrength.currentIndex === 1 ? 4 : 0)
+        saveManualBlinds()
+        return true
+    }
     WLabel {
         id: label_5; objectName: "label_5"
         x: 9; y: 9; width: 549; height: 14
@@ -120,12 +168,14 @@ SettingsPage {
         }
         WRadioButton {
             id: radioButton_manualBlindsOrder; objectName: "radioButton_manualBlindsOrder"
+            onToggled: page.firstSmallBlindMargin()
             x: 12; y: 46; width: 247; height: 20
             text: qsTranslate("settingsDialog", "Manual blinds order:")
         }
         WPushButton {
             id: pushButton_editManualBlindsOrder; objectName: "pushButton_editManualBlindsOrder"
-            enabled: false
+            enabled: radioButton_manualBlindsOrder.checked
+            onClicked: page.editManualBlinds()
             x: 12; y: 72; width: 247; height: 22
             text: qsTranslate("settingsDialog", "Edit ...")
         }

@@ -6398,4 +6398,122 @@ Please choose a different avatar in the settings!</source>
         <translation>Отказ</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Персонализиран ред за входа</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Изтрий</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Добави</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>След това:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Винаги удвоявай входа</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Винаги качвай с:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Пази последния вход</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Персонализиран ред на входа</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Не можете да сложите повече от 30 персонализирани входа.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Моля изберете си аватар</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Избор на аватар</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Хора</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Други</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Зареди аватара от външен файл</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Грешка във файла на аватара</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Моля изберете аватар от листата!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Размера на файла с избраната картинка е много голям (максимално 30кб)
+Моля изберете по-малка картинка!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Въведената картинка за аватар не съществува
+Моля изберете валидна картинка за аватар!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Изберете външна картинка за аватар</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Картинки (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Изображението за аватар не може да се използва</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Избраното изображение надвишава приеманото от сървъра – по размер на файла или по размери. Другите играчи не биха го виждали.
+
+Да го намали ли PokerTH вместо теб?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Изображението не можа да бъде преобразувано.
+Избери по-малко изображение!</translation>
+    </message>
+</context>
 </TS>

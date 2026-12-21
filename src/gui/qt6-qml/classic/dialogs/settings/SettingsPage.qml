@@ -1,5 +1,7 @@
 import QtQuick
 
+import "../../widgets"
+
 // One page of the classic settings dialog. bindings: the plain config
 // values of the page, [item, property, key, "int"|"string"] – loaded and
 // saved generically; pages override load()/save() for everything else.
@@ -32,6 +34,9 @@ Item {
     // st[objectName] = { visible: false } / { items: [...] } for what
     // settingsDialogImpl changes at run time
     function formState(st) {}
+    // MyMessageBox::warning/information of settingsDialogImpl
+    function warning(title, text) { msgBox.warning(title, text) }
+    WMessageBox { id: msgBox }
     function load(inGame) { loadBindings() }
     function save() { saveBindings(); return true }
 }

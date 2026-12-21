@@ -108,10 +108,12 @@ Rectangle {
         model: tv.rows
         boundsBehavior: Flickable.StopAtBounds
         flickableDirection: Flickable.AutoFlickIfNeeded
-        contentWidth: Math.max(width, tv.totalWidth)
-        // QAbstractScrollArea: a scroll bar stays visible while the content overflows
-        ScrollBar.vertical: ScrollBar { policy: view.contentHeight > view.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
-        ScrollBar.horizontal: ScrollBar { policy: view.contentWidth > view.width ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        // QAbstractScrollArea: a scroll bar stays visible while the content
+        // overflows and takes its room from the viewport
+        readonly property int vbarWidth: contentHeight > height ? 14 : 0
+        contentWidth: Math.max(width - vbarWidth, tv.totalWidth)
+        ScrollBar.vertical: WScrollBar { policy: view.vbarWidth > 0 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        ScrollBar.horizontal: WScrollBar { policy: view.contentWidth > view.width - view.vbarWidth ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
         delegate: Rectangle {
             id: rowItem
             required property int index

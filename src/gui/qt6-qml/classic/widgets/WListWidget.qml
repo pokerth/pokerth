@@ -21,11 +21,11 @@ Rectangle {
         model: lw.model
         currentIndex: lw.currentRow
         boundsBehavior: Flickable.StopAtBounds
-        ScrollBar.vertical: ScrollBar { policy: view.contentHeight > view.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        ScrollBar.vertical: WScrollBar { policy: view.contentHeight > view.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
         delegate: Rectangle {
             required property int index
             required property var modelData
-            width: view.width - (view.contentHeight > view.height ? 15 : 0)
+            width: view.width - (view.contentHeight > view.height ? 14 : 0)
             height: 14      // row pitch of the widget client (12 px font)
             color: index === lw.currentRow ? lw.palette.highlight : "transparent"
             Text {

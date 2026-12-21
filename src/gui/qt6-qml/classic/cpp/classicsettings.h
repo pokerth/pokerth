@@ -59,6 +59,11 @@ public:
 	Q_INVOKABLE void writeIntList(const QString &key, const QVariantList &list);
 	// settingsDialogImpl::resetSettings(): delete the config and quit
 	Q_INVOKABLE void resetAndQuit();
+	// selectAvatarDialogImpl: an external avatar picture as the server accepts it
+	// (AvatarImport::isUsable) and its scaled copy under <UserDataDir>
+	// (AvatarImport::importImage; empty if the conversion failed)
+	Q_INVOKABLE bool avatarUsable(const QString &path) const;
+	Q_INVOKABLE QString importAvatar(const QString &path) const;
 	// QFileDialog::getOpenFileName / getExistingDirectory as the widget client
 	// calls them (AppImageUtils::fileDialogOptions()); empty when cancelled.
 	Q_INVOKABLE QString openFileName(const QString &title, const QString &dir, const QString &filter) const;

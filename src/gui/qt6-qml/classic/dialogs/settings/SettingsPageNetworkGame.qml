@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "../../widgets"
+import ".."
 
 // Generated from the widget client (settingsdialog.ui, page "page_4") by
 // uidriver/gen/settings_gen.py, then maintained by hand.
@@ -26,6 +27,53 @@ SettingsPage {
         [checkBox_useIpv6, "checked", "ServerUseIpv6", "int"],
         [checkBox_useSctp, "checked", "ServerUseSctp", "int"],
     ]
+
+    // the manual blinds of settingsDialogImpl (myNetManualBlindsList, myNetAfterMB*)
+    property var mb: ({ blinds: [], afterDouble: true, afterRaise: false, afterRaiseValue: 0, afterStay: false })
+    function loadManualBlinds() {
+        mb = { blinds: Array.from(SettingsManager.readConfigIntList("NetManualBlindsList"), Number),
+               afterDouble: SettingsManager.readConfigInt("NetAfterMBAlwaysDoubleBlinds") !== 0,
+               afterRaise: SettingsManager.readConfigInt("NetAfterMBAlwaysRaiseAbout") !== 0,
+               afterRaiseValue: SettingsManager.readConfigInt("NetAfterMBAlwaysRaiseValue"),
+               afterStay: SettingsManager.readConfigInt("NetAfterMBStayAtLastBlind") !== 0 }
+    }
+    function saveManualBlinds() {
+        cs.writeIntList("NetManualBlindsList", mb.blinds)
+        cs.writeInt("NetAfterMBAlwaysDoubleBlinds", mb.afterDouble ? 1 : 0)
+        cs.writeInt("NetAfterMBAlwaysRaiseAbout", mb.afterRaise ? 1 : 0)
+        cs.writeInt("NetAfterMBAlwaysRaiseValue", mb.afterRaiseValue)
+        cs.writeInt("NetAfterMBStayAtLastBlind", mb.afterStay ? 1 : 0)
+    }
+    // setFirstSmallBlindMargin(): with a manual list the first small blind
+    // must not exceed its first element
+    function firstSmallBlindMargin() {
+        if (radioButton_netManualBlindsOrder.checked && mb.blinds.length > 0) {
+            var first = Math.min.apply(null, mb.blinds.map(Number))
+            if (spinBox_netFirstSmallBlind.value > first)
+                warning(qsTranslate("settingsDialogImpl", "Blinds Error"),
+                        qsTranslate("settingsDialogImpl", "The first element in your manual-blinds-list \nis smaller than current first-small-blind!\nThis first-small-blind-value will be set to maximum allowed value."))
+            spinBox_netFirstSmallBlind.to = first
+        } else {
+            spinBox_netFirstSmallBlind.to = 9999
+        }
+    }
+    function editManualBlinds() {
+        var v = Object.assign({}, mb); v.firstSmallBlind = spinBox_netFirstSmallBlind.value
+        manualBlindsDialog.edit(v, function(r) { page.mb = r; page.firstSmallBlindMargin() })
+    }
+    ManualBlindsOrderDialog { id: manualBlindsDialog }
+    function load(inGame) {
+        loadBindings()
+        checkBox_useIpv6.enabled = cs.hasIpv6()
+        checkBox_useSctp.enabled = cs.hasSctp()
+        loadManualBlinds()
+        firstSmallBlindMargin()
+    }
+    function save() {
+        saveBindings()
+        saveManualBlinds()
+        return true
+    }
     WLabel {
         id: label_34; objectName: "label_34"
         x: 9; y: 9; width: 549; height: 14
@@ -122,12 +170,14 @@ SettingsPage {
         }
         WRadioButton {
             id: radioButton_netManualBlindsOrder; objectName: "radioButton_netManualBlindsOrder"
+            onToggled: page.firstSmallBlindMargin()
             x: 9; y: 42; width: 253; height: 20
             text: qsTranslate("settingsDialog", "Manual blinds order:")
         }
         WPushButton {
             id: pushButton_netEditManualBlindsOrder; objectName: "pushButton_netEditManualBlindsOrder"
-            enabled: false
+            enabled: radioButton_netManualBlindsOrder.checked
+            onClicked: page.editManualBlinds()
             x: 9; y: 64; width: 253; height: 22
             text: qsTranslate("settingsDialog", "Edit ...")
         }

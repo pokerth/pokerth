@@ -17,7 +17,9 @@ WDialog {
     minimumWidth: boxWidth; maximumWidth: boxWidth
     minimumHeight: boxHeight; maximumHeight: boxHeight
 
-    function warning(title, text) { mb.title = title; mb.text = text; open() }
+    // QMessageBox::warning / information: the icon of the application style
+    function warning(title, text) { mb.title = title; mb.text = text; iconSource = "image://classicicon/warning"; open() }
+    function information(title, text) { mb.title = title; mb.text = text; iconSource = "image://classicicon/information"; open() }
 
     Row {
         id: row

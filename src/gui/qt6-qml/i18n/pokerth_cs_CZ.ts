@@ -9060,4 +9060,126 @@ Vyber v nastavení jiný avatar!</translation>
         <translation>&lt;i&gt;Dvojité blindy každých %1 rozdání&lt;/i&gt;</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Ruční pořadí blindů</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Smazat</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Přidat</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Poté:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vždy dvojnásobné blindy</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Vždy zvýšit o:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Zachovat poslední blind</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Ruční pořadí blindů</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Nemůžete nastavit více jak 30 ručních blindů.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Vyberte avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Vyberte avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Lidé</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Ostatní</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Načíst avatar ze souboru</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Chyba souboru s avatarem</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Vyberte avatar ze seznamu!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Velikost vybraného obrázku je příliš velká. (max. 30 KB)
+Vyberte menší obrázek!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Zadaný avatar neexistuje.
+Vložte platný obrázek!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Vyberte externí avatar</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Obrázky (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Obrázek avatara nelze použít</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Vybraný obrázek překračuje to, co server přijímá – velikostí souboru nebo rozměry. Ostatní hráči by ho neviděli.
+
+Má ho PokerTH zmenšit?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Obrázek se nepodařilo převést.
+Vyber menší obrázek!</translation>
+    </message>
+</context>
 </TS>

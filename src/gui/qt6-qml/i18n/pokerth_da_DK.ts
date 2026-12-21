@@ -7159,4 +7159,122 @@ Vælg en anden avatar i indstillingerne!</translation>
         <translation>Annuller</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Slet</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Tilføj</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Bagefter:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Altid dobbelt-blinds</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Altid forøg med:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behold sidste blind</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Du kan ikke indstille mere end 30 manuelle blinds.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Vælg venligst en avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Vælg en avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Mennesker</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Andet</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Indlæs avatar fra ekstern fil</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fil fejl</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Vælg venligst en avatar fra listen!</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>Filstørrelsen af det valgte billede er for stort. (max 30KB)
+Vælg venligst et mindre billede!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Det indtastede avatar-billede eksisterer ikke.
+Vælg venligst et gyldigt billede!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Vælg et eksternt avatar-billede</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Billeder (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarbilledet kan ikke bruges</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Det valgte billede overskrider, hvad serveren accepterer – i filstørrelse eller i mål. Andre spillere ville ikke kunne se det.
+
+Skal PokerTH formindske det for dig?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Billedet kunne ikke konverteres.
+Vælg et mindre billede!</translation>
+    </message>
+</context>
 </TS>

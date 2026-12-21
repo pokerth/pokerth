@@ -9221,4 +9221,120 @@ Välj en annan avatar i inställningarna!</translation>
         <translation>Spel av %1</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuell mörkordning</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Lägg till</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Efteråt:</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Dubbla alltid mörkarna</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Höj alltid med:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Behåll den sista mörken</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Manuell mörkordning</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Du kan inte ange fler än 30 manuella mörkar.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Vänligen välj en avatar</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Välj en avatar</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Människor</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Blandat</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Läs in avatar från extern fil</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Fel i avatarfil</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Vänligen välj en avatar från listan!</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>Den angivna bilden finns inte.
+Välj en giltig bild.</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Välj extern avatarbild</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Bilder (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Avatarbilden går inte att använda</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>Den valda bilden överskrider vad servern godtar, i filstorlek eller i mått. Andra spelare skulle inte se den.
+
+Ska PokerTH förminska den åt dig?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>Bilden kunde inte konverteras.
+Välj en mindre bild!</translation>
+    </message>
+</context>
 </TS>

@@ -35,7 +35,9 @@ Item {
     WCheckBox {
         id: titleCheck
         visible: gb.checkable
-        x: 2; y: 0
+        x: 1; y: 1      // measured: the indicator at (1, 1) of the group box
+        spacing: 6      // the title text 21 px right of the indicator, 1 px lower
+        Binding { target: titleCheck.contentItem; property: "topPadding"; value: 1 }
         text: gb.title
         checked: gb.checked
         onToggled: gb.checked = checked

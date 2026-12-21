@@ -15,6 +15,15 @@ SettingsPage {
         label_resetNote.visible = !!isInGame
         pushButton_resetSettings.enabled = !isInGame
     }
+    // resetSettings(): delete the config and quit
+    WMessageBox {
+        id: confirm
+        title: qsTranslate("settingsDialogImpl", "PokerTH - Settings")
+        text: qsTranslate("settingsDialogImpl", "Attention: this will delete all your personal settings and close PokerTH!\nDo you really want to reset factory settings?")
+        iconSource: "image://classicicon/warning"
+        buttons: ["yes", "no"]
+        onAccepted: page.cs.resetAndQuit()
+    }
     function formState(st) { st["label_resetNote"] = { visible: label_resetNote.visible } }
     WLabel {
         id: label_44; objectName: "label_44"
@@ -27,6 +36,7 @@ SettingsPage {
         id: pushButton_resetSettings; objectName: "pushButton_resetSettings"
         x: 134; y: 78; width: 300; height: 60
         text: qsTranslate("settingsDialog", "Reset all settings to default ...")
+        onClicked: confirm.open()
     }
     WLine {
         id: line_10; objectName: "line_10"

@@ -7621,4 +7621,122 @@ Válassz másik avatart a beállításokban!</translation>
         <translation>%1 játéka</translation>
     </message>
 </context>
+<context>
+    <name>manualBlindsOrderDialog</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Vaktétek megadása</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Törlés</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <translation>Hozzáadás</translation>
+    </message>
+    <message>
+        <source>Always double blinds</source>
+        <translation>Vaktétek duplázása</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Afterwards:</source>
+        <translation>Ez után:</translation>
+    </message>
+    <message>
+        <source>Always raise by:</source>
+        <translation>Mindig ennyivel emel:</translation>
+    </message>
+    <message>
+        <source>Keep last blind</source>
+        <translation>Utolsó vaktét megtartása</translation>
+    </message>
+</context>
+<context>
+    <name>manualBlindsOrderDialogImpl</name>
+    <message>
+        <source>Manual Blinds Order</source>
+        <translation>Vaktétek megadása</translation>
+    </message>
+    <message>
+        <source>You cannot set more than 30 manual blinds.</source>
+        <translation>Nem állíthatsz be 30-nál több vaktétet.</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialog</name>
+    <message>
+        <source>Please select an avatar</source>
+        <translation>Kérlek válassz avatart</translation>
+    </message>
+    <message>
+        <source>Select an avatar</source>
+        <translation>Avatar választása</translation>
+    </message>
+    <message>
+        <source>Load avatar from external file</source>
+        <translation>Avatar betöltése külső fájlból</translation>
+    </message>
+    <message>
+        <source>People</source>
+        <translation>Emberek</translation>
+    </message>
+    <message>
+        <source>Miscellaneous</source>
+        <translation>Egyéb</translation>
+    </message>
+</context>
+<context>
+    <name>selectAvatarDialogImpl</name>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fájl hiba</translation>
+    </message>
+    <message>
+        <source>Please select an avatar from the list!</source>
+        <translation>Kérlek válassz egy avatart a listából!</translation>
+    </message>
+    <message>
+        <source>Select external avatar picture</source>
+        <translation>Avatar kép választása külső forrásból</translation>
+    </message>
+    <message>
+        <source>The file size of the chosen picture is too big. (max. 30KB)
+Please choose a smaller picture!</source>
+        <translation>A kiválasztott fájl mérete túl nagy (max. 30KB)
+Válassz kisebb képet!</translation>
+    </message>
+    <message>
+        <source>Images (*.png *.jpg *.gif)</source>
+        <translation>Képek (*.png *.jpg *.gif)</translation>
+    </message>
+    <message>
+        <source>The entered avatar picture doesn&apos;t exist.
+Please enter an valid picture!</source>
+        <translation>A választott avatar kép nem létezik.
+Kérlek válassz egy valós képet!</translation>
+    </message>
+    <message>
+        <source>Avatar picture not usable</source>
+        <translation>Az avatarkép nem használható</translation>
+    </message>
+    <message>
+        <source>The chosen picture exceeds what the server accepts - either in file size or in image dimensions. Other players would not see it.
+
+Shall PokerTH scale it down for you?</source>
+        <translation>A választott kép meghaladja azt, amit a kiszolgáló elfogad – fájlméretben vagy képméretben. A többi játékos nem látná.
+
+Kicsinyítse le a PokerTH helyetted?</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a smaller picture!</source>
+        <translation>A képet nem sikerült átalakítani.
+Válassz kisebb képet!</translation>
+    </message>
+</context>
 </TS>
