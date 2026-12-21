@@ -9337,4 +9337,582 @@ Please choose a smaller picture!</source>
 Välj en mindre bild!</translation>
     </message>
 </context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialogruta</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>Exportera som HTML</translation>
+    </message>
+    <message>
+        <source>Export as txt</source>
+        <translation>Exportera som txt</translation>
+    </message>
+    <message>
+        <source>Save as ...</source>
+        <translation>Spara som ...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Preview:</source>
+        <translation>Förhandsvisning:</translation>
+    </message>
+    <message>
+        <source>Game:</source>
+        <translation>Spel:</translation>
+    </message>
+    <message>
+        <source>Log File</source>
+        <translation>Loggfil</translation>
+    </message>
+    <message>
+        <source>Analyse Logfile ...</source>
+        <translation>Analysera loggfil ...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Delete log files</source>
+        <translation>PokerTH – ta bort loggfiler</translation>
+    </message>
+    <message>
+        <source>Do you really want to delete the selected log files?</source>
+        <translation>Vill du verkligen ta bort de valda loggfilerna?</translation>
+    </message>
+    <message>
+        <source>Remove log file</source>
+        <translation>Ta bort loggfil</translation>
+    </message>
+    <message>
+        <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
+        <translation>PokerTH kan inte ta bort den här loggfilen. Kontrollera att du har skrivbehörighet till filen!</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to HTML</source>
+        <translation>Exportera PokerTH-loggfil till HTML</translation>
+    </message>
+    <message>
+        <source>PokerTH HTML log (*.html)</source>
+        <translation>PokerTH-logg i HTML-format (*.html)</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to plain text</source>
+        <translation>Exportera PokerTH-loggfil till vanlig text</translation>
+    </message>
+    <message>
+        <source>PokerTH plain text log (*.txt)</source>
+        <translation>PokerTH-logg i textformat (*.txt)</translation>
+    </message>
+    <message>
+        <source>Save PokerTH log file</source>
+        <translation>Spara PokerTH-loggfil</translation>
+    </message>
+    <message>
+        <source>PokerTH SQL log (*.pdb)</source>
+        <translation>PokerTH-logg i SQL-format (*.pdb)</translation>
+    </message>
+    <message>
+        <source>No file received.</source>
+        <translation>Ingen fil togs emot.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many uploads.</source>
+        <translation>Filen avvisades på grund av för många uppladdningar.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many recent uploads. Please try again later.</source>
+        <translation>Filen avvisades på grund av för många uppladdningar den senaste tiden. Försök igen senare.</translation>
+    </message>
+    <message>
+        <source>The file is too large.</source>
+        <translation>Filen är för stor.</translation>
+    </message>
+    <message>
+        <source>This file is not a valid and current PokerTH log file.</source>
+        <translation>Den här filen är inte en giltig PokerTH-loggfil i aktuellt format.</translation>
+    </message>
+    <message>
+        <source>Internal error. Please try again later. ID: </source>
+        <translation>Internt fel. Försök igen senare. ID: </translation>
+    </message>
+    <message>
+        <source>Uploading log file</source>
+        <translation>Laddar upp loggfil</translation>
+    </message>
+    <message>
+        <source>Upload failed. Please check your internet connection!
+Uploading log files may fail if you are using an http proxy.</source>
+        <translation>Uppladdningen misslyckades. Kontrollera din internetanslutning!
+Uppladdning av loggfiler kan misslyckas om du använder en HTTP-proxy.</translation>
+    </message>
+    <message>
+        <source>Processing of the log file on the web server failed.
+Please verify that you are uploading a valid PokerTH log file.</source>
+        <translation>Bearbetningen av loggfilen på webbservern misslyckades.
+Kontrollera att du laddar upp en giltig PokerTH-loggfil.</translation>
+    </message>
+    <message>
+        <source>Failure reason: </source>
+        <translation>Orsak till felet: </translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>Changelog</source>
+        <translation>Ändringslogg</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Om</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projekt</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Översättning</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Niklas Bolmdahl; Jonatan Nyberg&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Tack till</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licens</translation>
+    </message>
+    <message>
+        <source>Third party libs</source>
+        <translation>Tredjepartsbibliotek</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Niklas Bolmdahl; Jonatan Nyberg&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>- Texas Hold&apos;em poker engine</source>
+        <translation>- Pokermotor för Texas Hold&apos;em</translation>
+    </message>
+    <message>
+        <source>No changelog available.</source>
+        <translation>Ingen ändringslogg tillgänglig.</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 for Android (API%2)</source>
+        <translation>PokerTH %1 för Android (API%2)</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Om PokerTH %1</translation>
+    </message>
+    <message>
+        <source>- Wikimedia Commons: for a variety of avatar images</source>
+        <translation>- Wikimedia Commons: för en mängd avatarbilder</translation>
+    </message>
+    <message>
+        <source>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people</source>
+        <translation>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: för avatarbilder av personer</translation>
+    </message>
+    <message>
+        <source>- ZeiZei: for miscellaneous avatar images</source>
+        <translation>- ZeiZei: för diverse avatarbilder</translation>
+    </message>
+    <message>
+        <source>- kde-look.org: for various GPL-licensed sounds</source>
+        <translation>- kde-look.org: för diverse GPL-licensierade ljud</translation>
+    </message>
+    <message>
+        <source>- doc_dos: for self-recorded chip sounds</source>
+        <translation>- doc_dos: för egeninspelade markerljud</translation>
+    </message>
+    <message>
+        <source>- thiger, dunkanx, BerndA, coldz, drull: for various patches</source>
+        <translation>- thiger, dunkanx, BerndA, coldz, drull: för diverse patchar</translation>
+    </message>
+    <message>
+        <source>- kraut: for hosting and administering the internet game server</source>
+        <translation>- kraut: för drift och administration av internetspelservern</translation>
+    </message>
+    <message>
+        <source>- danuxi: for the start-window background and danuxi1 table background</source>
+        <translation>- danuxi: för startfönstrets bakgrund och bordsbakgrunden danuxi1</translation>
+    </message>
+    <message>
+        <source>- heyn: for moderating the forum and organizing the bug tracker and feature requests</source>
+        <translation>- heyn: för moderering av forumet och hantering av felrapporter och funktionsönskemål</translation>
+    </message>
+    <message>
+        <source>- texas_outlaw: for new table sounds</source>
+        <translation>- texas_outlaw: för nya bordsljud</translation>
+    </message>
+    <message>
+        <source>- Single-player games with up to 9 computer opponents</source>
+        <translation>- Enspelarspel med upp till 9 datormotståndare</translation>
+    </message>
+    <message>
+        <source>- Multiplayer network games</source>
+        <translation>- Nätverksspel med flera spelare</translation>
+    </message>
+    <message>
+        <source>- Online games</source>
+        <translation>- Onlinespel</translation>
+    </message>
+    <message>
+        <source>- Customizable GUI with an online style gallery</source>
+        <translation>- Anpassningsbart grafiskt gränssnitt med ett temagalleri på nätet</translation>
+    </message>
+    <message>
+        <source>- Online ranking website with result tables</source>
+        <translation>- Rankningswebbplats med resultattabeller</translation>
+    </message>
+    <message>
+        <source>Project page:</source>
+        <translation>Projektsida:</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Upphovspersoner:</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, GUI implementation, graphics editing, Linux package</source>
+        <translation>ursprungsidé, grundarkitektur, implementation av användargränssnittet, grafikredigering, Linux-paket</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, engine development</source>
+        <translation>ursprungsidé, grundarkitektur, utveckling av spelmotorn</translation>
+    </message>
+    <message>
+        <source>basic architecture, network development, Windows package, macOS package</source>
+        <translation>grundarkitektur, nätverksutveckling, Windows-paket, macOS-paket</translation>
+    </message>
+    <message>
+        <source>initial GUI graphics design</source>
+        <translation>ursprunglig grafisk formgivning av användargränssnittet</translation>
+    </message>
+    <message>
+        <source>code modernization, QML layout</source>
+        <translation>modernisering av koden, QML-layout</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>utveckling av webbklient</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Skapa nätverksspel</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Inställningar för nätverksspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Mörkar</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Använd sparade mörkinställningar</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Ändra mörkinställningar ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Betänketid:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Paus mellan händer:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skapa spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Anslut till nätverksspel</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Anslut till nätverksspel</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Serverprofiler</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Namn</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adress</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Spara</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Ta bort</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Använd SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://sv.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Vad är det här?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Använd IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://sv.wikipedia.org/wiki/IPv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Vad är det här?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP-adress/domännamn:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profilnamn:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>minServerProfil1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Anslut</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Stäng</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Fel vid inläsning av fil med serverprofiler</translation>
+    </message>
+    <message>
+        <source>Could not load server-profiles-file:
+%1</source>
+        <translation>Kunde inte läsa in filen med serverprofiler:
+%1</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Fel vid sparande av serverprofil</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>En profil med namnet %1 finns redan.
+Vill du skriva över den?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Fel vid inläsning av serverprofillista</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Kunde inte läsa listan med serverprofiler</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Fel vid sparande av fil med serverprofiler</translation>
+    </message>
+    <message>
+        <source>Could not save server-profiles-file:
+%1</source>
+        <translation>Kunde inte spara filen med serverprofiler:
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Starta nätverksspel</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Anslutna spelare</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Fyll ut med datormotståndare</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Kasta ut spelare</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chatt</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Starta spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverfel</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du bör inte kasta ut dig själv från det här spelet!</translation>
+    </message>
+</context>
 </TS>

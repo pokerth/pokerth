@@ -9171,4 +9171,566 @@ Please choose a smaller picture!</source>
 Tagh dealbh nas lugha!</translation>
     </message>
 </context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Còmhradh</translation>
+    </message>
+    <message>
+        <source>Game:</source>
+        <translation>Geama:</translation>
+    </message>
+    <message>
+        <source>Log File</source>
+        <translation>Faidhle loga</translation>
+    </message>
+    <message>
+        <source>Preview:</source>
+        <translation>Ro-shealladh:</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>Às-phortaich mar HTML</translation>
+    </message>
+    <message>
+        <source>Export as txt</source>
+        <translation>Às-phortaich mar txt</translation>
+    </message>
+    <message>
+        <source>Save as ...</source>
+        <translation>Sàbhail mar ...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sguab às</translation>
+    </message>
+    <message>
+        <source>Analyse Logfile ...</source>
+        <translation>Sgrùdaich am faidhle loga ...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Delete log files</source>
+        <translation>PokerTH - Sguab às dha dh&apos;fhaidhlichean loga</translation>
+    </message>
+    <message>
+        <source>Do you really want to delete the selected log files?</source>
+        <translation>A bheil thu cinnteach gu bheil thu airson na faidhlichean loga a thagh thu a sguabadh às?</translation>
+    </message>
+    <message>
+        <source>Remove log file</source>
+        <translation>Thoir am faidhle loga air falbh</translation>
+    </message>
+    <message>
+        <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
+        <translation>Chan urrainn dha PokerTH am faidhle loga seo a thoirt air falbh. Feuch an dearbhaich thu gu bheil cead sgrìobhaidh agad airson an fhaidhle seo!</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to HTML</source>
+        <translation>Às-phortaich faidhle loga PokerTH gu HTML</translation>
+    </message>
+    <message>
+        <source>PokerTH HTML log (*.html)</source>
+        <translation>Loga HTML aig PokerTH (*.html)</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to plain text</source>
+        <translation>Às-phortaich faidhle loga PokerTH gu teacsa lom</translation>
+    </message>
+    <message>
+        <source>PokerTH plain text log (*.txt)</source>
+        <translation>Loga teacsa lom aig PokerTH (*.txt)</translation>
+    </message>
+    <message>
+        <source>Save PokerTH log file</source>
+        <translation>Sàbhail faidhle loga PokerTH</translation>
+    </message>
+    <message>
+        <source>PokerTH SQL log (*.pdb)</source>
+        <translation>Loga SQL aig PokerTH (*.pdb)</translation>
+    </message>
+    <message>
+        <source>Processing of the log file on the web server failed.
+Please verify that you are uploading a valid PokerTH log file.</source>
+        <translation>Dh&apos;fhàillig le giullachd an fhaidhle loga air an fhrithealaiche-lìn.
+Feuch an dearbhaich thu gu bheil thu a&apos; luchdadh suas faidhle loga aig PokerTH a tha dligheach.</translation>
+    </message>
+    <message>
+        <source>Failure reason: </source>
+        <translation>Adhbhar an fhàilligidh: </translation>
+    </message>
+    <message>
+        <source>No file received.</source>
+        <translation>Cha deach faidhle fhaighinn.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many uploads.</source>
+        <translation>Chaidh am faidhle a dhiùltadh oir tha cus luchdaidhean suas ann.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many recent uploads. Please try again later.</source>
+        <translation>Chaidh am faidhle a dhiùltadh oir bha cus luchdaidhean suas o chionn ghoirid ann. Am feuch thu ris a-rithist an ceann greis?</translation>
+    </message>
+    <message>
+        <source>The file is too large.</source>
+        <translation>Tha am faidhle ro mhòr.</translation>
+    </message>
+    <message>
+        <source>This file is not a valid and current PokerTH log file.</source>
+        <translation>Chan e faidhle loga làithreach dligheach aig PokerTH a tha san fhaidhle seo.</translation>
+    </message>
+    <message>
+        <source>Internal error. Please try again later. ID: </source>
+        <translation>Mearachd taobh a-staigh. Am feuch thu ris a-rithist an ceann greis? ID:</translation>
+    </message>
+    <message>
+        <source>Uploading log file</source>
+        <translation>A&apos; luchdadh suas faidhle loga</translation>
+    </message>
+    <message>
+        <source>Upload failed. Please check your internet connection!
+Uploading log files may fail if you are using an http proxy.</source>
+        <translation>Dh&apos;fhàillig leis an luchdadh suas. Feuch an toir thu sùil air a&apos; cheangal agad dhan eadar-lìn!
+Dh&apos;fhaoidte gum fàillig le luchdadh suas aig faidhlichean loga ma tha thu a&apos; cleachdadh progsaidh http.</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Mu dhèidhinn</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Pròiseact</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Eadar-theangachadh</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;GunChleoc – fios@foramnagaidhlig.net&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Taing</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Ceadachas</translation>
+    </message>
+    <message>
+        <source>Third party libs</source>
+        <translation>Tasglannan</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Dùin</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;GunChleoc - fios@foramnagaidhlig.net&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1 for Android (API%2)</source>
+        <translation>PokerTH %1 airson Android (API%2)</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Mu dheidhinn PokerTH %1</translation>
+    </message>
+    <message>
+        <source>- Wikimedia Commons: for a variety of avatar images</source>
+        <translation>- Wikimedia Commons: airson caochladh ghoireasan dealbhan avatar mòr-chòrdte</translation>
+    </message>
+    <message>
+        <source>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people</source>
+        <translation>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: airson dealbhan avatar dhaoine</translation>
+    </message>
+    <message>
+        <source>- ZeiZei: for miscellaneous avatar images</source>
+        <translation>- ZeiZei: airson dealbhan avatar measgaichte</translation>
+    </message>
+    <message>
+        <source>- kde-look.org: for various GPL-licensed sounds</source>
+        <translation>- kde-look.org: airson caochladh fuaime fon cheadachas gpl</translation>
+    </message>
+    <message>
+        <source>- doc_dos: for self-recorded chip sounds</source>
+        <translation>- doc_dos: airson fuaimean nam bonn a chlàraich e fhèin</translation>
+    </message>
+    <message>
+        <source>- thiger, dunkanx, BerndA, coldz, drull: for various patches</source>
+        <translation>- thiger, dunkanx, BerndA, coldz, drull: airson caochladh patch</translation>
+    </message>
+    <message>
+        <source>- kraut: for hosting and administering the internet game server</source>
+        <translation>- kraut: airson òstadh is rianachd frithealaichean nan geamannan eadar-lìn</translation>
+    </message>
+    <message>
+        <source>- danuxi: for the start-window background and danuxi1 table background</source>
+        <translation>- danuxi: airson èifeachd grafaigeach an sgrìn-tòiseachaidh is cùlaibh a&apos; bhùird danuxi1</translation>
+    </message>
+    <message>
+        <source>- heyn: for moderating the forum and organizing the bug tracker and feature requests</source>
+        <translation>- heyn: airson obair-mhaoir air a&apos; bhòrd-bhrath is rianachd a&apos; bugtracker is iarrtasan nam feart</translation>
+    </message>
+    <message>
+        <source>- texas_outlaw: for new table sounds</source>
+        <translation>- texas_outlaw: airson fuaimean a&apos; bhùird ùra</translation>
+    </message>
+    <message>
+        <source>- Poker engine for the popular Texas Hold&apos;em Poker</source>
+        <translation>- Einnsean poker airson Texas Hold&apos;em Poker mòr-chòrdte</translation>
+    </message>
+    <message>
+        <source>- Single-player games with up to 9 computer opponents</source>
+        <translation>- Geamannan aon-chluicheadair le suas gu 9 co-fharpaisichean coimpiutair</translation>
+    </message>
+    <message>
+        <source>- Multiplayer network games</source>
+        <translation>- Geamannan lìonraidh ioma-chluicheadair</translation>
+    </message>
+    <message>
+        <source>- Online games</source>
+        <translation>- Geamannan air an eadar-lìon</translation>
+    </message>
+    <message>
+        <source>- Customizable GUI with an online style gallery</source>
+        <translation>- Eadar-aghaidh a ghabhas atharrachadh le gailearaidh dhe stoidhlichean air loidhne</translation>
+    </message>
+    <message>
+        <source>- Online ranking website with result tables</source>
+        <translation>- Làrach-lìn rangachaidh le clàran nan toraidhean</translation>
+    </message>
+    <message>
+        <source>Project page:</source>
+        <translation>Duilleag a&apos; phròiseict:</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Ùghdaran:</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, GUI implementation, graphics editing, Linux package</source>
+        <translation>beachd tòiseachaidh, dealbhadh bunasach, prògramachadh na h-eadar-aghaidh, deasachadh grafaigeachd na h-eadar-aghaidh, pacaid linux</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, engine development</source>
+        <translation>beachd tòiseachaidh, dealbhadh bunasach, leasachadh an einnsein</translation>
+    </message>
+    <message>
+        <source>basic architecture, network development, Windows package, macOS package</source>
+        <translation>dealbhadh bunasach, leasachadh lìonraidh, pacaid windows, pacaid MacOS</translation>
+    </message>
+    <message>
+        <source>initial GUI graphics design</source>
+        <translation>a&apos; chiad dealbhachadh grafaigeachd na h-eadar-aghaidh</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Cruthaich geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Roghainnean a&apos; gheama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>An àireamh as motha dhe chluicheadairean:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Airgead tòiseachaidh:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>£</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Cleachd roghainnean nam blinds air an sàbhaladh</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Atharraich roghainnean nam blinds ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Crìochan ùine airson gnìomhachd a&apos; chluicheadair:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Dàil eadar làmhan:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> diog</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Cruthaich geama</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Gabh ann an geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Dèan ceangal ri geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Pròifilean nam frithealaichean</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Ainm</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Seòladh</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sàbhail</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Sguab às</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Cleachd SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Dè th&apos; ann?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Cleachd IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Dè th&apos; ann?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>Seòladh IP / Ainm na h-àrainne:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Ainm na pròifile:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>Frithealaiche1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Dèan ceangal</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Dùin</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>A&apos; luchdadh pròifil an fhrithealaiche-Mearachd fhaidhle</translation>
+    </message>
+    <message>
+        <source>Could not load server-profiles-file:
+%1</source>
+        <translation>Cha b&apos; urrainn dhuinn am faidhle airson pròifilean nam frithealaichean a luchdadh:
+%1</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Sàbhail a&apos; mhearachd aig pròifil an fhrithealaiche</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>Tha pròifil ann air a bheil: %1 mu thràth.
+A bheil thu airson sgrìobhadh thairis air?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>A&apos; leughadh liosta pròifil nam frithealaiche-Mearachd fhaidhle</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Cha b&apos; urrainn dhuinn am faidhle airson pròifilean nam frithealaichean a leughadh</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>A&apos; sàbhaladh pròifil an fhrithealaiche-Mearachd fhaidhle</translation>
+    </message>
+    <message>
+        <source>Could not save server-profiles-file:
+%1</source>
+        <translation>Cha b&apos; urrainn dhuinn am faidhle airson pròifilean nam frithealaichean a shàbhaladh:
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Tòisich air geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Cluicheadairean ceangailte</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Lìon le co-fharpaisichean coimpiutair</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>An àireamh as motha dhe chluicheadairean:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Thoir a&apos; bhrog dha chluicheadair</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Cabadaich</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Tòisich air a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Mearachd an fhrithealaiche</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Cha bu chòir dhut a&apos; bhròg a thoirt dhut fhèin!</translation>
+    </message>
+</context>
 </TS>

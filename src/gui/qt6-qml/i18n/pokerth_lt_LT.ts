@@ -7762,4 +7762,279 @@ Please choose a smaller picture!</source>
 Pasirink mažesnį paveikslėlį!</translation>
     </message>
 </context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Apie</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projektas</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Vertimas</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Ačiū</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licencija</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Apie PokerTH %1</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>žiniatinklio kliento kūrimas</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Sukurti tinklo žaidimą</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Tinklo žaidimo nuostatos</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Didžiausias žaidėjų skaičius:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Pradiniai pinigai:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Statymai</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Naudoti įrašytas statymų nuostatas</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Keisti statymų nuostatas ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Pertraukėlė žaidėjo veiksmui atlikti:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Delsti tarp rankų:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Sukurti žaidimą</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Jungti tinklo žaidimą</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Prisijungti prie tinklo žaidimo</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Serverio profilis</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Pavadinimas</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adrasas</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Prievadas</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Įrašyti</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Šalinti</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Naudoti SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Kas tai?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Naudoti IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Kas tai?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Prievadas:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP adresas / Srities vardas:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profilio pavadinimas:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>manoServerioProfilis1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Prisijungti</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Serverio įkėlimas-Profilis-Failo klaida</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Įrašyto serverio profilio klaida</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>Profilis su tokiu vardu: %1 jau egistuoja.
+Galbūt norėtumėte pakeisti ?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Skaitomo serverio-Profilio sąrašo klaida</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Nepavyksta skaityti serverio-profilių sąrašo</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Serverio įrašymas-Profilis-Failo klaida</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Pradėti tinklo žaidimą</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Prisijungę žaidėjai</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Užpildyti su kopiuterio varžovais</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Didžiausias žaidėjų skaičius:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Pašalinti žaidėją</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pokalbis</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Pradėti žaidimą</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverio klaida</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Jūs negalėsite išmesti savęs iš šio žaidimo!</translation>
+    </message>
+</context>
 </TS>

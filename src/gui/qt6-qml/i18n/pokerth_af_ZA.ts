@@ -9136,4 +9136,570 @@ Please choose a smaller picture!</source>
 Kies asseblief &apos;n kleiner prent!</translation>
     </message>
 </context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialoog</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>Voer uit as HTML</translation>
+    </message>
+    <message>
+        <source>Export as txt</source>
+        <translation>Voer uit as TXT</translation>
+    </message>
+    <message>
+        <source>Save as ...</source>
+        <translation>Stoor as...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>Preview:</source>
+        <translation>Voorskou:</translation>
+    </message>
+    <message>
+        <source>Game:</source>
+        <translation>Spel:</translation>
+    </message>
+    <message>
+        <source>Log File</source>
+        <translation>Loglêer</translation>
+    </message>
+    <message>
+        <source>Analyse Logfile ...</source>
+        <translation>Ontleed loglêer...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Delete log files</source>
+        <translation>PokerTH – Skrap loglêers</translation>
+    </message>
+    <message>
+        <source>Do you really want to delete the selected log files?</source>
+        <translation>Wil jy regtig die gekose loglêers skrap?</translation>
+    </message>
+    <message>
+        <source>Remove log file</source>
+        <translation>Verwyder loglêer</translation>
+    </message>
+    <message>
+        <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
+        <translation>PokerTH kan nie hierdie loglêer verwyder nie. Bevestig dat jy skryftoegang tot hierdie lêer het!</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to HTML</source>
+        <translation>Voer PokerTH-loglêer uit na HTML</translation>
+    </message>
+    <message>
+        <source>PokerTH HTML log (*.html)</source>
+        <translation>PokerTH se HTML-log (*.html)</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to plain text</source>
+        <translation>Voer PokerTH-loglêer uit na skoonteks</translation>
+    </message>
+    <message>
+        <source>PokerTH plain text log (*.txt)</source>
+        <translation>PokerTH se skoonteks-log (*.txt)</translation>
+    </message>
+    <message>
+        <source>Save PokerTH log file</source>
+        <translation>Stoor PokerTH-loglêer</translation>
+    </message>
+    <message>
+        <source>PokerTH SQL log (*.pdb)</source>
+        <translation>PokerTH-SQL-log (*.pdb)</translation>
+    </message>
+    <message>
+        <source>No file received.</source>
+        <translation>Geen lêer ontvang nie.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many uploads.</source>
+        <translation>Lêer is verwerp weens te veel oplaaie.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many recent uploads. Please try again later.</source>
+        <translation>Lêer is verwerp weens te veel onlangse oplaaie. Probeer asseblief later weer.</translation>
+    </message>
+    <message>
+        <source>The file is too large.</source>
+        <translation>Die lêer is te groot.</translation>
+    </message>
+    <message>
+        <source>This file is not a valid and current PokerTH log file.</source>
+        <translation>Hierdie lêer is nie &apos;n geldige, huidige PokerTH-loglêer nie.</translation>
+    </message>
+    <message>
+        <source>Internal error. Please try again later. ID: </source>
+        <translation>Interne fout. Probeer asseblief later weer. ID: </translation>
+    </message>
+    <message>
+        <source>Uploading log file</source>
+        <translation>Oplaai van loglêer</translation>
+    </message>
+    <message>
+        <source>Upload failed. Please check your internet connection!
+Uploading log files may fail if you are using an http proxy.</source>
+        <translation>Kon nie oplaai nie. Kontroleer asseblief jou internetverbinding!
+Om loglêers op te laai, kan misluk as jy &apos;n HTTP-instaanbediener gebruik.</translation>
+    </message>
+    <message>
+        <source>Processing of the log file on the web server failed.
+Please verify that you are uploading a valid PokerTH log file.</source>
+        <translation>Die webbediener kon nie die loglêer verwerk nie.
+Bevestig asseblief dat jy &apos;n geldige PokerTH-loglêer oplaai.</translation>
+    </message>
+    <message>
+        <source>Failure reason: </source>
+        <translation>Rede vir mislukking: </translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Aangaande</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projek</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Vertaling</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Samuel Murray, afrikaans[at]gmail[dot]com&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Dankie aan</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Lisensie</translation>
+    </message>
+    <message>
+        <source>Third party libs</source>
+        <translation>Derdeparty-biblioteke</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Toemaak</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Samuel Murray, afrikaans[at]gmail[dot]com&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>PokerTH %1 for Android (API%2)</source>
+        <translation>PokerTH %1 vir Android (API%2)</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Aangaande PokerTH %1</translation>
+    </message>
+    <message>
+        <source>- Wikimedia Commons: for a variety of avatar images</source>
+        <translation>- Wikimedia Commons: vir &apos;n verskeidenheid gewilde avatarprente</translation>
+    </message>
+    <message>
+        <source>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people</source>
+        <translation>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: vir mensavatar-prente</translation>
+    </message>
+    <message>
+        <source>- ZeiZei: for miscellaneous avatar images</source>
+        <translation>- ZeiZei: vir diverse avatarprente</translation>
+    </message>
+    <message>
+        <source>- kde-look.org: for various GPL-licensed sounds</source>
+        <translation>- kde-look.org: vir &apos;n verskeidenheid GPL-gelisensieerde klanke</translation>
+    </message>
+    <message>
+        <source>- doc_dos: for self-recorded chip sounds</source>
+        <translation>- doc_dos: vir selfopgeneemde skyfieklanke</translation>
+    </message>
+    <message>
+        <source>- thiger, dunkanx, BerndA, coldz, drull: for various patches</source>
+        <translation>- thiger, dunkanx, BerndA, coldz, drull: vir &apos;n verskeidenheid pleisters</translation>
+    </message>
+    <message>
+        <source>- kraut: for hosting and administering the internet game server</source>
+        <translation>- kraut: vir huisvesting en administrasie van internetspelbediener</translation>
+    </message>
+    <message>
+        <source>- danuxi: for the start-window background and danuxi1 table background</source>
+        <translation>- danuxi: vir beginvenster-agtergrondprent en Danuxi1-tafel se agtergrond</translation>
+    </message>
+    <message>
+        <source>- heyn: for moderating the forum and organizing the bug tracker and feature requests</source>
+        <translation>- heyn: vir modereer van forum en hantering van foutopsporing en wenslys</translation>
+    </message>
+    <message>
+        <source>- texas_outlaw: for new table sounds</source>
+        <translation>- texas_outlaw: vir nuwe tafelklanke</translation>
+    </message>
+    <message>
+        <source>- Poker engine for the popular Texas Hold&apos;em Poker</source>
+        <translation>- Poker-enjin vir die gewilde Texas Holdem-poker</translation>
+    </message>
+    <message>
+        <source>- Single-player games with up to 9 computer opponents</source>
+        <translation>- Enkelspeler-spelle met tot 9 rekenaaropponente</translation>
+    </message>
+    <message>
+        <source>- Multiplayer network games</source>
+        <translation>- Multispeler-netwerkspelle</translation>
+    </message>
+    <message>
+        <source>- Online games</source>
+        <translation>- Internetspelle aanlyn</translation>
+    </message>
+    <message>
+        <source>- Customizable GUI with an online style gallery</source>
+        <translation>- Aanknip-GUI met aanlyn stylgalery</translation>
+    </message>
+    <message>
+        <source>- Online ranking website with result tables</source>
+        <translation>- Aanlyn gradeer-webwerf met resultaattabelle</translation>
+    </message>
+    <message>
+        <source>Project page:</source>
+        <translation>Projekbladsy:</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Outeurs:</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, GUI implementation, graphics editing, Linux package</source>
+        <translation>aanvanklike idee, basiese argitektuur, GUI-werking, GUI-grafikawerk, Linux-pakket</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, engine development</source>
+        <translation>aanvanklike idee, basiese argitektuur, enjinontwikkeling</translation>
+    </message>
+    <message>
+        <source>basic architecture, network development, Windows package, macOS package</source>
+        <translation>basiese argitektuur, netwerkontwikkeling, Windows-pakket, MacOS-pakket</translation>
+    </message>
+    <message>
+        <source>initial GUI graphics design</source>
+        <translation>aanvanklike GUI-grafikaontwerp</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>ontwikkeling van webkliënt</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Skep netwerkspel</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Netwerkspel-instellings</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blindes</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Gebruik gestoorde blindesinstellings</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Verander blindesinstellings...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Uittelling vir speleraksie:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Wagtyd tussen hande:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skep spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Sluit by netwerkspel aan</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Koppel aan netwerkspel</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Bedienerprofiele</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Naam</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adres</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Poort</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Stoor</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Skrap</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Gebruik SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt; &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Wat is dit hierdie?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Gebruik IPv6</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Wat is dit hierdie?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Poort:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP-adres / domeinnaam:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profielnaam:</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>myServerProfile1</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Koppel</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Toemaak</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Kon nie bedienerprofiellêer laai nie</translation>
+    </message>
+    <message>
+        <source>Could not load server-profiles-file:
+%1</source>
+        <translation>Kon nie bedienerprofielelêer laai nie:
+%1</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Kon nie bedienerprofiel stoor nie</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>&apos;n Profiel genaamd %1 bestaan reeds.
+Wil jy dit oorheenskryf?</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Kon nie bedienerprofiellys lees nie</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Kon nie bedienerprofielelys lees nie</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Kon nie bedienerprofiellêer stoor nie</translation>
+    </message>
+    <message>
+        <source>Could not save server-profiles-file:
+%1</source>
+        <translation>Kon nie bedienerprofielelêer stoor nie:
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Begin netwerkspel</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Gekoppelde spelers</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Vul aan met rekenaaropponente</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Skop speler</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klets</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Begin spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Bedienerfout</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Jy moenie jouself uit hierdie spel skop nie!</translation>
+    </message>
+</context>
 </TS>

@@ -103,6 +103,67 @@ void NetworkGameHandler::createGame(int maxPlayers, int startCash, int firstSmal
 	gameData.delayBetweenHandsSec = delayBetweenHands;
 	gameData.playerActionTimeoutSec = playerActionTimeout;
 
+	startHosting(gameData);
+}
+
+// Classic mode (createNetworkGameDialogImpl → startWindowImpl::
+// callCreateNetworkGameDialog): the rules of the dialog, nothing is saved.
+//   { maxPlayers, startCash, firstSmallBlind, raiseByHands, raiseEveryHands,
+//     raiseEveryMinutes, manualOrder (else double blinds), manualBlinds,
+//     afterMode (1 double, 2 raise about, 3 stay), afterRaiseValue,
+//     playerActionTimeout, delayBetweenHands }
+void NetworkGameHandler::hostGame(const QVariantMap &v)
+{
+	if (!m_session || !m_config) {
+		emit hostingFailed(tr("No session available."));
+		return;
+	}
+	GameData gameData;
+	gameData.maxNumberOfPlayers = v.value("maxPlayers").toInt();
+	gameData.startMoney = v.value("startCash").toInt();
+	gameData.firstSmallBlind = v.value("firstSmallBlind").toInt();
+	if (v.value("raiseByHands").toBool()) {
+		gameData.raiseIntervalMode = RAISE_ON_HANDNUMBER;
+		gameData.raiseSmallBlindEveryHandsValue = v.value("raiseEveryHands").toInt();
+	} else {
+		gameData.raiseIntervalMode = RAISE_ON_MINUTES;
+		gameData.raiseSmallBlindEveryMinutesValue = v.value("raiseEveryMinutes").toInt();
+	}
+	const QVariantList manual = v.value("manualBlinds").toList();
+	if (!v.value("manualOrder").toBool()) {
+		gameData.raiseMode = DOUBLE_BLINDS;
+	} else {
+		gameData.raiseMode = MANUAL_BLINDS_ORDER;
+		std::list<int> blinds;
+		for (const QVariant &b : manual)
+			blinds.push_back(b.toInt());
+		gameData.manualBlindsList = blinds;
+		switch (v.value("afterMode").toInt()) {
+		case 2:
+			gameData.afterManualBlindsMode = AFTERMB_RAISE_ABOUT;
+			gameData.afterMBAlwaysRaiseValue = v.value("afterRaiseValue").toInt();
+			break;
+		case 3:
+			gameData.afterManualBlindsMode = AFTERMB_STAY_AT_LAST_BLIND;
+			break;
+		default:
+			gameData.afterManualBlindsMode = AFTERMB_DOUBLE_BLINDS;
+		}
+	}
+	gameData.guiSpeed = m_config->readConfigInt("GameSpeed");
+	gameData.delayBetweenHandsSec = v.value("delayBetweenHands").toInt();
+	gameData.playerActionTimeoutSec = v.value("playerActionTimeout").toInt();
+	startHosting(gameData);
+}
+
+void NetworkGameHandler::stopHosting()
+{
+	if (m_serverSession)
+		m_serverSession->terminateNetworkServer();
+}
+
+void NetworkGameHandler::startHosting(const GameData &gameData)
+{
 	// Create the embedded server once (a pseudo GUI wrapper + its own Session),
 	// re-used for subsequent hosted games.
 	if (!m_serverGui) {

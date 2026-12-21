@@ -9313,4 +9313,558 @@ Please choose a smaller picture!</source>
 Escolha uma imagem menor!</translation>
     </message>
 </context>
+<context>
+    <name>LogFileDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diálogo</translation>
+    </message>
+    <message>
+        <source>Export as HTML</source>
+        <translation>Exportar como HTML</translation>
+    </message>
+    <message>
+        <source>Export as txt</source>
+        <translation>Exportar como txt</translation>
+    </message>
+    <message>
+        <source>Save as ...</source>
+        <translation>Salvar como ...</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>Preview:</source>
+        <translation>Pré-Visualizar:</translation>
+    </message>
+    <message>
+        <source>Game:</source>
+        <translation>Jogo:</translation>
+    </message>
+    <message>
+        <source>Log File</source>
+        <translation>Arquivo Log</translation>
+    </message>
+    <message>
+        <source>Analyse Logfile ...</source>
+        <translation>Analisar Arquivo de log ...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Delete log files</source>
+        <translation>PokerTH - Arquivos de log apagado</translation>
+    </message>
+    <message>
+        <source>Do you really want to delete the selected log files?</source>
+        <translation>Você realmente quer apagar os arquivos de logs selecionado?</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to HTML</source>
+        <translation>Exportar arquivo log em HTML do PokerTH</translation>
+    </message>
+    <message>
+        <source>PokerTH HTML log (*.html)</source>
+        <translation>Log PokerTH HTML(*.html)</translation>
+    </message>
+    <message>
+        <source>Export PokerTH log file to plain text</source>
+        <translation>Exportar arquivo log do PokerTH em formato texto</translation>
+    </message>
+    <message>
+        <source>PokerTH plain text log (*.txt)</source>
+        <translation>Log PokerTH texto(*.txt)</translation>
+    </message>
+    <message>
+        <source>Save PokerTH log file</source>
+        <translation>Salvar arquivo log PokerTH </translation>
+    </message>
+    <message>
+        <source>PokerTH SQL log (*.pdb)</source>
+        <translation>PokerTH log SQL &quot;*.pdb)</translation>
+    </message>
+    <message>
+        <source>Upload failed. Please check your internet connection!
+Uploading log files may fail if you are using an http proxy.</source>
+        <translation>Envio falhou. Por favor verificar sua conexão com internet!
+Enviar arquivos de log pode gerar problemas ao usar http proxy.</translation>
+    </message>
+    <message>
+        <source>Processing of the log file on the web server failed.
+Please verify that you are uploading a valid PokerTH log file.</source>
+        <translation>Processando o arquivo de log na falha do servidor web.
+Por Favor, verifique se você está enviando o arquivo de log valido do PokerTH.</translation>
+    </message>
+    <message>
+        <source>Failure reason: </source>
+        <translation>Razão da Falha: </translation>
+    </message>
+    <message>
+        <source>Remove log file</source>
+        <translation>Remover o Arquivo de Log</translation>
+    </message>
+    <message>
+        <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
+        <translation>PokerTH não pode remover este arquivo de log, por favor verifique se você tem acesso de escrita ao arquivo!</translation>
+    </message>
+    <message>
+        <source>No file received.</source>
+        <translation>Nenhuma arquivo recebido.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many uploads.</source>
+        <translation>Arquivo rejeitado por ter muitas tentativas de envio.</translation>
+    </message>
+    <message>
+        <source>File rejected because of too many recent uploads. Please try again later.</source>
+        <translation>Arquivo rejeitado por ter muitas envios recentemente. Por favor tente novamente mais tarde.</translation>
+    </message>
+    <message>
+        <source>The file is too large.</source>
+        <translation>Este arquivo é muito grande.</translation>
+    </message>
+    <message>
+        <source>This file is not a valid and current PokerTH log file.</source>
+        <translation>Este arquivo não é valido ou corrente do log do PokerTH</translation>
+    </message>
+    <message>
+        <source>Internal error. Please try again later. ID: </source>
+        <translation>Erro Interno. Por favor Tente novamente mais tarde. ID: </translation>
+    </message>
+    <message>
+        <source>Uploading log file</source>
+        <translation>Enviando o Arquivo de Log</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>Changelog</source>
+        <translation>Alterações</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Sobre</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Licença</translation>
+    </message>
+    <message>
+        <source>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</source>
+        <translation>&lt;a href=&quot;https://www.pokerth.net&quot; target=&quot;_blank&quot;&gt;http://www.pokerth.net&lt;a&gt;</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Projeto</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Obrigado a</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Tradução</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:26px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt; {3C?} {4.0/?} {3.?} {40/?} {1&quot;?} {26p?} {400;?} {0p?} {0p?} {0p?} {0p?} {0;?} {0p?}</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;translator name - mail address&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:9pt; font-weight:400; font-style:normal;&quot;&gt;
+&lt;table border=&quot;0&quot; style=&quot;-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;&quot;&gt;
+&lt;tr&gt;
+&lt;td style=&quot;border: none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:8pt;&quot;&gt;Leandro &quot;maxputo&quot; Fregnani - maxputo@gmail.com&lt;/span&gt;&lt;/p&gt;&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Third party libs</source>
+        <translation>Parte da Livraria de Terceiros</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>No changelog available.</source>
+        <translation>Nenhum registro de alterações disponível.</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>Sobre PokerTH %1</translation>
+    </message>
+    <message>
+        <source>- Wikimedia Commons: for a variety of avatar images</source>
+        <translation>- Wikimedia Commons: por diferentes e populares recursos e imagens de avateres</translation>
+    </message>
+    <message>
+        <source>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people</source>
+        <translation>- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: por populares imagens de avateres</translation>
+    </message>
+    <message>
+        <source>- ZeiZei: for miscellaneous avatar images</source>
+        <translation>- ZeiZei: por miscelanios de imagens de avateres</translation>
+    </message>
+    <message>
+        <source>- kde-look.org: for various GPL-licensed sounds</source>
+        <translation>- kde-look.org: por diferentes sonds de licença gpl</translation>
+    </message>
+    <message>
+        <source>- doc_dos: for self-recorded chip sounds</source>
+        <translation>- doc_dos: pela gravação dos sons das fichas</translation>
+    </message>
+    <message>
+        <source>- thiger, dunkanx, BerndA, coldz, drull: for various patches</source>
+        <translation>- thiger, dunkanx, BerndA, coldz, drull: por diferentes atualizações</translation>
+    </message>
+    <message>
+        <source>- kraut: for hosting and administering the internet game server</source>
+        <translation>- kraut: pela administração e hospedagem do servidor de jogos</translation>
+    </message>
+    <message>
+        <source>- danuxi: for the start-window background and danuxi1 table background</source>
+        <translation>- danuxi: pelo fundo da tela inicial e danuxi1 fundo da mesa</translation>
+    </message>
+    <message>
+        <source>- heyn: for moderating the forum and organizing the bug tracker and feature requests</source>
+        <translation>- heyn: pela moderação do forum e diagnosticos do bugtracker e requisições de melhorias</translation>
+    </message>
+    <message>
+        <source>- texas_outlaw: for new table sounds</source>
+        <translation>- texas_outlaw: pela nova tabela de sons</translation>
+    </message>
+    <message>
+        <source>- Poker engine for the popular Texas Hold&apos;em Poker</source>
+        <translation>Motor de Poker para o popular Texas Hold&apos;em Poker</translation>
+    </message>
+    <message>
+        <source>- Single-player games with up to 9 computer opponents</source>
+        <translation>Jogo simples com 9 oponentes computador.</translation>
+    </message>
+    <message>
+        <source>- Multiplayer network games</source>
+        <translation>Jogo Multijogadores</translation>
+    </message>
+    <message>
+        <source>- Online games</source>
+        <translation>Jogos online via internet</translation>
+    </message>
+    <message>
+        <source>- Customizable GUI with an online style gallery</source>
+        <translation>Guia alteravel com galeria de estilos online</translation>
+    </message>
+    <message>
+        <source>- Online ranking website with result tables</source>
+        <translation>Ranking online de resultados de mesas</translation>
+    </message>
+    <message>
+        <source>Project page:</source>
+        <translation>Pagina do projeto:</translation>
+    </message>
+    <message>
+        <source>Authors:</source>
+        <translation>Autores:</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, GUI implementation, graphics editing, Linux package</source>
+        <translation>Ideia inicial, arquitetura basica, guia de implementação, guia graficos de edicação, pacote linux</translation>
+    </message>
+    <message>
+        <source>initial idea, basic architecture, engine development</source>
+        <translation>ideia inicial, estrutura basica, develviemento de motor</translation>
+    </message>
+    <message>
+        <source>basic architecture, network development, Windows package, macOS package</source>
+        <translation>arquitetura basica, desenvolvimento de rede, pacote windows, pacote MacOs</translation>
+    </message>
+    <message>
+        <source>initial GUI graphics design</source>
+        <translation>Design inicial de guia graficos</translation>
+    </message>
+    <message>
+        <source>code modernization, QML layout</source>
+        <translation>modernização do código, layout QML</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>desenvolvimento do cliente web</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 for Android (API%2)</source>
+        <translation>PokerTH %1 para Android (API%2)</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Criar Jogo</translation>
+    </message>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Criar Jogo em Rede</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Número máximo de jogadores:</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Configurações para Jogo em Rede</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Dinheiro Inicial:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Usar configurações de blinds salvo</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Alterar configurações de blinds ...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>R$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Tempo esgotado para ação do jogador:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Atraso entre as mãos:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Address</source>
+        <translation>Endereço</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Conectar</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Conectar o Jogo em Rede</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>Endereço IP / Nome de Domínio:</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Entrar Jogo em Rede</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>meuperfildeservidor1</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Porta</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Porta:</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Nome de Perfil:</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Perfil de Servidores</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Usar IPv6</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Usar SCTP</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:9pt; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;O que é isso?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;p, li { white-space: pre-wrap; }&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Nimbus Sans L&apos;; font-size:9pt; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://pt.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;O que é isso?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Não foi possível ler o servidor-lista de perfil</translation>
+    </message>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Erro ao carregar servidor-perfil-arquivo</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Erro ao ler servidor-lista de perfil</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Erro ao salvar Perfil de Servidor</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Erro ao salvar servidor-perfil-arquivo</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>Um perfil com este nome: %1 já existe.
+Você gostaria de substituir ?</translation>
+    </message>
+    <message>
+        <source>Could not load server-profiles-file:
+%1</source>
+        <translation>Não foi possivel carregar o arquivo de informações do servidor:
+%1</translation>
+    </message>
+    <message>
+        <source>Could not save server-profiles-file:
+%1</source>
+        <translation>Não foi possivel salvar o arquivo de informações:
+%1</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Jogadores Conectados</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Número máximo de jogadores:</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Iniciar Jogo</translation>
+    </message>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Iniciar Jogo em rede</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Adicionar oponentes computadores</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>Chutar Jogador</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Bate Papo</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Erro de Servidor</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Você não pode se chutar deste jogo!</translation>
+    </message>
+</context>
 </TS>

@@ -6071,4 +6071,201 @@ Please choose a smaller picture!</source>
 Velg et mindre bilde!</translation>
     </message>
 </context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>Om</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>Prosjekt</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>Lisens</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>Takk til</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>Oversettelse</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>web client development</source>
+        <translation>utvikling av webklient</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>Start nettverks-spill</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>Innstillinger for nettverks-spill</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Opprett spill</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maks. antall spillere:</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>Bli med i et nettverksspill</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>Koble til nettverksspill</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>Bruk IPv6</translation>
+    </message>
+    <message>
+        <source>myServerProfile1</source>
+        <translation>minTjenerProfil1</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>Profil-navn:</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP-adresse/domene-navn:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>Tjener-profiler</translation>
+    </message>
+    <message>
+        <source>IPv6</source>
+        <translation>IPv6</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lagre</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Slett</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>Koble til</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Lukk</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>Navn</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>Adresse</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>Port</translation>
+    </message>
+    <message>
+        <source>SCTP</source>
+        <translation>SCTP</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>Bruk SCTP</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>Feil under lasting av tjenerprofiler</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>Lagre tjenerprofil-feil</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>Les feilbeskrivelse for tjenerprofil-liste</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>Kunne ikke lese lista med tjenerprofiler</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>Feil under lagring av tjener-profil</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>Start nettverks-spill</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maks. antall spillere:</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>Start spill</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+    <message>
+        <source>0</source>
+        <translation>0</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Tilkoblede spillere</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>Feil hos tjener</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du burde ikke kaste deg selv ut fra spillet!</translation>
+    </message>
+</context>
 </TS>

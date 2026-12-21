@@ -15,6 +15,11 @@ Rectangle {
     border.color: Qt.darker(palette.window, 1.3)
     clip: true
 
+    // the vertical bar takes 14 px from the text width: decided after the
+    // text has its height (a direct binding would loop: width ↔ height)
+    property bool vbar: false
+    function updateBar() { vbar = edit.implicitHeight > flick.height }
+
     function scrollToEnd() {
         flick.contentY = Math.max(0, flick.contentHeight - flick.height)
     }
@@ -27,11 +32,13 @@ Rectangle {
         contentHeight: edit.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
         clip: true
-        ScrollBar.vertical: WScrollBar { policy: flick.contentHeight > flick.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        ScrollBar.vertical: WScrollBar { policy: tb.vbar ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+        onHeightChanged: Qt.callLater(tb.updateBar)
 
         TextEdit {
             id: edit
-            width: flick.width - (flick.contentHeight > flick.height ? 14 : 0)
+            width: flick.width - (tb.vbar ? 14 : 0)
+            onImplicitHeightChanged: Qt.callLater(tb.updateBar)
             padding: 4
             readOnly: true
             selectByMouse: true

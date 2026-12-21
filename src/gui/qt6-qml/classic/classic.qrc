@@ -50,6 +50,11 @@
         <file>dialogs/internet/LobbyDialog.qml</file>
         <file>dialogs/ManualBlindsOrderDialog.qml</file>
         <file>dialogs/SelectAvatarDialog.qml</file>
+        <file>dialogs/AboutDialog.qml</file>
+        <file>dialogs/LogFileDialog.qml</file>
+        <file>dialogs/network/CreateNetworkGameDialog.qml</file>
+        <file>dialogs/network/JoinNetworkGameDialog.qml</file>
+        <file>dialogs/network/StartNetworkGameDialog.qml</file>
         <file>dialogs/internet/CreateInternetGameDialog.qml</file>
         <file>widgets/WIconComboBox.qml</file>
         <file>dialogs/internet/MailboxWindow.qml</file>

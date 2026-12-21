@@ -18,6 +18,8 @@
 #include "classicsettings.h"
 
 #include "configfile.h"
+#include "game_defs.h"
+#include "ui_aboutpokerth.h"
 #include "core/appimage_utils.h"
 #include "core/avatarimport.h"
 #include "net/socket_startup.h"
@@ -25,7 +27,11 @@
 
 #include <QApplication>
 #include <QCoreApplication>
+#include <QDate>
+#include <QDialog>
 #include <QDir>
+#include <QRegularExpression>
+#include <QTextStream>
 #include <QFileDialog>
 #include <QDomDocument>
 #include <QDomElement>
@@ -432,4 +438,95 @@ QString ClassicSettings::existingDirectory(const QString &title, const QString &
 	return QFileDialog::getExistingDirectory(QApplication::activeWindow(), title, dir,
 											 QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks
 												 | AppImageUtils::fileDialogOptions());
+}
+
+// aboutPokerthImpl's constructor and fillChangelog()
+QVariantMap ClassicSettings::aboutTexts() const
+{
+	auto tr = [](const char *s) { return wtr("aboutPokerthImpl", s); };
+	auto readFile = [this](const QString &name) {
+		QFile f(QDir::toNativeSeparators(dataPath() + "misc/" + name));
+		QString text;
+		if (f.exists() && f.open(QIODevice::ReadOnly)) {
+			QTextStream stream(&f);
+			text = stream.readAll();
+		}
+		return text;
+	};
+	QVariantMap m;
+	m["version"] = tr("PokerTH %1").arg(WIDGET_RELEASE_STRING);
+	m["title"] = tr("About PokerTH %1").arg(WIDGET_RELEASE_STRING);
+
+	QString thx;
+	thx.append(tr("- Wikimedia Commons: for a variety of avatar images") + "<br>");
+	thx.append(tr("- Benedikt, Erhard, Felix, Florian, Linus, Lothar, Steffi, Caro: for avatar images of people") + "<br>");
+	thx.append(tr("- ZeiZei: for miscellaneous avatar images") + "<br>");
+	thx.append(tr("- kde-look.org: for various GPL-licensed sounds") + "<br>");
+	thx.append(tr("- doc_dos: for self-recorded chip sounds") + "<br>");
+	thx.append(tr("- thiger, dunkanx, BerndA, coldz, drull: for various patches") + "<br>");
+	thx.append(tr("- kraut: for hosting and administering the internet game server") + "<br>");
+	thx.append(tr("- danuxi: for the start-window background and danuxi1 table background") + "<br>");
+	thx.append(tr("- heyn: for moderating the forum and organizing the bug tracker and feature requests") + "<br>");
+	thx.append(tr("- texas_outlaw: for new table sounds") + "<br>");
+	m["thanks"] = thx;
+
+	QString info;
+	info.append(tr("- Texas Hold'em poker engine") + "\n");
+	info.append(tr("- Single-player games with up to 9 computer opponents") + "\n");
+	info.append(tr("- Multiplayer network games") + "\n");
+	info.append(tr("- Online games") + "\n");
+	info.append(tr("- Customizable GUI with an online style gallery") + "\n");
+	info.append(tr("- Online ranking website with result tables") + "\n");
+	info.append("\n");
+	info.append("(c)2006-" + QDate::currentDate().toString("yyyy") + ", Felix Hammer, Florian Thauer, Lothar May, Kai Philipp");
+	m["info"] = info;
+
+	const QString in4 = "&nbsp;&nbsp;&nbsp;&nbsp;";
+	const QString in8 = in4 + in4;
+	QString project;
+	project.append("<b>" + tr("Project page:") + "</b><br>");
+	project.append(in4 + "<a href='https://www.pokerth.net'>https://www.pokerth.net</a><br>");
+	project.append("<b>" + tr("Authors:") + "</b><br>");
+	project.append(in4 + "Felix Hammer (<a href=mailto:doitux@pokerth.net>doitux@pokerth.net</a>)<br>");
+	project.append(in8 + "- " + tr("initial idea, basic architecture, GUI implementation, graphics editing, Linux package") + "<br>");
+	project.append(in4 + "Florian Thauer (<a href=mailto:floty@pokerth.net>floty@pokerth.net</a>)<br>");
+	project.append(in8 + "- " + tr("initial idea, basic architecture, engine development") + "<br>");
+	project.append(in4 + "Lothar May (<a href=mailto:lotodore@pokerth.net>lotodore@pokerth.net</a>)<br>");
+	project.append(in8 + "- " + tr("basic architecture, network development, Windows package, macOS package") + "<br>");
+	project.append(in4 + "Oskar Lindqvist (<a href=mailto:tranberry@pokerth.net>tranberry@pokerth.net</a>)<br>");
+	project.append(in8 + "- " + tr("initial GUI graphics design") + "<br>");
+	project.append(in4 + "Kai Philipp (<a href=mailto:kphilipp@inquies.de>kphilipp@inquies.de</a>)<br>");
+	project.append(in8 + "- " + tr("code modernization, QML layout") + "<br>");
+	project.append(in4 + "Arnaud Obscur (<a href=mailto:narmod@pokerth.net>narmod@pokerth.net</a>)<br>");
+	project.append(in8 + "- " + tr("web client development") + "<br>");
+	m["project"] = project;
+
+	// the translators' page is a static text of the .ui form
+	{
+		QDialog d;
+		Ui::aboutPokerth ui;
+		ui.setupUi(&d);
+		m["translation"] = ui.textBrowser_4->toHtml();
+	}
+	m["licence"] = readFile("agpl.html");
+	m["thirdParty"] = readFile("third_party_libs.txt");
+
+	// ChangeLog: version lines in bold
+	const QString changelog = readFile("ChangeLog");
+	if (changelog.isEmpty()) {
+		m["changelog"] = "<i>" + tr("No changelog available.") + "</i>";
+	} else {
+		const QRegularExpression versionLine("^\\d{4}-\\d{2}-\\d{2}\\s+version\\s");
+		QString html;
+		for (const QString &line : changelog.split('\n')) {
+			if (line.trimmed().isEmpty()) {
+				html.append("<br>");
+				continue;
+			}
+			const QString escaped = line.toHtmlEscaped();
+			html.append(versionLine.match(line).hasMatch() ? "<b>" + escaped + "</b><br>" : escaped + "<br>");
+		}
+		m["changelog"] = html;
+	}
+	return m;
 }

@@ -33,7 +33,10 @@ Rectangle {
     function fitColumns() {
         var w = []
         for (var c = 0; c < headers.length; ++c) {
-            var m = Math.ceil(tfm.advanceWidth(headers[c])) + 6 + (sortIndicator && c === sortColumn ? 15 : 0)
+            // QHeaderView::sectionSizeFromContents(): with the sort indicator
+            // shown every section gets room for it (height + margin)
+            var m = sortIndicator ? Math.round(tfm.boundingRect(headers[c]).width) + 30
+                                  : Math.ceil(tfm.advanceWidth(headers[c])) + 6
             for (var r = 0; r < rows.length; ++r) {
                 var cell = ((rows[r].cols || [])[c] || "")
                 var ic = iconOf(rows[r], c)
@@ -118,15 +121,19 @@ Rectangle {
             id: rowItem
             required property int index
             required property var modelData
-            x: tv.indent
-            width: view.contentWidth - tv.indent; height: tv.rowHeight
+            // (ListView places its delegates at x 0: the indentation moves the
+            // first cell's content; the row background spans the full width)
+            width: view.contentWidth; height: tv.rowHeight
             readonly property bool sel: index === tv.currentRow
             color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : (modelData.bg || "transparent")
             Repeater {
                 model: tv.headers.length
                 Item {
-                    x: index === 0 ? 0 : tv.colX(index) - tv.indent
-                    width: (tv.columnWidths[index] || 100) - (index === 0 ? tv.indent : 0); height: rowItem.height
+                    x: index === 0 ? tv.indent : tv.colX(index)
+                    // stretchLastSection: the last column reaches the right edge
+                    width: (index === tv.headers.length - 1 ? Math.max(tv.columnWidths[index] || 100, view.contentWidth - tv.colX(index))
+                                                            : (tv.columnWidths[index] || 100)) - (index === 0 ? tv.indent : 0)
+                    height: rowItem.height
                     readonly property url ic: tv.iconOf(rowItem.modelData, index)
                     Image { id: icon; x: 3; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16
                             sourceSize.width: 16; sourceSize.height: 16

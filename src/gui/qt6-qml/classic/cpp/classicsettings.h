@@ -68,6 +68,9 @@ public:
 	// calls them (AppImageUtils::fileDialogOptions()); empty when cancelled.
 	Q_INVOKABLE QString openFileName(const QString &title, const QString &dir, const QString &filter) const;
 	Q_INVOKABLE QString existingDirectory(const QString &title, const QString &dir) const;
+	// aboutPokerthImpl: the texts of the about dialog (version, title, info,
+	// project, thanks, licence, third party libs, changelog)
+	Q_INVOKABLE QVariantMap aboutTexts() const;
 
 private:
 	QString dataPath() const;

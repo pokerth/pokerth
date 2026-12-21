@@ -25,6 +25,11 @@
 #include "ui_createinternetgamedialog.h"
 #include "ui_manualblindsorderdialog.h"
 #include "ui_selectavatardialog.h"
+#include "ui_aboutpokerth.h"
+#include "ui_logfiledialog.h"
+#include "ui_createnetworkgamedialog.h"
+#include "ui_joinnetworkgamedialog.h"
+#include "ui_startnetworkgamedialog.h"
 #include "qt/qttools/appstylesheet.h"
 
 #include <QComboBox>
@@ -42,6 +47,7 @@
 #include <QDialogButtonBox>
 #include <QPushButton>
 #include <QStyle>
+#include <QPixmap>
 
 namespace
 {
@@ -55,6 +61,25 @@ struct UiForm : QDialog {
 	{
 		setStyleSheet(AppStyleSheet::desktopFont() + AppStyleSheet::dialogButtons());
 		ui.setupUi(this);
+	}
+};
+
+// aboutPokerthImpl's constructor: the logo and the size of the version label
+// (the texts come with the state)
+struct AboutForm : UiForm<Ui::aboutPokerth> {
+	AboutForm()
+	{
+		ui.label_logo->setPixmap(QPixmap(":/gfx/logoChip3D.png"));
+		ui.label_pokerthVersion->setStyleSheet("QLabel { font-size: 16px; font-weight: bold;}");
+	}
+};
+
+// startNetworkGameDialogImpl: ChatTools' emoji action makes the chat input
+// 28 px high (as in the lobby)
+struct StartNetworkForm : UiForm<Ui::startNetworkGameDialog> {
+	StartNetworkForm()
+	{
+		ui.lineEdit_ChatInput->setMinimumHeight(28);
 	}
 };
 
@@ -155,6 +180,16 @@ QDialog *ClassicFormGeometry::form(const QString &name)
 		d = new UiForm<Ui::manualBlindsOrderDialog>;
 	else if (name == QLatin1String("selectAvatarDialog"))
 		d = new UiForm<Ui::selectAvatarDialog>;
+	else if (name == QLatin1String("aboutPokerth"))
+		d = new AboutForm;
+	else if (name == QLatin1String("LogFileDialog"))
+		d = new UiForm<Ui::LogFileDialog>;
+	else if (name == QLatin1String("createNetworkGameDialog"))
+		d = new UiForm<Ui::createNetworkGameDialog>;
+	else if (name == QLatin1String("joinNetworkGameDialog"))
+		d = new UiForm<Ui::joinNetworkGameDialog>;
+	else if (name == QLatin1String("startNetworkGameDialog"))
+		d = new StartNetworkForm;
 	else if (name == QLatin1String("createInternetGameDialog"))
 		d = new CreateInternetForm;
 	if (d) {
@@ -245,4 +280,17 @@ QVariantMap ClassicFormGeometry::layout(const QString &formName, const QVariantM
 	result["items"] = items;
 	result["dialog"] = QVariantMap{ { "w", d->width() }, { "h", d->height() }, { "minW", min.width() }, { "minH", min.height() } };
 	return result;
+}
+
+QString ClassicFormGeometry::text(const QString &formName, const QString &objectName)
+{
+	const std::unique_ptr<QDialog> d(form(formName));
+	if (!d)
+		return QString();
+	QWidget *w = d->findChild<QWidget *>(objectName);
+	if (auto *l = qobject_cast<QLabel *>(w))
+		return l->text();
+	if (auto *b = qobject_cast<QAbstractButton *>(w))
+		return b->text();
+	return QString();
 }

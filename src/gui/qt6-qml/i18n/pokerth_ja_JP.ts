@@ -7589,4 +7589,251 @@ Please choose a smaller picture!</source>
 もっと小さい画像を選んでください！</translation>
     </message>
 </context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>About</source>
+        <translation>説明</translation>
+    </message>
+    <message>
+        <source>Project</source>
+        <translation>プロジェクト</translation>
+    </message>
+    <message>
+        <source>Translation</source>
+        <translation>翻訳</translation>
+    </message>
+    <message>
+        <source>Thanks to</source>
+        <translation>謝辞</translation>
+    </message>
+    <message>
+        <source>License</source>
+        <translation>ライセンス</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>aboutPokerthImpl</name>
+    <message>
+        <source>About PokerTH %1</source>
+        <translation>PokerTH について</translation>
+    </message>
+    <message>
+        <source>web client development</source>
+        <translation>ウェブクライアント開発</translation>
+    </message>
+</context>
+<context>
+    <name>createNetworkGameDialog</name>
+    <message>
+        <source>Create Network Game</source>
+        <translation>ネットワークゲーム作成</translation>
+    </message>
+    <message>
+        <source>Network Game Settings</source>
+        <translation>ネットワークゲームの設定</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>プレイヤー人数の上限：</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>開始金額：</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>ブラインド</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>保存されたブラインド設定を使用</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>ブラインド設定を変更...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>プレイヤーアクションのタイムアウト：</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>ハンド毎のディレイ：</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>ゲーム作成</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialog</name>
+    <message>
+        <source>Join Network Game</source>
+        <translation>ネットワークゲームに参加</translation>
+    </message>
+    <message>
+        <source>Connect to Network Game</source>
+        <translation>ネットワークゲームに接続</translation>
+    </message>
+    <message>
+        <source>Server Profiles</source>
+        <translation>サーバープロファイル</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <translation>名前</translation>
+    </message>
+    <message>
+        <source>Address</source>
+        <translation>アドレス</translation>
+    </message>
+    <message>
+        <source>Port</source>
+        <translation>ポート</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>削除</translation>
+    </message>
+    <message>
+        <source>Use SCTP</source>
+        <translation>SCTP を使用</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;  &lt;a href=&quot;http://ja.wikipedia.org/wiki/SCTP&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;SCTPとは？&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Use IPv6</source>
+        <translation>IPv6 を使用</translation>
+    </message>
+    <message>
+        <source>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://en.wikipedia.org/wiki/Ipv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;What is this?&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-weight:400; font-style:normal; text-decoration:none;&quot;&gt;
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;   &lt;a href=&quot;http://ja.wikipedia.org/wiki/IPv6&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;IPv6とは？&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>ポート：</translation>
+    </message>
+    <message>
+        <source>IP Address / Domain Name:</source>
+        <translation>IP アドレス / ドメイン名</translation>
+    </message>
+    <message>
+        <source>Profile Name:</source>
+        <translation>プロファイル名</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>接続</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+</context>
+<context>
+    <name>joinNetworkGameDialogImpl</name>
+    <message>
+        <source>Load Server-Profile-File Error</source>
+        <translation>サーバープロファイルの読み込みエラー</translation>
+    </message>
+    <message>
+        <source>Save Server Profile Error</source>
+        <translation>サーバープロファイルの保存エラー</translation>
+    </message>
+    <message>
+        <source>A profile with the name %1 already exists.
+Would you like to overwrite it?</source>
+        <translation>&quot;%1&quot;という名前のプロファイルが既に存在します。
+上書きしますか？</translation>
+    </message>
+    <message>
+        <source>Read Server-Profile List Error</source>
+        <translation>サーバープロファイルリストの読み込みエラー</translation>
+    </message>
+    <message>
+        <source>Could not read server-profiles list</source>
+        <translation>サーバープロファイルリストを読み込めませんでした</translation>
+    </message>
+    <message>
+        <source>Save Server-Profile-File Error</source>
+        <translation>サーバープロファイルファイルの保存エラー</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialog</name>
+    <message>
+        <source>Start Network Game</source>
+        <translation>ネットワークゲームを開始</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>接続中のプレイヤー</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>空席をコンピューターで埋める</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>プレイヤー数の上限</translation>
+    </message>
+    <message>
+        <source>Kick Player</source>
+        <translation>プレイヤーを kick</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>チャット</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <translation>ゲーム開始</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>startNetworkGameDialogImpl</name>
+    <message>
+        <source>Server Error</source>
+        <translation>サーバーエラー</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>自分自身をゲームから kick することはできません。</translation>
+    </message>
+</context>
 </TS>

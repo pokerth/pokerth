@@ -8,10 +8,12 @@
 
 #include <QObject>
 #include <QVariantList>
+#include <QVariantMap>
 #include <QString>
 #include <boost/shared_ptr.hpp>
 
 class ConfigFile;
+struct GameData;
 class Session;
 class ServerGuiWrapper;
 
@@ -47,6 +49,11 @@ public:
 								bool raiseByHands, int raiseEveryHands, int raiseEveryMinutes,
 								bool doubleBlinds, int playerActionTimeout, int delayBetweenHands);
 
+	// Classic mode: host with the given rules without saving them (see .cpp).
+	Q_INVOKABLE void hostGame(const QVariantMap &values);
+	// Stop the embedded server (the host leaves the waiting room).
+	Q_INVOKABLE void stopHosting();
+
 	// Connect to a network server (auto-joins its first game → wait room).
 	Q_INVOKABLE void joinGame(const QString &address, int port, bool ipv6, bool sctp);
 	// Default port (config "ServerPort").
@@ -71,6 +78,7 @@ signals:
 
 private:
 	QString serverProfilesPath() const;
+	void startHosting(const GameData &gameData);
 
 	boost::shared_ptr<Session> m_session;          // the client session
 	boost::shared_ptr<ServerGuiWrapper> m_serverGui;

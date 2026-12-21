@@ -6,6 +6,7 @@ import "components"
 import "pages"
 import "dialogs"
 import "dialogs/internet"
+import "dialogs/network"
 import "widgets"
 import "components/classic.js" as C
 import "../config" as Config
@@ -57,6 +58,14 @@ ApplicationWindow {
     }
     function closeGameTable() {
         if (gameTableLoader.item) gameTableLoader.item.saveGeometry()
+        if (startWindow.lanGame) {
+            // network (LAN) table: back to the start window, client and
+            // embedded server stopped (startWindowImpl::showNetworkStartDialog)
+            startWindow.leaveLanGame()
+            gameTableLoader.active = false
+            startWindow.show()
+            return
+        }
         if (GameTable.isInternetGameRunning()) {
             // network table: back into the lobby (gameLobbyDialogImpl)
             Lobby.leaveGame()
@@ -100,7 +109,15 @@ ApplicationWindow {
     WInputDialog { id: nickDialog }
     ConnectToServerDialog {
         id: connectDialog
-        onRejected: if (!startWindow.lobbyUp) ServerConnection.cancelConnection()
+        onRejected: {
+            if (startWindow.lanGame) {
+                // callJoinNetworkGameDialog(): cancelled → the join dialog again
+                startWindow.leaveLanGame()
+                startWindow.dialog(joinNetworkLoader).start()
+            } else if (!startWindow.lobbyUp) {
+                ServerConnection.cancelConnection()
+            }
+        }
     }
     InternetLoginDialog {
         id: loginDialog
@@ -113,10 +130,15 @@ ApplicationWindow {
     Connections {
         target: ServerConnection
         function onLoginRequested() { loginDialog.start() }
-        function onShowLobby() { startWindow.showLobby() }
-        function onConnectionSucceeded() { startWindow.showLobby() }
+        function onShowLobby() { startWindow.lanGame ? startWindow.showLanWaitingRoom() : startWindow.showLobby() }
+        function onConnectionSucceeded() { startWindow.lanGame ? startWindow.showLanWaitingRoom() : startWindow.showLobby() }
         function onConnectionFailed(message) {
             connectDialog.close(); loginDialog.close()
+            if (startWindow.lanGame) {
+                startWindow.leaveLanGame()
+                if (startNetworkLoader.item) startNetworkLoader.item.close()
+                if (gameTableLoader.active) { gameTableLoader.active = false; startWindow.show() }
+            }
             if (startWindow.lobbyUp) { lobbyDialog.hide(); startWindow.lobbyUp = false; startWindow.show() }
             netError.warning(qsTranslate("MyMessageDialog", "Error"), message)
         }
@@ -146,16 +168,79 @@ ApplicationWindow {
         target: Lobby
         // MSG_NET_GAME_CLIENT_START: the lobby gives way to the table
         function onGameStarted() {
+            if (startWindow.lanGame) {
+                // startNetworkGameDialogImpl::refresh(MSG_NET_GAME_CLIENT_START)
+                var d = startWindow.dialog(startNetworkLoader)
+                d.gameStarting = true
+                d.accept()
+                startWindow.hide()
+                gameTableLoader.active = true
+                return
+            }
             if (!startWindow.lobbyUp) return
             lobbyDialog.hide()
             gameTableLoader.active = true
         }
     }
-    function createNetworkGame() { console.log("[classic] create network game: todo") }
-    function joinNetworkGame() { console.log("[classic] join network game: todo") }
-    function showLogs() { console.log("[classic] logs: todo") }
+    // ---- Network (LAN) game (callCreateNetworkGameDialog / callJoinNetworkGameDialog)
+    // These dialogs (and about/logs) are created when first needed.
+    property bool lanGame: false
+    function dialog(loader) { loader.active = true; return loader.item }
+    function createNetworkGame() { dialog(createNetworkLoader).start() }
+    function joinNetworkGame() { dialog(joinNetworkLoader).start() }
+    function leaveLanGame() {
+        if (!lanGame) return
+        lanGame = false
+        Lobby.leaveServer()
+        NetworkGame.stopHosting()
+    }
+    function showLanWaitingRoom() {
+        connectDialog.close()
+        var d = dialog(startNetworkLoader)
+        if (!d.visible) d.start()
+    }
+    Loader {
+        id: createNetworkLoader
+        active: false
+        sourceComponent: CreateNetworkGameDialog {
+            onAccepted: {
+                startWindow.lanGame = true
+                NetworkGame.hostGame(values())
+                startWindow.showLanWaitingRoom()
+            }
+        }
+    }
+    Loader {
+        id: joinNetworkLoader
+        active: false
+        sourceComponent: JoinNetworkGameDialog {
+            onAccepted: {
+                var v = values()
+                startWindow.lanGame = true
+                NetworkGame.stopHosting()
+                NetworkGame.joinGame(v.address, v.port, v.ipv6, v.sctp)
+                connectDialog.start()
+            }
+        }
+    }
+    Loader {
+        id: startNetworkLoader
+        active: false
+        sourceComponent: StartNetworkGameDialog {
+            property bool gameStarting: false
+            // cancelled or closed: leave the game, stop client and server
+            onVisibleChanged: {
+                if (visible) { gameStarting = false; return }
+                if (!gameStarting && !gameTableLoader.active) startWindow.leaveLanGame()
+            }
+        }
+    }
+
+    function showLogs() { dialog(logLoader).start() }
     function showSettings() { settingsDialog.openDialog(false) }
-    function showAbout() { console.log("[classic] about: todo") }
+    function showAbout() { dialog(aboutLoader).start() }
+    Loader { id: aboutLoader; active: false; sourceComponent: AboutDialog { } }
+    Loader { id: logLoader; active: false; sourceComponent: LogFileDialog { } }
 
     menuBar: StartMenuBar {
         Menu {
