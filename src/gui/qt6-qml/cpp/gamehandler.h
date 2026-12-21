@@ -243,6 +243,10 @@ public:
 	// leaving during the showdown, which then runs a second engine chain in
 	// parallel and makes the engine throw.
 	int localGameGeneration() const { return m_localGameGeneration.load(); }
+	// The pacing unit of a local game, as gameTableImpl::setSpeeds() in the widgets
+	// client: gameSpeed = (11 - GameSpeed) * 10 ms. Every step of the local game
+	// loop waits a multiple of it (speed 11 = no pause at all).
+	int localGameSpeedUnit() const;
 	// Is an internet game running (a network client, the game type internet)? Only then
 	// does reporting an avatar make sense – as in the Qt widgets client, which shows
 	// "Report inappropriate avatar" exclusively for internet games.

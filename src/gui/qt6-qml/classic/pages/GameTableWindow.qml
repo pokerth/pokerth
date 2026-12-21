@@ -221,7 +221,9 @@ ApplicationWindow {
     // ---- pot distribution (gameTableImpl::postRiverRunAnimation3-5) ------
     // After the winner badge (postRiverRunAnimationSpeed/2 + winnerBlinkSpeed)
     // the "Pot" label and the names of the money winners blink: ten steps of
-    // winnerBlinkSpeed = gameSpeed*3, hidden on the even ones.
+    // winnerBlinkSpeed = gameSpeed*3, hidden on the even ones. The showdown
+    // (cards turned over) comes postRiverRunAnimationSpeed (18g) before the
+    // winner badge of the widgets client when more than one player is left.
     property bool potBlinkHidden: false
     Timer {
         id: potBlinkTimer
@@ -234,7 +236,14 @@ ApplicationWindow {
             counter++
             interval = g * 3
         }
-        function begin() { stop(); counter = 0; table.potBlinkHidden = false; interval = g * 12; start() }
+        function begin() {
+            stop(); counter = 0; table.potBlinkHidden = false
+            // winningHandText is set later in the same GameHandler::onShowdown()
+            Qt.callLater(function() {
+                if (!GameTable.showdownActive) return
+                interval = g * (GameTable.winningHandText !== "" ? 30 : 12); start()
+            })
+        }
         function end() { stop(); table.potBlinkHidden = false }
     }
 

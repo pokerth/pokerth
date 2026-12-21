@@ -1211,10 +1211,11 @@ void GameHandler::doActionDone()
 		// Network game: send action to server
 		m_session->sendClientPlayerAction();
 	} else {
-		// Local game: advance game loop (equivalent to Qt5 nextPlayerAnimation -> switchRounds)
+		// Local game: advance game loop (gameTableImpl::nextPlayerAnimation:
+		// nextPlayerSpeed1 = gameSpeed*10, then switchRounds)
 		boost::shared_ptr<Game> game = m_game;
 		const int generation = localGameGeneration();
-		QTimer::singleShot(300, this, [this, game, generation]() {
+		QTimer::singleShot(localGameSpeedUnit() * 10, this, [this, game, generation]() {
 			if (generation != localGameGeneration())
 				return; // left or restarted meanwhile
 			if (game && game->getCurrentHand())
@@ -2358,6 +2359,14 @@ void GameHandler::onNextPlayerBeRo()
 // calling BeRo::run() would throw ERR_RUNNING_PLAYER_NOT_FOUND. Instead we
 // advance straight to the next street/showdown via switchRounds(). In a normal
 // (non-all-in) round we start the betting via BeRo::run().
+int GameHandler::localGameSpeedUnit() const
+{
+	int speed = m_config ? m_config->readConfigInt("GameSpeed") : 4;
+	if (speed < 1) speed = 1;
+	if (speed > 11) speed = 11;
+	return (11 - speed) * 10;
+}
+
 void GameHandler::onAfterDealCards()
 {
 	if (localGameCallbacksBlocked()) return;

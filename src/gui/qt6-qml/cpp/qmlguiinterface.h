@@ -174,6 +174,7 @@ private:
 	// game changed meanwhile (see GameHandler::localGameGeneration()).
 	void scheduleLocalStep(int delayMs, const char *slot);
 
+	int speedUnit() const;
 	ConfigFile *m_config;
 	boost::shared_ptr<Session> m_session;
 	ServerConnectionHandler *m_handler;
