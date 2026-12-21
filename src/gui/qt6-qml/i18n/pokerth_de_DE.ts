@@ -818,7 +818,7 @@
         <location line="+1"/>
         <source>Are you sure you want to report the game name:
 &quot;%1&quot; as inappropriate?</source>
-        <translation>Möchten Sie den Spielnamen wirklich als unangemessen melden:
+        <translation>Möchtest du den Spielnamen wirklich als unangemessen melden:
 &quot;%1&quot;?</translation>
     </message>
     <message>
@@ -841,7 +841,7 @@
         <location line="-2"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
-        <translation>Möchten Sie das Spiel wirklich schließen:
+        <translation>Möchtest du das Spiel wirklich schließen:
 &quot;%1&quot;?</translation>
     </message>
     <message>
@@ -874,7 +874,7 @@
     <message>
         <location line="+8"/>
         <source>Congratulations, you won the game!</source>
-        <translation>Herzlichen Glückwunsch, Sie haben das Spiel gewonnen!</translation>
+        <translation>Herzlichen Glückwunsch, du hast das Spiel gewonnen!</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -927,17 +927,17 @@
     <message>
         <location line="+14"/>
         <source>Are you sure you want to ignore &quot;%1&quot;?</source>
-        <translation>Möchten Sie „%1“ wirklich ignorieren?&gt;</translation>
+        <translation>Möchtest du „%1“ wirklich ignorieren?</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Are you sure you want to unignore &quot;%1&quot;?</source>
-        <translation>Möchten Sie „%1“ wirklich nicht mehr ignorieren?&gt;</translation>
+        <translation>Möchtest du „%1“ wirklich nicht mehr ignorieren?</translation>
     </message>
     <message>
         <location line="+9"/>
         <source>Are you sure you want to report the avatar of &quot;%1&quot; as inappropriate?</source>
-        <translation>Möchten Sie den Avatar von „%1“ wirklich als unangemessen melden?</translation>
+        <translation>Möchtest du den Avatar von „%1“ wirklich als unangemessen melden?</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1300,7 +1300,7 @@
     <message>
         <location line="-754"/>
         <source>Are you sure you want to kick &quot;%1&quot; from the game?</source>
-        <translation>Möchten Sie „%1“ wirklich aus dem Spiel werfen?</translation>
+        <translation>Möchtest du „%1“ wirklich aus dem Spiel werfen?</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -1516,7 +1516,7 @@
     <message>
         <location line="+56"/>
         <source>Set focus to bet input when it&apos;s your turn</source>
-        <translation>Fokus ins Einsatz-Eingabefeld setzen, wenn Sie an der Reihe sind</translation>
+        <translation>Fokus ins Einsatz-Eingabefeld setzen, wenn du an der Reihe bist</translation>
     </message>
     <message>
         <location line="-6"/>
@@ -2411,7 +2411,7 @@ da der Nick nicht in der Datenbank gefunden wurde</translation>
     <message>
         <location line="+16"/>
         <source>You cannot join this game, because another player in that game has your network address.</source>
-        <translation>Sie können diesem Spiel nicht beitreten, da ein anderer Spieler in diesem Spiel Ihre Netzwerkadresse hat.</translation>
+        <translation>Du kannst diesem Spiel nicht beitreten, da ein anderer Spieler in diesem Spiel deine Netzwerkadresse hat.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -2426,29 +2426,29 @@ da der Nick nicht in der Datenbank gefunden wurde</translation>
     <message>
         <location line="+3"/>
         <source>This game is of type invite-only. You cannot join this game without being invited.</source>
-        <translation>Dieses Spiel ist nur auf Einladung. Sie können ohne Einladung nicht beitreten.</translation>
+        <translation>Dieses Spiel ist nur auf Einladung. Du kannst ohne Einladung nicht beitreten.</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>This game name is already in use. Please choose a different name.</source>
-        <translation>Dieser Spielname wird bereits verwendet. Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Dieser Spielname wird bereits verwendet. Bitte wähle einen anderen Namen.</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>The game name is invalid. Please choose a different name.</source>
-        <translation>Der Spielname ist ungültig. Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Der Spielname ist ungültig. Bitte wähle einen anderen Namen.</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>Invalid password when joining the game.
 Please reenter the password and try again.</source>
         <translation>Ungültiges Passwort beim Beitreten zum Spiel.
-Bitte geben Sie das Passwort erneut ein und versuchen Sie es noch einmal.</translation>
+Bitte gib das Passwort erneut ein und versuche es noch einmal.</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>You cannot join this type of game as guest.</source>
-        <translation>Diesem Spieltyp können Sie als Gast nicht beitreten.</translation>
+        <translation>Diesem Spieltyp kannst du als Gast nicht beitreten.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -2468,22 +2468,22 @@ Bitte geben Sie das Passwort erneut ein und versuchen Sie es noch einmal.</trans
     <message>
         <location line="+4"/>
         <source>Your connection to the server is very slow, the game had to start without you.</source>
-        <translation>Ihre Verbindung zum Server ist sehr langsam, das Spiel musste ohne Sie gestartet werden.</translation>
+        <translation>Deine Verbindung zum Server ist sehr langsam, das Spiel musste ohne dich gestartet werden.</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>You were kicked from the game.</source>
-        <translation>Sie wurden des Spiels verwiesen.</translation>
+        <translation>Du wurdest des Spiels verwiesen.</translation>
     </message>
     <message>
         <location line="+5"/>
         <source>You were removed due to inactivity.</source>
-        <translation>Sie wurden wegen Inaktivität aus dem Spiel entfernt.</translation>
+        <translation>Du wurdest wegen Inaktivität aus dem Spiel entfernt.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>A new release of PokerTH is available.&lt;br&gt;&lt;br&gt;Your version %1 can still be used for now, but the server only supports the current and the previous release. After the next release this version can no longer connect.&lt;br&gt;&lt;br&gt;Please update PokerTH where you installed it from, or download it from &lt;a href=&quot;https://www.pokerth.net/&quot;&gt;www.pokerth.net&lt;/a&gt;.</source>
-        <translation>Eine neue Version von PokerTH ist verfügbar.&lt;br&gt;&lt;br&gt;Ihre Version %1 können Sie vorerst noch verwenden, aber der Server unterstützt nur die aktuelle und die vorige Version. Nach dem nächsten Release kann sich diese Version nicht mehr verbinden.&lt;br&gt;&lt;br&gt;Bitte aktualisieren Sie PokerTH dort, wo Sie es installiert haben, oder laden Sie es von &lt;a href=&quot;https://www.pokerth.net/&quot;&gt;www.pokerth.net&lt;/a&gt; herunter.</translation>
+        <translation>Eine neue Version von PokerTH ist verfügbar.&lt;br&gt;&lt;br&gt;Deine Version %1 kannst du vorerst noch verwenden, aber der Server unterstützt nur die aktuelle und die vorige Version. Nach dem nächsten Release kann sich diese Version nicht mehr verbinden.&lt;br&gt;&lt;br&gt;Bitte aktualisiere PokerTH dort, wo du es installiert hast, oder lade es von &lt;a href=&quot;https://www.pokerth.net/&quot;&gt;www.pokerth.net&lt;/a&gt; herunter.</translation>
     </message>
     <message>
         <location line="+584"/>
@@ -2600,7 +2600,7 @@ Bitte geben Sie das Passwort erneut ein und versuchen Sie es noch einmal.</trans
     <message>
         <location line="+7"/>
         <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
-        <translation>Du wurdest von &lt;b&gt;%2&lt;/b&gt; zum Spiel &lt;b&gt;%1&lt;/b&gt; eingeladen.&lt;br&gt;Möchtest Du beitreten?</translation>
+        <translation>Du wurdest von &lt;b&gt;%2&lt;/b&gt; zum Spiel &lt;b&gt;%1&lt;/b&gt; eingeladen.&lt;br&gt;Möchtest du beitreten?</translation>
     </message>
     <message>
         <location line="+14"/>
@@ -2695,7 +2695,7 @@ Bitte geben Sie das Passwort erneut ein und versuchen Sie es noch einmal.</trans
         <location line="+1"/>
         <source>Are you sure you want to report the game name:
 &quot;%1&quot; as inappropriate?</source>
-        <translation>Möchten Sie den Spielnamen wirklich als unangemessen melden:
+        <translation>Möchtest du den Spielnamen wirklich als unangemessen melden:
 &quot;%1&quot;?</translation>
     </message>
     <message>
@@ -2717,7 +2717,7 @@ Bitte geben Sie das Passwort erneut ein und versuchen Sie es noch einmal.</trans
         <location line="+1"/>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
-        <translation>Möchten Sie das Spiel wirklich schließen:
+        <translation>Möchtest du das Spiel wirklich schließen:
 &quot;%1&quot;?</translation>
     </message>
     <message>
@@ -2730,9 +2730,9 @@ Bitte geben Sie das Passwort erneut ein und versuchen Sie es noch einmal.</trans
         <source>Other players do not see your avatar any more: the image exceeds the dimensions the server accepts.
 
 PokerTH can scale it down for you. The new avatar becomes active the next time you log in.</source>
-        <translation>Andere Spieler sehen Deinen Avatar nicht mehr: Das Bild überschreitet die Abmessungen, die der Server akzeptiert.
+        <translation>Andere Spieler sehen deinen Avatar nicht mehr: Das Bild überschreitet die Abmessungen, die der Server akzeptiert.
 
-PokerTH kann es für Dich verkleinern. Der neue Avatar wird bei der nächsten Anmeldung aktiv.</translation>
+PokerTH kann es für dich verkleinern. Der neue Avatar wird bei der nächsten Anmeldung aktiv.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2869,7 +2869,7 @@ PokerTH kann es für Dich verkleinern. Der neue Avatar wird bei der nächsten An
         <location line="-879"/>
         <source>Are you sure you want to spectate the game:
 &quot;%1&quot;?</source>
-        <translation>Möchten Sie dem Spiel wirklich zuschauen:
+        <translation>Möchtest du dem Spiel wirklich zuschauen:
 &quot;%1&quot;?</translation>
     </message>
     <message>
@@ -2896,7 +2896,7 @@ PokerTH kann es für Dich verkleinern. Der neue Avatar wird bei der nächsten An
     <message>
         <location line="+1"/>
         <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
-        <translation>Dein Avatar wurde verkleinert. Andere Spieler sehen ihn nach Deiner nächsten Anmeldung wieder.</translation>
+        <translation>Dein Avatar wurde verkleinert. Andere Spieler sehen ihn nach deiner nächsten Anmeldung wieder.</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -2942,7 +2942,7 @@ PokerTH kann es für Dich verkleinern. Der neue Avatar wird bei der nächsten An
     <message>
         <location line="+7"/>
         <source>There is an existing session with a previous game.&lt;br&gt;Do you want to rejoin this game?</source>
-        <translation>Es gibt eine bestehende Sitzung mit einem früheren Spiel.&lt;br&gt;Möchtest Du dem Spiel wieder beitreten?</translation>
+        <translation>Es gibt eine bestehende Sitzung mit einem früheren Spiel.&lt;br&gt;Möchtest du dem Spiel wieder beitreten?</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -3340,7 +3340,7 @@ PokerTH kann es für Dich verkleinern. Der neue Avatar wird bei der nächsten An
         <source>Processing of the log file on the web server failed.
 Please verify that you are uploading a valid PokerTH log file.</source>
         <translation>Die Verarbeitung der Logdatei auf dem Webserver ist fehlgeschlagen.
-Bitte stellen Sie sicher, dass Sie eine gültige PokerTH-Logdatei hochladen.</translation>
+Bitte stelle sicher, dass du eine gültige PokerTH-Logdatei hochlädst.</translation>
     </message>
     <message>
         <location line="+4"/>
@@ -3361,7 +3361,7 @@ Bitte stellen Sie sicher, dass Sie eine gültige PokerTH-Logdatei hochladen.</tr
     <message>
         <location line="+3"/>
         <source>File rejected because of too many recent uploads. Please try again later.</source>
-        <translation>Datei abgelehnt wegen zu vieler kürzlicher Uploads. Bitte versuchen Sie es später erneut.</translation>
+        <translation>Datei abgelehnt wegen zu vieler kürzlicher Uploads. Bitte versuche es später erneut.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -3376,14 +3376,14 @@ Bitte stellen Sie sicher, dass Sie eine gültige PokerTH-Logdatei hochladen.</tr
     <message>
         <location line="+7"/>
         <source>Internal error. Please try again later. ID: </source>
-        <translation>Interner Fehler. Bitte versuchen Sie es später erneut. ID: </translation>
+        <translation>Interner Fehler. Bitte versuche es später erneut. ID: </translation>
     </message>
     <message>
         <location line="+11"/>
         <source>Upload failed. Please check your internet connection!
 Uploading log files may fail if you are using an http proxy.</source>
-        <translation>Upload fehlgeschlagen. Bitte überprüfen Sie Ihre Internetverbindung!
-Das Hochladen von Logdateien kann fehlschlagen, wenn Sie einen HTTP-Proxy verwenden.</translation>
+        <translation>Upload fehlgeschlagen. Bitte überprüfe deine Internetverbindung!
+Das Hochladen von Logdateien kann fehlschlagen, wenn du einen HTTP-Proxy verwendest.</translation>
     </message>
 </context>
 <context>
@@ -3442,7 +3442,7 @@ Das Hochladen von Logdateien kann fehlschlagen, wenn Sie einen HTTP-Proxy verwen
     <message>
         <location line="+9"/>
         <source>Do you really want to delete the selected log files?</source>
-        <translation>Möchten Sie die ausgewählten Logdateien wirklich löschen?</translation>
+        <translation>Möchtest du die ausgewählten Logdateien wirklich löschen?</translation>
     </message>
     <message>
         <location line="+15"/>
@@ -3725,7 +3725,7 @@ Bitte PokerTH neu starten, damit die Logdateien dort abgelegt werden.</translati
     <message>
         <location line="+5"/>
         <source>Please enter a server address.</source>
-        <translation>Bitte geben Sie eine Serveradresse ein.</translation>
+        <translation>Bitte gib eine Serveradresse ein.</translation>
     </message>
 </context>
 <context>
@@ -3932,7 +3932,7 @@ Bitte PokerTH neu starten, damit die Logdateien dort abgelegt werden.</translati
     <message>
         <location line="-268"/>
         <source>Are you sure you want to invite &quot;%1&quot; to your game?</source>
-        <translation>Möchten Sie „%1“ wirklich in Ihr Spiel einladen?</translation>
+        <translation>Möchtest du „%1“ wirklich in dein Spiel einladen?</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -3950,7 +3950,7 @@ Bitte PokerTH neu starten, damit die Logdateien dort abgelegt werden.</translati
     <message>
         <location line="-296"/>
         <source>Are you sure you want to ignore &quot;%1&quot;?</source>
-        <translation>Möchten Sie „%1“ wirklich ignorieren?&gt;</translation>
+        <translation>Möchtest du „%1“ wirklich ignorieren?</translation>
     </message>
     <message>
         <location line="+7"/>
@@ -3963,12 +3963,12 @@ Bitte PokerTH neu starten, damit die Logdateien dort abgelegt werden.</translati
     <message>
         <location line="-324"/>
         <source>Are you sure you want to unignore &quot;%1&quot;?</source>
-        <translation>Möchten Sie „%1“ wirklich nicht mehr ignorieren?&gt;</translation>
+        <translation>Möchtest du „%1“ wirklich nicht mehr ignorieren?</translation>
     </message>
     <message>
         <location line="+8"/>
         <source>Are you sure you want to totally kickban &quot;%1&quot;?</source>
-        <translation>Möchten Sie „%1“ wirklich vollständig bannen?&gt;</translation>
+        <translation>Möchtest du „%1“ wirklich vollständig bannen?</translation>
     </message>
     <message>
         <location line="+95"/>
@@ -4018,12 +4018,12 @@ Bitte PokerTH neu starten, damit die Logdateien dort abgelegt werden.</translati
     <message>
         <location line="+48"/>
         <source>Your private note about this player ...</source>
-        <translation>Ihre private Notiz zu diesem Spieler …</translation>
+        <translation>Deine private Notiz zu diesem Spieler …</translation>
     </message>
     <message>
         <location line="+13"/>
         <source>Notes and ratings are stored locally and are only visible to you.</source>
-        <translation>Notizen und Bewertungen werden lokal gespeichert und sind nur für Sie sichtbar.</translation>
+        <translation>Notizen und Bewertungen werden lokal gespeichert und sind nur für dich sichtbar.</translation>
     </message>
     <message>
         <location line="+11"/>
@@ -4643,7 +4643,7 @@ The server might still be processing a previous connection attempt.
 Please wait a moment and try again.</source>
         <translation>Keine Verbindung zum Server möglich.
 Der Server verarbeitet möglicherweise noch einen vorherigen Verbindungsversuch.
-Bitte warten Sie einen Moment und versuchen Sie es erneut.</translation>
+Bitte warte einen Moment und versuche es erneut.</translation>
     </message>
     <message>
         <location line="+3"/>
@@ -4652,7 +4652,7 @@ The server might be busy or still processing a previous connection.
 Please wait a moment and try again.</source>
         <translation>Zeitüberschreitung bei der Verbindung.
 Der Server ist möglicherweise ausgelastet oder verarbeitet noch eine vorherige Verbindung.
-Bitte warten Sie einen Moment und versuchen Sie es erneut.</translation>
+Bitte warte einen Moment und versuche es erneut.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4679,14 +4679,14 @@ Bitte warten Sie einen Moment und versuchen Sie es erneut.</translation>
         <source>An invalid network packet was received.
 Please make sure that all players use the same version of PokerTH.</source>
         <translation>Ein ungültiges Netzwerkpaket wurde empfangen.
-Bitte stellen Sie sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
+Bitte stelle sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Internal state error.
 Please make sure that all players use the same version of PokerTH.</source>
         <translation>Interner Statusfehler.
-Bitte stellen Sie sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
+Bitte stelle sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4698,14 +4698,14 @@ Bitte stellen Sie sicher, dass alle Spieler die gleiche Version von PokerTH benu
         <source>Invalid server list URL.
 Please correct the address in the settings.</source>
         <translation>Ungültige URL für die Serverliste.
-Bitte korrigieren Sie die Adresse in den Einstellungen.</translation>
+Bitte korrigiere die Adresse in den Einstellungen.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>The PokerTH internet server list contains invalid data.
 If you use a custom server list, please make sure its format is correct.</source>
         <translation>Die Liste mit den PokerTH-Internetservern enthält ungültige Daten.
-Sollten Sie eine eigene Serverliste benutzen, stellen Sie bitte sicher, dass ihr Format korrekt ist.</translation>
+Solltest du eine eigene Serverliste benutzen, stelle bitte sicher, dass ihr Format korrekt ist.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4717,7 +4717,7 @@ Sollten Sie eine eigene Serverliste benutzen, stellen Sie bitte sicher, dass ihr
         <source>Could not download the PokerTH internet server list.
 Please make sure you are directly connected to the internet.</source>
         <translation>Die Liste mit den PokerTH-Internetservern konnte nicht heruntergeladen werden.
-Bitte stellen Sie sicher, dass Sie mit dem Internet direkt verbunden sind.</translation>
+Bitte stelle sicher, dass du mit dem Internet direkt verbunden bist.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4729,12 +4729,12 @@ Bitte stellen Sie sicher, dass Sie mit dem Internet direkt verbunden sind.</tran
         <source>The PokerTH server does not support this version of the game.
 Please go to https://www.pokerth.net and download the latest version.</source>
         <translation>Der PokerTH-Server unterstützt diese Programmversion nicht.
-Bitte gehen Sie auf https://www.pokerth.net und laden Sie die aktuelle Version herunter.</translation>
+Bitte gehe auf https://www.pokerth.net und lade die aktuelle Version herunter.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>The server is down for maintenance. Please try again later.</source>
-        <translation>Der Server wurde für Wartungsarbeiten heruntergefahren. Bitte versuchen Sie es später wieder.</translation>
+        <translation>Der Server wurde für Wartungsarbeiten heruntergefahren. Bitte versuche es später wieder.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4746,22 +4746,22 @@ Bitte gehen Sie auf https://www.pokerth.net und laden Sie die aktuelle Version h
         <source>Invalid login.
 Please check your username and password.</source>
         <translation>Ungültige Anmeldung.
-Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
+Bitte prüfe deinen Benutzernamen und dein Kennwort.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>The password is too long. Please choose another one.</source>
-        <translation>Das Kennwort ist zu lang. Bitte wählen Sie ein kürzeres.</translation>
+        <translation>Das Kennwort ist zu lang. Bitte wähle ein kürzeres.</translation>
     </message>
     <message>
         <location line="+4"/>
         <source>This player name is already in use. Please choose a different name.</source>
-        <translation>Dieser Spielername wird bereits verwendet. Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Dieser Spielername wird bereits verwendet. Bitte wähle einen anderen Namen.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>The player name is invalid. Please choose a different name.</source>
-        <translation>Der Spielername ist ungültig. Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Der Spielername ist ungültig. Bitte wähle einen anderen Namen.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4776,7 +4776,7 @@ Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
     <message>
         <location line="+2"/>
         <source>The game name is either too short or too long. Please choose another one.</source>
-        <translation>Der Spielname ist entweder zu kurz oder zu lang. Bitte wählen Sie einen anderen.</translation>
+        <translation>Der Spielname ist entweder zu kurz oder zu lang. Bitte wähle einen anderen.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4816,22 +4816,22 @@ Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
     <message>
         <location line="+2"/>
         <source>You were kicked from the server.</source>
-        <translation>Sie wurden des Servers verwiesen.</translation>
+        <translation>Du wurdest des Servers verwiesen.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>You were temporarily banned from the server.</source>
-        <translation>Sie wurden temporär vom Server ausgeschlossen.</translation>
+        <translation>Du wurdest temporär vom Server ausgeschlossen.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Your account is blocked indefinitely.</source>
-        <translation>Ihr Konto wurde unbefristet gesperrt.</translation>
+        <translation>Dein Konto wurde unbefristet gesperrt.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Your server connection timed out due to inactivity. Please reconnect.</source>
-        <translation>Ihre Serververbindung wurde aufgrund zu langer Inaktivität unterbrochen. Sie sind willkommen sich wieder zu verbinden!</translation>
+        <translation>Deine Serververbindung wurde aufgrund zu langer Inaktivität unterbrochen. Du bist willkommen, dich wieder zu verbinden!</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4861,7 +4861,7 @@ Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
     <message>
         <location line="+2"/>
         <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
-        <translation>Ein interner Avatarfehler ist aufgetreten. Bitte informieren Sie hierüber einen Admin im Lobbychat.</translation>
+        <translation>Ein interner Avatarfehler ist aufgetreten. Bitte informiere hierüber einen Admin im Lobbychat.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4886,7 +4886,7 @@ Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
     <message>
         <location line="+2"/>
         <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Im Moment können Sie sich nicht anmelden. Bitte versuchen Sie es in wenigen Sekunden erneut.</translation>
+        <translation>Im Moment kannst du dich nicht anmelden. Bitte versuche es in wenigen Sekunden erneut.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -4901,7 +4901,7 @@ Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
     <message>
         <location line="+2"/>
         <source>The server could not reach its database. Please try again later.</source>
-        <translation>Der Server konnte seine Datenbank nicht erreichen. Bitte versuchen Sie es später erneut.</translation>
+        <translation>Der Server konnte seine Datenbank nicht erreichen. Bitte versuche es später erneut.</translation>
     </message>
     <message>
         <location line="+5"/>
@@ -5604,32 +5604,32 @@ Vorschau</translation>
     <message>
         <location line="+11"/>
         <source>Timeout expired. You are being removed from the game.</source>
-        <translation>Zeitlimit abgelaufen. Sie werden aus dem Spiel entfernt.</translation>
+        <translation>Zeitlimit abgelaufen. Du wirst aus dem Spiel entfernt.</translation>
     </message>
     <message>
         <location line="+1"/>
         <source>Timeout expired. You will be disconnected.</source>
-        <translation>Zeitlimit abgelaufen. Sie werden getrennt.</translation>
+        <translation>Zeitlimit abgelaufen. Du wirst getrennt.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>You are game-admin of an open game which will time out in %1 seconds.</source>
-        <translation>Sie sind Spiel-Admin eines offenen Spiels, das in %1 Sekunden abläuft.</translation>
+        <translation>Du bist Spiel-Admin eines offenen Spiels, das in %1 Sekunden abläuft.</translation>
     </message>
     <message>
         <location line="+3"/>
         <source>You did not act in the game recently. You will be removed from the game in %1 seconds.</source>
-        <translation>Sie haben im Spiel zuletzt nicht gehandelt. Sie werden in %1 Sekunden aus dem Spiel entfernt.</translation>
+        <translation>Du hast im Spiel zuletzt nicht gehandelt. Du wirst in %1 Sekunden aus dem Spiel entfernt.</translation>
     </message>
     <message>
         <location line="+2"/>
         <source>Your connection is about to time out due to inactivity in %1 seconds.</source>
-        <translation>Ihre Verbindung wird wegen Inaktivität in %1 Sekunden getrennt.</translation>
+        <translation>Deine Verbindung wird wegen Inaktivität in %1 Sekunden getrennt.</translation>
     </message>
     <message>
         <location line="+10"/>
         <source>Please click &quot;OK&quot; to stop the countdown!</source>
-        <translation>Bitte klicken Sie auf &quot;OK&quot;, um den Countdown zu stoppen!</translation>
+        <translation>Bitte klicke auf &quot;OK&quot;, um den Countdown zu stoppen!</translation>
     </message>
     <message>
         <location line="+8"/>
@@ -5693,7 +5693,7 @@ Vorschau</translation>
         <location line="-16"/>
         <source>Attention! Do you really want to leave the current game
 and go back to the lobby?</source>
-        <translation>Achtung! Möchten Sie das aktuelle Spiel wirklich verlassen
+        <translation>Achtung! Möchtest du das aktuelle Spiel wirklich verlassen
 und zur Lobby zurückkehren?</translation>
     </message>
     <message>
@@ -5714,7 +5714,7 @@ und zur Lobby zurückkehren?</translation>
         <location line="-16"/>
         <source>Attention! Do you really want to leave the lobby
 and disconnect from the server?</source>
-        <translation>Achtung! Möchten Sie die Lobby wirklich verlassen
+        <translation>Achtung! Möchtest du die Lobby wirklich verlassen
 und die Verbindung zum Server trennen?</translation>
     </message>
 </context>
@@ -5730,15 +5730,15 @@ und die Verbindung zum Server trennen?</translation>
     </message>
     <message>
         <source>Some cards pictures are missing, please contact style maintainer for this issue.</source>
-        <translation>Einige Kartenbilder fehlen, bitte kontaktieren Sie den Stil-Betreuer über diesen Vorfall.</translation>
+        <translation>Einige Kartenbilder fehlen, bitte kontaktiere den Stil-Betreuer über diesen Vorfall.</translation>
     </message>
     <message>
         <source>Some style fields are missing, please contact style maintainer for this issue.</source>
-        <translation>Einige Stilfelder fehlen, bitte kontaktieren Sie den Stil-Betreuer über diesen Vorfall.</translation>
+        <translation>Einige Stilfelder fehlen, bitte kontaktiere den Stil-Betreuer über diesen Vorfall.</translation>
     </message>
     <message>
         <source>This style is outdated, please contact style maintainer for this issue.</source>
-        <translation>Dieser Stil ist veraltet, bitte kontaktieren Sie den Stil-Betreuer über diesen Vorfall.</translation>
+        <translation>Dieser Stil ist veraltet, bitte kontaktiere den Stil-Betreuer über diesen Vorfall.</translation>
     </message>
     <message>
         <source>Selected card deck style &quot;%1&quot; seems to be incomplete or defective. 
@@ -5756,9 +5756,9 @@ Der/Die Wert(e):
 %2 
 fehlt/fehlen. 
 
-Sie können trotzdem mit diesem Deck spielen, denn die fehlenden Inhalte werden mit dem Standard-Kartendeck von PokerTH aufgefüllt.. 
+Du kannst trotzdem mit diesem Deck spielen, denn die fehlenden Inhalte werden mit dem Standard-Kartendeck von PokerTH aufgefüllt.. 
 
-Bitte kontaktieren Sie den Kartendeck-Stilbetreuer über &quot;%3&quot;.</translation>
+Bitte kontaktiere den Kartendeck-Stilbetreuer über &quot;%3&quot;.</translation>
     </message>
     <message>
         <source>Card Deck Style Error - Fields content missing</source>
@@ -5774,7 +5774,7 @@ Please contact the card deck style builder via &quot;%3&quot;.</source>
 
 %2 
 
-Bitte kontaktieren Sie den Kartendeck-Stilbetreuer über &quot;%3&quot;.</translation>
+Bitte kontaktiere den Kartendeck-Stilbetreuer über &quot;%3&quot;.</translation>
     </message>
     <message>
         <source>Card Deck Style Error - Pictures missing</source>
@@ -5790,9 +5790,9 @@ Please contact the card deck style builder via &quot;%4&quot;.</source>
         <translation>Der gewählte Kartendeck-Stil &quot;%1&quot; scheint veraltet zu sein.
 Die aktuelle PokerTH-Kartendeck-Stilversion ist &quot;%2&quot;, doch dieser Stil hat die Version &quot;%3&quot;.
 
-Sie können trotzdem mit diesem Kartendeck-Stil spielen, denn die fehlenden Inhalte werden mit dem Standard-Kartendeck von PokerTH aufgefüllt.. 
+Du kannst trotzdem mit diesem Kartendeck-Stil spielen, denn die fehlenden Inhalte werden mit dem Standard-Kartendeck von PokerTH aufgefüllt.. 
 
-Bitte kontaktieren Sie den Ersteller des Kartendeck-Stils über %4.</translation>
+Bitte kontaktiere den Ersteller des Kartendeck-Stils über %4.</translation>
     </message>
     <message>
         <source>Card Deck Style Error - Outdated</source>
@@ -5804,13 +5804,13 @@ Bitte kontaktieren Sie den Ersteller des Kartendeck-Stils über %4.</translation
 Please check the style file or choose another style!</source>
         <translation>Kann die Kartendeck-Stildatei &quot;%1&quot; nicht laden
 
-Bitte prüfen Sie die Stildatei oder wählen Sie einen anderen Stil!</translation>
+Bitte prüfe die Stildatei oder wähle einen anderen Stil!</translation>
     </message>
     <message>
         <source>A game table style was selected instead of a card deck style.
 Please select a card deck style and try again!</source>
         <translation>Es wurde ein Spieltisch-Stil anstatt eines Kartendeck-Stils gewählt.
-Bitte wählen Sie einen Kartendeck-Stil und versuchen Sie es erneut!</translation>
+Bitte wähle einen Kartendeck-Stil und versuche es erneut!</translation>
     </message>
 </context>
 <context>
@@ -5835,9 +5835,9 @@ Der/die Wert(e) von:
 %2
 fehlt/fehlen.
 
-Sie können mit diesem Stil spielen, da der fehlende Inhalt durch den Standard-PokerTH-Stil ergänzt wird.
+Du kannst mit diesem Stil spielen, da der fehlende Inhalt durch den Standard-PokerTH-Stil ergänzt wird.
 
-Bitte kontaktieren Sie den Ersteller des Spieltisch-Stils über &quot;%3&quot;.</translation>
+Bitte kontaktiere den Ersteller des Spieltisch-Stils über &quot;%3&quot;.</translation>
     </message>
     <message>
         <source>Game Table Style Error - Fields content missing</source>
@@ -5855,9 +5855,9 @@ Please contact the game table style builder via &quot;%3&quot;.</source>
 
 %2 
 
-Sie können mit diesem Stil spielen, da der fehlende Inhalt durch den Standard-PokerTH-Stil ergänzt wird.
+Du kannst mit diesem Stil spielen, da der fehlende Inhalt durch den Standard-PokerTH-Stil ergänzt wird.
 
-Bitte kontaktieren Sie den Ersteller des Spieltisch-Stils über &quot;%3&quot;.</translation>
+Bitte kontaktiere den Ersteller des Spieltisch-Stils über &quot;%3&quot;.</translation>
     </message>
     <message>
         <source>Game Table Style Error - Pictures missing</source>
@@ -5873,9 +5873,9 @@ Please contact the game table style builder  via &quot;%4&quot;.</source>
         <translation>Der gewählte Spieltisch-Stil &quot;%1&quot; scheint veraltet zu sein.
 Die aktuelle PokerTH-Spieltisch-Stilversion ist &quot;%2&quot;, doch dieser Stil hat die Version &quot;%3&quot;.
 
-Sie können mit diesem Stil spielen, da der fehlende Inhalt durch den Standard-PokerTH-Stil ergänzt wird.
+Du kannst mit diesem Stil spielen, da der fehlende Inhalt durch den Standard-PokerTH-Stil ergänzt wird.
 
-Bitte kontaktieren Sie den Ersteller des Spieltisch-Stils &quot;%4&quot;.</translation>
+Bitte kontaktiere den Ersteller des Spieltisch-Stils &quot;%4&quot;.</translation>
     </message>
     <message>
         <source>Everything OK!</source>
@@ -5883,15 +5883,15 @@ Bitte kontaktieren Sie den Ersteller des Spieltisch-Stils &quot;%4&quot;.</trans
     </message>
     <message>
         <source>Some pictures are missing, please contact style maintainer for this issue.</source>
-        <translation>Einige Bilder fehlen, bitte kontaktieren Sie den Stil-Betreuer über diesen Vorfall.</translation>
+        <translation>Einige Bilder fehlen, bitte kontaktiere den Stil-Betreuer über diesen Vorfall.</translation>
     </message>
     <message>
         <source>Some style fields are missing, please contact style maintainer for this issue.</source>
-        <translation>Einige Stilfelder fehlen, bitte kontaktieren Sie den Stil-Betreuer über diesen Vorfall.</translation>
+        <translation>Einige Stilfelder fehlen, bitte kontaktiere den Stil-Betreuer über diesen Vorfall.</translation>
     </message>
     <message>
         <source>This style is outdated, please contact style maintainer for this issue.</source>
-        <translation>Dieser Stil ist veraltet, bitte kontaktieren Sie den Stil-Betreuer über diesen Vorfall.</translation>
+        <translation>Dieser Stil ist veraltet, bitte kontaktiere den Stil-Betreuer über diesen Vorfall.</translation>
     </message>
     <message>
         <source>Cannot load game table style file: %1 
@@ -5899,13 +5899,13 @@ Bitte kontaktieren Sie den Ersteller des Spieltisch-Stils &quot;%4&quot;.</trans
 Please check the style file or choose another style!</source>
         <translation>Kann die Spieltisch-Stildatei &quot;%1&quot; nicht laden
 
-Bitte prüfen Sie die Stildatei oder wählen Sie einen anderen Stil!</translation>
+Bitte prüfe die Stildatei oder wähle einen anderen Stil!</translation>
     </message>
     <message>
         <source>A card deck style was selected instead of a game table style.
 Please select a game table style and try again!</source>
         <translation>Es wurde ein Kartendeck-Stil anstatt eines Spieltisch-Stils gewählt.
-Bitte wählen Sie einen Spieltisch-Stil und versuchen Sie es erneut!</translation>
+Bitte wähle einen Spieltisch-Stil und versuche es erneut!</translation>
     </message>
 </context>
 <context>
@@ -5987,7 +5987,7 @@ Bitte wählen Sie einen Spieltisch-Stil und versuchen Sie es erneut!</translatio
     </message>
     <message>
         <source>You cannot set more than 30 manual blinds.</source>
-        <translation>Sie können nicht mehr als 30 manuelle Blinds setzen.</translation>
+        <translation>Du kannst nicht mehr als 30 manuelle Blinds setzen.</translation>
     </message>
 </context>
 <context>
@@ -6606,7 +6606,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Switch keyboard focus to bet-input-field if it&apos;s your turn</source>
-        <translation>Cursor ins &quot;Biete&quot;-Eingabefeld setzen, wenn Sie an der Reihe sind</translation>
+        <translation>Cursor ins &quot;Biete&quot;-Eingabefeld setzen, wenn du an der Reihe bist</translation>
     </message>
     <message>
         <source>$</source>
@@ -6722,7 +6722,7 @@ p, li { white-space: pre-wrap; }
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Holen Sie sich die neuen PokerTH-Spieltisch-Stile...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://gtstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hol dir die neuen PokerTH-Spieltisch-Stile...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
@@ -6734,7 +6734,7 @@ p, li { white-space: pre-wrap; }
 &lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
 p, li { white-space: pre-wrap; }
 &lt;/style&gt;&lt;/head&gt;&lt;body&gt;
-&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Holen Sie sich die neuen PokerTH-Kartendeck-Stile...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+&lt;p style=&quot; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;a href=&quot;https://cdstyles.pokerth.net/&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0000ff;&quot;&gt;Hol dir die neuen PokerTH-Kartendeck-Stile...&lt;/span&gt;&lt;/a&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Use TLS</source>
@@ -6790,7 +6790,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Note: You can not reset all settings to default during a running game!</source>
-        <translation>Hinweis: Sie können während eines laufenden Spieles die Einstellungen nicht zurücksetzen</translation>
+        <translation>Hinweis: Du kannst während eines laufenden Spieles die Einstellungen nicht zurücksetzen</translation>
     </message>
     <message>
         <source>Local Game</source>
@@ -6922,7 +6922,7 @@ Der erste Small Blind wird auf den größten erlaubten Wert gesetzt.</translatio
     <message>
         <source>The opponent names are not unique.
 Please choose different names for each Opponent!</source>
-        <translation>Die Namen der Gegner müssen verschieden sein. Bitte wähen Sie unterschiedliche Namen für jeden Gegner!</translation>
+        <translation>Die Namen der Gegner müssen verschieden sein. Bitte wähle unterschiedliche Namen für jeden Gegner!</translation>
     </message>
     <message>
         <source>Language Changed</source>
@@ -6931,26 +6931,26 @@ Please choose different names for each Opponent!</source>
     <message>
         <source>You have changed application language to %1.
 Please restart PokerTH to load new language!</source>
-        <translation>Sie haben die Sprache auf %1 geändert.
-Bitte starten Sie PokerTH neu um die neue Sprache zu laden!</translation>
+        <translation>Du hast die Sprache auf %1 geändert.
+Bitte starte PokerTH neu, um die neue Sprache zu laden!</translation>
     </message>
     <message>
         <source>The entered flipside picture doesn&apos;t exist.
 Please enter an valid picture!</source>
         <translation>Das Rückseitenbild existiert nicht.
-Bitte geben Sie ein gültiges Bild an!</translation>
+Bitte gib ein gültiges Bild an!</translation>
     </message>
     <message>
         <source>The log file directory doesn&apos;t exist.
 Please select an valid directory!</source>
         <translation>Das Logdateien-Verzeichnis existiert nicht.
-Bitte wählen Sie ein gültiges Verzeichnis!</translation>
+Bitte wähle ein gültiges Verzeichnis!</translation>
     </message>
     <message>
         <source>The entered server list address is not a valid URL.
 Please enter a valid server list address!</source>
         <translation>Die eingegebene Adresse ist keine gültige URL.
-Bitte geben Sie eine gültige Serverlisten-Adresse ein!</translation>
+Bitte gib eine gültige Serverlisten-Adresse ein!</translation>
     </message>
     <message>
         <source>UI Scale (0 = Auto):</source>
@@ -6973,8 +6973,8 @@ Bitte geben Sie eine gültige Serverlisten-Adresse ein!</translation>
     <message>
         <source>You have changed the log file directory.
 Please restart PokerTH to use the new directory for the log files!</source>
-        <translation>Sie haben das Verzeichnish für die Log-Dateien geändert.
-Bitte starten Sie PokerTH neu, so dass das neue Verzeichnis für die Log-Dateien benutzt wird.</translation>
+        <translation>Du hast das Verzeichnis für die Log-Dateien geändert.
+Bitte starte PokerTH neu, damit das neue Verzeichnis für die Log-Dateien benutzt wird.</translation>
     </message>
     <message>
         <source>Maintainer Name</source>
@@ -7018,7 +7018,7 @@ Bitte starten Sie PokerTH neu, so dass das neue Verzeichnis für die Log-Dateien
     </message>
     <message>
         <source>Please select your game table style</source>
-        <translation>Bitte wählen Sie Ihren Spieltisch-Stil</translation>
+        <translation>Bitte wähle deinen Spieltisch-Stil</translation>
     </message>
     <message>
         <source>PokerTH game table styles (*.xml)</source>
@@ -7032,7 +7032,7 @@ Bitte starten Sie PokerTH neu, so dass das neue Verzeichnis für die Log-Dateien
         <source>Selected game table style file is already in the list. 
 Please select another one to add!</source>
         <translation>Die gewählte Spieltisch-Stildatei ist bereits in der Liste enthalten.
-Bitte wählen Sie eine andere, um sie hinzuzufügen!</translation>
+Bitte wähle eine andere, um sie hinzuzufügen!</translation>
     </message>
     <message>
         <source>Game Table Style File Error</source>
@@ -7046,7 +7046,7 @@ Der Stil wird nicht zur Liste hinzugefügt!</translation>
     </message>
     <message>
         <source>Please select your card deck style</source>
-        <translation>Bitte wählen Sie Ihren Kartendeck-Stil</translation>
+        <translation>Bitte wähle deinen Kartendeck-Stil</translation>
     </message>
     <message>
         <source>PokerTH card deck styles (*.xml)</source>
@@ -7060,7 +7060,7 @@ Der Stil wird nicht zur Liste hinzugefügt!</translation>
         <source>Selected card deck style file is already in the list. 
 Please select another one to add!</source>
         <translation>Die gewählte Kartendeck-Stildatei ist bereits in der Liste enthalten.
-Bitte wählen Sie eine andere, um sie hinzuzufügen!</translation>
+Bitte wähle eine andere, um sie hinzuzufügen!</translation>
     </message>
     <message>
         <source>Card Deck Style File Error</source>
@@ -7080,7 +7080,7 @@ Der Stil wird nicht zur Liste hinzugefügt!</translation>
         <source>Attention: this will delete all your personal settings and close PokerTH!
 Do you really want to reset factory settings?</source>
         <translation>Achtung: alle persönlichen Einstellungen werden gelöscht und PokerTH wird beendet!
-Möchten Sie wirklich alle Einstellungen zurücksetzen?</translation>
+Möchtest du wirklich alle Einstellungen zurücksetzen?</translation>
     </message>
 </context>
 <context>
@@ -7246,7 +7246,7 @@ If the problem persists, the server might be temporarily unavailable.</source>
         <translation>Keine Verbindung zum Server möglich.
 
 Der Server verarbeitet möglicherweise noch einen vorherigen Verbindungsversuch.
-Bitte warten Sie einen Moment und versuchen Sie es in etwa 1 Minute erneut.
+Bitte warte einen Moment und versuche es in etwa 1 Minute erneut.
 
 Falls das Problem weiterhin besteht, ist der Server möglicherweise vorübergehend nicht verfügbar.</translation>
     </message>
@@ -7260,9 +7260,9 @@ If the problem persists, please check the server address or try again later.</so
         <translation>Zeitüberschreitung bei der Verbindung.
 
 Der Server ist möglicherweise ausgelastet oder verarbeitet noch eine vorherige Verbindung.
-Bitte warten Sie einen Moment und versuchen Sie es in etwa 1 Minute erneut.
+Bitte warte einen Moment und versuche es in etwa 1 Minute erneut.
 
-Falls das Problem weiterhin besteht, überprüfen Sie bitte die Serveradresse oder versuchen Sie es später erneut.</translation>
+Falls das Problem weiterhin besteht, überprüfe bitte die Serveradresse oder versuche es später erneut.</translation>
     </message>
     <message>
         <source>Internal network error: &quot;select&quot; failed.</source>
@@ -7284,19 +7284,19 @@ Falls das Problem weiterhin besteht, überprüfen Sie bitte die Serveradresse od
         <source>An invalid network packet was received.
 Please make sure that all players use the same version of PokerTH.</source>
         <translation>Ein ungültiges Netzwerkpaket wurde empfangen.
-Bitte stellen Sie sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
+Bitte stelle sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
     </message>
     <message>
         <source>Internal state error.
 Please make sure that all players use the same version of PokerTH.</source>
         <translation>Interner Statusfehler.
-Bitte stellen Sie sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
+Bitte stelle sicher, dass alle Spieler die gleiche Version von PokerTH benutzen.</translation>
     </message>
     <message>
         <source>Invalid server list URL.
 Please correct the address in the settings.</source>
         <translation>Ungültige URL für die Serverliste.
-Bitte korrigieren Sie die Adresse in den Einstellungen.</translation>
+Bitte korrigiere die Adresse in den Einstellungen.</translation>
     </message>
     <message>
         <source>Rejoin possible!</source>
@@ -7308,7 +7308,7 @@ Bitte korrigieren Sie die Adresse in den Einstellungen.</translation>
     </message>
     <message>
         <source>Do you want to rejoin this game?</source>
-        <translation>Wollen Sie dem Spiel erneut beitreten?</translation>
+        <translation>Willst du dem Spiel erneut beitreten?</translation>
     </message>
     <message>
         <source>Start Network Game</source>
@@ -7322,13 +7322,13 @@ Bitte korrigieren Sie die Adresse in den Einstellungen.</translation>
         <source>The connection to the server was lost.
 Please reconnect to continue.</source>
         <translation>Die Verbindung zum Server wurde unterbrochen.
-Bitte stellen Sie die Verbindung wieder her, um fortzufahren.</translation>
+Bitte stelle die Verbindung wieder her, um fortzufahren.</translation>
     </message>
     <message>
         <source>The PokerTH internet server list contains invalid data.
 If you use a custom server list, please make sure its format is correct.</source>
         <translation>Die Liste mit den PokerTH-Internetservern enthält ungültige Daten.
-Sollten Sie eine eigene Serverliste benutzen, stellen Sie bitte sicher, dass ihr Format korrekt ist.</translation>
+Solltest du eine eigene Serverliste benutzen, stelle bitte sicher, dass ihr Format korrekt ist.</translation>
     </message>
     <message>
         <source>Could not unzip the PokerTH internet server list.</source>
@@ -7338,7 +7338,7 @@ Sollten Sie eine eigene Serverliste benutzen, stellen Sie bitte sicher, dass ihr
         <source>Could not download the PokerTH internet server list.
 Please make sure you are directly connected to the internet.</source>
         <translation>Die Liste mit den PokerTH-Internetservern konnte nicht heruntergeladen werden.
-Bitte stellen Sie sicher, dass Sie mit dem Internet direkt verbunden sind.</translation>
+Bitte stelle sicher, dass du mit dem Internet direkt verbunden bist.</translation>
     </message>
     <message>
         <source>Could not open the target file when downloading the server list.</source>
@@ -7346,7 +7346,7 @@ Bitte stellen Sie sicher, dass Sie mit dem Internet direkt verbunden sind.</tran
     </message>
     <message>
         <source>The PokerTH server does not support this version of the game.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
-        <translation>Der PokerTH-Server unterstützt diese Programmversion nicht. Bitte gehen Sie auf &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; und laden Sie die aktuelle Version herunter.</translation>
+        <translation>Der PokerTH-Server unterstützt diese Programmversion nicht. Bitte gehe auf &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; und lade die aktuelle Version herunter.</translation>
     </message>
     <message>
         <source>Sorry, this server is already full.</source>
@@ -7356,45 +7356,45 @@ Bitte stellen Sie sicher, dass Sie mit dem Internet direkt verbunden sind.</tran
         <source>Invalid login.
 Please check your username and password.</source>
         <translation>Ungültige Anmeldung.
-Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
+Bitte prüfe deinen Benutzernamen und dein Kennwort.</translation>
     </message>
     <message>
         <source>Your account is blocked indefinitely.</source>
-        <translation>Ihr Konto wurde unbefristet gesperrt.</translation>
+        <translation>Dein Konto wurde unbefristet gesperrt.</translation>
     </message>
     <message>
         <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Im Moment können Sie sich nicht anmelden. Bitte versuchen Sie es in wenigen Sekunden erneut.</translation>
+        <translation>Im Moment kannst du dich nicht anmelden. Bitte versuche es in wenigen Sekunden erneut.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>
-        <translation>Sie können diesem Spiel nicht beitreten, da dort bereits ein anderer Spieler Ihre Netzwerkadresse hat.</translation>
+        <translation>Du kannst diesem Spiel nicht beitreten, da dort bereits ein anderer Spieler deine Netzwerkadresse hat.</translation>
     </message>
     <message>
         <source>Your connection to the server is very slow, the game had to start without you.</source>
-        <translation>Ihre Verbindung zum Server ist sehr langsam, das Spiel musste ohne Sie gestartet werden.</translation>
+        <translation>Deine Verbindung zum Server ist sehr langsam, das Spiel musste ohne dich gestartet werden.</translation>
     </message>
     <message>
         <source>This game is of type invite-only. You cannot join this game without being invited.</source>
-        <translation>Dieses Spiel ist vom Typ &quot;Nur Einladungen&quot;. Sie können diesem Spiel nicht beitreten ohne eingeladen zu werden.</translation>
+        <translation>Dieses Spiel ist vom Typ &quot;Nur Einladungen&quot;. Du kannst diesem Spiel nicht beitreten, ohne eingeladen zu werden.</translation>
     </message>
     <message>
         <source>You were removed due to inactivity.</source>
-        <translation>Sie wurden wegen Inaktivität entfernt.</translation>
+        <translation>Du wurdest wegen Inaktivität entfernt.</translation>
     </message>
     <message>
         <source>Invalid password when joining the game.
 Please reenter the password and try again.</source>
         <translation>Ungültiges Kennwort beim Betreten des Spieltisches.
-Bitte geben Sie das Kennwort erneut ein und versuchen Sie es nochmal.</translation>
+Bitte gib das Kennwort erneut ein und versuche es nochmal.</translation>
     </message>
     <message>
         <source>A new release of PokerTH is available.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
-        <translation>Eine neue Version von PokerTH ist verfügbar.&lt;br&gt;Bitte gehen Sie auf &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; und laden Sie die aktuelle Version herunter.</translation>
+        <translation>Eine neue Version von PokerTH ist verfügbar.&lt;br&gt;Bitte gehe auf &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; und lade die aktuelle Version herunter.</translation>
     </message>
     <message>
         <source>This beta release of PokerTH is outdated.&lt;br&gt;Please go to &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; and download the latest version.</source>
-        <translation>Diese Beta-Version von PokerTH ist veraltet.&lt;br&gt;Bitte gehen Sie auf &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; und laden Sie die aktuelle Version herunter.</translation>
+        <translation>Diese Beta-Version von PokerTH ist veraltet.&lt;br&gt;Bitte gehe auf &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; und lade die aktuelle Version herunter.</translation>
     </message>
     <message>
         <source>The avatar report was accepted by the server. Thank you.</source>
@@ -7447,11 +7447,11 @@ because the nick could not be found in the database</source>
     </message>
     <message>
         <source>The password is too long. Please choose another one.</source>
-        <translation>Das Kennwort ist zu lang. Bitte wählen Sie ein kürzeres.</translation>
+        <translation>Das Kennwort ist zu lang. Bitte wähle ein kürzeres.</translation>
     </message>
     <message>
         <source>The game name is either too short or too long. Please choose another one.</source>
-        <translation>Der Spielname ist entweder zu kurz oder zu lang. Bitte wählen Sie einen anderen.</translation>
+        <translation>Der Spielname ist entweder zu kurz oder zu lang. Bitte wähle einen anderen.</translation>
     </message>
     <message>
         <source>The game could not be found.</source>
@@ -7475,15 +7475,15 @@ because the nick could not be found in the database</source>
     </message>
     <message>
         <source>You were kicked from the server.</source>
-        <translation>Sie wurden des Servers verwiesen.</translation>
+        <translation>Du wurdest des Servers verwiesen.</translation>
     </message>
     <message>
         <source>You were temporarily banned from the server.</source>
-        <translation>Sie wurden temporär vom Server ausgeschlossen.</translation>
+        <translation>Du wurdest temporär vom Server ausgeschlossen.</translation>
     </message>
     <message>
         <source>Your server connection timed out due to inactivity. Please reconnect.</source>
-        <translation>Ihre Serververbindung wurde aufgrund zu langer Inaktivität unterbrochen. Sie sind willkommen sich wieder zu verbinden!</translation>
+        <translation>Deine Serververbindung wurde aufgrund zu langer Inaktivität unterbrochen. Du bist willkommen, dich wieder zu verbinden!</translation>
     </message>
     <message>
         <source>The client player count is invalid.</source>
@@ -7503,7 +7503,7 @@ because the nick could not be found in the database</source>
     </message>
     <message>
         <source>An internal avatar error occurred. Please report this to an admin in the lobby chat.</source>
-        <translation>Ein interner Avatarfehler ist aufgetreten. Bitte informieren Sie hierüber einen Admin im Lobbychat.</translation>
+        <translation>Ein interner Avatarfehler ist aufgetreten. Bitte informiere hierüber einen Admin im Lobbychat.</translation>
     </message>
     <message>
         <source>Could not start the game: synchronization failed.</source>
@@ -7511,7 +7511,7 @@ because the nick could not be found in the database</source>
     </message>
     <message>
         <source>The server is down for maintenance. Please try again later.</source>
-        <translation>Der Server wurde für Wartungsarbeiten heruntergefahren. Bitte versuchen Sie es später wieder.</translation>
+        <translation>Der Server wurde für Wartungsarbeiten heruntergefahren. Bitte versuche es später wieder.</translation>
     </message>
     <message>
         <source>An internal error occurred.</source>
@@ -7523,7 +7523,7 @@ because the nick could not be found in the database</source>
     </message>
     <message>
         <source>You were kicked from the game.</source>
-        <translation>Sie wurden des Spiels verwiesen.</translation>
+        <translation>Du wurdest des Spiels verwiesen.</translation>
     </message>
     <message>
         <source>Sorry, this game is already full.</source>
@@ -7535,7 +7535,7 @@ because the nick could not be found in the database</source>
     </message>
     <message>
         <source>You cannot join this type of game as guest.</source>
-        <translation>Sie können diesem Spieltyp als Gast nicht beitreten.</translation>
+        <translation>Du kannst diesem Spieltyp als Gast nicht beitreten.</translation>
     </message>
     <message>
         <source>The settings are invalid for this type of game.</source>
@@ -7601,8 +7601,8 @@ because the nick could not be found in the database</source>
     <message>
         <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
 Please choose another one.</source>
-        <translation>Sie können die Internetspiel-Lobby nicht mit &quot;Human Player&quot; als Nicknamen betreten.
-Bitte wählen Sie einen anderen Nicknamen.</translation>
+        <translation>Du kannst die Internetspiel-Lobby nicht mit &quot;Human Player&quot; als Nicknamen betreten.
+Bitte wähle einen anderen Nicknamen.</translation>
     </message>
     <message>
         <source>Nick name:</source>
@@ -7611,24 +7611,24 @@ Bitte wählen Sie einen anderen Nicknamen.</translation>
     <message>
         <source>Your player name is already used by another player.
 Please choose a different name.</source>
-        <translation>Ihr Spielername wird bereits von einem anderen Spieler benutzt.
-Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Dein Spielername wird bereits von einem anderen Spieler benutzt.
+Bitte wähle einen anderen Namen.</translation>
     </message>
     <message>
         <source>The player name is too short, too long or invalid. Please choose another one.</source>
-        <translation>Der Spielername ist zu kurz, zu lang oder ungültig. Bitte wählen Sie einen anderen Namen.</translation>
+        <translation>Der Spielername ist zu kurz, zu lang oder ungültig. Bitte wähle einen anderen Namen.</translation>
     </message>
     <message>
         <source>There is already a game with your chosen game name.
 Please choose another one!</source>
-        <translation>Es gibt bereits ein Spiel mit dem von Ihnen gewählten Namen.
-Bitte wählen Sie einen anderen!</translation>
+        <translation>Es gibt bereits ein Spiel mit dem von dir gewählten Namen.
+Bitte wähle einen anderen!</translation>
     </message>
     <message>
         <source>There is a forbidden word in your chosen game name.
 Please choose another one!</source>
-        <translation>Der von Ihnen gewählte Spielname enthält ein unerlaubtes Wort.
-Bitte wählen Sie einen anderen!</translation>
+        <translation>Der von dir gewählte Spielname enthält ein unerlaubtes Wort.
+Bitte wähle einen anderen!</translation>
     </message>
     <message>
         <source>Game name:</source>
@@ -7828,7 +7828,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>You should not kick yourself from this game!</source>
-        <translation>Sie sollten sich nicht selbst des Spiels verweisen!</translation>
+        <translation>Du solltest dich nicht selbst des Spiels verweisen!</translation>
     </message>
     <message>
         <source>running</source>
@@ -8901,17 +8901,17 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>Are you sure you want to report the game name:
 &quot;%1&quot; as inappropriate?</source>
-        <translation>Sind Sie sicher, dass Sie den Spielnamen &quot;%1&quot; als unpassend melden möchten?</translation>
+        <translation>Bist du sicher, dass du den Spielnamen &quot;%1&quot; als unpassend melden möchtest?</translation>
     </message>
     <message>
         <source>Are you sure you want to close the game:
 &quot;%1&quot;?</source>
-        <translation>Sind Sie sicher, dass Sie das Spiel schließen möchten:
+        <translation>Bist du sicher, dass du das Spiel schließen möchtest:
 &quot;%1&quot;?</translation>
     </message>
     <message>
         <source>Are you sure you want to total kickban the player: &quot;%1&quot;?</source>
-        <translation>Sind Sie sicher, dass Sie den Spieler &quot;%1&quot; endgültig verbannen möchten?</translation>
+        <translation>Bist du sicher, dass du den Spieler &quot;%1&quot; endgültig verbannen möchtest?</translation>
     </message>
     <message>
         <source>T</source>
@@ -8923,7 +8923,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>Click here to view the online rankings</source>
-        <translation>Klicken Sie hier für das Online-Ranking</translation>
+        <translation>Klicke hier für das Online-Ranking</translation>
     </message>
     <message>
         <source>Spectate</source>
@@ -8979,7 +8979,7 @@ p, li { white-space: pre-wrap; }
     </message>
     <message>
         <source>You will receive chat messages and game invitations from this user again!&lt;br&gt;Do you really want to remove player &lt;b&gt;%1&lt;/b&gt; from your ignore list?</source>
-        <translation>Sie werden Chat-Nachrichten und Spieleinladungen von diesem Spieler wieder erhalten!&lt;br&gt;Möchten Sie den Spieler &lt;b&gt;%1&lt;/b&gt; wirklich aus Ihrer Ignorier-Liste löschen?</translation>
+        <translation>Du wirst Chat-Nachrichten und Spieleinladungen von diesem Spieler wieder erhalten!&lt;br&gt;Möchtest du den Spieler &lt;b&gt;%1&lt;/b&gt; wirklich aus deiner Ignorier-Liste löschen?</translation>
     </message>
     <message>
         <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
@@ -8988,16 +8988,16 @@ p, li { white-space: pre-wrap; }
     <message>
         <source>You have entered a game with type &quot;invite-only&quot;.
 Feel free to invite other players by right-clicking on their nick in the available players list.</source>
-        <translation>Sie sind einem Spiel mit dem Typ &quot;nur Einladungen&quot; beigetreten.
-Sie können nun Spieler einladen, indem Sie auf deren Nicknamen in der Spielerliste mit der rechten Maustaste klicken.</translation>
+        <translation>Du bist einem Spiel mit dem Typ &quot;nur Einladungen&quot; beigetreten.
+Du kannst nun Spieler einladen, indem du auf deren Nicknamen in der Spielerliste mit der rechten Maustaste klickst.</translation>
     </message>
     <message>
         <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
-        <translation>Sie wurden von &lt;b&gt;%2&lt;/b&gt; zu dem Spiel &lt;b&gt;%1&lt;/b&gt; eingeladen.&lt;br&gt;Möchten Sie diesem Spiel beitreten?</translation>
+        <translation>Du wurdest von &lt;b&gt;%2&lt;/b&gt; zu dem Spiel &lt;b&gt;%1&lt;/b&gt; eingeladen.&lt;br&gt;Möchtest du diesem Spiel beitreten?</translation>
     </message>
     <message>
         <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
-        <translation>Sie werden keine Chat-Nachrichten oder Spieleinladungen mehr von diesem Spieler erhalten.&lt;br&gt;Möchten Sie den Spieler &lt;b&gt;%1&lt;/b&gt; wirklich auf Ihre Ignorier-Liste setzen?</translation>
+        <translation>Du wirst keine Chat-Nachrichten oder Spieleinladungen mehr von diesem Spieler erhalten.&lt;br&gt;Möchtest du den Spieler &lt;b&gt;%1&lt;/b&gt; wirklich auf deine Ignorier-Liste setzen?</translation>
     </message>
     <message>
         <source>connected players: %1</source>
@@ -9083,9 +9083,9 @@ Sie können nun Spieler einladen, indem Sie auf deren Nicknamen in der Spielerli
         <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
 
 Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
-        <translation>Andere Spieler sehen Deinen Avatar nicht mehr: Das Bild überschreitet, was der Server akzeptiert – bei der Dateigröße oder bei den Bildabmessungen.
+        <translation>Andere Spieler sehen deinen Avatar nicht mehr: Das Bild überschreitet, was der Server akzeptiert – bei der Dateigröße oder bei den Bildabmessungen.
 
-Soll PokerTH es für Dich verkleinern? Der neue Avatar wird bei der nächsten Anmeldung aktiv.</translation>
+Soll PokerTH es für dich verkleinern? Der neue Avatar wird bei der nächsten Anmeldung aktiv.</translation>
     </message>
     <message>
         <source>Avatar File Error</source>
@@ -9103,7 +9103,7 @@ Bitte wähle in den Einstellungen einen anderen Avatar!</translation>
     </message>
     <message>
         <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
-        <translation>Dein Avatar wurde verkleinert. Andere Spieler sehen ihn nach Deiner nächsten Anmeldung wieder.</translation>
+        <translation>Dein Avatar wurde verkleinert. Andere Spieler sehen ihn nach deiner nächsten Anmeldung wieder.</translation>
     </message>
 </context>
 <context>
@@ -9305,14 +9305,14 @@ Bitte wähle in den Einstellungen einen anderen Avatar!</translation>
     </message>
     <message>
         <source>You cannot set more than 30 manual blinds.</source>
-        <translation>Sie können nicht mehr als 30 manuelle Blinds setzen.</translation>
+        <translation>Du kannst nicht mehr als 30 manuelle Blinds setzen.</translation>
     </message>
 </context>
 <context>
     <name>selectAvatarDialog</name>
     <message>
         <source>Please select an avatar</source>
-        <translation>Bitte wählen Sie einen Avatar aus</translation>
+        <translation>Bitte wähle einen Avatar aus</translation>
     </message>
     <message>
         <source>Select an avatar</source>
@@ -9359,7 +9359,7 @@ Bitte ein kleineres Bild auswählen!</translation>
         <source>The entered avatar picture doesn&apos;t exist.
 Please enter an valid picture!</source>
         <translation>Das gewählte Avatar-Bild existiert nicht.
-Bitte wählen Sie ein gültiges Avatar-Bild!</translation>
+Bitte wähle ein gültiges Avatar-Bild!</translation>
     </message>
     <message>
         <source>Avatar picture not usable</source>
@@ -9371,7 +9371,7 @@ Bitte wählen Sie ein gültiges Avatar-Bild!</translation>
 Shall PokerTH scale it down for you?</source>
         <translation>Das gewählte Bild überschreitet, was der Server akzeptiert – bei der Dateigröße oder bei den Bildabmessungen. Andere Spieler würden es nicht sehen.
 
-Soll PokerTH es für Dich verkleinern?</translation>
+Soll PokerTH es für dich verkleinern?</translation>
     </message>
     <message>
         <source>The picture could not be converted.
@@ -9424,7 +9424,7 @@ Bitte ein kleineres Bild auswählen!</translation>
     </message>
     <message>
         <source>Do you really want to delete the selected log files?</source>
-        <translation>Möchten Sie die ausgewählten Logdateien wirklich löschen?</translation>
+        <translation>Möchtest du die ausgewählten Logdateien wirklich löschen?</translation>
     </message>
     <message>
         <source>Remove log file</source>
@@ -9432,7 +9432,7 @@ Bitte ein kleineres Bild auswählen!</translation>
     </message>
     <message>
         <source>PokerTH cannot remove this log file, please verify that you have write access to this file!</source>
-        <translation>PokerTH kann diese Logdatei nicht löschen. Bitte stellen Sie sicher, dass Sie Schreibberechtigung auf diese Datei haben! </translation>
+        <translation>PokerTH kann diese Logdatei nicht löschen. Bitte stelle sicher, dass du Schreibberechtigung auf diese Datei hast! </translation>
     </message>
     <message>
         <source>Export PokerTH log file to HTML</source>
@@ -9468,7 +9468,7 @@ Bitte ein kleineres Bild auswählen!</translation>
     </message>
     <message>
         <source>File rejected because of too many recent uploads. Please try again later.</source>
-        <translation>Datei wurde wegen zu vielen kürzlich durchgeführten Uploads abgelehnt. Bitte versuchen Sie es später nochmals.</translation>
+        <translation>Datei wurde wegen zu vielen kürzlich durchgeführten Uploads abgelehnt. Bitte versuche es später nochmals.</translation>
     </message>
     <message>
         <source>The file is too large.</source>
@@ -9480,7 +9480,7 @@ Bitte ein kleineres Bild auswählen!</translation>
     </message>
     <message>
         <source>Internal error. Please try again later. ID: </source>
-        <translation>Interner Fehler. Bitte versuchen Sie es später wieder. ID:</translation>
+        <translation>Interner Fehler. Bitte versuche es später wieder. ID:</translation>
     </message>
     <message>
         <source>Uploading log file</source>
@@ -9489,14 +9489,14 @@ Bitte ein kleineres Bild auswählen!</translation>
     <message>
         <source>Upload failed. Please check your internet connection!
 Uploading log files may fail if you are using an http proxy.</source>
-        <translation>Upload fehlgeschlagen. Bitte prüfen Sie Ihre Internetverbindung!
-Das Hochladen kann fehlschlagen, falls Sie einen HTTP-Proxy verwenden.</translation>
+        <translation>Upload fehlgeschlagen. Bitte prüfe deine Internetverbindung!
+Das Hochladen kann fehlschlagen, falls du einen HTTP-Proxy verwendest.</translation>
     </message>
     <message>
         <source>Processing of the log file on the web server failed.
 Please verify that you are uploading a valid PokerTH log file.</source>
-        <translation>Verarbeiten der Logdatei aufdem Webserver fehlgeschlagen.
-Bitte überprüfen Sie, ob Sie eine gültige PokerTH-Logdatei hochladen.</translation>
+        <translation>Verarbeiten der Logdatei auf dem Webserver fehlgeschlagen.
+Bitte überprüfe, ob du eine gültige PokerTH-Logdatei hochlädst.</translation>
     </message>
     <message>
         <source>Failure reason: </source>
@@ -9905,7 +9905,7 @@ p, li { white-space: pre-wrap; }
         <source>A profile with the name %1 already exists.
 Would you like to overwrite it?</source>
         <translation>Ein Profil mit dem Namen &quot;%1&quot; existiert bereits.
-Möchten Sie es überschreiben?</translation>
+Möchtest du es überschreiben?</translation>
     </message>
 </context>
 <context>
@@ -9955,7 +9955,7 @@ Möchten Sie es überschreiben?</translation>
     </message>
     <message>
         <source>You should not kick yourself from this game!</source>
-        <translation>Sie sollten sich nicht selbst des Spieles verweisen!</translation>
+        <translation>Du solltest dich nicht selbst des Spieles verweisen!</translation>
     </message>
 </context>
 <context>
@@ -9978,7 +9978,7 @@ Möchten Sie es überschreiben?</translation>
     </message>
     <message>
         <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
-        <translation>Sie sind der Gastgeber dieses Spiels. Möchten Sie PokerTH trotzdem beenden?</translation>
+        <translation>Du bist der Gastgeber dieses Spiels. Möchtest du PokerTH trotzdem beenden?</translation>
     </message>
     <message>
         <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
@@ -9995,7 +9995,7 @@ Möchten Sie es überschreiben?</translation>
     <message>
         <source>Attention! Do you really want to leave the current game
 and go back to the lobby?</source>
-        <translation>Vorsicht! Möchten Sie das aktuelle Spiel wirklich verlassen
+        <translation>Vorsicht! Möchtest du das aktuelle Spiel wirklich verlassen
 und zur Lobby zurückkehren?</translation>
     </message>
     <message>
@@ -10019,10 +10019,10 @@ und zur Lobby zurückkehren?</translation>
 PokerTH itself will NOT be closed.
 
 Do you really want to leave the game?</source>
-        <translation>Hinweis: Durch Schließen dieses Fensters verlassen Sie das aktuelle Spiel und kehren zur Lobby zurück.
+        <translation>Hinweis: Durch Schließen dieses Fensters verlässt du das aktuelle Spiel und kehrst zur Lobby zurück.
 PokerTH selbst wird NICHT beendet.
 
-Möchten Sie das Spiel wirklich verlassen?</translation>
+Möchtest du das Spiel wirklich verlassen?</translation>
     </message>
     <message>
         <source>Kick</source>
@@ -10030,7 +10030,7 @@ Möchten Sie das Spiel wirklich verlassen?</translation>
     </message>
     <message>
         <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
-        <translation>Möchten Sie &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;aus diesem Spiel entfernen?</translation>
+        <translation>Möchtest du &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;aus diesem Spiel entfernen?</translation>
     </message>
     <message>
         <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
@@ -10058,7 +10058,7 @@ Möchten Sie das Spiel wirklich verlassen?</translation>
     </message>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
-        <translation>Sie haben &lt;b&gt;%1&lt;/b&gt; %2 gegen sich.&lt;br&gt;Noch &lt;b&gt;%3&lt;/b&gt; Stimme(n) bis zum Rauswurf.</translation>
+        <translation>Du hast &lt;b&gt;%1&lt;/b&gt; %2 gegen dich.&lt;br&gt;Noch &lt;b&gt;%3&lt;/b&gt; Stimme(n) bis zum Rauswurf.</translation>
     </message>
 </context>
 <context>
