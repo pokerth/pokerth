@@ -2,12 +2,14 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls.Fusion
 
+import "../components"
 import "../components/classic.js" as C
 
 // A QDialog of the widget client: its own window, application modal,
 // widget palette and font. accept()/reject() as in QDialog.
 ApplicationWindow {
     id: dlg
+    PaletteSync { window: dlg }
     flags: Qt.Dialog
     modality: Qt.ApplicationModal
     visible: false

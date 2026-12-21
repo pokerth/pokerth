@@ -16,6 +16,7 @@ import "../config" as Config
 // separate windows as in the widget client.
 ApplicationWindow {
     id: startWindow
+    PaletteSync { window: startWindow }
     // One translation source: the QML client's .qm (the widget strings are
     // imported there), installed for the configured language as pokerth.qml does.
     Component.onCompleted: {

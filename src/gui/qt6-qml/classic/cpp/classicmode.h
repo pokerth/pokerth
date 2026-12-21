@@ -20,6 +20,7 @@
 
 #include <QObject>
 #include <QUrl>
+#include <QVariantMap>
 #include <functional>
 #include <boost/shared_ptr.hpp>
 
@@ -62,6 +63,11 @@ class ClassicMode : public QObject
 	// glyphs as in the widget client at the original size, scalable (distance
 	// field) glyphs as soon as the table is scaled – natively rasterised glyphs
 	// would be magnified as pixels (maximised window). Set by the table window.
+	// The application palette (DarkModeHelper) for the classic windows, as
+	// { active|inactive|disabled: { window: …, windowText: …, … } }: Quick
+	// Controls windows take their colours from the platform theme, not from
+	// QApplication::setPalette(), so PaletteSync writes these into each window.
+	Q_PROPERTY(QVariantMap palette READ paletteMap NOTIFY paletteChanged)
 	Q_PROPERTY(int tableTextRender READ tableTextRender WRITE setTableTextRender NOTIFY tableTextRenderChanged)
 
 public:
@@ -78,6 +84,7 @@ public:
 	ClassicSettings *settings() const { return m_settings; }
 	ClassicFormGeometry *forms() const { return m_forms; }
 	bool liveSwitch() const { return m_liveSwitch; }
+	QVariantMap paletteMap() const;
 	int tableTextRender() const { return m_tableTextRender; }
 	void setTableTextRender(int t)
 	{
@@ -101,6 +108,7 @@ signals:
 	void activeChanged();
 	void softwareRenderingChanged();
 	void tableTextRenderChanged();
+	void paletteChanged();
 
 private:
 	QUrl rootUrl() const;

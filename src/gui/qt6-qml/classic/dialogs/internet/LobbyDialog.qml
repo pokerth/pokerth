@@ -11,6 +11,7 @@ import "../../components/classic.js" as C
 // resizable); the geometry comes from Qt's layouts of the .ui form.
 ApplicationWindow {
     id: lobby
+    PaletteSync { window: lobby }
     objectName: "gameLobbyDialog"
     title: qsTranslate("gameLobbyDialog", "Internet Game Lobby")
     width: 875; height: 570

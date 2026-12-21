@@ -11,6 +11,7 @@ import "../../components/classic.js" as C
 // input below. Same data as the modern inbox (LobbyHandler, kept on disk).
 ApplicationWindow {
     id: mb
+    PaletteSync { window: mb }
     objectName: "mailboxWindow"
     title: qsTranslate("PrivateMessageDialog", "Private messages")
     width: 600; height: 400

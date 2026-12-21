@@ -16,6 +16,7 @@ import "../components/tablelogic.js" as L
 // with it, anchored bottom centre like in the widget client.
 ApplicationWindow {
     id: table
+    PaletteSync { window: table }
     objectName: "classicGameTable"
     readonly property bool fixedStyle: (ClassicStyle.table.IfFixedWindowSize || 0) !== 0
     // gameTableImpl::restoreGameTableGeometry(): full screen, or the saved size

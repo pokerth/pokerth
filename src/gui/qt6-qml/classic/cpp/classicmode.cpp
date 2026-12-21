@@ -89,6 +89,35 @@ void ClassicMode::applyPalette()
 		QApplication::setPalette(DarkModeHelper::createLightPalette());
 	}
 	m_style->reload();
+	emit paletteChanged();
+}
+
+QVariantMap ClassicMode::paletteMap() const
+{
+	static const struct { const char *name; QPalette::ColorRole role; } roles[] = {
+		{"window", QPalette::Window}, {"windowText", QPalette::WindowText},
+		{"base", QPalette::Base}, {"alternateBase", QPalette::AlternateBase},
+		{"text", QPalette::Text}, {"button", QPalette::Button},
+		{"buttonText", QPalette::ButtonText}, {"brightText", QPalette::BrightText},
+		{"highlight", QPalette::Highlight}, {"highlightedText", QPalette::HighlightedText},
+		{"link", QPalette::Link}, {"linkVisited", QPalette::LinkVisited},
+		{"light", QPalette::Light}, {"midlight", QPalette::Midlight},
+		{"mid", QPalette::Mid}, {"dark", QPalette::Dark}, {"shadow", QPalette::Shadow},
+		{"toolTipBase", QPalette::ToolTipBase}, {"toolTipText", QPalette::ToolTipText},
+		{"placeholderText", QPalette::PlaceholderText},
+	};
+	static const struct { const char *name; QPalette::ColorGroup group; } groups[] = {
+		{"active", QPalette::Active}, {"inactive", QPalette::Inactive}, {"disabled", QPalette::Disabled},
+	};
+	const QPalette pal = QApplication::palette();
+	QVariantMap result;
+	for (const auto &g : groups) {
+		QVariantMap colors;
+		for (const auto &r : roles)
+			colors.insert(QLatin1String(r.name), pal.color(g.group, r.role));
+		result.insert(QLatin1String(g.name), colors);
+	}
+	return result;
 }
 
 void ClassicMode::loadRoot()
