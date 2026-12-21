@@ -68,14 +68,16 @@ Item {
             width: tw.tabWidth(index)
             height: sel ? tw.barHeight + 1 : tw.barHeight - 2
             clip: true
-            // selected: border 171, white → pane colour, open towards the pane
+            // selected: border 171, white (light palette) → pane colour, open towards the pane
             Rectangle {
                 visible: tab.sel
                 width: parent.width; height: parent.height + 4
                 radius: 3
                 border.color: tw.outline
                 gradient: Gradient {
-                    GradientStop { position: 0; color: "#ffffff" }
+                    // Fusion: the pane colour lightened (white in the light
+                    // palette, a slightly lighter grey in dark mode)
+                    GradientStop { position: 0; color: Qt.lighter(tw.paneColor, 1.04) }
                     GradientStop { position: 0.8; color: tw.paneColor }
                 }
             }

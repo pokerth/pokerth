@@ -42,6 +42,7 @@ AbstractButton {
 
     contentItem: Item {
         Text {
+            renderType: ClassicMode.tableTextRender
             anchors.centerIn: parent
             horizontalAlignment: Text.AlignHCenter
             text: btn.text
@@ -53,6 +54,7 @@ AbstractButton {
                    : (btn.st[btn.kind + "ButtonTextColor"] || "#F0F0F0")
         }
         Text {
+            renderType: ClassicMode.tableTextRender
             x: btn.kind === "AllIn" || btn.isShowMyCards ? 6 : 8
             y: btn.kind === "AllIn" || btn.isShowMyCards ? 6 : 15
             text: btn.isShowMyCards ? (Qt.platform.os === "android" ? "" : "F5") : btn.fKeyText

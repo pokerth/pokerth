@@ -414,16 +414,16 @@ QString ClassicSettings::importAvatar(const QString &path) const
 
 // GameTableStyleReader::renderActionStyleText(): black text with a yellow
 // 3 px outline (like action_winner.png), DejaVu Sans bold
-static QPixmap renderActionStyleText(const QString &text, int pixelSize)
+static QPixmap renderActionStyleText(const QString &text, int pixelSize, qreal scale)
 {
 	if (text.isEmpty())
 		return QPixmap();
 	QFont font("DejaVu Sans");
-	font.setPixelSize(pixelSize);
+	font.setPixelSize(qRound(pixelSize * scale));
 	font.setBold(true);
 	QFontMetricsF fm(font);
-	const int outlineWidth = 3;
-	const int padding = 6;
+	const int outlineWidth = qRound(3 * scale);
+	const int padding = qRound(6 * scale);
 	QRectF textBounds = fm.boundingRect(QRectF(0, 0, 10000, 10000), Qt::AlignLeft | Qt::AlignTop, text);
 	int w = static_cast<int>(textBounds.width()) + 2 * outlineWidth + 2 * padding;
 	int h = static_cast<int>(textBounds.height()) + 2 * outlineWidth + 2 * padding;
@@ -445,11 +445,16 @@ static QPixmap renderActionStyleText(const QString &text, int pixelSize)
 
 QPixmap ClassicIconProvider::requestPixmap(const QString &id, QSize *size, const QSize &requestedSize)
 {
-	// image://classicicon/actiontext/<pixel size>/<text> (label_WinningCombination)
+	// image://classicicon/actiontext/<pixel size>/<scale>/<text> (label_WinningCombination;
+	// the scale of the game table, so that it is rendered sharp when magnified)
 	if (id.startsWith(QLatin1String("actiontext/"))) {
 		const int slash = id.indexOf(QLatin1Char('/'), 11);
+		const int slash2 = id.indexOf(QLatin1Char('/'), slash + 1);
 		const int px = id.mid(11, slash - 11).toInt();
-		const QPixmap pm = renderActionStyleText(QUrl::fromPercentEncoding(id.mid(slash + 1).toUtf8()), px > 0 ? px : 17);
+		qreal scale = id.mid(slash + 1, slash2 - slash - 1).toDouble();
+		if (scale < 0.25 || scale > 8)
+			scale = 1;
+		const QPixmap pm = renderActionStyleText(QUrl::fromPercentEncoding(id.mid(slash2 + 1).toUtf8()), px > 0 ? px : 17, scale);
 		if (size)
 			*size = pm.size();
 		return pm;

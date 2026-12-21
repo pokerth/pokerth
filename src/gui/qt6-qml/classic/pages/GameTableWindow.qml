@@ -247,6 +247,12 @@ ApplicationWindow {
         function end() { stop(); table.potBlinkHidden = false }
     }
 
+    // Native glyphs only at the original size (see ClassicMode.tableTextRender)
+    Binding {
+        target: ClassicMode; property: "tableTextRender"
+        value: Math.abs(table.canvasScale - 1) < 0.001 ? Text.NativeRendering : Text.QtRendering
+    }
+
     // label_WinningCombination shown: the board grid re-lays out (showdown)
     readonly property bool sdLayout: GameTable.winningHandText !== ""
 
@@ -532,6 +538,7 @@ ApplicationWindow {
 
         // ---- board (groupBox_Board) -----------------------------------------
         component BoardText: Text {
+            renderType: ClassicMode.tableTextRender
             font.family: "DejaVu Sans"; font.bold: true; font.pixelSize: 13
             color: table.st.BoardSmallTextColor || "#669900"
             verticalAlignment: Text.AlignVCenter
@@ -539,14 +546,22 @@ ApplicationWindow {
         // label_WinningCombination: the board grid row 1 (colspan 5) holds the
         // renderActionStyleText() pixmap; while it is shown the grid gives it
         // 37 px and the text rows above shrink (gameTableImpl::postRiverRunAnimation2)
-        Image {
+        // The pixmap is rendered at the scale of the table (and shown 1/scale), so
+        // it stays sharp in a maximised window; at scale 1 it is the widget pixmap.
+        Item {
             x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 206 : 229) + canvas.dBoard + canvas.oy(0.5)
             width: 600; height: table.sdLayout ? 37 : 14
-            fillMode: Image.Pad; horizontalAlignment: Image.AlignHCenter; verticalAlignment: Image.AlignVCenter
-            visible: table.sdLayout; cache: false; smooth: false
+            visible: table.sdLayout
             z: 1    // the label is created after the board card labels (above them)
-            source: table.sdLayout ? "image://classicicon/actiontext/" + (Qt.platform.os === "windows" ? 18 : 17)
-                                     + "/" + encodeURIComponent(GameTable.winningHandText) : ""
+            Image {
+                readonly property real s: Math.max(0.25, Math.round(table.canvasScale * 100) / 100)
+                x: Math.round((parent.width - implicitWidth / s) / 2)
+                y: Math.round((parent.height - implicitHeight / s) / 2)
+                width: implicitWidth / s; height: implicitHeight / s
+                cache: false; smooth: s !== 1
+                source: table.sdLayout ? "image://classicicon/actiontext/" + (Qt.platform.os === "windows" ? 18 : 17)
+                                         + "/" + s + "/" + encodeURIComponent(GameTable.winningHandText) : ""
+            }
         }
         BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: table.sdLayout ? 20 : 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter; text: table.potBlinkHidden ? "" : table.str.pot }
@@ -612,6 +627,7 @@ ApplicationWindow {
                         text: table.netMode ? C.colorNicks(GameTable.chatLog, C.nickColor(table.st.ChatLogBgColor || "#1D3B00")).join("<br>") : ""
                     }
                     TextField {
+                        renderType: ClassicMode.tableTextRender
                         id: chatInput
                         y: parent.height - 25; width: parent.width; height: 25
                         enabled: !table.guest
@@ -631,8 +647,8 @@ ApplicationWindow {
                             anchors.verticalCenter: parent.verticalCenter
                             spacing: 6
                             opacity: chatInput.enabled ? 1 : 0.4
-                            Text { text: "🎉"; font.pixelSize: 15 }
-                            Text { text: "🙂"; font.pixelSize: 15 }
+                            Text { renderType: ClassicMode.tableTextRender; text: "🎉"; font.pixelSize: 15 }
+                            Text { renderType: ClassicMode.tableTextRender; text: "🙂"; font.pixelSize: 15 }
                         }
                     }
                 }
@@ -655,6 +671,7 @@ ApplicationWindow {
                 border.color: betSpin.activeFocus ? palette.highlight : "#00000000"
             }
             contentItem: TextInput {
+                renderType: ClassicMode.tableTextRender
                 text: betSpin.displayText
                 font: betSpin.font
                 color: betSpin.enabled ? (table.st.BetInputTextColor || "#F0F0F0") : (table.st.BetInputDisabledTextColor || "#6d7b5f")
@@ -708,6 +725,7 @@ ApplicationWindow {
                         color: !potBtn.enabled ? "#5a8f5a" : potBtn.down ? "#3d8b40" : potBtn.hovered ? "#45a049" : "#4CAF50"
                     }
                     contentItem: Text {
+                        renderType: ClassicMode.tableTextRender
                         text: potBtn.text
                         font.pixelSize: 11; font.bold: true; font.family: C.fontFamily
                         color: potBtn.enabled ? "white" : "#b0d0b0"
@@ -789,6 +807,7 @@ ApplicationWindow {
                                       : (rb.hovered ? table.st.RadioButtonUncheckedHover : table.st.RadioButtonUnchecked) || ""
                             }
                             contentItem: Text {
+                                renderType: ClassicMode.tableTextRender
                                 leftPadding: 17
                                 text: rb.text
                                 font.family: C.fontFamily; font.pixelSize: C.fontPx
@@ -809,6 +828,7 @@ ApplicationWindow {
                 }
             }
             Text {
+                renderType: ClassicMode.tableTextRender
                 x: 4; y: 164; width: 42; height: 20
                 text: qsTranslate("gameTable", "Speed:")
                 color: table.st.SpeedTextColor || "#99D500"
@@ -816,6 +836,7 @@ ApplicationWindow {
                 verticalAlignment: Text.AlignVCenter
             }
             Text {
+                renderType: ClassicMode.tableTextRender
                 x: 52; y: 164; width: 18; height: 20
                 text: speedSlider.value
                 color: table.st.SpeedTextColor || "#99D500"

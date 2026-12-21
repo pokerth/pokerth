@@ -526,12 +526,28 @@ ApplicationWindow {
                + (unreadPm > 0 ? "<b>" + t + "</b>" : t) + "</a>"
     }
     onUnreadPmChanged: formLayout.relayoutLater()
+    // The geometry comes from the rich text with the icon (collectState); the
+    // icon is drawn as an image of its own, so the link text keeps the baseline
+    // of the other link labels in this row (an inline <img align=middle>
+    // shifts it).
     WLabel {
         id: label_mailbox; objectName: "label_mailbox"
         textFormat: Text.RichText
-        text: lobby.mailboxHtml("qrc:/gfx/mail.png")
+        leftPadding: 16 + mailboxSpace.advanceWidth
+        text: {
+            var t = lobby.unreadPm > 0 ? qsTranslate("PrivateMessageDialog", "Messages (%1)").arg(lobby.unreadPm)
+                                       : qsTranslate("PrivateMessageDialog", "Messages")
+            return "<a href='#mailbox'>" + (lobby.unreadPm > 0 ? "<b>" + t + "</b>" : t) + "</a>"
+        }
         onLinkActivated: lobby.mailboxRequested("")
         HoverHandler { cursorShape: Qt.PointingHandCursor }
+        TextMetrics { id: mailboxSpace; font: label_mailbox.font; text: "\u00a0" }
+        Image {
+            x: 0; anchors.verticalCenter: parent.verticalCenter
+            width: 16; height: 16
+            source: "qrc:/gfx/mail.png"
+            MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: lobby.mailboxRequested("") }
+        }
     }
     // gameLobbyDialogImpl::showNickListContextMenu()
     Menu {

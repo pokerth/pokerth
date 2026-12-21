@@ -30,6 +30,7 @@ Item {
         delegate: Item {
             readonly property color col: (!cl.reachable(index) || cl.folded) ? cl.impossibleColor : cl.possibleColor
             Text {
+                renderType: ClassicMode.tableTextRender
                 x: 2; y: index * 13; width: 83; height: 13
                 text: cl.names[index]
                 horizontalAlignment: Text.AlignRight
@@ -37,6 +38,7 @@ Item {
                 font.family: C.fontFamily; font.pixelSize: 10
             }
             Text {
+                renderType: ClassicMode.tableTextRender
                 x: 196; y: index * 13; width: 40; height: 13
                 text: cl.prob(index) + "%"
                 horizontalAlignment: Text.AlignRight

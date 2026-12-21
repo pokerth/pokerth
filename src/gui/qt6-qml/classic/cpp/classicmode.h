@@ -58,6 +58,11 @@ class ClassicMode : public QObject
 	// true in a root loaded by setActive() (a switch at run time, not the
 	// start): no splash screen, a running game is taken over.
 	Q_PROPERTY(bool liveSwitch READ liveSwitch CONSTANT)
+	// The render type for the texts of the game table (Text.renderType): native
+	// glyphs as in the widget client at the original size, scalable (distance
+	// field) glyphs as soon as the table is scaled – natively rasterised glyphs
+	// would be magnified as pixels (maximised window). Set by the table window.
+	Q_PROPERTY(int tableTextRender READ tableTextRender WRITE setTableTextRender NOTIFY tableTextRenderChanged)
 
 public:
 	ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent = nullptr);
@@ -73,6 +78,14 @@ public:
 	ClassicSettings *settings() const { return m_settings; }
 	ClassicFormGeometry *forms() const { return m_forms; }
 	bool liveSwitch() const { return m_liveSwitch; }
+	int tableTextRender() const { return m_tableTextRender; }
+	void setTableTextRender(int t)
+	{
+		if (t == m_tableTextRender)
+			return;
+		m_tableTextRender = t;
+		emit tableTextRenderChanged();
+	}
 
 	// Load the root of the current mode (once at the start).
 	void loadRoot();
@@ -87,6 +100,7 @@ public:
 signals:
 	void activeChanged();
 	void softwareRenderingChanged();
+	void tableTextRenderChanged();
 
 private:
 	QUrl rootUrl() const;
@@ -98,6 +112,7 @@ private:
 	ClassicSettings *m_settings;
 	ClassicFormGeometry *m_forms;
 	bool m_active = false;
+	int m_tableTextRender = 1; // Text.NativeRendering
 	bool m_liveSwitch = false;
 	std::function<void(QQuickWindow *)> m_rootLoaded;
 };

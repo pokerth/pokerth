@@ -131,6 +131,7 @@ Item {
 
     // bet of this round (MySetLabel), centred
     Text {
+        renderType: ClassicMode.tableTextRender
         x: g.set[0]; y: g.set[1]; width: 104; height: 14
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
@@ -141,6 +142,7 @@ Item {
 
     // cash (MyCashLabel)
     Text {
+        renderType: ClassicMode.tableTextRender
         x: g.cash[0]; y: g.cash[1]; width: 104; height: g.cashH
         verticalAlignment: Text.AlignVCenter
         font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
@@ -152,6 +154,7 @@ Item {
 
     // nick (MyNameLabel)
     Text {
+        renderType: ClassicMode.tableTextRender
         x: g.name[0]; y: g.name[1]; width: 104; height: 14
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight

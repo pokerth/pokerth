@@ -76,6 +76,7 @@ Item {
                 Rectangle { x: parent.width - 2; width: 2; height: 2; color: tw.borderColor }
             }
             Text {
+                renderType: ClassicMode.tableTextRender
                 anchors.centerIn: parent
                 anchors.horizontalCenterOffset: (sel && !tw.onlyOne ? ((first ? 0 : 1) - (last ? 0 : 1)) : 0) - (tw.onlyOne ? 1 : 0)
                 anchors.verticalCenterOffset: 1   // measured against the widget client

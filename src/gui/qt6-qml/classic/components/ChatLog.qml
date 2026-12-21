@@ -32,6 +32,7 @@ ScrollView {
     }
 
     TextArea {
+        renderType: ClassicMode.tableTextRender
         id: area
         readOnly: true
         textFormat: TextEdit.RichText
