@@ -332,15 +332,36 @@ ApplicationWindow {
 
     // ---- window background: table.png bottom centre, not scaled ----------
     background: Rectangle {
-        color: "black"
+        // beyond the table picture: its border colour (letterbox of fixed
+        // styles, windows larger than the picture)
+        color: ClassicStyle.edgeColor(table.st.Table || "")
         clip: true
+        // fixed styles (letterbox): continue the picture's surface with tiles
+        // of its top left corner, aligned to the picture
+        Item {
+            visible: table.fixedStyle && tableImage.status === Image.Ready
+            readonly property real s: table.canvasScale
+            readonly property int tile: 48
+            x: tableImage.x - Math.ceil(tableImage.x / (tile * s)) * tile * s
+            y: tableImage.y - Math.ceil(tableImage.y / (tile * s)) * tile * s
+            width: (parent.width - x) / s + tile; height: (parent.height - y) / s + tile
+            scale: s
+            transformOrigin: Item.TopLeft
+            Image {
+                anchors.fill: parent
+                source: table.st.Table || ""
+                sourceClipRect: Qt.rect(0, 0, parent.tile, parent.tile)
+                fillMode: Image.Tile
+                smooth: true
+            }
+        }
         Image {
             id: tableImage
             // bottom centre of the canvas, scaled like the canvas
             width: sourceSize.width * table.canvasScale
             height: sourceSize.height * table.canvasScale
             x: (parent.width - width) / 2
-            y: table.menuBar.height + canvas.y + table.baseHeight * table.canvasScale - height
+            y: table.menuBar.height + canvas.y + canvas.height * table.canvasScale - height
             smooth: true
             mipmap: table.canvasScale < 1
             source: table.st.Table || ""
@@ -404,7 +425,21 @@ ApplicationWindow {
 
     Item {
         id: canvas
-        width: 1024; height: table.baseHeight
+        // Responsive (resizable styles): the canvas is scaled uniformly and
+        // the remaining space (ex/ey, in canvas pixels) is spread like the
+        // spacers of the widget layout do it: seats to the edges, board and
+        // controls centred, the tool boxes in the bottom corners. Fixed styles
+        // (danuxi1: the chairs are painted on the picture) only scale.
+        readonly property bool responsive: !table.fixedStyle
+        readonly property int ex: responsive ? Math.max(0, Math.floor(table.contentItem.width / table.canvasScale - 1024)) : 0
+        readonly property int ey: responsive ? Math.max(0, Math.floor(table.contentItem.height / table.canvasScale - table.baseHeight)) : 0
+        function ox(f) { return Math.round(ex * f) }
+        function oy(f) { return Math.round(ey * f) }
+        // share of the extra space per seat (measured on the widget table for
+        // the height: top row 0, seats 3/7 1/3, 2/8 2/3, bottom row 1)
+        readonly property var seatFx: [0.5, 0.25, 0, 0, 0.25, 0.5, 0.75, 1, 1, 0.75]
+        readonly property var seatFy: [1, 1, 2 / 3, 1 / 3, 0, 0, 0, 1 / 3, 2 / 3, 1]
+        width: 1024 + ex; height: table.baseHeight + ey
         readonly property real squeeze: (602 - table.baseHeight) / 21
         readonly property int dBoard: Math.round(-5 * squeeze)
         readonly property int dControls: Math.round(-11 * squeeze)
@@ -422,7 +457,7 @@ ApplicationWindow {
             id: seatBoxes
             model: 10
             SeatBox {
-                x: canvas.seatPos[index][0]; y: canvas.seatPos[index][1] + canvas.dSeat[index]
+                x: canvas.seatPos[index][0] + canvas.ox(canvas.seatFx[index]); y: canvas.seatPos[index][1] + canvas.dSeat[index] + canvas.oy(canvas.seatFy[index])
                 seatId: index
                 player: table.players[index] || ({})
                 // network games: refreshGroupbox(id, 2) comes with the PlayersTurn
@@ -444,25 +479,25 @@ ApplicationWindow {
             color: table.st.BoardSmallTextColor || "#669900"
             verticalAlignment: Text.AlignVCenter
         }
-        BoardText { x: 212; y: 155 + canvas.dBoard; width: 144; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+        BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter; text: table.str.pot }
-        BoardText { x: 212; y: 187 + canvas.dBoard; width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
-        BoardText { x: 289; y: 187 + canvas.dBoard; width: 90; height: 16; text: L.amount(GameTable.pot) }
-        BoardText { x: 212; y: 205 + canvas.dBoard; width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
-        BoardText { x: 289; y: 205 + canvas.dBoard; width: 90; height: 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
+        BoardText { x: 212 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
+        BoardText { x: 289 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 90; height: 16; text: L.amount(GameTable.pot) }
+        BoardText { x: 212 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
+        BoardText { x: 289 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 90; height: 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
 
-        BoardText { x: 670; y: 155 + canvas.dBoard; width: 142; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+        BoardText { x: 670 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 142; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter
                     text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
-        BoardText { x: 670; y: 187 + canvas.dBoard; width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
-        BoardText { x: 743; y: 187 + canvas.dBoard; width: 69; height: 16; text: GameTable.gameId }
-        BoardText { x: 670; y: 205 + canvas.dBoard; width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
-        BoardText { x: 743; y: 205 + canvas.dBoard; width: 69; height: 16; text: GameTable.handNumber }
+        BoardText { x: 670 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
+        BoardText { x: 743 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 69; height: 16; text: GameTable.gameId }
+        BoardText { x: 670 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
+        BoardText { x: 743 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 69; height: 16; text: GameTable.handNumber }
 
         Repeater {
             model: 5
             Item {
-                x: 389 + index * 55; y: 154 + canvas.dBoard; width: 54; height: 82
+                x: 389 + index * 55 + canvas.ox(0.5); y: 154 + canvas.dBoard + canvas.oy(0.5); width: 54; height: 82
                 Image {
                     source: index < 3 ? (table.st.CardHolderFlop || "") : index === 3 ? (table.st.CardHolderTurn || "") : (table.st.CardHolderRiver || "")
                 }
@@ -487,7 +522,7 @@ ApplicationWindow {
         // ---- left tool box (Hands) -------------------------------------------
         Item {
             id: leftToolBox
-            x: 2; y: 414 + canvas.dToolBox; width: 260; height: 188
+            x: 2; y: 414 + canvas.dToolBox + canvas.ey; width: 260; height: 188
             visible: SettingsManager.readConfigInt("ShowLeftToolBox") !== 0
             Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
             GreenTabWidget {
@@ -538,7 +573,7 @@ ApplicationWindow {
         // ---- controls (groupBoxControls) -------------------------------------
         SpinBox {
             id: betSpin
-            x: 428; y: 399 + canvas.dControls; width: 73; height: 25
+            x: 428 + canvas.ox(0.5); y: 399 + canvas.dControls + canvas.ey; width: 73; height: 25
             enabled: table.acts.sliderEnabled
             editable: true
             from: 0; to: 1000000
@@ -570,7 +605,7 @@ ApplicationWindow {
         ActionButton {
             id: allInBtn
             objectName: "pushButton_AllIn"
-            x: 501; y: 399 + canvas.dControls; width: 95; height: 25
+            x: 501 + canvas.ox(0.5); y: 399 + canvas.dControls + canvas.ey; width: 95; height: 25
             kind: "AllIn"
             text: table.acts.allIn
             fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F1" : "F4") : ""
@@ -581,13 +616,13 @@ ApplicationWindow {
         }
         GreenSlider {
             id: betSlider
-            x: 428; y: 425 + canvas.dControls; width: 168; height: 15
+            x: 428 + canvas.ox(0.5); y: 425 + canvas.dControls + canvas.ey; width: 168; height: 15
             enabled: table.acts.sliderEnabled
             stepSize: 10
             onMoved: table.syncSpinFromSlider()
         }
         Row {
-            x: 430; y: 441 + canvas.dControls
+            x: 430 + canvas.ox(0.5); y: 441 + canvas.dControls + canvas.ey
             spacing: 4
             visible: table.cfg("ShowPotPercentButtons") !== 0
             Repeater {
@@ -616,7 +651,7 @@ ApplicationWindow {
         ActionButton {
             id: betRaiseBtn
             objectName: "pushButton_BetRaise"
-            x: 428; y: 464 + canvas.dControls; width: 168; height: 43
+            x: 428 + canvas.ox(0.5); y: 464 + canvas.dControls + canvas.ey; width: 168; height: 43
             kind: "BetRaise"
             text: table.acts.betRaise
             fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F2" : "F3") : ""
@@ -628,7 +663,7 @@ ApplicationWindow {
         ActionButton {
             id: callCheckBtn
             objectName: "pushButton_CallCheck"
-            x: 428; y: 508 + canvas.dControls; width: 168; height: 43
+            x: 428 + canvas.ox(0.5); y: 508 + canvas.dControls + canvas.ey; width: 168; height: 43
             kind: "CheckCall"
             text: table.acts.callCheck
             fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F3" : "F2") : ""
@@ -640,7 +675,7 @@ ApplicationWindow {
         ActionButton {
             id: foldBtn
             objectName: "pushButton_Fold"
-            x: 428; y: 552 + canvas.dControls; width: 168; height: 43
+            x: 428 + canvas.ox(0.5); y: 552 + canvas.dControls + canvas.ey; width: 168; height: 43
             kind: "Fold"
             text: table.acts.fold
             fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F4" : "F1") : ""
@@ -653,7 +688,7 @@ ApplicationWindow {
         // ---- right tool box (Log / Away / Chance, speed, break) --------------
         Item {
             id: rightToolBox
-            x: 762; y: 414 + canvas.dToolBox; width: 260; height: 188
+            x: 762 + canvas.ex; y: 414 + canvas.dToolBox + canvas.ey; width: 260; height: 188
             visible: table.rightShown !== null ? table.rightShown : table.cfg("ShowRightToolBox") !== 0
             Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
             GreenTabWidget {

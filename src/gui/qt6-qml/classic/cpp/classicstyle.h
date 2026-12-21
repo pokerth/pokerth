@@ -21,6 +21,8 @@
 #include <QObject>
 #include <QVariantMap>
 #include <QUrl>
+#include <QColor>
+#include <QHash>
 #include <boost/shared_ptr.hpp>
 
 class ConfigFile;
@@ -68,6 +70,10 @@ public:
 	// A poker string of the style (<key>I18NString), or the English default
 	// (as gameTableImpl::refreshGameTableStyle(), DontTranslate... respected).
 	Q_INVOKABLE QString i18n(const QString &key, const QString &englishDefault) const;
+	// The average colour of a picture's border (top row, left and right
+	// column): fills the window beyond the table picture of the responsive
+	// classic table. Cached per file.
+	Q_INVOKABLE QColor edgeColor(const QString &picture) const;
 
 public slots:
 	// Re-read after a settings change (styles, card back, dark mode).
@@ -77,6 +83,7 @@ signals:
 	void changed();
 
 private:
+	mutable QHash<QString, QColor> m_edgeColors;
 	void readTableStyle();
 	void readCardDeckStyle();
 	void readFlipside();

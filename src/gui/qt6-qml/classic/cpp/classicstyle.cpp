@@ -17,6 +17,7 @@
  *****************************************************************************/
 
 #include "classicstyle.h"
+#include <QImage>
 
 #include "configfile.h"
 
@@ -176,4 +177,34 @@ QString ClassicStyle::i18n(const QString &key, const QString &englishDefault) co
 		return englishDefault;
 	const QString v = m_table.value(key + "I18NString").toString();
 	return v.isEmpty() ? englishDefault : v;
+}
+
+QColor ClassicStyle::edgeColor(const QString &picture) const
+{
+	if (picture.isEmpty())
+		return QColor(Qt::black);
+	auto it = m_edgeColors.constFind(picture);
+	if (it != m_edgeColors.constEnd())
+		return *it;
+	const QString path = picture.startsWith(QLatin1String("file:")) ? QUrl(picture).toLocalFile() : picture;
+	QImage img(path);
+	QColor c(Qt::black);
+	if (!img.isNull()) {
+		img = img.convertToFormat(QImage::Format_RGB32);
+		qint64 r = 0, g = 0, b = 0, n = 0;
+		auto add = [&](int x, int y) {
+			const QRgb p = img.pixel(x, y);
+			r += qRed(p); g += qGreen(p); b += qBlue(p); ++n;
+		};
+		for (int x = 0; x < img.width(); ++x)
+			add(x, 0);
+		for (int y = 1; y < img.height(); ++y) {
+			add(0, y);
+			add(img.width() - 1, y);
+		}
+		if (n)
+			c = QColor(int(r / n), int(g / n), int(b / n));
+	}
+	m_edgeColors.insert(picture, c);
+	return c;
 }
