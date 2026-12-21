@@ -43,6 +43,10 @@ ScrollView {
         color: view.st.ChatLogTextColor || "#F0F0F0"
         background: null
         selectByMouse: true
-        onTextChanged: Qt.callLater(function() { view.ScrollBar.vertical.position = 1.0 - view.ScrollBar.vertical.size })
+        // deferred; the view may be gone by then (layout switch)
+        onTextChanged: Qt.callLater(function() {
+            var sb = view && view.ScrollBar ? view.ScrollBar.vertical : null
+            if (sb) sb.position = 1.0 - sb.size
+        })
     }
 }

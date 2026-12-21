@@ -15,8 +15,16 @@ ApplicationWindow {
     id: startWindow
     // One translation source: the QML client's .qm (the widget strings are
     // imported there), installed for the configured language as pokerth.qml does.
-    Component.onCompleted: LanguageManager.switchLanguage(
-        Config.StaticData.configLanguageToLocale(SettingsManager ? SettingsManager.language : ""))
+    Component.onCompleted: {
+        LanguageManager.switchLanguage(
+            Config.StaticData.configLanguageToLocale(SettingsManager ? SettingsManager.language : ""))
+        // switched from the modern layout during a local game: take it over
+        if (ClassicMode.liveSwitch && GameTable.isLocalGameRunning())
+            Qt.callLater(function() {
+                gameTableLoader.active = true
+                startWindow.hide()
+            })
+    }
     objectName: "classicStartWindow"
 
     width: 450
@@ -58,6 +66,7 @@ ApplicationWindow {
         sourceComponent: GameTableWindow {
             visible: true
             onCloseRequested: startWindow.closeGameTable()
+            onSettingsRequested: settingsDialog.openDialog(true)
         }
     }
     function internetGame() { console.log("[classic] internet game: todo") }

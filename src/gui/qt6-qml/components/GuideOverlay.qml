@@ -29,7 +29,9 @@ Item {
     id: guide
 
     // Set by pokerth.qml.
-    property StackView stack: null
+    // Item, not StackView: after a layout switch at run time the engine can
+    // hold two StackView types, and the typed assignment would fail.
+    property Item stack: null
     // The lobby page lies in the stack (the connection to a server is up).
     property bool inLobby: false
 

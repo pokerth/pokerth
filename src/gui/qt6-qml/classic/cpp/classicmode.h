@@ -55,6 +55,9 @@ class ClassicMode : public QObject
 	Q_PROPERTY(ClassicTable *table READ table CONSTANT)
 	Q_PROPERTY(ClassicSettings *settings READ settings CONSTANT)
 	Q_PROPERTY(ClassicFormGeometry *forms READ forms CONSTANT)
+	// true in a root loaded by setActive() (a switch at run time, not the
+	// start): no splash screen, a running game is taken over.
+	Q_PROPERTY(bool liveSwitch READ liveSwitch CONSTANT)
 
 public:
 	ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent = nullptr);
@@ -69,6 +72,7 @@ public:
 	ClassicTable *table() const { return m_table; }
 	ClassicSettings *settings() const { return m_settings; }
 	ClassicFormGeometry *forms() const { return m_forms; }
+	bool liveSwitch() const { return m_liveSwitch; }
 
 	// Load the root of the current mode (once at the start).
 	void loadRoot();
@@ -94,6 +98,7 @@ private:
 	ClassicSettings *m_settings;
 	ClassicFormGeometry *m_forms;
 	bool m_active = false;
+	bool m_liveSwitch = false;
 	std::function<void(QQuickWindow *)> m_rootLoaded;
 };
 

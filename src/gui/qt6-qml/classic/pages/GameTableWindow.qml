@@ -43,6 +43,12 @@ ApplicationWindow {
         width = initialSize.width; height = initialSize.height     // fixed from now on
         if (SettingsManager.readConfigInt("GameTableFullScreenSave"))
             table.visibility = Window.FullScreen
+        // Taken over from the modern layout while it is my turn: meInAction
+        // was already signalled, so offer the buttons from the current state.
+        if (GameTable.myTurn || GameTable.awaitingMyAction) {
+            table.buttonsCheckable = false
+            table.provide(-1)
+        }
     }
     // gameTableImpl::saveGameTableGeometry()
     function saveGeometry() {
@@ -80,6 +86,7 @@ ApplicationWindow {
     }
 
     signal closeRequested()
+    signal settingsRequested()
 
     // poker strings of the style (gameTableImpl::refreshGameTableStyle)
     readonly property var str: ({
@@ -186,6 +193,7 @@ ApplicationWindow {
         function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons() }
     }
 
+
     // ---- window background: table.png bottom centre, not scaled ----------
     background: Rectangle {
         color: "black"
@@ -244,7 +252,8 @@ ApplicationWindow {
         }
         Menu {
             title: qsTranslate("gameTable", "&Settings")
-            Action { text: qsTranslate("gameTable", "Configure PokerTH ..."); icon.source: "qrc:/gfx/systemsettings.png" }
+            Action { text: qsTranslate("gameTable", "Configure PokerTH ..."); icon.source: "qrc:/gfx/systemsettings.png"
+                     onTriggered: table.settingsRequested() }
         }
     }
 

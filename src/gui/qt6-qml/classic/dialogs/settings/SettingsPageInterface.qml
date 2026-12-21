@@ -44,15 +44,18 @@ SettingsPage {
     // settingsDialogImpl's language list (codes of the config file), in a
     // fixed order (the widget client's QSet order is random)
     property var languages: []
+    property int loadedLanguageIndex: -1
     function load(isInGame) {
         loadBindings()
         inGame = isInGame
         languages = ClassicMode.settings.languages()
+        // findData(): no entry selected for an unknown language
         var cur = String(SettingsManager.language).split("_")[0]
-        var idx = 0
+        var idx = -1
         for (var i = 0; i < languages.length; ++i)
             if (languages[i].code === cur) idx = i
         comboBox_switchLanguage.currentIndex = idx
+        loadedLanguageIndex = idx
         // DarkMode: config 0=Light, 1=Dark, 2=Auto -> index 0=Auto, 1=Light, 2=Dark
         var dm = SettingsManager.readConfigInt("DarkMode")
         comboBox_darkMode.currentIndex = (dm === 2) ? 0 : (dm === 0) ? 1 : 2
@@ -69,8 +72,9 @@ SettingsPage {
         saveBindings()
         // the language takes effect right away (the widget client needed a
         // restart): QML retranslates the whole interface
+        // only a selection the user changed is written
         var lang = languages[comboBox_switchLanguage.currentIndex]
-        if (lang && lang.code !== String(SettingsManager.language).split("_")[0]) {
+        if (lang && comboBox_switchLanguage.currentIndex !== loadedLanguageIndex) {
             SettingsManager.language = lang.code
             var locale = Config.StaticData.configLanguageToLocale(lang.code)
             Config.Parameters.language = locale
@@ -82,6 +86,7 @@ SettingsPage {
             SettingsManager.writeConfigInt("DarkMode", dmCfg)
             Config.StaticData.darkMode = dmCfg
             Config.Theme.darkMode = dmCfg
+            ClassicMode.applyPalette()
         }
         // the QML client keeps a runtime copy (Config.Parameters)
         Config.Parameters.showCommunityContent = checkBox_ShowCommunityContent.checked
@@ -264,8 +269,10 @@ SettingsPage {
             }
             WComboBox {
                 id: comboBox_layout; objectName: "comboBox_layout"
-                // only outside of a game: switching replaces the whole window
-                enabled: !page.inGame
+                // switching replaces the whole window; a local game is taken
+                // over by the other layout (classic has no lobby yet, so not
+                // during an internet game)
+                enabled: !GameTable.isInternetGameRunning()
                 x: 79; y: 9; width: 253; height: 22
                 model: [qsTranslate("GuiSettings", "Modern"), qsTranslate("GuiSettings", "Classic (widget client)")]
             }

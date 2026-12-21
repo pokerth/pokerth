@@ -121,12 +121,19 @@ void ClassicMode::setActive(bool active)
 
 	// Deferred: the call usually comes from a button of the old root.
 	QTimer::singleShot(0, this, [this]() {
-		for (QObject *root : m_engine->rootObjects()) {
+		// Deleted right away (we are out of the old root's handler here):
+		// with deleteLater() the old types would still be alive during
+		// clearComponentCache() and get mixed with the new root's
+		// ("Unable to assign StackView_QMLTYPE_x to StackView_QMLTYPE_y").
+		const QList<QObject *> roots = m_engine->rootObjects();
+		for (QObject *root : roots) {
 			if (auto *w = qobject_cast<QQuickWindow *>(root))
 				w->hide();
-			root->deleteLater();
+			delete root;
 		}
+		m_engine->collectGarbage();
 		m_engine->clearComponentCache();
+		m_liveSwitch = true;
 		loadRoot();
 	});
 }
