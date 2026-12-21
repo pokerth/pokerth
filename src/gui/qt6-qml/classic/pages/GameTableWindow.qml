@@ -218,6 +218,34 @@ ApplicationWindow {
 
     Timer { id: callBlockTimer; interval: 1000; onTriggered: callCheckBtn.eatEvents = false }
 
+    // ---- Stop / Start (gameTableImpl::breakButtonClicked, local games) -----
+    property int breakState: 0          // 0 Stop, 1 stopping (disabled), 2 Start
+    property bool breakBlink: false
+    property bool currentGameOver: false
+    signal newGameRequested()
+    function breakButtonClicked() {
+        if (netMode === 2) { closeRequested(); return }
+        if (breakState === 0) {
+            breakState = 1
+            GameTable.setBreakAfterCurrentHand(true)
+        } else if (breakState === 2) {
+            breakState = 0
+            if (currentGameOver) {
+                currentGameOver = false
+                newGameRequested()
+            } else {
+                GameTable.continueToNextHand()
+            }
+        }
+    }
+    Timer {
+        id: blinkTimer
+        interval: 500; repeat: true
+        running: table.breakState === 2 && table.netMode === 0
+        onRunningChanged: if (!running) table.breakBlink = false
+        onTriggered: table.breakBlink = !table.breakBlink
+    }
+
     // F-key / click on an action button: toggles a pre-action while checkable
     function press(btn) {
         if (btn.checkable) { if (btn.text !== "") btn.toggle() }
@@ -283,6 +311,17 @@ ApplicationWindow {
         }
         function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
         function onCanActChanged() { preActionTimer.restart() }
+        // the hand ended with Stop pressed (or PauseBetweenHands): Start blinks
+        function onWaitingForNextHandChanged() {
+            if (GameTable.waitingForNextHand) table.breakState = 2
+            else if (table.breakState === 2 && !table.currentGameOver) table.breakState = 0
+        }
+        // postRiverRunAnimation6(): the game is over, Start opens a new game
+        function onLocalGameFinished(winnerName, winnerSeatId) {
+            if (table.netMode !== 0) return
+            table.currentGameOver = true
+            table.breakState = 2
+        }
         function onPlayersChanged() { preActionTimer.restart() }
         function onBoardCardsChanged() { preActionTimer.restart() }
         function onTotalPotChanged() { preActionTimer.restart() }
@@ -673,14 +712,22 @@ ApplicationWindow {
             }
             Button {
                 id: breakBtn
+                objectName: "pushButton_break"
                 x: 176; y: 164; width: 80; height: 20
                 visible: table.netMode !== 1
-                text: table.netMode === 2 ? qsTranslate("gameTableImpl", "Lobby") : qsTranslate("gameTable", "Stop")
-                // breakButtonClicked(): "Lobby" leaves the internet game
-                onClicked: if (table.netMode === 2) table.closeRequested()
+                text: table.netMode === 2 ? qsTranslate("gameTableImpl", "Lobby")
+                    : table.breakState === 2 ? qsTranslate("gameTableImpl", "Start") : qsTranslate("gameTable", "Stop")
+                enabled: table.netMode === 2 || table.breakState !== 1
+                onClicked: table.breakButtonClicked()
                 focusPolicy: Qt.NoFocus
-                palette.button: table.st.BreakLobbyButtonBgColor || "#145300"
-                palette.buttonText: enabled ? (table.st.BreakLobbyButtonTextColor || "#99D500") : (table.st.BreakLobbyButtonTextDisabledColor || "#486F3E")
+                // setBreakButtonStyle(): 0 default/disabled, 1 blink
+                palette.button: table.breakBlink ? (table.st.BreakLobbyButtonBgBlinkColor || "#145300")
+                              : enabled ? (table.st.BreakLobbyButtonBgColor || "#145300")
+                              : (table.st.BreakLobbyButtonBgDisabledColor || "#145300")
+                palette.buttonText: table.breakBlink ? (table.st.BreakLobbyButtonTextBlinkColor || "#99D500")
+                                  : enabled ? (table.st.BreakLobbyButtonTextColor || "#99D500")
+                                  : (table.st.BreakLobbyButtonTextDisabledColor || "#486F3E")
+                font.weight: enabled || table.breakBlink ? Font.Normal : Font.Black
             }
         }
     }

@@ -502,6 +502,10 @@ public:
 	Q_INVOKABLE void showMyCards();
 	// Local game: start the next hand after a pause between hands.
 	Q_INVOKABLE void continueToNextHand();
+	// Local game: pause once after the current hand (the classic table's
+	// Stop button, gameTableImpl::breakAfterCurrentHand); continueToNextHand()
+	// goes on.
+	Q_INVOKABLE void setBreakAfterCurrentHand(bool on) { m_breakAfterCurrentHand = on; }
 
 signals:
 	void playersChanged();
@@ -779,6 +783,7 @@ private:
 	// The local game is finished (only one player with chips left). It prevents
 	// checkLocalGameOver() from reporting the end of the game several times.
 	bool m_localGameOver = false;
+	bool m_breakAfterCurrentHand = false;
 };
 
 #endif // GAMEHANDLER_H

@@ -50,8 +50,12 @@ ApplicationWindow {
     // startWindowImpl::callNewGameDialog(): the dialog only if
     // ShowGameSettingsDialogOnNewGame, otherwise the stored values.
     function startLocalGame() {
-        if (SettingsManager.readConfigInt("ShowGameSettingsDialogOnNewGame"))
+        if (SettingsManager.readConfigInt("ShowGameSettingsDialogOnNewGame")) {
+            // from the table (Start after game over) the start window is hidden:
+            // a window with a hidden transient parent is not shown
+            newGameDialog.transientParent = startWindow.visible ? startWindow : (gameTableLoader.item || null)
             newGameDialog.open()
+        }
         else
             startNewLocalGame(({}))
     }
@@ -97,6 +101,7 @@ ApplicationWindow {
             netMode: startWindow.lanGame ? 1 : GameTable.isInternetGameRunning() ? 2 : 0
             onCloseRequested: startWindow.closeGameTable()
             onSettingsRequested: settingsDialog.openDialog(true)
+            onNewGameRequested: startWindow.startLocalGame()
         }
     }
     // ---- Internet game (startWindowImpl::callGameLobbyDialog/joinGameLobby)

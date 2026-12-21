@@ -288,6 +288,7 @@ void GameHandler::setGame(boost::shared_ptr<Game> game)
 
 	m_localGameExitRequested = false;
 	m_localGameOver = false;
+	m_breakAfterCurrentHand = false;
 	setWaitingForNextHand(false);
 	m_game = game;
 	// Adopt the spectator mode of the network client (always false in a local
@@ -1711,7 +1712,8 @@ void GameHandler::onLocalHandFinished()
 	// Pause between hands: the result (winner, revealed cards, winning hand) stays
 	// on the table until the player starts the next hand – like the start button of
 	// the widgets client (gameTableImpl::startNewHand with breakAfterCurrentHand).
-	if (m_config && m_config->readConfigInt("PauseBetweenHands")) {
+	if (m_breakAfterCurrentHand || (m_config && m_config->readConfigInt("PauseBetweenHands"))) {
+		m_breakAfterCurrentHand = false;
 		setWaitingForNextHand(true);
 		return;
 	}
@@ -2166,6 +2168,7 @@ void GameHandler::startLocalGame()
 	if (!m_session) return;
 	m_localGameExitRequested = false;
 	m_localGameOver = false;
+	m_breakAfterCurrentHand = false;
 
 	// All values come from the configuration (settings → local game),
 	// exactly as in the widget client (startWindowImpl::startNewLocalGame without a dialog).
