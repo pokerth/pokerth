@@ -691,7 +691,7 @@ ApplicationWindow {
             }
             Text {
                 x: 4; y: 164; width: 42; height: 20
-                text: qsTranslate("gameTable", "Speed") + ":"
+                text: qsTranslate("gameTable", "Speed:")
                 color: table.st.SpeedTextColor || "#99D500"
                 font.family: C.fontFamily; font.pixelSize: C.fontPx
                 verticalAlignment: Text.AlignVCenter
@@ -716,7 +716,7 @@ ApplicationWindow {
                 x: 176; y: 164; width: 80; height: 20
                 visible: table.netMode !== 1
                 text: table.netMode === 2 ? qsTranslate("gameTableImpl", "Lobby")
-                    : table.breakState === 2 ? qsTranslate("gameTableImpl", "Start") : qsTranslate("gameTable", "Stop")
+                    : table.breakState === 2 ? qsTranslate("gameTableImpl", "Start") : qsTranslate("gameTableImpl", "Stop")
                 enabled: table.netMode === 2 || table.breakState !== 1
                 onClicked: table.breakButtonClicked()
                 focusPolicy: Qt.NoFocus

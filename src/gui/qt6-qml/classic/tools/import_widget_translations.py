@@ -57,9 +57,11 @@ def key(m):
     return (m.findtext('source') or '', m.findtext('comment') or '')
 
 
-def done(m):
+def done(m, allow_unfinished=False):
     t = m.find('translation')
-    if t is None or t.get('type') in ('unfinished', 'obsolete', 'vanished'):
+    if t is None or t.get('type') in ('obsolete', 'vanished'):
+        return False
+    if t.get('type') == 'unfinished' and not allow_unfinished:
         return False
     return bool((t.text or '').strip()) or any((n.text or '').strip() for n in t.findall('numerusform'))
 
@@ -91,12 +93,15 @@ def merge(sources, target, contexts):
     add_to = {}    # context -> [xml]
     fill = {}      # (context, source, comment) -> message element
     for src in sources:
+        # ts/qt_*.ts is mostly "unfinished", but lrelease compiles unfinished
+        # messages too: the widget client shows them (e.g. QDialogButtonBox)
+        qt_source = os.path.basename(src).startswith('qt_')
         for c in ET.parse(src).getroot().findall('context'):
             name = c.findtext('name')
             if name not in contexts:
                 continue
             for m in c.findall('message'):
-                if not done(m):
+                if not done(m, qt_source):
                     continue
                 k = key(m)
                 old = have.setdefault(name, {}).get(k)

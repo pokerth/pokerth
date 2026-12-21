@@ -520,8 +520,8 @@ ApplicationWindow {
     // ---- private messages (classic addition: the inbox link) ------------
     readonly property int unreadPm: Lobby.unreadPrivateMessages
     function mailboxHtml(iconPath) {
-        var t = unreadPm > 0 ? qsTranslate("mailboxWindow", "Messages (%1)").arg(unreadPm)
-                             : qsTranslate("mailboxWindow", "Messages")
+        var t = unreadPm > 0 ? qsTranslate("PrivateMessageDialog", "Messages (%1)").arg(unreadPm)
+                             : qsTranslate("PrivateMessageDialog", "Messages")
         return "<img src='" + iconPath + "' width='16' height='16' align='middle'>&nbsp;<a href='#mailbox'>"
                + (unreadPm > 0 ? "<b>" + t + "</b>" : t) + "</a>"
     }

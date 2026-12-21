@@ -33,9 +33,9 @@ WDialog {
         anchors.right: parent.right; anchors.bottom: parent.bottom
         anchors.margins: 11
         spacing: 6
-        WPushButton { width: 80; height: 24; text: qsTranslate("QPlatformTheme", "&Yes").replace("&", "")
+        WPushButton { width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&Yes").replace("&", "")
                       onClicked: mb.accept() }
-        WPushButton { width: 80; height: 24; text: qsTranslate("QPlatformTheme", "&No").replace("&", "")
+        WPushButton { width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&No").replace("&", "")
                       onClicked: mb.reject() }
     }
     WPushButton {
@@ -43,7 +43,7 @@ WDialog {
         anchors.right: parent.right; anchors.bottom: parent.bottom
         anchors.margins: 11
         width: 80; height: 24
-        text: qsTranslate("QPlatformTheme", "Close")
+        text: qsTranslate("QDialogButtonBox", "Close")
         icon.source: "qrc:/gfx/dialog_close.png"
         onClicked: mb.reject()
     }

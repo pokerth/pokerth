@@ -12,7 +12,7 @@ import "../../components/classic.js" as C
 ApplicationWindow {
     id: mb
     objectName: "mailboxWindow"
-    title: qsTranslate("mailboxWindow", "Private Messages")
+    title: qsTranslate("PrivateMessageDialog", "Private messages")
     width: 600; height: 400
     minimumWidth: 420; minimumHeight: 260
     visible: false
@@ -20,7 +20,6 @@ ApplicationWindow {
     font.pixelSize: C.fontPx
     color: palette.window
 
-    function tr(s) { return qsTranslate("mailboxWindow", s) }
 
     property string activePartner: ""
     readonly property int pmRevision: Lobby.privateMessagesRevision
@@ -93,7 +92,7 @@ ApplicationWindow {
     WTreeWidget {
         id: partnerList
         x: 9; y: 9; width: 170; height: mb.height - 18 - deleteButton.height - 6
-        headers: [mb.tr("Conversations")]
+        headers: [qsTranslate("PrivateMessageDialog", "Conversations")]
         columnWidths: [168]
         sortIndicator: false
         rows: mb.partners.map(function(p) {
@@ -108,7 +107,7 @@ ApplicationWindow {
         id: deleteButton
         x: 9; y: mb.height - 9 - height; width: 170; height: 24
         enabled: mb.activePartner !== ""
-        text: mb.tr("Delete conversation")
+        text: qsTranslate("PrivateMessageDialog", "Delete conversation")
         icon.source: "qrc:/gfx/list-remove.png"
         onClicked: confirm.open()
     }
@@ -116,7 +115,7 @@ ApplicationWindow {
         id: header
         x: 188; y: 9; width: mb.width - 197; height: 20
         font.bold: true
-        text: mb.activePartner !== "" ? mb.tr("Conversation with %1").arg(mb.activePartner) : mb.tr("No conversation selected")
+        text: mb.activePartner !== "" ? qsTranslate("PrivateMessageDialog", "Conversation with %1").arg(mb.activePartner) : qsTranslate("PrivateMessageDialog", "No conversation selected")
     }
     WTextBrowser {
         id: history
@@ -146,13 +145,13 @@ ApplicationWindow {
         id: sendButton
         x: mb.width - 9 - width; y: input.y; width: 80; height: 24
         enabled: mb.canSend
-        text: mb.tr("Send")
+        text: qsTranslate("PrivateMessageDialog", "Send")
         icon.source: "qrc:/gfx/mail.png"
         onClicked: mb.send()
     }
     WMessageBox { id: confirm
-        title: mb.tr("Delete conversation")
-        text: mb.tr("Delete the conversation with %1?").arg(mb.activePartner)
+        title: qsTranslate("PrivateMessageDialog", "Delete conversation")
+        text: qsTranslate("PrivateMessageDialog", "Delete the conversation with \"%1\"?").arg(mb.activePartner)
         buttons: ["yes", "no"]
         onAccepted: { var gone = mb.activePartner; mb.activePartner = ""; Lobby.deletePrivateConversation(gone) }
     }

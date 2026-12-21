@@ -9823,4 +9823,87 @@ and go back to the lobby?</source>
         <translation>Hai &lt;b&gt;%1&lt;/b&gt; %2 contra vostede.&lt;br&gt;Faltan &lt;b&gt;%3&lt;/b&gt; votos para que o expulsen.</translation>
     </message>
 </context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>Aceptar</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Gardar</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Pechar</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Restablecer</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Axuda</translation>
+    </message>
+    <message>
+        <source>Don&apos;t Save</source>
+        <translation>Non gardar</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Descartar</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Si</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Si a &amp;todo</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Non</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;on a todo</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Gardalo todo</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Interromper</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Volver intentar</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorar</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Valores predeterminados</translation>
+    </message>
+    <message>
+        <source>Close without Saving</source>
+        <translation>Pechar sen gardar</translation>
+    </message>
+</context>
 </TS>

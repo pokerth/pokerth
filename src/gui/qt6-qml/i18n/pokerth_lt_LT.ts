@@ -8128,4 +8128,87 @@ ir grįžti į fojė?</translation>
         <translation>Jūs turite &lt;b&gt;%1&lt;/b&gt; %2 prieš tave.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; balso ar balsų reikia pašalinimui.</translation>
     </message>
 </context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>GERAI</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Įšsaugoti</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Atidaryti</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Uždaryti</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Naudoti</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <translation>Į pradžią</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pagalba</translation>
+    </message>
+    <message>
+        <source>Don&apos;t Save</source>
+        <translation>Neišsaugoti</translation>
+    </message>
+    <message>
+        <source>Discard</source>
+        <translation>Atmesti</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Taip</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>&amp;Viskam taip</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Viskam n&amp;e</translation>
+    </message>
+    <message>
+        <source>Save All</source>
+        <translation>Išsaugoti visus</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Nutraukti</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Pakartoti</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoruoti</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Atstatyti numatytuosius</translation>
+    </message>
+    <message>
+        <source>Close without Saving</source>
+        <translation>Uždaryti be išsaugojimo</translation>
+    </message>
+</context>
 </TS>

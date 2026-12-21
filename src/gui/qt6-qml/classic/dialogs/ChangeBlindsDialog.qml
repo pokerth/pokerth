@@ -143,7 +143,7 @@ WDialog {
     }
 
     WDialogButtonBox {
-        x: 277; y: 362
+        x: 443 - width; y: 362   // right edge of the button box (277 + 166)
         onAccepted: dlg.accept()
         onRejected: dlg.reject()
     }
