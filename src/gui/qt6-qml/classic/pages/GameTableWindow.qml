@@ -218,6 +218,9 @@ ApplicationWindow {
 
     Timer { id: callBlockTimer; interval: 1000; onTriggered: callCheckBtn.eatEvents = false }
 
+    // label_WinningCombination shown: the board grid re-lays out (showdown)
+    readonly property bool sdLayout: GameTable.winningHandText !== ""
+
     // ---- Stop / Start (gameTableImpl::breakButtonClicked, local games) -----
     property int breakState: 0          // 0 Stop, 1 stopping (disabled), 2 Start
     property bool breakBlink: false
@@ -479,20 +482,32 @@ ApplicationWindow {
             color: table.st.BoardSmallTextColor || "#669900"
             verticalAlignment: Text.AlignVCenter
         }
-        BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+        // label_WinningCombination: the board grid row 1 (colspan 5) holds the
+        // renderActionStyleText() pixmap; while it is shown the grid gives it
+        // 37 px and the text rows above shrink (gameTableImpl::postRiverRunAnimation2)
+        Image {
+            x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 206 : 229) + canvas.dBoard + canvas.oy(0.5)
+            width: 600; height: table.sdLayout ? 37 : 14
+            fillMode: Image.Pad; horizontalAlignment: Image.AlignHCenter; verticalAlignment: Image.AlignVCenter
+            visible: table.sdLayout; cache: false; smooth: false
+            z: 1    // the label is created after the board card labels (above them)
+            source: table.sdLayout ? "image://classicicon/actiontext/" + (Qt.platform.os === "windows" ? 18 : 17)
+                                     + "/" + encodeURIComponent(GameTable.winningHandText) : ""
+        }
+        BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: table.sdLayout ? 20 : 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter; text: table.str.pot }
-        BoardText { x: 212 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
-        BoardText { x: 289 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 90; height: 16; text: L.amount(GameTable.pot) }
-        BoardText { x: 212 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
-        BoardText { x: 289 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 90; height: 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
+        BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
+        BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 11 : 16; text: L.amount(GameTable.pot) }
+        BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 10 : 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
+        BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 10 : 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
 
-        BoardText { x: 670 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 142; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+        BoardText { x: 670 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 142; height: table.sdLayout ? 20 : 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter
                     text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
-        BoardText { x: 670 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
-        BoardText { x: 743 + canvas.ox(0.5); y: 187 + canvas.dBoard + canvas.oy(0.5); width: 69; height: 16; text: GameTable.gameId }
-        BoardText { x: 670 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
-        BoardText { x: 743 + canvas.ox(0.5); y: 205 + canvas.dBoard + canvas.oy(0.5); width: 69; height: 16; text: GameTable.handNumber }
+        BoardText { x: 670 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 70; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
+        BoardText { x: 743 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 69; height: table.sdLayout ? 11 : 16; text: GameTable.gameId }
+        BoardText { x: 670 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 70; height: table.sdLayout ? 10 : 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
+        BoardText { x: 743 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 69; height: table.sdLayout ? 10 : 16; text: GameTable.handNumber }
 
         Repeater {
             model: 5

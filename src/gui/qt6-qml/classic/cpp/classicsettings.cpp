@@ -16,6 +16,9 @@
  * along with this program.  If not, see <http://www.gnu.org/licenses/>.     *
  *****************************************************************************/
 #include "classicsettings.h"
+#include <QFontMetricsF>
+#include <QPainterPath>
+#include <QPainter>
 
 #include "configfile.h"
 #include "game_defs.h"
@@ -409,8 +412,48 @@ QString ClassicSettings::importAvatar(const QString &path) const
 	return AvatarImport::importImage(path, QString::fromUtf8(m_config->readConfigString("UserDataDir").c_str()));
 }
 
+// GameTableStyleReader::renderActionStyleText(): black text with a yellow
+// 3 px outline (like action_winner.png), DejaVu Sans bold
+static QPixmap renderActionStyleText(const QString &text, int pixelSize)
+{
+	if (text.isEmpty())
+		return QPixmap();
+	QFont font("DejaVu Sans");
+	font.setPixelSize(pixelSize);
+	font.setBold(true);
+	QFontMetricsF fm(font);
+	const int outlineWidth = 3;
+	const int padding = 6;
+	QRectF textBounds = fm.boundingRect(QRectF(0, 0, 10000, 10000), Qt::AlignLeft | Qt::AlignTop, text);
+	int w = static_cast<int>(textBounds.width()) + 2 * outlineWidth + 2 * padding;
+	int h = static_cast<int>(textBounds.height()) + 2 * outlineWidth + 2 * padding;
+	QPixmap pixmap(w, h);
+	pixmap.fill(Qt::transparent);
+	QPainter painter(&pixmap);
+	painter.setRenderHint(QPainter::Antialiasing);
+	painter.setRenderHint(QPainter::TextAntialiasing);
+	QPainterPath path;
+	path.addText(padding + outlineWidth, padding + outlineWidth + fm.ascent(), font, text);
+	painter.setPen(QPen(Qt::yellow, outlineWidth, Qt::SolidLine, Qt::RoundCap, Qt::RoundJoin));
+	painter.setBrush(Qt::NoBrush);
+	painter.drawPath(path);
+	painter.setPen(Qt::NoPen);
+	painter.setBrush(Qt::black);
+	painter.drawPath(path);
+	return pixmap;
+}
+
 QPixmap ClassicIconProvider::requestPixmap(const QString &id, QSize *size, const QSize &requestedSize)
 {
+	// image://classicicon/actiontext/<pixel size>/<text> (label_WinningCombination)
+	if (id.startsWith(QLatin1String("actiontext/"))) {
+		const int slash = id.indexOf(QLatin1Char('/'), 11);
+		const int px = id.mid(11, slash - 11).toInt();
+		const QPixmap pm = renderActionStyleText(QUrl::fromPercentEncoding(id.mid(slash + 1).toUtf8()), px > 0 ? px : 17);
+		if (size)
+			*size = pm.size();
+		return pm;
+	}
 	QStyle::StandardPixmap sp = QStyle::SP_MessageBoxInformation;
 	if (id == "warning")
 		sp = QStyle::SP_MessageBoxWarning;
