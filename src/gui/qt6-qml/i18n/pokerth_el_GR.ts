@@ -6166,4 +6166,180 @@ This first-small-blind-value will be set to maximum allowed value.</source>
         <translation>Ο server του PokerTH δεν υποστηρίζει αυτή την έκδοση του παιχνιδιού.&lt;br&gt;Παρακαλώ επισκεφθείτε την διεύθυνση &lt;a href=&quot;https://www.pokerth.net/&quot; target=&quot;_blank&quot;&gt;https://www.pokerth.net&lt;/a&gt; και &quot;κατεβάστε&quot; την τελευταία έκδοση.</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Δεν παραδόθηκε: ο/η %1 παίζει ακόμη και έχει ήδη μηνύματά σας σε αναμονή. Μπορείτε να γράψετε ξανά μόλις ο/η %1 επιστρέψει στο λόμπι.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>Ο/Η %1 παίζει αυτή τη στιγμή. Τα μηνύματά σας θα παραδοθούν μόλις ο/η %1 επιστρέψει στο λόμπι.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Λάθος Δικτύου</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Όνομα:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Σύνδεση με το Server</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Γίνεται σύνδεση με το Server ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Αναζήτηση διεύθυνσης...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Γίνεται σύνδεση με το server...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Έναρξη συνεδρίας...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Σύνδεση επιτυχής!</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internet Game Lobby</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Πληροφορίες Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Συνδεδεμένοι Παίχτες</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Συμπλήρωση με παίχτες-υπολογιστή</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Λίστα Χειροκίνητων Blinds:</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobby-Chat</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Έναρξη παιχνιδιού. Παρακαλώ περιμένετε...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Είσοδος σε πριβέ Παιχνίδι</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Επιχειρείτε να εισέλθετε σε ένα πριβέ παιχνίδι. Παρακαλώ δώστε τον κωδικό!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>ανοιχτό</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Πληροφορίες Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>σε εξέλιξη</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>παιχνίδια σε εξέλιξη: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>Ανοιχτά παιχνίδια: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>Συνδεδεμένοι παίχτες: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>μοιρασιές</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>λεπτά</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>διπλά blinds</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>Σειρά χειροκίνητων blinds</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Πρόβλημα στον Server</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Δεν χρειάζεται να διώξεις τον εαυτό σου απ&apos; το παιχνίδι!</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Το άβαταρ σου δεν εμφανίζεται πλέον</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Οι άλλοι παίκτες δεν βλέπουν πια το άβαταρ σου: η εικόνα ξεπερνά όσα δέχεται ο διακομιστής – στο μέγεθος αρχείου ή στις διαστάσεις.
+
+Να τη σμικρύνει το PokerTH για σένα; Το νέο άβαταρ θα ισχύσει από την επόμενη σύνδεση.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Λάθος Αρχείου Εικόνας</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Η εικόνα δεν ήταν δυνατό να μετατραπεί.
+Επίλεξε άλλο άβαταρ στις ρυθμίσεις!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Το άβαταρ προσαρμόστηκε</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Το άβαταρ σου σμικρύνθηκε. Οι άλλοι παίκτες θα το δουν ξανά μετά την επόμενη σύνδεσή σου.</translation>
+    </message>
+</context>
 </TS>

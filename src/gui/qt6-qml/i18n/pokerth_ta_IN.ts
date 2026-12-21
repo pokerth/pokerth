@@ -6877,4 +6877,315 @@ Please reenter the password and try again.</source>
         <translation>போகர்டேஹோ %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>வழங்கப்படவில்லை: %1 இன்னும் விளையாடிக்கொண்டிருக்கிறார், உங்கள் செய்திகள் ஏற்கனவே காத்திருக்கின்றன. %1 வரவேற்பறைக்குத் திரும்பியதும் மீண்டும் எழுதலாம்.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 தற்போது விளையாடிக்கொண்டிருக்கிறார். %1 வரவேற்பறைக்குத் திரும்பியதும் உங்கள் செய்திகள் வழங்கப்படும்.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>கணினி விளையாட்டு வலை செயல் இழந்தது </translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>விளையாடும் பெயர்:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>விளையாட்டு வழங்கியுடன் சேர்க</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>விளையாட்டு வளங்கியுடனான சேர்க்கை நடைபெற்றுகொண்டிருக்கிறது ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>விளையாட்டு வழங்கியின் முகவரியை சரி பார்த்துக்கொண்டிருக்கிறது ...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>விளையாட்டு வழங்கியுடனான சேர்க்கை நடைபெற்றுகொண்டிருக்கிறது ...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>விளையாட்டு வழங்கியுடனான சேர்க்கை ஆரம்பமாகிறது ...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>விளையாட்டு வழங்கியுடனான சேர்க்கை உருவாகிவிட்டது!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>விளையாட்டு வழங்கிகளின் பட்டியலை படித்துக்கொண்டிருக்கிறது ...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>இணையதள விளையாட்டின் வரவேற்ப்பறை</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>விளையாட்டை பற்றிய செய்தி</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>விளையாட்டு முறை:</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>தொடர்பில் இருக்கும் விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>மீதமுள்ள இடங்களை கணினி விளையாட்டு வீரர்கள் ஆக மாற்றுக</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Sவிளையாட்டை தொடங்குக </translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Kவிளையாட்டு வீரரை துரத்துக</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>சுய பந்தயத்தொகையின் பட்டியல்:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Lவிளையாட்டை விட்டு வெளியேறு</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Cவிளையாட்டை உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Jவிளையாட்டில் சேர்க</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - விளையாட்டு பட்டியலின் வடிகட்டி இல்லை</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - ஓடிக்கொண்டிருக்கும் விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - ஓடிக்கொண்டிருக்கும் &amp; ஆட்டக்காரர்கள் நிரம்பாத விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - ஓடிக்கொண்டிருக்கும் &amp; ஆட்டக்காரர்கள் நிரம்பாத &amp; தனியார்-அல்லாத விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - ஓடிக்கொண்டிருக்கும் &amp; ஆட்டக்காரர்கள் நிரம்பாத &amp; தனியார் விளையாட்டுகளை காட்டுக</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>வரவேற்பறை-உரையாடல்</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>விளையாட்டு ஆரம்பமாகிறது. தயவு செய்து காத்திருக்கவும் ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>ஒரு தனியார் விளையாட்டில் இணைந்துகொண்டிருக்கிறது</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>நீங்கள் ஒரு தனியார் விளையாட்டில் இணைய போகிறீர்கள். தயவு செய்து இரகசிய சொல்லை தரவும்!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>திற</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>விளையாட்டை பற்றிய செய்தி</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>வீரரின் தற்போதைய நிலவரம் </translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>விளையாட்டு வீரரை விளையாட அழையுங்கள்</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>விளையாட்டு வீரரை புறக்கணிக்கவும்</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>சாதாரண</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>பதிவு செய்த விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>அழைக்கப்பட்ட விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>தரவரிசை விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>நடைபெற்றுகொண்டிருக்கும்</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>நடைபெற்றுகொண்டிருக்கும் விளையாட்டு: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>ஆரம்பித்த விளையாட்டுகள்: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>இணைந்துள்ள விளையாட்டு வீரர்கள்: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>சுற்றுகள்</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>நொடிகள்</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>இரட்டிப்பு பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>சுய பந்தயத்தொகை வரிசை</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>விளையாட்டு வழங்கியில் பிழை</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>உங்களை நீங்களே விளையாட்டிலிருந்து வெளியே தள்ள கூடாது!</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>விளையாட்டு வீரரை அழையுங்கள் ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>விளையாட்டு வீரரை புறக்கணிக்கவும் ...</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>போகர்டேஹோ - செய்தி தகவல்</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>போகர்டேஹோ - வினா</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>உங்கள் அவதார் இனி காட்டப்படாது</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>மற்ற வீரர்களுக்கு உங்கள் அவதார் இனி தெரியாது: படம் சேவையகம் அனுமதிக்கும் அளவை மீறுகிறது - கோப்பு அளவிலோ படப் பரிமாணங்களிலோ.
+
+PokerTH அதைச் சிறிதாக்கட்டுமா? புதிய அவதார் அடுத்த முறை உள்நுழையும்போது செயல்படும்.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>அவதார் கோப்பையின் பிழை</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>படத்தை மாற்ற முடியவில்லை.
+அமைப்புகளில் வேறு அவதாரைத் தேர்ந்தெடுக்கவும்!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>அவதார் சரிசெய்யப்பட்டது</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>உங்கள் அவதார் சிறிதாக்கப்பட்டது. அடுத்த முறை உள்நுழைந்த பிறகு மற்ற வீரர்கள் அதை மீண்டும் பார்ப்பார்கள்.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>இணையதள விளையாட்டு நுழைவு</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>பதிவான விளையாட்டு வீரர்கள்</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>உபயோகிக்கும் பெயர்:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>இரகசிய வார்த்தை:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>இரகசிய வார்த்தையை பதிவு செய் (தகுந்தது அல்ல)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>விருந்தாளியாக நுழைக</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>நுழைவு</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>வேண்டாம்</translation>
+    </message>
+</context>
 </TS>

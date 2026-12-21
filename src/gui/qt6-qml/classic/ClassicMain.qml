@@ -5,6 +5,8 @@ import QtQuick.Controls.Fusion
 import "components"
 import "pages"
 import "dialogs"
+import "dialogs/internet"
+import "widgets"
 import "components/classic.js" as C
 import "../config" as Config
 
@@ -55,6 +57,13 @@ ApplicationWindow {
     }
     function closeGameTable() {
         if (gameTableLoader.item) gameTableLoader.item.saveGeometry()
+        if (GameTable.isInternetGameRunning()) {
+            // network table: back into the lobby (gameLobbyDialogImpl)
+            Lobby.leaveGame()
+            gameTableLoader.active = false
+            lobbyDialog.start()
+            return
+        }
         GameTable.endLocalGame()
         gameTableLoader.active = false
         startWindow.show()
@@ -69,7 +78,79 @@ ApplicationWindow {
             onSettingsRequested: settingsDialog.openDialog(true)
         }
     }
-    function internetGame() { console.log("[classic] internet game: todo") }
+    // ---- Internet game (startWindowImpl::callGameLobbyDialog/joinGameLobby)
+    function internetGame() {
+        if (SettingsManager.readConfigString("MyName") === "Human Player") {
+            nickDialog.ask(qsTranslate("changeContentDialog", "Change Content"),
+                           qsTranslate("changeContentDialogImpl", "You cannot join Internet-Game-Lobby with \"Human Player\" as nickname.\nPlease choose another one."),
+                           false, function(name) {
+                               if (name.trim() === "" || name === "Human Player") return
+                               ClassicMode.settings.writeString("MyName", name.trim())
+                               SettingsManager.saveConfig()
+                               startWindow.joinGameLobby()
+                           }, SettingsManager.readConfigString("MyName"), 12)
+        } else {
+            joinGameLobby()
+        }
+    }
+    function joinGameLobby() {
+        connectDialog.start()
+        ServerConnection.connectAskingLogin()
+    }
+    WInputDialog { id: nickDialog }
+    ConnectToServerDialog {
+        id: connectDialog
+        onRejected: if (!startWindow.lobbyUp) ServerConnection.cancelConnection()
+    }
+    InternetLoginDialog {
+        id: loginDialog
+        onLogin: function(name, password, guest, remember) {
+            ServerConnection.submitLogin(name, password, guest, remember)
+        }
+        onRejected: if (!startWindow.lobbyUp) { connectDialog.close(); ServerConnection.cancelConnection() }
+    }
+    property bool lobbyUp: false
+    Connections {
+        target: ServerConnection
+        function onLoginRequested() { loginDialog.start() }
+        function onShowLobby() { startWindow.showLobby() }
+        function onConnectionSucceeded() { startWindow.showLobby() }
+        function onConnectionFailed(message) {
+            connectDialog.close(); loginDialog.close()
+            if (startWindow.lobbyUp) { lobbyDialog.hide(); startWindow.lobbyUp = false; startWindow.show() }
+            netError.warning(qsTranslate("MyMessageDialog", "Error"), message)
+        }
+    }
+    function showLobby() {
+        if (lobbyUp) return
+        lobbyUp = true
+        connectDialog.close(); loginDialog.close()
+        startWindow.hide()
+        lobbyDialog.start()
+    }
+    function leaveLobby() {
+        if (!lobbyUp) return
+        lobbyUp = false
+        Lobby.leaveServer()
+        mailbox.close()
+        startWindow.show()
+    }
+    LobbyDialog {
+        id: lobbyDialog
+        onClosed: startWindow.leaveLobby()
+        onMailboxRequested: function(playerName) { mailbox.openWith(playerName) }
+    }
+    MailboxWindow { id: mailbox }
+    WMessageBox { id: netError }
+    Connections {
+        target: Lobby
+        // MSG_NET_GAME_CLIENT_START: the lobby gives way to the table
+        function onGameStarted() {
+            if (!startWindow.lobbyUp) return
+            lobbyDialog.hide()
+            gameTableLoader.active = true
+        }
+    }
     function createNetworkGame() { console.log("[classic] create network game: todo") }
     function joinNetworkGame() { console.log("[classic] join network game: todo") }
     function showLogs() { console.log("[classic] logs: todo") }

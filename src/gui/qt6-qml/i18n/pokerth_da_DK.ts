@@ -6872,4 +6872,236 @@ Indtast venligst adgangskoden igen.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Ikke leveret: %1 spiller stadig og har allerede ventende beskeder fra dig. Du kan skrive igen, når %1 er tilbage i lobbyen.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 spiller lige nu. Dine beskeder bliver leveret, når %1 er tilbage i lobbyen.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Netværksfejl</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Navn:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Tilslut til server</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Tilslutter til server...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Bestemmer adresse...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Tilslutter til server...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Starter session...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Tilslutning oprettet!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Indlæser serverliste...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internet-spil lobby</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spilinformation</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Tilsluttede spillere</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Fyld op med computermodstandere</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Start spil</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Smid spiller ud</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Manuel blinds-liste:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Forlad spillet</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Opret spil</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Deltag i spil</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Intet spillelist-filter</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Vis åbne spil</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Vis åbne &amp; ledige spil</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 -Vis åbne, ledige og ikke-private spil</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Vis åbne, ledige og private spil</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobby-chat</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Starter spil. Vent venligst ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Tilslut et privat spil</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Du er ved at tilslutte et privat spil. Indtast venligst adgangskode!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>åben</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Spilinformation</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spil</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spillere</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tilstand</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>igangværende</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>igangværende spil: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>åbne spil: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>tilsluttede spillere: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hænder</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutter</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>dobbelt blinds</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>manuel blinds-orden</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Server fejl</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Du skal ikke smide dig selv ud af dette spil!</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Din avatar vises ikke længere</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Andre spillere kan ikke længere se din avatar: billedet overskrider, hvad serveren accepterer – i filstørrelse eller i mål.
+
+Skal PokerTH formindske det for dig? Den nye avatar træder i kraft ved næste login.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fil fejl</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Billedet kunne ikke konverteres.
+Vælg en anden avatar i indstillingerne!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar justeret</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Din avatar er blevet formindsket. Andre spillere kan se den igen efter dit næste login.</translation>
+    </message>
+</context>
 </TS>

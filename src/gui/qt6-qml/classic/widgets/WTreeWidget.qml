@@ -1,9 +1,10 @@
 import QtQuick
 import QtQuick.Controls.Fusion
 
-// QTreeWidget as a flat list with header (Fusion): rows of columns,
-// optional icon in column 0 and 2, one current row.
-// rows: [{ cols: ["a", "b"], icon0: url, icon2: url, tip: "" }, ...]
+// QTreeWidget/QTreeView as a flat list with header (Fusion): rows of columns,
+// optional icons, one current row.
+// rows: [{ cols: ["a", "b"], icons: [url, ...] (or icon0/icon2),
+//          bg: color, fg: color, italic: bool, bold: bool, tip: "" }, ...]
 Rectangle {
     id: tv
     property var headers: []
@@ -13,7 +14,14 @@ Rectangle {
     property int sortColumn: 0
     property bool sortIndicator: true
     property bool sortAscending: true
+    property bool headerVisible: true
+    // the header sorts on click (QHeaderView sectionClicked); the owner sorts
+    property bool sortOnHeaderClick: false
     signal activated(int row)
+    signal doubleClicked(int row)
+    signal headerClicked(int column)
+    // right click on a row (x/y in the tree's coordinates)
+    signal contextMenuRequested(int row, real x, real y)
     color: enabled ? palette.base : palette.window
     border.color: Qt.darker(palette.window, 1.3)
     clip: true
@@ -28,7 +36,7 @@ Rectangle {
             var m = Math.ceil(tfm.advanceWidth(headers[c])) + 6 + (sortIndicator && c === sortColumn ? 15 : 0)
             for (var r = 0; r < rows.length; ++r) {
                 var cell = ((rows[r].cols || [])[c] || "")
-                var ic = (c === 0 && rows[r].icon0) || (c === 2 && rows[r].icon2)
+                var ic = iconOf(rows[r], c)
                 m = Math.max(m, Math.ceil(tfm.advanceWidth(cell)) + 6 + (ic ? 20 : 0))
             }
             w.push(m)
@@ -39,7 +47,11 @@ Rectangle {
     onCurrentRowChanged: if (currentRow >= 0) view.positionViewAtIndex(currentRow, ListView.Contain)
     onHeadersChanged: if (resizeToContents) fitColumns()
 
-    readonly property int headerHeight: 18
+    function iconOf(row, c) {
+        if (row.icons) return row.icons[c] || ""
+        return c === 0 ? (row.icon0 || "") : c === 2 ? (row.icon2 || "") : ""
+    }
+    readonly property int headerHeight: headerVisible ? 18 : 0
     readonly property int rowHeight: 18
 
     function colX(i) { var x = 0; for (var k = 0; k < i; ++k) x += (columnWidths[k] || 100); return x }
@@ -48,6 +60,7 @@ Rectangle {
     Row {
         id: header
         x: 1 - view.contentX; y: 1
+        visible: tv.headerVisible
         Repeater {
             model: tv.headers
             Rectangle {
@@ -66,6 +79,11 @@ Rectangle {
                     font: tv.Window.window ? tv.Window.window.font : Qt.application.font
                     color: tv.enabled ? tv.palette.buttonText : tv.palette.disabled.buttonText
                     width: parent.width - 6; elide: Text.ElideRight
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    enabled: tv.sortOnHeaderClick
+                    onClicked: tv.headerClicked(index)
                 }
                 Canvas {   // sort indicator
                     visible: tv.sortIndicator && index === tv.sortColumn
@@ -97,12 +115,12 @@ Rectangle {
             required property var modelData
             width: view.contentWidth; height: tv.rowHeight
             readonly property bool sel: index === tv.currentRow
-            color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : "transparent"
+            color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : (modelData.bg || "transparent")
             Repeater {
                 model: tv.headers.length
                 Item {
                     x: tv.colX(index); width: tv.columnWidths[index] || 100; height: rowItem.height
-                    readonly property url ic: index === 0 ? (rowItem.modelData.icon0 || "") : index === 2 ? (rowItem.modelData.icon2 || "") : ""
+                    readonly property url ic: tv.iconOf(rowItem.modelData, index)
                     Image { id: icon; x: 3; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16
                             sourceSize.width: 16; sourceSize.height: 16
                             source: parent.ic; visible: parent.ic != ""; opacity: tv.enabled ? 1 : 0.4 }
@@ -110,12 +128,28 @@ Rectangle {
                         x: icon.visible ? 23 : 3
                         anchors.verticalCenter: parent.verticalCenter
                         text: (rowItem.modelData.cols || [])[index] || ""
-                        font: tv.Window.window ? tv.Window.window.font : Qt.application.font
-                        color: rowItem.sel ? tv.palette.highlightedText : (tv.enabled ? tv.palette.text : tv.palette.disabled.text)
+                        font.family: (tv.Window.window ? tv.Window.window.font : Qt.application.font).family
+                        font.pixelSize: (tv.Window.window ? tv.Window.window.font : Qt.application.font).pixelSize
+                        font.italic: !!rowItem.modelData.italic
+                        font.bold: !!rowItem.modelData.bold
+                        width: parent.width - x - 3; elide: Text.ElideRight
+                        color: rowItem.sel ? tv.palette.highlightedText
+                             : (rowItem.modelData.fg || (tv.enabled ? tv.palette.text : tv.palette.disabled.text))
                     }
                 }
             }
-            MouseArea { anchors.fill: parent; onClicked: { tv.currentRow = rowItem.index; tv.activated(rowItem.index) } }
+            MouseArea {
+                anchors.fill: parent
+                acceptedButtons: Qt.LeftButton | Qt.RightButton
+                onClicked: function(mouse) {
+                    tv.currentRow = rowItem.index; tv.activated(rowItem.index)
+                    if (mouse.button === Qt.RightButton) {
+                        var p = mapToItem(tv, mouse.x, mouse.y)
+                        tv.contextMenuRequested(rowItem.index, p.x, p.y)
+                    }
+                }
+                onDoubleClicked: tv.doubleClicked(rowItem.index)
+            }
         }
     }
 }

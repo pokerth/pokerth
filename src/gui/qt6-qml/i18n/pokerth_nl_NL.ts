@@ -7106,4 +7106,444 @@ Voer het wachtwoord opnieuw in en probeer het opnieuw.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Niet bezorgd: %1 speelt nog en er wachten al berichten van u. U kunt weer schrijven zodra %1 terug is in de lobby.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 speelt op dit moment. Uw berichten worden bezorgd zodra %1 terug is in de lobby.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Netwerkfout</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Naam:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Opslaan in configuratie</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>U kunt met de standaardnaam geen verbinding maken met de lobby van het internetspel.
+Kies een andere naam.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Spelersnaam:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Uw spelersnaam is al in gebruik door een andere speler.
+Kies een andere naam.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>De spelersnaam is te kort, te lang of ongeldig. Kies een andere naam.</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Naam van spel:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Verbinding maken met de server</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Verbinding maken met de server ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Adres opzoeken...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Verbinding maken met de server ...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Sessie starten...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Er is verbinding gemaakt.</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Serverlijst lezen...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobby - Chat</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Info over spel</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Spelers met verbinding</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Tafel vullen met computerspelers</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startgeld:</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Eigen lijst met blinds:</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Lobby van internetspel</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>Speler zoeken ...</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltype:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Eerste kleine blind:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Interval verhoging blinds:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Verhoogmodus blinds:</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Spel starten</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>Speler ver&amp;wijderen</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Sorteren op alfabet</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Sorteren op land</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Niet-actieve spelers weergeven</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>Spel &amp;verlaten</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>Spel ma&amp;ken</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Meedoen met spel</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Lijst met spellen niet filteren</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Open spellen weergeven</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Open spellen weergeven die nog niet vol zijn</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Open niet-privéspellen weergeven die nog niet vol zijn</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Open privéspellen weergeven die nog niet vol zijn</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Game Info</source>
+        <translation>Info over spel</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverfout</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>U mag zichzelf niet uit dit spel verwijderen.</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Aanwezige spelers</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Speler uitnodigen</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Speler negeren</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Spelersinfo ...</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Alleen geregistreerde spelers</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Alleen uitgenodigde spelers</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Spel voor ranking</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Meedoen met een privéspel</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>U wilt meedoen met een privéspel. Voer het wachtwoord in.</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>bezig</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>open</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>hand(en)</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>min.</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>verdubbelen</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>eigen lijst</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>Speler zoeken ...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Alleen geregistreerde spelers kunnen chatten.</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>%1 uitnodigen</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>%1 negeren</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 speelt in &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 speelt momenteel niet.</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 heeft de uitnodiging voor %2 afgeslagen.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 is bezig en kan niet meedoen met %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Het spel begint over&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconden.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Speler uitnodigen ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Speler negeren ...</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Er wordt meegedaan aan een spel van het type &quot;alleen op uitnodiging&quot;.
+Andere spelers kunnen worden uitgenodigd door op hun naam te rechtsklikken in de lijst Aanwezige spelers.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Uitnodiging ontvangen van &lt;b&gt;%2&lt;/b&gt; voor spel &lt;b&gt;%1&lt;/b&gt;.&lt;br&gt;Meedoen met dit spel?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Er zullen geen chatberichten of speluitnodigingen meer worden ontvangen van deze gebruiker. &lt;br&gt;Speler &lt;b&gt;%1&lt;/b&gt; werkelijk op de lijst Genegeerde spelers zetten?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Infobericht</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Vraag</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Spel starten. Een ogenblik geduld ...</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Spel</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Spelers</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Status</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>%1 spel(len) bezig</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>%1 open spel(len)</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>%1 speler(s) met verbinding</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Je avatar wordt niet meer getoond</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Andere spelers zien je avatar niet meer: de afbeelding overschrijdt wat de server accepteert, in bestandsgrootte of in afmetingen.
+
+Moet PokerTH de afbeelding voor je verkleinen? De nieuwe avatar wordt actief bij je volgende aanmelding.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Bestandsfout bij het openen van de avatar</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>De afbeelding kon niet worden omgezet.
+Kies een andere avatar in de instellingen!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar aangepast</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Je avatar is verkleind. Andere spelers zien hem weer na je volgende aanmelding.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Login voor internetspel</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Geregistreerde gebruiker</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Gebruikersnaam:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Wachtwoord:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Wachtwoord onthouden (niet aanbevolen)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Als gast inloggen</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Inloggen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+</context>
 </TS>

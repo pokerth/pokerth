@@ -1,0 +1,555 @@
+import QtQuick
+import QtQuick.Window
+import QtQuick.Controls.Fusion
+
+import "../../widgets"
+import "../../components"
+import "../../components/classic.js" as C
+
+// gamelobbydialog.ui / gameLobbyDialogImpl: players, games, lobby chat and the
+// info of the selected (or joined) game. A window of its own (Qt::Window,
+// resizable); the geometry comes from Qt's layouts of the .ui form.
+ApplicationWindow {
+    id: lobby
+    objectName: "gameLobbyDialog"
+    title: qsTranslate("gameLobbyDialog", "Internet Game Lobby")
+    width: 875; height: 570
+    visible: false
+    font.family: C.fontFamily
+    font.pixelSize: C.fontPx
+    color: palette.window
+
+    signal createGameRequested()
+    signal closed()
+    signal mailboxRequested(string playerName)
+
+    function tr(s) { return qsTranslate("gameLobbyDialog", s) }
+    function trImpl(s) { return qsTranslate("gameLobbyDialogImpl", s) }
+
+    // ---- state as in gameLobbyDialogImpl --------------------------------
+    property bool inGame: Lobby.isInGame
+    property bool isGameAdmin: Lobby.isCurrentGameAdmin
+    property int selectedGameId: 0          // a game picked in the list (not joined)
+    readonly property int infoGameId: inGame ? Lobby.currentGameId : selectedGameId
+    readonly property bool guestMode: Lobby.isMyPlayerGuest
+
+    FormLayout {
+        id: formLayout
+        form: "gameLobbyDialog"
+        window: lobby
+        collectState: function(st) {
+            var labels = ["label_connectedPlayersCounter", "label_runningGamesCounter", "label_openGamesCounter",
+                          "label_rankings", "label_pokerthDotNet", "label_spectate", "label_typeText",
+                          "label_StartCash", "label_SmallBlind", "label_blindsRaiseIntervall",
+                          "label_blindsRaiseMode", "label_blindsList", "label_GameTiming"]
+            for (var i = 0; i < labels.length; ++i) {
+                var it = lobby.namedItem(labels[i])
+                if (it) st[labels[i]] = { text: it.text, visible: it.visible }
+            }
+            var vis = ["label_gameType", "label_gameDesc2", "label_gameDesc3", "label_gameDesc4", "label_gameDesc5",
+                       "label_gameDesc6", "label_gameDesc7", "label_typeIcon", "checkBox_fillUpWithComputerOpponents",
+                       "pushButton_StartGame", "pushButton_Kick", "pushButton_Leave", "pushButton_CreateGame",
+                       "pushButton_JoinGame", "groupBox_lobbyChat"]
+            for (var j = 0; j < vis.length; ++j) {
+                var v = lobby.namedItem(vis[j])
+                if (v) st[vis[j]] = Object.assign(st[vis[j]] || {}, { visible: v.visible })
+            }
+            st["label_typeIcon"].text = " "
+            st["label_mailbox"] = { text: lobby.mailboxHtml(":/gfx/mail.png") }
+        }
+    }
+    function namedItem(name) { return findNamed(lobby.contentItem, name) }
+    function findNamed(item, name) {
+        for (var i = 0; i < item.children.length; ++i) {
+            var c = item.children[i]
+            if (c.objectName === name) return c
+            var r = findNamed(c, name)
+            if (r) return r
+        }
+        return null
+    }
+
+    // gameLobbyDialogImpl::exec() / clearDialog()
+    function start() {
+        readDialogSettings()
+        selectedGameId = 0
+        groupBox_lobbyChat.visible = SettingsManager.readConfigInt("UseLobbyChat") !== 0
+        rebuildPlayers(); rebuildGames(); refreshGameInfo()
+        formLayout.relayout()
+        show(); raise(); requestActivate()
+        lineEdit_ChatInput.forceActiveFocus()
+    }
+    onClosing: function(close) { lobby.closed() }
+
+    // readDialogSettings() / writeDialogSettings()
+    function readDialogSettings() {
+        comboBox_gameListFilter.currentIndex = SettingsManager.readConfigInt("DlgGameLobbyGameListFilterIndex")
+        treeView_GameList.sortColumn = SettingsManager.readConfigInt("DlgGameLobbyGameListSortingSection")
+        treeView_GameList.sortAscending = SettingsManager.readConfigInt("DlgGameLobbyGameListSortingOrder") === 0
+        comboBox_nickListFilter.currentIndex = SettingsManager.readConfigInt("DlgGameLobbyNickListSortFilterIndex")
+    }
+    readonly property var cs: ClassicMode.settings
+
+    // ---- game list (updateGameItem, MyGameListSortFilterProxyModel) -----
+    property var games: []          // rows of the model, sorted and filtered
+    function gameRows() {
+        var list = [], m = Lobby.gameListModel
+        for (var i = 0; ; ++i) {
+            var g = m.get(i)
+            if (g.gameId === undefined) break
+            list.push(g)
+        }
+        return list
+    }
+    // "MeInThisGame" rows pass every filter
+    function passesFilter(g, mine) {
+        if (mine) return true
+        var open = g.gameMode === 1, nonfull = g.playerCount < g.maxPlayers
+        switch (comboBox_gameListFilter.currentIndex) {
+        case 1: return open
+        case 2: return open && nonfull
+        case 3: return open && nonfull && !g.isPrivate
+        case 4: return open && nonfull && g.isPrivate
+        case 5: return open && nonfull && g.gameType === 4
+        }
+        return true
+    }
+    readonly property var typeIcons: ["", "qrc:/gfx/player_play.png", "qrc:/gfx/registered.png",
+                                      "qrc:/gfx/list_add_user.png", "qrc:/gfx/cup.png"]
+    function sortKey(g, col) {
+        switch (col) {
+        case 0: return g.gameName.toLowerCase()
+        case 1: return g.playerCount * 1000 + g.maxPlayers
+        case 2: return g.gameMode === 2 ? 1 : 0
+        case 3: return g.gameType
+        case 4: return g.isPrivate ? 1 : 0
+        case 5: return ("0" + g.playerActionTimeoutSec).slice(-2)
+        }
+        return 0
+    }
+    function rebuildGames() {
+        var all = gameRows(), me = Lobby.currentGameId, inGameNow = Lobby.isInGame
+        var col = treeView_GameList.sortColumn, asc = treeView_GameList.sortAscending
+        var running = 0, open = 0
+        var list = []
+        for (var i = 0; i < all.length; ++i) {
+            var g = all[i]
+            if (g.gameMode === 2) ++running; else ++open
+            var mine = inGameNow && g.gameId === me
+            if (passesFilter(g, mine)) list.push({ g: g, mine: mine })
+        }
+        list.sort(function(a, b) {
+            var ka = sortKey(a.g, col), kb = sortKey(b.g, col)
+            var r = ka < kb ? -1 : ka > kb ? 1 : 0
+            return asc ? r : -r
+        })
+        games = list.map(function(e) { return e.g })
+        var green = "#7fff7f"    // QColor(0, 255, 0, 127) on white
+        treeView_GameList.rows = list.map(function(e) {
+            var g = e.g
+            return { cols: [g.gameName, g.playerCount + "/" + g.maxPlayers,
+                            g.gameMode === 2 ? lobby.trImpl("running") : lobby.trImpl("open"),
+                            "", "", g.playerActionTimeoutSec + "s/" + g.delayBetweenHandsSec + "s"],
+                     icons: ["", "", "", lobby.typeIcons[g.gameType] || "", g.isPrivate ? "qrc:/gfx/lock.png" : ""],
+                     bg: e.mine ? green : undefined }
+        })
+        var cur = -1
+        for (var k = 0; k < games.length; ++k) if (games[k].gameId === selectedGameId) cur = k
+        treeView_GameList.currentRow = cur
+        if (cur < 0 && !inGameNow) selectedGameId = 0
+        runningGames = running; openGames = open
+    }
+    property int runningGames: 0
+    property int openGames: 0
+
+    // ---- nick list (MyNickListSortFilterProxyModel) ----------------------
+    property var players: []
+    function rebuildPlayers() {
+        var all = Lobby.allPlayers()
+        var mode = comboBox_nickListFilter.currentIndex
+        var needle = lineEdit_searchForPlayers.text === lobby.tr("search for player ...") ? "" : lineEdit_searchForPlayers.text.toLowerCase()
+        var list = all.filter(function(p) {
+            if (needle !== "" && p.playerName.toLowerCase().indexOf(needle) < 0) return false
+            return mode !== 2 || !p.gameId
+        })
+        var byCountry = mode === 1 || (mode === 2 && lastNickSortCountry)
+        list.sort(function(a, b) {
+            var ka = byCountry ? (a.countryCode || "").toUpperCase() + a.playerName.toLowerCase() : a.playerName.toLowerCase()
+            var kb = byCountry ? (b.countryCode || "").toUpperCase() + b.playerName.toLowerCase() : b.playerName.toLowerCase()
+            return ka < kb ? -1 : ka > kb ? 1 : 0
+        })
+        players = list
+        treeView_NickList.rows = list.map(function(p) {
+            var flag = (p.isGuest || !p.countryCode) ? "qrc:/cflags/cflags/undefined.png"
+                                                     : "qrc:/cflags/cflags/" + p.countryCode + ".png"
+            return { cols: [p.playerName], icons: [flag] }
+        })
+        connectedPlayers = all.length
+    }
+    property int connectedPlayers: 0
+    property bool lastNickSortCountry: false
+
+    // ---- game info (gameSelected / joinedGameDialogUpdate) ---------------
+    property var info: ({})
+    function gameInfoOf(id) {
+        if (!id) return null
+        if (inGame && id === Lobby.currentGameId) {
+            var c = Lobby.currentGameInfo()
+            return { gameName: c.name, gameType: c.gameType, maxPlayers: c.maxPlayers, startMoney: c.startMoney,
+                     firstSmallBlind: c.firstSmallBlind, raiseIntervalMode: c.raiseIntervalMode,
+                     raiseEveryHands: c.raiseEveryHands, raiseEveryMinutes: c.raiseEveryMinutes,
+                     raiseMode: c.raiseMode, manualBlinds: c.manualBlinds,
+                     playerActionTimeoutSec: c.playerActionTimeoutSec, delayBetweenHandsSec: c.delayBetweenHandsSec }
+        }
+        var all = gameRows()
+        for (var i = 0; i < all.length; ++i) if (all[i].gameId === id) return all[i]
+        return null
+    }
+    function num(v) { return Number(v).toLocaleString(Qt.locale(), "f", 0) }
+    function refreshGameInfo() {
+        var g = gameInfoOf(infoGameId)
+        var show = !!g
+        groupBox_GameInfo.enabled = show
+        groupBox_GameInfo.title = show ? lobby.trImpl("Game Info") + " - " + g.gameName : lobby.tr("Game Info")
+        label_gameType.visible = show
+        for (var d = 2; d <= 7; ++d) lobby.namedItem("label_gameDesc" + d).visible = show
+        if (show) {
+            var types = ["", "Standard", "Registered players only", "Invited players only", "Ranking game"]
+            typeIcon.source = typeIcons[g.gameType] || ""
+            label_typeText.text = lobby.trImpl(types[g.gameType] || "")
+            label_StartCash.text = num(g.startMoney)
+            label_SmallBlind.text = num(g.firstSmallBlind)
+            label_blindsRaiseIntervall.text = g.raiseIntervalMode === 1
+                    ? g.raiseEveryHands + " " + lobby.trImpl("hands")
+                    : g.raiseEveryMinutes + " " + lobby.trImpl("minutes")
+            var manual = g.raiseMode !== 1
+            label_blindsRaiseMode.text = manual ? lobby.trImpl("manual blinds order") : lobby.trImpl("double blinds")
+            label_blindsList.visible = manual; label_gameDesc6.visible = manual
+            var bl = g.manualBlinds || (g.manualBlindsText ? g.manualBlindsText.split(",") : [])
+            label_blindsList.text = bl.map(function(x) { return num(parseInt(x)) }).join(", ")
+            label_GameTiming.text = g.playerActionTimeoutSec + " " + lobby.trImpl("sec (action)") + "\n"
+                                  + g.delayBetweenHandsSec + " " + lobby.trImpl("sec (hand delay)")
+        } else {
+            typeIcon.source = ""
+            label_typeText.text = " "
+            label_StartCash.text = label_SmallBlind.text = label_blindsRaiseIntervall.text = ""
+            label_blindsRaiseMode.text = label_blindsList.text = label_GameTiming.text = ""
+        }
+        var pl = show ? Lobby.gamePlayersInGame(infoGameId) : []
+        var sp = show ? Lobby.gameSpectatorsInGame(infoGameId) : []
+        var green = "#7fff7f"
+        treeWidget_connectedPlayers.rows = pl.map(function(p) {
+            return { cols: [p.playerName], icons: [p.avatarUrl || ""], bg: p.isGameAdmin ? green : undefined, playerId: p.playerId }
+        })
+        treeWidget_connectedSpectators.rows = sp.map(function(p) { return { cols: [p.playerName], playerId: p.playerId } })
+        tabWidget_playerSpectators.tabs = [lobby.trImpl("Players (%1)").arg(pl.length), lobby.trImpl("Spectators (%1)").arg(sp.length)]
+        // checkPlayerQuantity()
+        var adminControls = inGame && isGameAdmin && g && g.gameType !== 4
+        pushButton_Kick.visible = adminControls
+        pushButton_StartGame.visible = adminControls
+        checkBox_fillUpWithComputerOpponents.visible = adminControls
+        pushButton_StartGame.enabled = pl.length >= 2
+        pushButton_Leave.visible = inGame
+        pushButton_CreateGame.visible = !inGame
+        pushButton_JoinGame.visible = !inGame
+        pushButton_JoinGame.enabled = !inGame && selectedGameId !== 0
+        formLayout.relayoutLater()
+    }
+
+    Connections {
+        target: Lobby
+        function onGameListRevisionChanged() { lobby.rebuildGames(); lobby.refreshGameInfo() }
+        function onPlayerListRevisionChanged() { lobby.rebuildPlayers() }
+        function onIsInGameChanged() { lobby.selectedGameId = 0; lobby.rebuildGames(); lobby.refreshGameInfo() }
+        function onIsCurrentGameAdminChanged() { lobby.refreshGameInfo() }
+        function onCurrentGameIdChanged() { lobby.refreshGameInfo() }
+    }
+
+    // joinGame(): a private game asks for the password
+    function joinSelected() {
+        if (inGame || !selectedGameId) return
+        var g = gameInfoOf(selectedGameId)
+        if (g && g.isPrivate) {
+            passwordDialog.ask(lobby.trImpl("Joining a private Game"),
+                               lobby.trImpl("You are about to join a private game. Please enter the password!"), true,
+                               function(pw) { Lobby.joinGame(lobby.selectedGameId, pw) })
+        } else {
+            Lobby.joinGame(selectedGameId, "")
+        }
+    }
+    WInputDialog { id: passwordDialog }
+
+    // ---- widgets of the form ---------------------------------------------
+    WLineEdit {
+        id: lineEdit_searchForPlayers; objectName: "lineEdit_searchForPlayers"
+        x: 5; y: 5; width: 165; height: 22
+        text: lobby.tr("search for player ...")
+        onActiveFocusChanged: if (activeFocus && text === lobby.tr("search for player ...")) text = ""
+        onTextChanged: lobby.rebuildPlayers()
+    }
+    WComboBox {
+        id: comboBox_gameListFilter; objectName: "comboBox_gameListFilter"
+        x: 177; y: 5; width: 416; height: 22
+        model: [lobby.tr("0 - No game list filter"), lobby.tr("1 - Show open games"),
+                lobby.tr("2 - Show open & non-full games"), lobby.tr("3 - Show open & non-full & non-private games"),
+                lobby.tr("4 - Show open & non-full & private games"), lobby.tr("5 - Show open & non-full & ranking games")]
+        onActivated: { lobby.cs.writeInt("DlgGameLobbyGameListFilterIndex", currentIndex); SettingsManager.saveConfig() }
+        onCurrentIndexChanged: lobby.rebuildGames()
+    }
+    WTreeWidget {
+        id: treeView_NickList; objectName: "treeView_NickList"
+        x: 5; y: 31; width: 165; height: 484
+        headers: [lobby.tr("Available Players")]
+        columnWidths: [163]
+        sortIndicator: false
+    }
+    WComboBox {
+        id: comboBox_nickListFilter; objectName: "comboBox_nickListFilter"
+        x: 5; y: 519; width: 165; height: 22
+        model: [lobby.tr("Sort alphabetically"), lobby.tr("Sort by country"), lobby.tr("Display idle players")]
+        onActivated: {
+            if (currentIndex !== 2) lobby.lastNickSortCountry = currentIndex === 1
+            lobby.cs.writeInt("DlgGameLobbyNickListSortFilterIndex", currentIndex); SettingsManager.saveConfig()
+        }
+        onCurrentIndexChanged: lobby.rebuildPlayers()
+    }
+    WTreeWidget {
+        id: treeView_GameList; objectName: "treeView_GameList"
+        x: 177; y: 31; width: 416; height: 248
+        headers: [lobby.trImpl("Game"), lobby.trImpl("Players"), lobby.trImpl("State"),
+                  lobby.trImpl("T"), lobby.trImpl("P"), lobby.trImpl("Time")]
+        columnWidths: [190, 55, 65, 25, 25, Math.max(30, width - 2 - 360)]
+        sortOnHeaderClick: true
+        onHeaderClicked: function(col) {
+            if (col === sortColumn) sortAscending = !sortAscending
+            else { sortColumn = col; sortAscending = true }
+            lobby.cs.writeInt("DlgGameLobbyGameListSortingSection", sortColumn)
+            lobby.cs.writeInt("DlgGameLobbyGameListSortingOrder", sortAscending ? 0 : 1)
+            SettingsManager.saveConfig()
+            lobby.rebuildGames()
+        }
+        onActivated: function(row) {
+            if (lobby.inGame) return
+            lobby.selectedGameId = lobby.games[row] ? lobby.games[row].gameId : 0
+            lobby.refreshGameInfo()
+        }
+        onDoubleClicked: function(row) { lobby.joinSelected() }
+    }
+    WLabel {
+        id: label_spectate; objectName: "label_spectate"
+        x: 177; y: 283; width: 61; height: 24
+        textFormat: Text.RichText
+        text: "<a href='https://www.pokerth.net/live'><b>" + lobby.trImpl("Spectate") + "</b></a>"
+        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+    }
+    WPushButton {
+        id: pushButton_CreateGame; objectName: "pushButton_CreateGame"
+        x: 389; y: 283; width: 108; height: 24
+        label: lobby.tr("&Create Game")
+        icon.source: "qrc:/gfx/list_add.png"
+        onClicked: lobby.createGameRequested()
+    }
+    WPushButton {
+        id: pushButton_JoinGame; objectName: "pushButton_JoinGame"
+        x: 503; y: 283; width: 90; height: 24
+        enabled: false
+        label: lobby.tr("&Join Game")
+        icon.source: "qrc:/gfx/go-next-view.png"
+        onClicked: lobby.joinSelected()
+    }
+    WGroupBox {
+        id: groupBox_lobbyChat; objectName: "groupBox_lobbyChat"
+        x: 177; y: 311; width: 416; height: 230
+        title: lobby.tr("Lobby-Chat")
+        WTextBrowser {
+            id: textBrowser_ChatDisplay; objectName: "textBrowser_ChatDisplay"
+            x: 10; y: 22; width: 396; height: 170
+            // (Lobby.chatLog: the dependency on new lines)
+            text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
+            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        }
+        WLineEdit {
+            id: lineEdit_ChatInput; objectName: "lineEdit_ChatInput"
+            x: 10; y: 192; width: 396; height: 28
+            rightPadding: 30
+            enabled: !lobby.guestMode
+            text: lobby.guestMode ? lobby.trImpl("Chat is only available to registered players.") : ""
+            onAccepted: {
+                if (lobby.guestMode || text.trim() === "") return
+                Lobby.sendChatMessage(text)
+                text = ""
+            }
+            Text {
+                anchors.right: parent.right; anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                text: "🙂"; font.pixelSize: 18
+                opacity: parent.enabled ? 1 : 0.4
+            }
+        }
+    }
+    WGroupBox {
+        id: groupBox_GameInfo; objectName: "groupBox_GameInfo"
+        x: 600; y: 5; width: 270; height: 536
+        title: lobby.tr("Game Info")
+        enabled: false
+        WTabWidget {
+            id: tabWidget_playerSpectators; objectName: "tabWidget_playerSpectators"
+            x: 9; y: 22; width: 252; height: 222
+            tabs: [lobby.trImpl("Players (%1)").arg(0), lobby.trImpl("Spectators (%1)").arg(0)]
+            Item {
+                id: tab_players; objectName: "tab_players"
+                x: 2; y: 26; width: 248; height: 194
+                visible: tabWidget_playerSpectators.currentIndex === 0
+                WTreeWidget {
+                    id: treeWidget_connectedPlayers; objectName: "treeWidget_connectedPlayers"
+                    x: 0; y: 0; width: 248; height: 194
+                    headers: [""]; headerVisible: false; sortIndicator: false
+                    columnWidths: [246]
+                    onActivated: function(row) { pushButton_Kick.enabled = lobby.isGameAdmin }
+                }
+            }
+            Item {
+                id: tab_spectators; objectName: "tab_spectators"
+                x: 2; y: 26; width: 248; height: 194
+                visible: tabWidget_playerSpectators.currentIndex === 1
+                WTreeWidget {
+                    id: treeWidget_connectedSpectators; objectName: "treeWidget_connectedSpectators"
+                    x: 0; y: 0; width: 248; height: 194
+                    headers: [""]; headerVisible: false; sortIndicator: false
+                    columnWidths: [246]
+                }
+            }
+        }
+        WScrollArea {
+            id: scrollArea_gameInfos; objectName: "scrollArea_gameInfos"
+            x: 9; y: 245; width: 252; height: 213
+            Item {
+                id: scrollAreaWidgetContents; objectName: "scrollAreaWidgetContents"
+                x: 1; y: 1; width: 250; height: 211
+                component InfoLabel: WLabel {
+                    verticalAlignment: Text.AlignTop; wrapMode: Text.WordWrap
+                }
+                component DescLabel: WLabel {
+                    verticalAlignment: Text.AlignTop; horizontalAlignment: Text.AlignRight; wrapMode: Text.WordWrap
+                }
+                DescLabel { id: label_gameType; objectName: "label_gameType"; visible: false
+                            text: lobby.tr("Game type:") }
+                Item {
+                    id: label_typeIcon; objectName: "label_typeIcon"
+                    property string text: " "
+                    Image { id: typeIcon; anchors.right: parent.right; width: 16; height: 16 }
+                }
+                InfoLabel { id: label_typeText; objectName: "label_typeText"; text: " " }
+                DescLabel { id: label_gameDesc2; objectName: "label_gameDesc2"; visible: false; text: lobby.tr("Start Cash:") }
+                InfoLabel { id: label_StartCash; objectName: "label_StartCash"; color: palette.link }
+                DescLabel { id: label_gameDesc3; objectName: "label_gameDesc3"; visible: false; text: lobby.tr("First small blind:") }
+                InfoLabel { id: label_SmallBlind; objectName: "label_SmallBlind"; color: palette.link }
+                DescLabel { id: label_gameDesc4; objectName: "label_gameDesc4"; visible: false; text: lobby.tr("Blinds raise interval:") }
+                InfoLabel { id: label_blindsRaiseIntervall; objectName: "label_blindsRaiseIntervall"; color: palette.link }
+                DescLabel { id: label_gameDesc5; objectName: "label_gameDesc5"; visible: false; text: lobby.tr("Blinds raise mode:") }
+                InfoLabel { id: label_blindsRaiseMode; objectName: "label_blindsRaiseMode"; color: palette.link }
+                DescLabel { id: label_gameDesc6; objectName: "label_gameDesc6"; visible: false; text: lobby.tr("Manual blinds list:") }
+                InfoLabel { id: label_blindsList; objectName: "label_blindsList"; color: palette.link }
+                DescLabel { id: label_gameDesc7; objectName: "label_gameDesc7"; visible: false; text: lobby.tr("Timing:") }
+                InfoLabel { id: label_GameTiming; objectName: "label_GameTiming"; color: palette.link }
+            }
+        }
+        WCheckBox {
+            id: checkBox_fillUpWithComputerOpponents; objectName: "checkBox_fillUpWithComputerOpponents"
+            visible: false
+            text: lobby.tr("Fill up with computer opponents")
+        }
+        WPushButton {
+            id: pushButton_StartGame; objectName: "pushButton_StartGame"
+            visible: false; enabled: false
+            label: lobby.tr("&Start Game")
+            icon.source: "qrc:/gfx/dialog_ok_apply.png"
+            onClicked: Lobby.startGame(checkBox_fillUpWithComputerOpponents.checked)
+        }
+        WPushButton {
+            id: pushButton_Kick; objectName: "pushButton_Kick"
+            visible: false; enabled: false
+            label: lobby.tr("&Kick Player")
+            icon.source: "qrc:/gfx/list-remove.png"
+            onClicked: {
+                var r = treeWidget_connectedPlayers.rows[treeWidget_connectedPlayers.currentRow]
+                if (r && r.cols[0] === Lobby.myPlayerName)
+                    msg.warning(lobby.trImpl("Server Error"), lobby.trImpl("You should not kick yourself from this game!"))
+                else if (r) Lobby.kickPlayer(r.playerId)
+                enabled = false
+            }
+        }
+        WPushButton {
+            id: pushButton_Leave; objectName: "pushButton_Leave"
+            visible: false
+            label: lobby.tr("&Leave Game")
+            icon.source: "qrc:/gfx/go-previous-view.png"
+            onClicked: Lobby.leaveGame()
+        }
+    }
+    WLabel {
+        id: label_connectedPlayersCounter; objectName: "label_connectedPlayersCounter"
+        text: lobby.trImpl("connected players: %1").arg(lobby.connectedPlayers)
+    }
+    // (the widget client swaps these two names; the texts are what counts)
+    WLabel {
+        id: label_runningGamesCounter; objectName: "label_runningGamesCounter"
+        text: " | " + lobby.trImpl("open games: %1").arg(lobby.openGames)
+    }
+    WLabel {
+        id: label_openGamesCounter; objectName: "label_openGamesCounter"
+        text: " | " + lobby.trImpl("running games: %1").arg(lobby.runningGames)
+    }
+    WLabel {
+        id: label_rankings; objectName: "label_rankings"
+        textFormat: Text.RichText
+        text: "<a href='http://online-ranking.pokerth.net'>" + lobby.trImpl("Click here to view the online rankings") + "</a>"
+        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+    }
+    WLabel {
+        id: label_pokerthDotNet; objectName: "label_pokerthDotNet"
+        textFormat: Text.RichText
+        text: "<a href='https://www.pokerth.net'>https://www.pokerth.net</a>"
+        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+    }
+    // ---- private messages (classic addition: the inbox link) ------------
+    readonly property int unreadPm: Lobby.unreadPrivateMessages
+    function mailboxHtml(iconPath) {
+        var t = unreadPm > 0 ? qsTranslate("mailboxWindow", "Messages (%1)").arg(unreadPm)
+                             : qsTranslate("mailboxWindow", "Messages")
+        return "<img src='" + iconPath + "' width='16' height='16' align='middle'>&nbsp;<a href='#mailbox'>"
+               + (unreadPm > 0 ? "<b>" + t + "</b>" : t) + "</a>"
+    }
+    onUnreadPmChanged: formLayout.relayoutLater()
+    WLabel {
+        id: label_mailbox; objectName: "label_mailbox"
+        textFormat: Text.RichText
+        text: lobby.mailboxHtml("qrc:/gfx/mail.png")
+        onLinkActivated: lobby.mailboxRequested("")
+        HoverHandler { cursorShape: Qt.PointingHandCursor }
+    }
+    // gameLobbyDialogImpl::showNickListContextMenu()
+    Menu {
+        id: nickMenu
+        property var player: null
+        MenuItem {
+            icon.source: "qrc:/gfx/mail.png"; icon.color: "transparent"
+            readonly property bool can: !!nickMenu.player && !lobby.guestMode && !nickMenu.player.isGuest
+                                        && nickMenu.player.playerName !== Lobby.myPlayerName
+            enabled: can
+            text: can ? qsTranslate("gameLobbyDialogImpl", "Send private message to %1").arg(nickMenu.player.playerName)
+                      : qsTranslate("gameLobbyDialogImpl", "Send private message ...")
+            onTriggered: lobby.mailboxRequested(nickMenu.player.playerName)
+        }
+    }
+    Connections {
+        target: treeView_NickList
+        function onContextMenuRequested(row, x, y) {
+            nickMenu.player = lobby.players[row] || null
+            var p = treeView_NickList.mapToItem(lobby.contentItem, x, y)
+            nickMenu.popup(p.x, p.y)
+        }
+    }
+
+    WMessageBox { id: msg }
+}

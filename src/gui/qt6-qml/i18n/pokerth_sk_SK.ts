@@ -7126,4 +7126,448 @@ Prosím, skúste to znovu.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Nedoručené: %1 ešte hrá a už má od vás čakajúce správy. Znova môžete písať, keď bude %1 späť v lobby.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 práve hrá. Vaše správy budú doručené, keď bude %1 späť v lobby.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Chyba siete</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Názov:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Uložiť do konfigurácie</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Nemôžete vojsť do lobby internetovej hry s prezývkou &quot;Human Player&quot;.
+Prosím, vyberte si inú prezývku.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Prezývka:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Vaše meno hráča už používa niekto iný.
+Prosím, vyberte si iné meno.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Meno hráča je príliš krátke, príliš dlhé alebo neplatné. Prosím, vyberte si iné.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Už existuje hra s vybraným názvom.
+Prosím, zvoľte si iný názov!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>V názve vašej hry sa nachádza zakázané slovo.
+Prosím, vyberte si iné!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Názovy hry:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Pripojiť sa k serveru</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Pripájam sa na server...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Resolvujem adresu...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Pripájam sa na server...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Spúšťam sedenie...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Spojenie vytvorené!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Čítam zoznam serverov...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Lobby-Chat</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Info o hre</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Pripojení hráči</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Prvá malá stávka:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Interval zvyšovania stávok: </translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Režim zvyšovania stávok: </translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Vyplniť počitačovými súpermi</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Zoradiť podľa abecedy</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Zoradiť podľa krajiny</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Zobraziť neaktívnych hráčov</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Úvodná hotovosť:</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Ručný zoznam stávok: </translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Typ hry:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Opustiť hru</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Vytvoriť hru</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Pridať sa k hre</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Bez filtrovania zoznamu hier</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>hľadanie hráča...</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Zobraziť otvorené hry</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Zobraziť otvorené &amp; voľné hry</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Zobraziť otvorené &amp; voľné &amp; nesúkromné hry</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Zobraziť otvorené &amp; voľné &amp; súkromné hry</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internetové hracie lobby</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Spustiť hru</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Vyhodiť hráča</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Game Info</source>
+        <translation>Info o hre</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Chyba servera</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Nemali by ste z tejto hry vykopnúť sám seba!</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Pripájam sa k súkromnej hre</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Hra</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Hráči</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stav</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Chcete sa pripojiť k súkromnej hre. Prosím zadajte heslo!</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>spúšťam</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>otvorená</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>rozdania</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minúty</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>dvojité stávky</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>ručné stanovenie stávok</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Spúšťam hru. Prosím čakajte...</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Dostupní hráči</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Pozvať hráča</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Ignorovať hráča</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Informácie o hráčovi ...</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Štandardná</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Iba registrovaní hráči</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Iba pozvaní hráči</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Vyhodnocovaná hra</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>spustené hry: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>otvorené hry: %1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Pozvať %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Ignorovať %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 odmietol pozvanie k %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 sa nemôže pridať k %2, pretože je zaneprázdnený.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Hra sa začne o &lt;br&gt;&lt;b&gt;%1&lt;/b&gt; sekúnd.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Pridali ste sa k hre, ktorej typ je &quot;len na pozvánku&quot;.
+Môžete pozývať ďalších hráčov kliknutím pravým tlačidlom na ich priezvisko v zozname dostupných hráčov.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Prišla vám pozvánka ku hre &lt;b&gt;%1&lt;/b&gt; od &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Želáte si pridať sa k tejto hre?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Od tohto užívateľa už neobdržíte správy v chate alebo pozvánky do hry.&lt;br&gt;Naozaj si prajete pridať hráča &lt;b&gt;%1&lt;/b&gt; do zoznamu ignorovaných?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>pripojení hráči: %1</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>hľadanie hráča...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chat je dostupný len registrovaným hráčom.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Pozvať hráča...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Ignorovať hráča...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 hrá v &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 momentálne nehrá.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Informačná správa</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Otázka</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Tvoj avatar sa už nezobrazuje</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Ostatní hráči tvoj avatar už nevidia: obrázok prekračuje to, čo server prijíma – veľkosťou súboru alebo rozmermi.
+
+Má ho PokerTH zmenšiť? Nový avatar sa prejaví pri najbližšom prihlásení.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Chyba súboru s avatarom</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Obrázok sa nepodarilo previesť.
+Vyber v nastaveniach iného avatara!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar upravený</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Tvoj avatar bol zmenšený. Ostatní hráči ho po najbližšom prihlásení znova uvidia.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Login do internetovej hry</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Registrovaný hráč</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Používateľ:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Heslo:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Pamätať heslo (nie je odporúčané)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Prihlásiť sa ako hosť</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Prihlásiť sa</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+</context>
 </TS>

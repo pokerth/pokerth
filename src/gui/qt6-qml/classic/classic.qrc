@@ -10,6 +10,7 @@
         <file>components/GreenTabWidget.qml</file>
         <file>components/GreenSlider.qml</file>
         <file>components/ChatLog.qml</file>
+        <file>components/FormLayout.qml</file>
         <file>pages/GameTableWindow.qml</file>
         <file>widgets/WDialog.qml</file>
         <file>widgets/WLabel.qml</file>
@@ -39,6 +40,14 @@
         <file>widgets/WLine.qml</file>
         <file>widgets/WTabWidget.qml</file>
         <file>widgets/WTreeWidget.qml</file>
+        <file>widgets/WTextBrowser.qml</file>
+        <file>widgets/WProgressBar.qml</file>
+        <file>widgets/WScrollArea.qml</file>
+        <file>widgets/WInputDialog.qml</file>
+        <file>dialogs/internet/ConnectToServerDialog.qml</file>
+        <file>dialogs/internet/InternetLoginDialog.qml</file>
+        <file>dialogs/internet/LobbyDialog.qml</file>
+        <file>dialogs/internet/MailboxWindow.qml</file>
         <file>widgets/WNavList.qml</file>
         <file>widgets/WListWidget.qml</file>
         <file>widgets/WMessageBox.qml</file>

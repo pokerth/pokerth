@@ -7123,4 +7123,780 @@ Kirjoita salasana uudestaan ja yritä uudestaan.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>private message sent to player: %1</source>
+        <translation>Yksityisviesti lähetetty pelaajalle: %1</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Ei toimitettu: %1 pelaa vielä, ja sinulta on jo viestejä odottamassa. Voit kirjoittaa uudelleen, kun %1 on palannut aulaan.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 pelaa parhaillaan. Viestisi toimitetaan, kun %1 on palannut aulaan.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Verkkovirhe</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nimi:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Tallenna asetuksiin</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Et voi liittyä Internet-peliaulaan &quot;Human Player&quot; nimimerkkinäsi.
+Valitse toinen nimimerkki.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Nimimerkki:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Nimesi on jo käytössä toisella pelaajalla.
+Valitse toinen nimi.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Nimesi on liian lyhyt, pitkä tai kelpaamaton. Valitse toinen nimi.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Toinen samanniminen peli on jo käynnissä.
+Valitse toinen nimi!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>Valitsemassasi pelinimessä on kielletty sana.
+Valitse toinen nimi!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Pelin nimi:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Yhdistä palvelimeen</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Yhdistetään palvelimeen ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Selvitetään osoitetta...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Yhdistetään palvelimeen...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Aloitetaan istuntoa...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Yhteys vahvistettu!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Luetaan palvelinlistaa...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Internet-peliaula</translation>
+    </message>
+    <message>
+        <source>5 - Show open &amp; non-full &amp; ranking games</source>
+        <translation>5 - Näytä avoimet &amp; vapaat &amp; sijoituspelit</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Peli-info</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Yhdistetyt pelaajat</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Aloitusraha:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Ensimmäinen pieni sokko:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Sokkojen korotuksen väli:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Sokkojen korotuksen tapa:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Täytä tietokonevastuksilla</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Järjestä aakkosellisesti</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Järjestä maittain</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Näytä joutilaat pelaajat</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Aloita peli</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>Pot&amp;kaise pelaaja</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Manuaalisten sokkopanosten lista:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Pelityyppi:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Poistu pelistä</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>L&amp;uo peli</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>Liity pelii&amp;n</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Ei pelilistan suodatusta</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>hae pelaajaa ...</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Näytä avoimet pelit</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Näytä avoimet &amp; ei-täydet pelit</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>2 - Näytä avoimet &amp; ei-täydet &amp; ei-yksityiset pelit</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>2 - Näytä avoimet &amp; ei-täydet &amp; yksityiset pelit</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Chattiaula</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Aloitetaan peli. Odottakaa hetki ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Liitytään yksityiseen peliin</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Olet liittymässä yksityiseen peliin. Anna salasana!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>avoin</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Peli-info</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Peli</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Pelaajat</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Tila</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Vapaat pelaajat</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Kutsu pelaaja</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Jätä pelaaja huomiotta</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Pelaajan tiedot ...</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Tavallinen</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Vain rekisteröityneet pelaajat</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Vain kutsutut pelaajat</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Sijoituspeli</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>Waiting for the start of the next hand to rejoin the game ...</source>
+        <translation>Odotetaan seuraavan käden alkamista peliin liittymiseksi ...</translation>
+    </message>
+    <message>
+        <source>Show player stats</source>
+        <translation>Näytä pelaajatilastot</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>käynnissä</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>pelejä käynnissä: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>avoimia pelejä: %1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Kutsu %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Jätä %1 huomiotta</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 on hylännyt kutsun peliin %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 ei voi liittyä peliin %2, koska hän on kiireinen.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Peli alkaa &lt;br&gt;&lt;b&gt;%1&lt;/b&gt; sekunnin kuluttua.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Olet liittynyt vain kutsutuille tarkoitettuun peliin.
+Olet vapaa kutsumaan muita pelaajia klikkaamalla heidän nimimerkkiänsä vapaiden pelaajien listasta.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Sinut on kutsuttu peliin &lt;b&gt;%1&lt;/b&gt; pelaajan &lt;b&gt;%2&lt;/b&gt; toimesta.&lt;br&gt;Haluatko liittyä tähän peliin?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Et saa enää chat-viestejä tai pelikutsuja tältä käyttäjältä.&lt;br&gt;Haluatko varmasti jättää pelaajan&lt;b&gt;%1&lt;/b&gt; huomiotta?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>yhdistettyjä pelaajia: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>kädet</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuutit</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>tupla sokkopanokset</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>manuaalinen sokkopanosjärjestys</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Palvelinvirhe</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Sinun ei tule potkaista itseäsi tästä pelistä!</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>hae pelaajaa ...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chat on vain rekistöröityneille pelaajille.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Kutsu pelaaja ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Jätä pelaaja huomiotta ...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 on pelissä &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 ei pelaa tällä hetkellä.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Infoviesti</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Kysymys</translation>
+    </message>
+    <message>
+        <source>Afghanistan</source>
+        <translation>Afganistan</translation>
+    </message>
+    <message>
+        <source>ALand Islands</source>
+        <translation>Ahvenanmaa</translation>
+    </message>
+    <message>
+        <source>Albania</source>
+        <translation>Albania</translation>
+    </message>
+    <message>
+        <source>Algeria</source>
+        <translation>Algeria</translation>
+    </message>
+    <message>
+        <source>American Samoa</source>
+        <translation>Amerikan Samoa</translation>
+    </message>
+    <message>
+        <source>Andorra</source>
+        <translation>Andorra</translation>
+    </message>
+    <message>
+        <source>Angola</source>
+        <translation>Angola</translation>
+    </message>
+    <message>
+        <source>Anguilla</source>
+        <translation>Anguilla</translation>
+    </message>
+    <message>
+        <source>Antarctica</source>
+        <translation>Etelämanner</translation>
+    </message>
+    <message>
+        <source>Antigua And Barbuda</source>
+        <translation>Antigua ja Barbuda</translation>
+    </message>
+    <message>
+        <source>Argentina</source>
+        <translation>Argentiina</translation>
+    </message>
+    <message>
+        <source>Armenia</source>
+        <translation>Armenia</translation>
+    </message>
+    <message>
+        <source>Aruba</source>
+        <translation>Aruba</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>Australia</translation>
+    </message>
+    <message>
+        <source>Austria</source>
+        <translation>Itävalta</translation>
+    </message>
+    <message>
+        <source>Azerbaijan</source>
+        <translation>Azerbaidžan</translation>
+    </message>
+    <message>
+        <source>Bahamas</source>
+        <translation>Bahama</translation>
+    </message>
+    <message>
+        <source>Bahrain</source>
+        <translation>Bahrain</translation>
+    </message>
+    <message>
+        <source>Bangladesh</source>
+        <translation>Bangladesh</translation>
+    </message>
+    <message>
+        <source>Barbados</source>
+        <translation>Barbados</translation>
+    </message>
+    <message>
+        <source>Belarus</source>
+        <translation>Valko-Venäjä</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>Belgia</translation>
+    </message>
+    <message>
+        <source>Belize</source>
+        <translation>Belize</translation>
+    </message>
+    <message>
+        <source>Benin</source>
+        <translation>Benin</translation>
+    </message>
+    <message>
+        <source>Bermuda</source>
+        <translation>Bermuda</translation>
+    </message>
+    <message>
+        <source>Bhutan</source>
+        <translation>Bhutan</translation>
+    </message>
+    <message>
+        <source>Bolivia</source>
+        <translation>Bolivia</translation>
+    </message>
+    <message>
+        <source>Bosnia And Herzegovina</source>
+        <translation>Bosnia ja Hertsegovina</translation>
+    </message>
+    <message>
+        <source>Botswana</source>
+        <translation>Botswana</translation>
+    </message>
+    <message>
+        <source>Bouvet Island</source>
+        <translation>Bouvet&apos;nsaari</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>Brasilia</translation>
+    </message>
+    <message>
+        <source>British Indian Ocean Territory</source>
+        <translation>Brittiläinen Intian valtameren alue</translation>
+    </message>
+    <message>
+        <source>Brunei Darussalam</source>
+        <translation>Brunei</translation>
+    </message>
+    <message>
+        <source>Bulgaria</source>
+        <translation>Bulgaria</translation>
+    </message>
+    <message>
+        <source>Burkina Faso</source>
+        <translation>Burkina Faso</translation>
+    </message>
+    <message>
+        <source>Burundi</source>
+        <translation>Burundi</translation>
+    </message>
+    <message>
+        <source>Cambodia</source>
+        <translation>Kambodža</translation>
+    </message>
+    <message>
+        <source>Cameroon</source>
+        <translation>Kamerun</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Kanada</translation>
+    </message>
+    <message>
+        <source>Cape Verde</source>
+        <translation>Kap Verde</translation>
+    </message>
+    <message>
+        <source>Cayman Islands</source>
+        <translation>Caymansaaret</translation>
+    </message>
+    <message>
+        <source>Central African Republic</source>
+        <translation>Keski-Afrikan tasavalta</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>Kiina</translation>
+    </message>
+    <message>
+        <source>Cuba</source>
+        <translation>Kuuba</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>Tanska</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>Egypti</translation>
+    </message>
+    <message>
+        <source>Estonia</source>
+        <translation>Viro</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>Suomi</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>Ranska</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>Saksa</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>Kreikka</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>Unkari</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Islanti</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>Intia</translation>
+    </message>
+    <message>
+        <source>Iraq</source>
+        <translation>Irak</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>Irlanti</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>Israeli</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>Italia</translation>
+    </message>
+    <message>
+        <source>Jamaica</source>
+        <translation>Jamaika</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>Japani</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Meksiko</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>Norja</translation>
+    </message>
+    <message>
+        <source>Peru</source>
+        <translation>Peru</translation>
+    </message>
+    <message>
+        <source>Philippines</source>
+        <translation>Filippiinit</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>Puola</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>Portugali</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>Romania</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>Slovakia</translation>
+    </message>
+    <message>
+        <source>Slovenia</source>
+        <translation>Slovenia</translation>
+    </message>
+    <message>
+        <source>Somalia</source>
+        <translation>Somalia</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>Espanja</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>Ruotsi</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>Sveitsi</translation>
+    </message>
+    <message>
+        <source>Taiwan, Province Of China</source>
+        <translation>Taiwan, Kiinan maakunta</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>Thaimaa</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>Turkki</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>Yhdysvallat</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Avatariasi ei näytetä enää</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Muut pelaajat eivät enää näe avatariasi: kuva ylittää sen, minkä palvelin hyväksyy – tiedostokoossa tai mitoissa.
+
+Pienentääkö PokerTH sen puolestasi? Uusi avatar tulee voimaan seuraavalla kirjautumisella.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatarissa tiedostovirhe</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Kuvaa ei voitu muuntaa.
+Valitse asetuksista toinen avatar!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar mukautettu</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Avatariasi on pienennetty. Muut pelaajat näkevät sen taas seuraavan kirjautumisesi jälkeen.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Internet-pelin kirjautuminen</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Rekistöröitynyt käyttäjä</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Käyttäjänimi:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Salasana:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Muista salasana (ei suositeltavaa)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Kirjaudu vieraana</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Kirjaudu</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+</context>
 </TS>

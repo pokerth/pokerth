@@ -1367,6 +1367,40 @@ QVariantList LobbyHandler::playingPlayerEntries() const
 	return entries;
 }
 
+QVariantList LobbyHandler::allPlayers() const
+{
+	QVariantList players;
+	const PlayerListModel *model = &m_playerListModel;
+	const int n = model->rowCount();
+	for (int row = 0; row < n; ++row) {
+		const QModelIndex idx = model->index(row, 0);
+		players.append(QVariantMap {
+			{ "playerId", model->data(idx, PlayerListModel::PlayerIdRole) },
+			{ "playerName", model->data(idx, PlayerListModel::PlayerNameRole) },
+			{ "countryCode", model->data(idx, PlayerListModel::CountryCodeRole) },
+			{ "isGuest", model->data(idx, PlayerListModel::IsGuestRole) },
+			{ "isAdmin", model->data(idx, PlayerListModel::IsAdminRole) },
+			{ "gameId", model->data(idx, PlayerListModel::GameIdRole) } });
+	}
+	return players;
+}
+
+QVariantList LobbyHandler::gameSpectatorsInGame(unsigned gameId) const
+{
+	QVariantList spectators;
+	if (!m_session || gameId == 0)
+		return spectators;
+	const ::GameInfo gameInfo = m_session->getClientGameInfo(gameId);
+	for (unsigned playerId : gameInfo.spectators) {
+		if (playerId == 0)
+			continue;
+		const PlayerInfo info = m_session->getClientPlayerInfo(playerId);
+		spectators.append(QVariantMap { { "playerId", playerId },
+										{ "playerName", QString::fromStdString(info.playerName) } });
+	}
+	return spectators;
+}
+
 QVariantList LobbyHandler::gamePlayersInGame(unsigned gameId) const
 {
 	QVariantList players;
@@ -2441,6 +2475,15 @@ QStringList LobbyHandler::chatLog() const
 	// Only resolve the colour placeholders here: that way a light/dark change recolours
 	// the history that has already been received as well (see chatcolors.h).
 	const bool dark = chatDarkMode();
+	QStringList out;
+	out.reserve(m_chatLog.size());
+	for (const QString &line : m_chatLog)
+		out.append(ChatColors::expand(line, dark));
+	return out;
+}
+
+QStringList LobbyHandler::chatLogFor(bool dark) const
+{
 	QStringList out;
 	out.reserve(m_chatLog.size());
 	for (const QString &line : m_chatLog)

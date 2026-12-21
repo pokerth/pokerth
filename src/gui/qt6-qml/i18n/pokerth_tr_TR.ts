@@ -6629,4 +6629,188 @@ Lütfen parolanızı girin ve yeniden deneyin.</translation>
         <translation>Girilemiyor - sunucu zaten oyuna başladı.</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>İletilmedi: %1 hâlâ oynuyor ve sizden bekleyen mesajları zaten var. %1 lobiye döndüğünde yeniden yazabilirsiniz.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 şu anda oynuyor. Mesajlarınız %1 lobiye döndüğünde iletilecek.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Ağ Hatası</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>İsim:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Sunucuya Bağlan</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Sunucuya Bağlanılıyor...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Adres çözümleniyor...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Sunucuya bağlanılıyor...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Oturum Başlatılıyor...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Bağlantı kuruldu!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Sunucu listesi okunuyor...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Game Info</source>
+        <translation>Oyun Bilgisi</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Bağlı Oyuncular</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Ödemeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Bilgisayar rakipleri ile doldur</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Kulis-Söyleşisi</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Elle yapılan teklif listesi:</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>İnternet Oyun Kulisi</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Özel bir oyuna giriliyor</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Özel bir oyuna girmek üzeresiniz. Lütven parolanızı giriniz!</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Oyun Bilgisi</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Sunucu Hatası</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Bu oyunda kendi kendinizi tekmeleyemezsiniz!</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>çalışıyor</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>aç</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>eller</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>dakika</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>çifte teklif</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>el ile teklif istemi</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Oyun başlatılıyor. Lütfen bekleyin...</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>Çalışan oyunlar: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>açık oyunlar: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>bağlı oyuncular: %1</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Avatarın artık gösterilmiyor</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Diğer oyuncular avatarını artık görmüyor: görsel, sunucunun kabul ettiğini aşıyor – dosya boyutunda ya da görsel boyutlarında.
+
+PokerTH senin için küçültsün mü? Yeni avatar bir sonraki girişinde etkin olur.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar Dosyası Hatası</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Görsel dönüştürülemedi.
+Ayarlardan başka bir avatar seç!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar düzenlendi</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Avatarın küçültüldü. Diğer oyuncular bir sonraki girişinden sonra onu yeniden görecek.</translation>
+    </message>
+</context>
 </TS>

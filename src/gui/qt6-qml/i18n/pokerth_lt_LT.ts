@@ -7094,4 +7094,456 @@ Prašome įvesti slaptažodį ir mėginti dar kartą.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Nepristatyta: %1 dar žaidžia, o jūsų žinutės jau laukia. Vėl galėsite rašyti, kai %1 grįš į fojė.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 šiuo metu žaidžia. Jūsų žinutės bus pristatytos, kai %1 grįš į fojė.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Tinklo klaida</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Įrašyti konfigūracijoje</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Jūs negalite jungtsi prie Interneto-Žaidimo-Fojė su &quot;Žmogus žaidėjas&quot; slapyvardžiu.
+Prašome pasirinkti kitą.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Slapyvardžio pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Jūsų žaidėjo vardas jau yra naudojamas kito žaidėjo.
+Prašome pasirinkti kitą vardą.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Žaidėjo vardas yra per trumpas, per ilgas arba netinkamas. Prašome pasirinkti kitą.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Jau yra žaidimas su Jūsų pasirinktu žaidimo pavadinimu.
+Prašome pasirinkti kitą!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>Yra draudžiamas žodis Jūsų pasirinktame žaidimo pavadinime.
+Prašome pasirinkti kitą!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Žaidimo pavadinimas:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Prisijungta prie serverio</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Prisijungiama prie serverio ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Nustatomas adresas...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Prisijungiama prie serverio ...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Pradedama sesija...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Ryšys užmegztas!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Skaitomas serverio sąrašas...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Žaidimo internetu Fojė</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Žaidimo informacija</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Žaidimo tipas:</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Prisijungę žaidėjai</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>ieškoti žaidėjo ...</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Pradiniai pinigai:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Pirmasis mažasis statymas:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Statymų didinimo intervalas:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Statymų didinimo būsena:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Užpildyti su kompiuterio varžovais</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Pradėti žaidimą</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Pašalinti žaidėją</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Rikiuoti pagal abėcėlę</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Rikiuoti pagal šalį</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Rodyti neaktyvius žaidėjus</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Rankinių statymų sąrašas:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Palikti žaidimą</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Sukurti žaidimą</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Jungtis prie žaidimo</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Be žaidimo skirstymo į sąrašus</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Rodyti atvirus žaidimus</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Rodyti atvirus &amp; neužpildytus žaidimus</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Rodyti atvirus &amp; neužpildytus &amp; neprivačius žaidimus</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Rodyti atvirus &amp; neužpildytus &amp; privačius žaidimus</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Fojė-Pokalbis</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Pradedamas žaidimas. Prašome palaukti ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Jungiamasi prie privataus žaidimo</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Jūs esate čia, kad prisijungtumėte prie privataus žaidimo. Prašome įrašyti slaptažodį!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>atviras</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Žaidimo informacija</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Žaidimas</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Žaidėjai</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Būsena</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Pasiekiami žaidėjai</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Pakviesti žaidėją</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Ignoruoti žaidėją</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Žaidėjo informacija ...</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standartinis</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Tik užsiregistravę žaidėjai</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Tik pakviesti žaidėjai</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Žaidimas dėl reitingų</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>vykdoma</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>vyksta žaidimų: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>atviri žaidimai: %1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Pakviesti %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Ignoruoti %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 atmetė pakvietimą į %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 negali jungtis %2, nes yra užimta(s).&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Žaidimas prasidės po&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; sekundžių.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Jūs atsidūrėte žaidimo su &quot;tik su pakvietimais&quot; tipu.
+Nesivaržykite pakviesti kitus žaidėjus spragtelėdami dešinį mygtuką ant jų slapyvardžių prieinamame žaidėjų sąraše.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Jūs buvote pakviestas į žaidimą &lt;b&gt;%1&lt;/b&gt; nuo &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Ar norite jungtis prie žaidimo?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Jūs nebegausite daugiau pokalbio žinučių arba žaidimo pakvietimų iš šio naudotojo.&lt;br&gt;Ar tikrai norite patalpinti žaidėją &lt;b&gt;%1&lt;/b&gt; į ignoravimo sąrašą?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>prisijungę žaidėjai: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>rankos</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutės</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>dvigubi statymai</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>rankinių statymų tvarka</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Serverio klaida</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Jūs negalėsite išmesti savęs iš šio žaidimo!</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>ieškoti žaidėjo ...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Pokalbis yra prieinamas tik užsiregistravusiems žaidėjams.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Pakviesti žaidėją ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Ignoruoti žaidėją ...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 žaidžia &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 šiuo metu nežaidžia.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Informacinė žinutė</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Klausimas</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Tavo avataras neberodomas</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Kiti žaidėjai nebemato tavo avataro: paveikslėlis viršija tai, ką priima serveris – failo dydžiu arba matmenimis.
+
+Ar PokerTH turi jį sumažinti? Naujas avataras įsigalios kito prisijungimo metu.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avataro failo klaida</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Nepavyko konvertuoti paveikslėlio.
+Nustatymuose pasirink kitą avatarą!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avataras pakeistas</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Tavo avataras sumažintas. Kiti žaidėjai jį vėl matys po kito prisijungimo.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Prisijungimas prie žaidimo internetu</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Registruotas naudotojas</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Naudotojo vardas:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Slaptažodis:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Įsiminti slaptažodį (nerekomenduojama)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Prisijungti kaip svečias</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Prisijungti</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
 </TS>

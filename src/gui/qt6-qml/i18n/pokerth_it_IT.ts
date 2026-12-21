@@ -7491,4 +7491,1131 @@ perchè il suo nickname non è stato trovato sul database</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Insert emoji</source>
+        <translation>Inserisci emoji</translation>
+    </message>
+    <message>
+        <source>Guests cannot receive private messages.</source>
+        <translation>Gli ospiti non possono ricevere messaggi privati.</translation>
+    </message>
+    <message>
+        <source>private message sent to player: %1</source>
+        <translation>messaggio privato inviato a: %1</translation>
+    </message>
+    <message>
+        <source>Translation is currently unavailable. Please try again later.</source>
+        <translation>La traduzione non è al momento disponibile. Riprova più tardi.</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Non consegnato: %1 sta ancora giocando e ha già dei tuoi messaggi in attesa. Potrai scrivere di nuovo quando %1 sarà tornato nella lobby.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 sta giocando in questo momento. I tuoi messaggi verranno consegnati quando %1 sarà tornato nella lobby.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Errore di rete</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Salva nelle impostazioni</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation> OK </translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Impossibile accedere alla chat prepartita di una partita in rete col nickname &quot;Giocatore Umano&quot;.
+Si prega di sceglierne un altro.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Nickname:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Il tuo nome è già in uso da un altro giocatore.
+Scegliere un nome diverso.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Il nome del giocatore è troppo corto, troppo lungo o non valido. Si prega di sceglierne un altro.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Esiste già una partita col nome che hai scelto.
+Scegli un nome diverso!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>Nel nome che hai scelto per la partita compare una parola proibita.
+Scegli un nome diverso!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Nome partita:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Connessione al server in corso...</translation>
+    </message>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Connessione al server</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Connessione al server...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Connessione stabilita!</translation>
+    </message>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Risoluzione indirizzo...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Inizio sessione...</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Lettura della lista dei server...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>5 - Show open &amp; non-full &amp; ranking games</source>
+        <translation>5 - Visualizza partite aperte, non al complete e valide per la classifica</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Spettatori</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Tipo partita:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Primo small blind:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Intervallo per l&apos;aumento dei blind: </translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Modalità di aumento dei blind: </translation>
+    </message>
+    <message>
+        <source>Timing:</source>
+        <translation>Tempo:</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Inizia partita</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Espelli giocatore</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Ordina alfabeticamente</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Ordina per nazionalità</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Visualizza giocatori liberi</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Giocatori connessi</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Completa con avversari gestiti dal computer</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Informazioni partita</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Prepartita Internet</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Chat prepartita</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Lista blind manuali:</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Giocatori</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Contante iniziale:</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>Partite</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Lascia partita</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Crea partita</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Unisciti alla partita</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Nessun filtro sulla lista delle partite</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>ricerca giocatore ...</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Visualizza partite aperte</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Visualizza partite aperte e non al completo</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Visualizza partite aperte, non al completo e pubbliche</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Visualizza partite aperte, non al completo e private</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>connected players: %1</source>
+        <translation>giocatori connessi: %1</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>raddoppia blind</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Informazioni partita</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>mani</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Accesso a partita privata in corso</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>ordine manuale dei blind</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minuti</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Partita</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Giocatori</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Stato</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>aperta</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>partite aperte: %1</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>iniziata</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Giocatori Disponibili</translation>
+    </message>
+    <message>
+        <source>Suggest players</source>
+        <translation>Suggerisci giocatori</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Invita giocatore</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Ignora giocatore</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Dettagli giocatore ...</translation>
+    </message>
+    <message>
+        <source>Admin action ...</source>
+        <translation>Azione amministratore ...</translation>
+    </message>
+    <message>
+        <source>Total kickban</source>
+        <translation>Kickban totale</translation>
+    </message>
+    <message>
+        <source>Report inappropriate game name</source>
+        <translation>Segnala nome di partita offensivo</translation>
+    </message>
+    <message>
+        <source>Close game</source>
+        <translation>Chiudi partita</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Solo utenti registrati</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Solo utenti invitati</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Valida per la classifica</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>Waiting for the start of the next hand to rejoin the game ...</source>
+        <translation>Attesa dell&apos;inizio della prossima mano per unirsi alla partita...</translation>
+    </message>
+    <message>
+        <source>Show player stats</source>
+        <translation>Mostra statistiche giocatore</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>partite in corso: %1</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Errore del server</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>Ricerca giocatore ...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>La chat è disponibile solamente ai giocatori registrati.</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Invita %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Ignora %1</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 sta giocando in &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 non sta giocando in questo momento.</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 ha rifiutato l&apos;invito a %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 non può partecipare %2 perchè risulta occupato.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>La partita inizierà tra&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; secondi.</translation>
+    </message>
+    <message>
+        <source>ALand Islands</source>
+        <translation>Isole ALand</translation>
+    </message>
+    <message>
+        <source>American Samoa</source>
+        <translation>Samoa Americane</translation>
+    </message>
+    <message>
+        <source>Antarctica</source>
+        <translation>Antartide</translation>
+    </message>
+    <message>
+        <source>Antigua And Barbuda</source>
+        <translation>Antigua e Barbuda</translation>
+    </message>
+    <message>
+        <source>Belarus</source>
+        <translation>Bielorussia</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>Belgio</translation>
+    </message>
+    <message>
+        <source>Bosnia And Herzegovina</source>
+        <translation>Bosnia Herzegovina</translation>
+    </message>
+    <message>
+        <source>Bouvet Island</source>
+        <translation>Isola Bouvet</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>Brasile</translation>
+    </message>
+    <message>
+        <source>British Indian Ocean Territory</source>
+        <translation>Territorio britannico dell&apos;oceano Indiano</translation>
+    </message>
+    <message>
+        <source>Brunei Darussalam</source>
+        <translation>Sultanato del Brunei</translation>
+    </message>
+    <message>
+        <source>Cambodia</source>
+        <translation>Cambogia</translation>
+    </message>
+    <message>
+        <source>Cameroon</source>
+        <translation>Camerun</translation>
+    </message>
+    <message>
+        <source>Cape Verde</source>
+        <translation>Capo Verde</translation>
+    </message>
+    <message>
+        <source>Cayman Islands</source>
+        <translation>Isole Cayman</translation>
+    </message>
+    <message>
+        <source>Central African Republic</source>
+        <translation>Repubblica Centrafricana</translation>
+    </message>
+    <message>
+        <source>Chad</source>
+        <translation>Ciad</translation>
+    </message>
+    <message>
+        <source>Chile</source>
+        <translation>Cile</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>Cina</translation>
+    </message>
+    <message>
+        <source>Christmas Island</source>
+        <translation>Isola di Natale</translation>
+    </message>
+    <message>
+        <source>Cocos (Keeling) Islands</source>
+        <translation>Isole Cocos e Keeling</translation>
+    </message>
+    <message>
+        <source>Comoros</source>
+        <translation>Comore</translation>
+    </message>
+    <message>
+        <source>Congo, The Democratic Republic Of The</source>
+        <translation>Repubblica Democratica del Congo</translation>
+    </message>
+    <message>
+        <source>Cook Islands</source>
+        <translation>Isole Cook</translation>
+    </message>
+    <message>
+        <source>Cote D&apos;Ivoire</source>
+        <translation>Costa D&apos;Avorio</translation>
+    </message>
+    <message>
+        <source>Croatia</source>
+        <translation>Croazia</translation>
+    </message>
+    <message>
+        <source>Cyprus</source>
+        <translation>Cipro</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>Repubblica Ceca</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>Danimarca</translation>
+    </message>
+    <message>
+        <source>Djibouti</source>
+        <translation>Gibuti</translation>
+    </message>
+    <message>
+        <source>Dominica</source>
+        <translation>Dominica</translation>
+    </message>
+    <message>
+        <source>Dominican Republic</source>
+        <translation>Repubblica Dominicana</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>Egitto</translation>
+    </message>
+    <message>
+        <source>Equatorial Guinea</source>
+        <translation>Guinea Equatoriale</translation>
+    </message>
+    <message>
+        <source>Ethiopia</source>
+        <translation>Etiopia</translation>
+    </message>
+    <message>
+        <source>Falkland Islands (Malvinas)</source>
+        <translation>Isole Falkland (Malvine)</translation>
+    </message>
+    <message>
+        <source>Faroe Islands</source>
+        <translation>Isole Faroe</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>Finlandia</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>Francia</translation>
+    </message>
+    <message>
+        <source>French Guiana</source>
+        <translation>Guiana Francese</translation>
+    </message>
+    <message>
+        <source>French Polynesia</source>
+        <translation>Polinesia Francese</translation>
+    </message>
+    <message>
+        <source>French Southern Territories</source>
+        <translation>Territori Francesi del Sud</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>Germania</translation>
+    </message>
+    <message>
+        <source>Gibraltar</source>
+        <translation>Gibilterra</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>Grecia</translation>
+    </message>
+    <message>
+        <source>Greenland</source>
+        <translation>Groenlandia</translation>
+    </message>
+    <message>
+        <source>Guadeloupe</source>
+        <translation>Guadalupa</translation>
+    </message>
+    <message>
+        <source>Heard Island And Mcdonald Islands</source>
+        <translation>Isole Heard e McDonald</translation>
+    </message>
+    <message>
+        <source>Holy See (Vatican City State)</source>
+        <translation>Santa Sede (Città Del Vaticano)</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>Ungheria</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Islanda</translation>
+    </message>
+    <message>
+        <source>Iran, Islamic Republic Of</source>
+        <translation>Iran</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>Irlanda</translation>
+    </message>
+    <message>
+        <source>Isle Of Man</source>
+        <translation>Isola di Man</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>Israele</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>Italia</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>Giappone</translation>
+    </message>
+    <message>
+        <source>Jordan</source>
+        <translation>Giordania</translation>
+    </message>
+    <message>
+        <source>Kazakhstan</source>
+        <translation>Kazakistan</translation>
+    </message>
+    <message>
+        <source>Korea, Democratic People&apos;S Republic Of</source>
+        <translation>Corea del Nord</translation>
+    </message>
+    <message>
+        <source>Korea, Republic Of</source>
+        <translation>Corea del Sud</translation>
+    </message>
+    <message>
+        <source>Lao People&apos;S Democratic Republic</source>
+        <translation>Laos</translation>
+    </message>
+    <message>
+        <source>Latvia</source>
+        <translation>Lettonia</translation>
+    </message>
+    <message>
+        <source>Lebanon</source>
+        <translation>Libano</translation>
+    </message>
+    <message>
+        <source>Libyan Arab Jamahiriya</source>
+        <translation>Libia</translation>
+    </message>
+    <message>
+        <source>Lithuania</source>
+        <translation>Lituania</translation>
+    </message>
+    <message>
+        <source>Luxembourg</source>
+        <translation>Lussemburgo</translation>
+    </message>
+    <message>
+        <source>Macedonia, The Former Yugoslav Republic Of</source>
+        <translation>Macedonia</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>Malesia</translation>
+    </message>
+    <message>
+        <source>Maldives</source>
+        <translation>Maldive</translation>
+    </message>
+    <message>
+        <source>Marshall Islands</source>
+        <translation>Isole Marshall</translation>
+    </message>
+    <message>
+        <source>Martinique</source>
+        <translation>Martinica</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Messico</translation>
+    </message>
+    <message>
+        <source>Micronesia, Federated States Of</source>
+        <translation>Micronesia</translation>
+    </message>
+    <message>
+        <source>Moldova, Republic Of</source>
+        <translation>Moldavia</translation>
+    </message>
+    <message>
+        <source>Morocco</source>
+        <translation>Marocco</translation>
+    </message>
+    <message>
+        <source>Mozambique</source>
+        <translation>Mozambico</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>Olanda</translation>
+    </message>
+    <message>
+        <source>Netherlands Antilles</source>
+        <translation>Antille Olandesi</translation>
+    </message>
+    <message>
+        <source>New Caledonia</source>
+        <translation>Nuova Caledonia</translation>
+    </message>
+    <message>
+        <source>New Zealand</source>
+        <translation>Nuova Zelanda</translation>
+    </message>
+    <message>
+        <source>Norfolk Island</source>
+        <translation>Isole Norfolk</translation>
+    </message>
+    <message>
+        <source>Northern Mariana Islands</source>
+        <translation>Isole Marianne Settentrionali</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>Norvegia</translation>
+    </message>
+    <message>
+        <source>Palestinian Territory, Occupied</source>
+        <translation>Palestina</translation>
+    </message>
+    <message>
+        <source>Papua New Guinea</source>
+        <translation>Papua Nuova Guinea</translation>
+    </message>
+    <message>
+        <source>Peru</source>
+        <translation>Perù</translation>
+    </message>
+    <message>
+        <source>Philippines</source>
+        <translation>Filippine</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>Polonia</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>Portogallo</translation>
+    </message>
+    <message>
+        <source>Puerto Rico</source>
+        <translation>Porto Rico</translation>
+    </message>
+    <message>
+        <source>Reunion</source>
+        <translation>Riunione</translation>
+    </message>
+    <message>
+        <source>Russian Federation</source>
+        <translation>Federazione Russa</translation>
+    </message>
+    <message>
+        <source>Rwanda</source>
+        <translation>Ruanda</translation>
+    </message>
+    <message>
+        <source>Saint Helena</source>
+        <translation>Sant&apos;Elena</translation>
+    </message>
+    <message>
+        <source>Saint Kitts And Nevis</source>
+        <translation>Saint Kitts e Nevis</translation>
+    </message>
+    <message>
+        <source>Saint Lucia</source>
+        <translation>Santa Lucia</translation>
+    </message>
+    <message>
+        <source>Saint Pierre And Miquelon</source>
+        <translation>Saint-Pierre e Miquelon</translation>
+    </message>
+    <message>
+        <source>Saint Vincent And The Grenadines</source>
+        <translation>Saint Vincent e Grenadine</translation>
+    </message>
+    <message>
+        <source>Sao Tome And Principe</source>
+        <translation>Sao Tome e Principe</translation>
+    </message>
+    <message>
+        <source>Saudi Arabia</source>
+        <translation>Arabia Saudita</translation>
+    </message>
+    <message>
+        <source>Serbia And Montenegro</source>
+        <translation>Serbia E Montenegro</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>Slovacchia</translation>
+    </message>
+    <message>
+        <source>Solomon Islands</source>
+        <translation>Isole Salomone</translation>
+    </message>
+    <message>
+        <source>South Africa</source>
+        <translation>Sudafrica</translation>
+    </message>
+    <message>
+        <source>South Georgia And The South Sandwich Islands</source>
+        <translation>Georgia del Sud e isole Sandwich meridionali</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>Spagna</translation>
+    </message>
+    <message>
+        <source>Svalbard And Jan Mayen</source>
+        <translation>Svalbard e Jan Mayen</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>Svezia</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>Svizzera</translation>
+    </message>
+    <message>
+        <source>Syrian Arab Republic</source>
+        <translation>Siria</translation>
+    </message>
+    <message>
+        <source>Taiwan, Province Of China</source>
+        <translation>Taiwan</translation>
+    </message>
+    <message>
+        <source>Tajikistan</source>
+        <translation>Tagikistan</translation>
+    </message>
+    <message>
+        <source>Tanzania, United Republic Of</source>
+        <translation>Tanzania</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>Thailandia</translation>
+    </message>
+    <message>
+        <source>Timor-Leste</source>
+        <translation>Timor Est</translation>
+    </message>
+    <message>
+        <source>Tokelau</source>
+        <translation>Tokelau</translation>
+    </message>
+    <message>
+        <source>Trinidad And Tobago</source>
+        <translation>Trinidad e Tobago</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>Tuchia</translation>
+    </message>
+    <message>
+        <source>Turks And Caicos Islands</source>
+        <translation>Turks e Caicos</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>Ucraina</translation>
+    </message>
+    <message>
+        <source>United Arab Emirates</source>
+        <translation>Emirati Arabi Uniti</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>Regno Unito</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>Stati Uniti</translation>
+    </message>
+    <message>
+        <source>United States Minor Outlying Islands</source>
+        <translation>Isole minori esterne degli Stati Uniti d&apos;America</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, British</source>
+        <translation>Isole Vergini britanniche</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, U.S.</source>
+        <translation>Isole Vergini americane</translation>
+    </message>
+    <message>
+        <source>Wallis And Futuna</source>
+        <translation>Wallis e Futuna</translation>
+    </message>
+    <message>
+        <source>Western Sahara</source>
+        <translation>Sahara Occidentale</translation>
+    </message>
+    <message>
+        <source>Catalonia</source>
+        <translation>Catalogna</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to report the game name:
+&quot;%1&quot; as inappropriate?</source>
+        <translation>Sei sicuro di voler segnalare il nome della partita:
+&quot;%1&quot; come offensivo?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to close the game:
+&quot;%1&quot;?</source>
+        <translation>Sei sicuro di voler chiudere la partita:
+&quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to total kickban the player: &quot;%1&quot;?</source>
+        <translation>Sei sicuro di voler effettuare un kickban totale del giocatore: &quot;%1&quot;?</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Invita giocatore ...</translation>
+    </message>
+    <message>
+        <source>Click here to view the online rankings</source>
+        <translation>Clicca qui per visualizzare le statistiche</translation>
+    </message>
+    <message>
+        <source>Spectate</source>
+        <translation>Osserva</translation>
+    </message>
+    <message>
+        <source>sec (action)</source>
+        <translation>secondi (azione)</translation>
+    </message>
+    <message>
+        <source>sec (hand delay)</source>
+        <translation>sec (ritardo mani)</translation>
+    </message>
+    <message>
+        <source>Players (%1)</source>
+        <translation>Giocatori (%1)</translation>
+    </message>
+    <message>
+        <source>Spectators (%1)</source>
+        <translation>Spettatori (%1)</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Ignora giocatore ...</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Sei entrato in una partita &quot;su invito&quot;.
+Sentiti libero di invitare altri giocatori cliccando col tasto destro sul nickname nella lista dei giocatori disponibili.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Sei stato invitato alla partita &lt;b&gt;%1&lt;/b&gt; da &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Desideri partecipare alla partita?</translation>
+    </message>
+    <message>
+        <source>%1 has been invited to %2 by %3.</source>
+        <translation>%1 è stato invitato a %2 da %3.</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Non riceverai più messaggi di chat o inviti a partite da questo utente.&lt;br&gt;Vuoi veramente inserire l&apos;utente &lt;b&gt;%1&lt;/b&gt; nella lista degli utenti ignorati?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Informazione</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Domanda</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Avvio partita. Attendere prego...</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Stai per unirti ad una partita privata. Inserisci la password!</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Non puoi auto-espellerti da questa partita!</translation>
+    </message>
+    <message>
+        <source>Send private message</source>
+        <translation>Invia messaggio privato</translation>
+    </message>
+    <message>
+        <source>Send private message to %1</source>
+        <translation>Invia messaggio privato a %1</translation>
+    </message>
+    <message>
+        <source>Send private message ...</source>
+        <translation>Invia messaggio privato ...</translation>
+    </message>
+    <message>
+        <source>Private message</source>
+        <translation>Messaggio privato</translation>
+    </message>
+    <message>
+        <source>Message to %1:</source>
+        <translation>Messaggio per %1:</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Il tuo avatar non viene più mostrato</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Gli altri giocatori non vedono più il tuo avatar: l&apos;immagine supera quanto accettato dal server, per dimensione del file o per dimensioni dell&apos;immagine.
+
+PokerTH deve ridurla per te? Il nuovo avatar sarà attivo al prossimo accesso.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Errore nel file dell&amp;apos;avatar</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Non è stato possibile convertire l&apos;immagine.
+Scegli un altro avatar nelle impostazioni!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar adattato</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Il tuo avatar è stato ridotto. Gli altri giocatori lo vedranno di nuovo dopo il tuo prossimo accesso.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Accesso a Partita su Internet</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Utente registrato</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Nome utente:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Password:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Ricorda password (sconsigliato)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Accedi come ospite</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Accedi</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialogImpl</name>
+    <message>
+        <source>Create new user account</source>
+        <translation>Crea un nuovo account utente</translation>
+    </message>
+</context>
 </TS>

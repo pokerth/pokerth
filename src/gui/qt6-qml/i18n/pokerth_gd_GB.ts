@@ -7392,4 +7392,1559 @@ on nach deach am far-ainm a lorg san stòr-dàta</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>private message sent to player: %1</source>
+        <translation>Chaidh teachdaireachd phrìobhaideach a chur gu cluicheadair: %1</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Cha deach a lìbhrigeadh: Tha %1 fhathast a&apos; cluich agus tha teachdaireachdan uat a&apos; feitheamh mu thràth. &apos;S urrainn dhut sgrìobhadh a-rithist nuair a bhios %1 air ais san lobaidh.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>Tha %1 a&apos; cluich an-dràsta. Thèid na teachdaireachdan agad a lìbhrigeadh nuair a bhios %1 air ais san lobaidh.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Mearachd lìonraidh</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Ainm:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Sàbhail san rèiteachadh</translation>
+    </message>
+    <message>
+        <source> OK </source>
+        <translation>Ceart ma-thà</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Chan urrainn dhut gabhail ann an lobaidh nan geama air loidhne le &quot;Cluicheadair daonna&quot; mar d&apos; fhar-ainm.
+Feuch an tagh thu ainm eile.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Far-ainm:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>Cha cluicheadair eile a&apos; chleachdadh d&apos; ainm mu thràth.
+Feuch an tagh thu ainm eile.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>Tha d&apos; ainm ro ghoirid, ro fhada no mì-dhligheach. Feuch an tagh thu fear eile.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Tha geama ann mu thràth air a bheil an t-ainm a thagh thu.
+Feuch an tagh thu fear eile!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>Tha facal nach eil ceadaichte ann an ainm a&apos; gheama a thagh thu.
+Feuch an tagh thu fear eile!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Ainm a&apos; gheama:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Dèan ceangal ri frithealaiche</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>A&apos; dèanamh ceangal ri frithealaiche ...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>A&apos; fuasgladh an t-seòlaidh...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>A&apos; dèanamh ceangal ris an fhrithealaiche ...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>A&apos; tòiseachadh seisean ...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Chaidh ceangal a dhèanamh!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>A&apos; leughadh liosta nam frithealaichean ...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Lobaidh nan geama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Fiosrachadh a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Seòrsa a&apos; gheama:</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Cluicheadairean ceangailte</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>lorg cluicheadair ...</translation>
+    </message>
+    <message>
+        <source>5 - Show open &amp; non-full &amp; ranking games</source>
+        <translation>5 - Seall geamannan fosgailte &amp; nach eil làn &amp; le rangachadh</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Cluicheadairean</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Amhairc</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Airgead tòiseachaidh:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>A&apos; chiad small blind:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Tricead aig togail (&quot;raise&quot;) nam blinds:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Dòigh togail (&quot;raise&quot;) nam blinds:</translation>
+    </message>
+    <message>
+        <source>Games</source>
+        <translation>Geamannan</translation>
+    </message>
+    <message>
+        <source>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;!DOCTYPE HTML PUBLIC &quot;-//W3C//DTD HTML 4.0//EN&quot; &quot;http://www.w3.org/TR/REC-html40/strict.dtd&quot;&gt;
+&lt;html&gt;&lt;head&gt;&lt;meta name=&quot;qrichtext&quot; content=&quot;1&quot; /&gt;&lt;style type=&quot;text/css&quot;&gt;
+p, li { white-space: pre-wrap; }
+&lt;/style&gt;&lt;/head&gt;&lt;body style=&quot; font-family:&apos;Liberation Sans&apos;; font-size:18px; font-weight:400; font-style:normal;&quot;&gt;
+&lt;p style=&quot;-qt-paragraph-type:empty; margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px; font-family:&apos;Nimbus Sans L&apos;;&quot;&gt;&lt;br /&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Lìon le co-fharpaisichean coimpiutair</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Tòisich air a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>Thoir a&apos; &amp;bhrog dha chluicheadair</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Seòrsaich a rèir na h-aibidil</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Seòrsaich a rèir dùthcha</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Seall cluicheadairean air tàmh</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Òrdugh nam blinds a làimh:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Fàg an geama</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Cruthaich geama</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>&amp;Gabh sa gheama</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - Liosta nan geama gun chriathradh</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Seall geamannan fosgailte</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Seall geamannan fosgailte &amp; nach eil làn</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Seall geamannan fosgailte &amp; nach eil làn &amp; nach eil prìobhaideach</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 - Seall geamannan fosgailte &amp; nach eil làn &amp; prìobhaideach</translation>
+    </message>
+    <message>
+        <source>Timing:</source>
+        <translation>Tìmeachadh:</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Cabadaich an lobaidh</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>A&apos; tòiseachadh air geama. Fuirich greis ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>A&apos; gabhail ann an geama prìobhaideach</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Tha thu an impis gabhail ann an geama prìobhaideach. An cuir thu a-steach am facal-faire?</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>fosgailte</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Fiosrachadh a&apos; gheama</translation>
+    </message>
+    <message>
+        <source>Spectate</source>
+        <translation>Amhairc</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Geama</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Cluicheadairean</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Staid</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Cluicheadairean ri làimh</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Thoir cuireadh dha chluicheadair</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Leig seachad cluicheadair</translation>
+    </message>
+    <message>
+        <source>Unignore player</source>
+        <translation>Na leig seachad an cluicheadair</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Fiosrachadh a&apos; chluicheadair ...</translation>
+    </message>
+    <message>
+        <source>Admin action ...</source>
+        <translation>Gnìomh rianachd ...</translation>
+    </message>
+    <message>
+        <source>Total kickban</source>
+        <translation>Toirmeasg slàn</translation>
+    </message>
+    <message>
+        <source>Report inappropriate game name</source>
+        <translation>Aithris ainm geama mì-iomchaidh</translation>
+    </message>
+    <message>
+        <source>Close game</source>
+        <translation>Dùin an geama</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Àbhaisteach</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Cluicheadairean a chlàraich a-mhàin</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Cluicheadairean a fhuair cuireadh a-mhàin</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Geama rangachaidh</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>S</translation>
+    </message>
+    <message>
+        <source>sec (action)</source>
+        <translation>diog (gnìomhachd)</translation>
+    </message>
+    <message>
+        <source>sec (hand delay)</source>
+        <translation>diog (dàil na làimhe)</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>ga ruith</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>geamannan &apos;gan ruith: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>geamannan fosgailte: %1</translation>
+    </message>
+    <message>
+        <source>Players (%1)</source>
+        <translation>Cluicheadairean (%1)</translation>
+    </message>
+    <message>
+        <source>Spectators (%1)</source>
+        <translation>Amhairc (%1)</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Thoir cuireadh dha %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Leig seachad %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;dhiùlt %1 an cuireadh airson %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;Chan urrainn dha %1 gabhail ann an %2 oir tha e trang.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>Tòisichidh a&apos; gheama ann an&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; diog.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Ghabh thu ann an geama dhen t-seòrsa &quot;le cuireadh a-mhàin&quot;.
+Faodaidh tu cuireadh a thoirt dha chluicheadair eile le briogadh deas air fhar-ainm air liosta nan cluicheadairean ri làimh.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Fhuair thu cuireadh dhan gheama &lt;b&gt;%1&lt;/b&gt; le &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;A bheil thu airson gabhail sa gheama seo?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Chan fhaigh thu teachdaireachdan cabadaich no cuiridhean bhon chleachdaiche seo tuilleadh.&lt;br&gt;A bheil thu cinnteach gu bheil thu airson an cluicheadair &lt;b&gt;%1&lt;/b&gt; a chur air an liosta neo-shuime agad?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>cluicheadairean ceangailte: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the start of the next hand to rejoin the game ...</source>
+        <translation>A&apos; feitheamh gus an gabh an ath-làmh sa gheama a-rithist ...</translation>
+    </message>
+    <message>
+        <source>Click here to view the online rankings</source>
+        <translation>Seall an rangachadh air loidhne</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <translation>Ùine</translation>
+    </message>
+    <message>
+        <source>Show player stats</source>
+        <translation>Seall stadastaireachd a&apos; chluicheadair</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>làmhan</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>mionaidean</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>blinds dùbailte</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>òrdugh nam blinds a làimh</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Mearachd an fhrithealaiche</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Cha bu chòir dhut a&apos; bhròg a thoirt dhut fhèin!</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>a&apos; lorg cluicheadair ...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chan eil a&apos; chabadaich ri làimh ach airson chluicheadairean a&apos; chlàraich.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Thoir cuireadh dha chluicheadair ...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Leig seachad an cluicheadair ...</translation>
+    </message>
+    <message>
+        <source>Unignore %1</source>
+        <translation>Na leig seachad %1</translation>
+    </message>
+    <message>
+        <source>Unignore player ...</source>
+        <translation>Na leig seachad an cluicheadair ...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>Tha %1 a&apos; cluiche ann an &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>Chan eil %1 a&apos; cluiche an-dràsta.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - Brath fiosrachaidh</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Ceist</translation>
+    </message>
+    <message>
+        <source>You will receive chat messages and game invitations from this user again!&lt;br&gt;Do you really want to remove player &lt;b&gt;%1&lt;/b&gt; from your ignore list?</source>
+        <translation>Gheibh thu teachdaireachdan còmhraidh &apos;s cuiridhean do gheamaichean leis a&apos; chleachdaiche seo a-rithist!&lt;br&gt;A bheil thu cinnteach gu bheil thu airson an cluicheadair &lt;b&gt;%1&lt;/b&gt; a thoirt air falbh on liosta neo-shuime agad?</translation>
+    </message>
+    <message>
+        <source>Afghanistan</source>
+        <translation>Afghanastàn</translation>
+    </message>
+    <message>
+        <source>ALand Islands</source>
+        <translation>Na h-Eileanan Àland</translation>
+    </message>
+    <message>
+        <source>Albania</source>
+        <translation>Albàinia</translation>
+    </message>
+    <message>
+        <source>Algeria</source>
+        <translation>Aildiria</translation>
+    </message>
+    <message>
+        <source>American Samoa</source>
+        <translation>Samotha na h-Aimeireaga</translation>
+    </message>
+    <message>
+        <source>Andorra</source>
+        <translation>Andorra</translation>
+    </message>
+    <message>
+        <source>Angola</source>
+        <translation>Angòla</translation>
+    </message>
+    <message>
+        <source>Anguilla</source>
+        <translation>Anguilia</translation>
+    </message>
+    <message>
+        <source>Antarctica</source>
+        <translation>An Antartaig</translation>
+    </message>
+    <message>
+        <source>Antigua And Barbuda</source>
+        <translation>Aintìoga agus Barbuda</translation>
+    </message>
+    <message>
+        <source>Argentina</source>
+        <translation>An Argantain</translation>
+    </message>
+    <message>
+        <source>Armenia</source>
+        <translation>Airmeinia</translation>
+    </message>
+    <message>
+        <source>Aruba</source>
+        <translation>Arùba</translation>
+    </message>
+    <message>
+        <source>Australia</source>
+        <translation>Astràilia</translation>
+    </message>
+    <message>
+        <source>Austria</source>
+        <translation>An Ostair</translation>
+    </message>
+    <message>
+        <source>Azerbaijan</source>
+        <translation>Asarbaideàn</translation>
+    </message>
+    <message>
+        <source>Bahamas</source>
+        <translation>Na h-Eileanan Bhathama</translation>
+    </message>
+    <message>
+        <source>Bahrain</source>
+        <translation>Bachrain</translation>
+    </message>
+    <message>
+        <source>Bangladesh</source>
+        <translation>Bangladais</translation>
+    </message>
+    <message>
+        <source>Barbados</source>
+        <translation>Barbados</translation>
+    </message>
+    <message>
+        <source>Belarus</source>
+        <translation>A&apos; Bhealaruis</translation>
+    </message>
+    <message>
+        <source>Belgium</source>
+        <translation>A&apos; Bheilg</translation>
+    </message>
+    <message>
+        <source>Belize</source>
+        <translation>A&apos; Bheilìs</translation>
+    </message>
+    <message>
+        <source>Benin</source>
+        <translation>Beinin</translation>
+    </message>
+    <message>
+        <source>Bermuda</source>
+        <translation>Bearmùda</translation>
+    </message>
+    <message>
+        <source>Bhutan</source>
+        <translation>Butàn</translation>
+    </message>
+    <message>
+        <source>Bolivia</source>
+        <translation>Boilibhia</translation>
+    </message>
+    <message>
+        <source>Bosnia And Herzegovina</source>
+        <translation>Bosna is Hearsagobhana</translation>
+    </message>
+    <message>
+        <source>Botswana</source>
+        <translation>Botsuana</translation>
+    </message>
+    <message>
+        <source>Bouvet Island</source>
+        <translation>Eilean Bouvet</translation>
+    </message>
+    <message>
+        <source>Brazil</source>
+        <translation>Braisil</translation>
+    </message>
+    <message>
+        <source>British Indian Ocean Territory</source>
+        <translation>Ranntair Breatannach Cuan nan Innseachan</translation>
+    </message>
+    <message>
+        <source>Brunei Darussalam</source>
+        <translation>Brùnaigh Dàr as-Salàm</translation>
+    </message>
+    <message>
+        <source>Bulgaria</source>
+        <translation>A&apos; Bhulgair</translation>
+    </message>
+    <message>
+        <source>Burkina Faso</source>
+        <translation>Buirciona Faso</translation>
+    </message>
+    <message>
+        <source>Burundi</source>
+        <translation>Burundaidh</translation>
+    </message>
+    <message>
+        <source>Cambodia</source>
+        <translation>Cambuidea</translation>
+    </message>
+    <message>
+        <source>Cameroon</source>
+        <translation>Camarun</translation>
+    </message>
+    <message>
+        <source>Canada</source>
+        <translation>Canada</translation>
+    </message>
+    <message>
+        <source>Cape Verde</source>
+        <translation>An Ceap Uaine</translation>
+    </message>
+    <message>
+        <source>Cayman Islands</source>
+        <translation>Na h-Eileanan Caimean</translation>
+    </message>
+    <message>
+        <source>Central African Republic</source>
+        <translation>Poblachd Meadhan Afraga</translation>
+    </message>
+    <message>
+        <source>Chad</source>
+        <translation>An t-Seàd</translation>
+    </message>
+    <message>
+        <source>Chile</source>
+        <translation>An t-Sile</translation>
+    </message>
+    <message>
+        <source>China</source>
+        <translation>An t-Sìn</translation>
+    </message>
+    <message>
+        <source>Christmas Island</source>
+        <translation>Eilean na Nollaig</translation>
+    </message>
+    <message>
+        <source>Cocos (Keeling) Islands</source>
+        <translation>Na h-Eileanan Cocos (Keeling)</translation>
+    </message>
+    <message>
+        <source>Colombia</source>
+        <translation>Coloimbia</translation>
+    </message>
+    <message>
+        <source>Comoros</source>
+        <translation>Comoros</translation>
+    </message>
+    <message>
+        <source>Congo</source>
+        <translation>Congo</translation>
+    </message>
+    <message>
+        <source>Congo, The Democratic Republic Of The</source>
+        <translation>Congo, Poblachd Dheamocratach</translation>
+    </message>
+    <message>
+        <source>Cook Islands</source>
+        <translation>Eileanan Cook</translation>
+    </message>
+    <message>
+        <source>Costa Rica</source>
+        <translation>Costa Rìcea</translation>
+    </message>
+    <message>
+        <source>Cote D&apos;Ivoire</source>
+        <translation>Côte d&apos;Ivoire</translation>
+    </message>
+    <message>
+        <source>Croatia</source>
+        <translation>A&apos; Chròthais</translation>
+    </message>
+    <message>
+        <source>Cuba</source>
+        <translation>Cùba</translation>
+    </message>
+    <message>
+        <source>Cyprus</source>
+        <translation>Cìopras</translation>
+    </message>
+    <message>
+        <source>Czech Republic</source>
+        <translation>Poblachd na Seice</translation>
+    </message>
+    <message>
+        <source>Denmark</source>
+        <translation>An Danmhairg</translation>
+    </message>
+    <message>
+        <source>Djibouti</source>
+        <translation>Diobùtaidh</translation>
+    </message>
+    <message>
+        <source>Dominica</source>
+        <translation>Doiminicea</translation>
+    </message>
+    <message>
+        <source>Dominican Republic</source>
+        <translation>A&apos; Phoblachd Dhoiminiceach</translation>
+    </message>
+    <message>
+        <source>Ecuador</source>
+        <translation>Eacuador</translation>
+    </message>
+    <message>
+        <source>Egypt</source>
+        <translation>An Èiphit</translation>
+    </message>
+    <message>
+        <source>El Salvador</source>
+        <translation>An Salbhador</translation>
+    </message>
+    <message>
+        <source>Equatorial Guinea</source>
+        <translation>Gini Mheadhan-Chriosach</translation>
+    </message>
+    <message>
+        <source>Eritrea</source>
+        <translation>Eartra</translation>
+    </message>
+    <message>
+        <source>Estonia</source>
+        <translation>An Eastoin</translation>
+    </message>
+    <message>
+        <source>Ethiopia</source>
+        <translation>An Itiop</translation>
+    </message>
+    <message>
+        <source>Falkland Islands (Malvinas)</source>
+        <translation>Na h-Eileanan Fàclannach (Malvinas)</translation>
+    </message>
+    <message>
+        <source>Faroe Islands</source>
+        <translation>Na h-Eileanan Fàro</translation>
+    </message>
+    <message>
+        <source>Fiji</source>
+        <translation>Fìdi</translation>
+    </message>
+    <message>
+        <source>Finland</source>
+        <translation>An Fhionnlann</translation>
+    </message>
+    <message>
+        <source>France</source>
+        <translation>An Fhraing</translation>
+    </message>
+    <message>
+        <source>French Guiana</source>
+        <translation>Guidheàna na Frainge</translation>
+    </message>
+    <message>
+        <source>French Polynesia</source>
+        <translation>Poilinèis na Frainge</translation>
+    </message>
+    <message>
+        <source>French Southern Territories</source>
+        <translation>Ranntairean a Deas na Frainge</translation>
+    </message>
+    <message>
+        <source>Gabon</source>
+        <translation>Gabon</translation>
+    </message>
+    <message>
+        <source>Gambia</source>
+        <translation>A&apos; Ghaimbia</translation>
+    </message>
+    <message>
+        <source>Georgia</source>
+        <translation>A&apos; Chairtbheil</translation>
+    </message>
+    <message>
+        <source>Germany</source>
+        <translation>A&apos; Ghearmailt</translation>
+    </message>
+    <message>
+        <source>Ghana</source>
+        <translation>Gàna</translation>
+    </message>
+    <message>
+        <source>Gibraltar</source>
+        <translation>Diobraltar</translation>
+    </message>
+    <message>
+        <source>Greece</source>
+        <translation>A&apos; Ghreug</translation>
+    </message>
+    <message>
+        <source>Greenland</source>
+        <translation>A&apos; Ghraonlann</translation>
+    </message>
+    <message>
+        <source>Grenada</source>
+        <translation>Greanàda</translation>
+    </message>
+    <message>
+        <source>Guadeloupe</source>
+        <translation>Guadalup</translation>
+    </message>
+    <message>
+        <source>Guam</source>
+        <translation>Guam</translation>
+    </message>
+    <message>
+        <source>Guatemala</source>
+        <translation>Guatamala</translation>
+    </message>
+    <message>
+        <source>Guernsey</source>
+        <translation>Geàrnsaidh</translation>
+    </message>
+    <message>
+        <source>Guinea</source>
+        <translation>Gini</translation>
+    </message>
+    <message>
+        <source>Guinea-Bissau</source>
+        <translation>Gini-Bioso</translation>
+    </message>
+    <message>
+        <source>Guyana</source>
+        <translation>Guidheàna</translation>
+    </message>
+    <message>
+        <source>Haiti</source>
+        <translation>Haidhti</translation>
+    </message>
+    <message>
+        <source>Heard Island And Mcdonald Islands</source>
+        <translation>Eilean Heard is MhicDhòmhnaill</translation>
+    </message>
+    <message>
+        <source>Holy See (Vatican City State)</source>
+        <translation>A&apos; Chathair Naomh (Stàit Cathair na Bhatacain)</translation>
+    </message>
+    <message>
+        <source>Honduras</source>
+        <translation>Hondùras</translation>
+    </message>
+    <message>
+        <source>Hong Kong</source>
+        <translation>Hong Kong</translation>
+    </message>
+    <message>
+        <source>Hungary</source>
+        <translation>An Ungair</translation>
+    </message>
+    <message>
+        <source>Iceland</source>
+        <translation>Innis Tìle</translation>
+    </message>
+    <message>
+        <source>India</source>
+        <translation>Na h-Innseachan</translation>
+    </message>
+    <message>
+        <source>Indonesia</source>
+        <translation>Na h-Innd Innse</translation>
+    </message>
+    <message>
+        <source>Iran, Islamic Republic Of</source>
+        <translation>Ioràn, Poblachd Ioslamach</translation>
+    </message>
+    <message>
+        <source>Iraq</source>
+        <translation>Ioràc</translation>
+    </message>
+    <message>
+        <source>Ireland</source>
+        <translation>Èirinn</translation>
+    </message>
+    <message>
+        <source>Isle Of Man</source>
+        <translation>Eilean Mhanainn</translation>
+    </message>
+    <message>
+        <source>Israel</source>
+        <translation>Iosrael</translation>
+    </message>
+    <message>
+        <source>Italy</source>
+        <translation>An Eadailt</translation>
+    </message>
+    <message>
+        <source>Jamaica</source>
+        <translation>Diameuga</translation>
+    </message>
+    <message>
+        <source>Japan</source>
+        <translation>An t-Seapan</translation>
+    </message>
+    <message>
+        <source>Jersey</source>
+        <translation>Deàrsaidh</translation>
+    </message>
+    <message>
+        <source>Jordan</source>
+        <translation>Iòrdan</translation>
+    </message>
+    <message>
+        <source>Kazakhstan</source>
+        <translation>Casachstàn</translation>
+    </message>
+    <message>
+        <source>Kenya</source>
+        <translation>Ceinia</translation>
+    </message>
+    <message>
+        <source>Kiribati</source>
+        <translation>Ciribeas</translation>
+    </message>
+    <message>
+        <source>Korea, Democratic People&apos;S Republic Of</source>
+        <translation>Coirèa, Sluagh-phoblachd Dheamocratach</translation>
+    </message>
+    <message>
+        <source>Korea, Republic Of</source>
+        <translation>Choirèa, Poblachd</translation>
+    </message>
+    <message>
+        <source>Kuwait</source>
+        <translation>Cuibhèit</translation>
+    </message>
+    <message>
+        <source>Kyrgyzstan</source>
+        <translation>Cìorgastan</translation>
+    </message>
+    <message>
+        <source>Lao People&apos;S Democratic Republic</source>
+        <translation>Làtho, Sluagh-phoblachd Dheamocratach</translation>
+    </message>
+    <message>
+        <source>Latvia</source>
+        <translation>An Laitbhe</translation>
+    </message>
+    <message>
+        <source>Lebanon</source>
+        <translation>Leabanon</translation>
+    </message>
+    <message>
+        <source>Lesotho</source>
+        <translation>Leasoto</translation>
+    </message>
+    <message>
+        <source>Liberia</source>
+        <translation>Libèir</translation>
+    </message>
+    <message>
+        <source>Libyan Arab Jamahiriya</source>
+        <translation>Libia, Sluagh-phoblachd Mhòr Shòisealach Arabach</translation>
+    </message>
+    <message>
+        <source>Liechtenstein</source>
+        <translation>Lichtenstein</translation>
+    </message>
+    <message>
+        <source>Lithuania</source>
+        <translation>An Liotuain</translation>
+    </message>
+    <message>
+        <source>Luxembourg</source>
+        <translation>Lugsamburg</translation>
+    </message>
+    <message>
+        <source>Macao</source>
+        <translation>Macàthu</translation>
+    </message>
+    <message>
+        <source>Macedonia, The Former Yugoslav Republic Of</source>
+        <translation>A&apos; Mhasadon, Seann-Phoblachd Iùgoslabhach</translation>
+    </message>
+    <message>
+        <source>Madagascar</source>
+        <translation>Madagasgar</translation>
+    </message>
+    <message>
+        <source>Malawi</source>
+        <translation>Malabhaidh</translation>
+    </message>
+    <message>
+        <source>Malaysia</source>
+        <translation>Malaidhsea</translation>
+    </message>
+    <message>
+        <source>Maldives</source>
+        <translation>Na h-Eileanan Maladaibh</translation>
+    </message>
+    <message>
+        <source>Mali</source>
+        <translation>Màili</translation>
+    </message>
+    <message>
+        <source>Malta</source>
+        <translation>Malta</translation>
+    </message>
+    <message>
+        <source>Marshall Islands</source>
+        <translation>Eileanan Mharshall</translation>
+    </message>
+    <message>
+        <source>Martinique</source>
+        <translation>Mairtinic</translation>
+    </message>
+    <message>
+        <source>Mauritania</source>
+        <translation>Moratàinea</translation>
+    </message>
+    <message>
+        <source>Mauritius</source>
+        <translation>Na h-Eileanan Mhoiriseas</translation>
+    </message>
+    <message>
+        <source>Mayotte</source>
+        <translation>Mayotte</translation>
+    </message>
+    <message>
+        <source>Mexico</source>
+        <translation>Meagsago</translation>
+    </message>
+    <message>
+        <source>Micronesia, Federated States Of</source>
+        <translation>Na Meanbh-Eileanan, Stàitean Feadarail</translation>
+    </message>
+    <message>
+        <source>Moldova, Republic Of</source>
+        <translation>A&apos; Mholdobha, Poblachd</translation>
+    </message>
+    <message>
+        <source>Monaco</source>
+        <translation>Monaco</translation>
+    </message>
+    <message>
+        <source>Mongolia</source>
+        <translation>Dùthaich nam Mongol</translation>
+    </message>
+    <message>
+        <source>Montserrat</source>
+        <translation>Montsarat</translation>
+    </message>
+    <message>
+        <source>Morocco</source>
+        <translation>Moroco</translation>
+    </message>
+    <message>
+        <source>Mozambique</source>
+        <translation>Mòsaimbic</translation>
+    </message>
+    <message>
+        <source>Myanmar</source>
+        <translation>Miànmar</translation>
+    </message>
+    <message>
+        <source>Namibia</source>
+        <translation>An Namaib</translation>
+    </message>
+    <message>
+        <source>Nauru</source>
+        <translation>Nauru</translation>
+    </message>
+    <message>
+        <source>Nepal</source>
+        <translation>Neapàl</translation>
+    </message>
+    <message>
+        <source>Netherlands</source>
+        <translation>Na Tìrean Ìsle</translation>
+    </message>
+    <message>
+        <source>Netherlands Antilles</source>
+        <translation>Eileanan Aintilia nan Tìrean Ìsle</translation>
+    </message>
+    <message>
+        <source>New Caledonia</source>
+        <translation>Cailleann Nuadh</translation>
+    </message>
+    <message>
+        <source>New Zealand</source>
+        <translation>Sealainn Nuadh</translation>
+    </message>
+    <message>
+        <source>Nicaragua</source>
+        <translation>Niocaragua</translation>
+    </message>
+    <message>
+        <source>Niger</source>
+        <translation>Nìgeir</translation>
+    </message>
+    <message>
+        <source>Nigeria</source>
+        <translation>Nigèiria</translation>
+    </message>
+    <message>
+        <source>Niue</source>
+        <translation>Niue</translation>
+    </message>
+    <message>
+        <source>Norfolk Island</source>
+        <translation>Eilean Norfolk</translation>
+    </message>
+    <message>
+        <source>Northern Mariana Islands</source>
+        <translation>Na h-Eileanan Mairianach a Tuath</translation>
+    </message>
+    <message>
+        <source>Norway</source>
+        <translation>An Nirribhidh</translation>
+    </message>
+    <message>
+        <source>Oman</source>
+        <translation>Omàn</translation>
+    </message>
+    <message>
+        <source>Pakistan</source>
+        <translation>Pagastàn</translation>
+    </message>
+    <message>
+        <source>Palau</source>
+        <translation>Palabh</translation>
+    </message>
+    <message>
+        <source>Palestinian Territory, Occupied</source>
+        <translation>A&apos; phalastain, Ranntair fo fhor-ghlacadh</translation>
+    </message>
+    <message>
+        <source>Panama</source>
+        <translation>Panama</translation>
+    </message>
+    <message>
+        <source>Papua New Guinea</source>
+        <translation>Gini Nuadh Phaputhach</translation>
+    </message>
+    <message>
+        <source>Paraguay</source>
+        <translation>Paraguaidh</translation>
+    </message>
+    <message>
+        <source>Peru</source>
+        <translation>Pearù</translation>
+    </message>
+    <message>
+        <source>Philippines</source>
+        <translation>Na h-Eileanan Filipineach</translation>
+    </message>
+    <message>
+        <source>Pitcairn</source>
+        <translation>Peit a&apos; Chàirn</translation>
+    </message>
+    <message>
+        <source>Poland</source>
+        <translation>A&apos; Phòlainn</translation>
+    </message>
+    <message>
+        <source>Portugal</source>
+        <translation>A&apos; Phortagail</translation>
+    </message>
+    <message>
+        <source>Puerto Rico</source>
+        <translation>Porto Rìceo</translation>
+    </message>
+    <message>
+        <source>Qatar</source>
+        <translation>Catar</translation>
+    </message>
+    <message>
+        <source>Reunion</source>
+        <translation>Réunion</translation>
+    </message>
+    <message>
+        <source>Romania</source>
+        <translation>Romàinia</translation>
+    </message>
+    <message>
+        <source>Russian Federation</source>
+        <translation>An Co-nasgadh Ruiseach</translation>
+    </message>
+    <message>
+        <source>Rwanda</source>
+        <translation>Rubhanda</translation>
+    </message>
+    <message>
+        <source>Saint Helena</source>
+        <translation>Eilean Naomh Eilidh</translation>
+    </message>
+    <message>
+        <source>Saint Kitts And Nevis</source>
+        <translation>Naomh Crìstean is Nibheis</translation>
+    </message>
+    <message>
+        <source>Saint Lucia</source>
+        <translation>Naomh Lùisea</translation>
+    </message>
+    <message>
+        <source>Saint Pierre And Miquelon</source>
+        <translation>Saint Pierre is Miquelon</translation>
+    </message>
+    <message>
+        <source>Saint Vincent And The Grenadines</source>
+        <translation>Naomh Bhionsant agus Eileanan Greanadach</translation>
+    </message>
+    <message>
+        <source>Samoa</source>
+        <translation>Samotha</translation>
+    </message>
+    <message>
+        <source>San Marino</source>
+        <translation>San Marino</translation>
+    </message>
+    <message>
+        <source>Sao Tome And Principe</source>
+        <translation>São Tomé is Príncipe</translation>
+    </message>
+    <message>
+        <source>Saudi Arabia</source>
+        <translation>Aràibia nan Sabhd</translation>
+    </message>
+    <message>
+        <source>Senegal</source>
+        <translation>Seanagal</translation>
+    </message>
+    <message>
+        <source>Serbia And Montenegro</source>
+        <translation>An t-Sèirb is am Monadh Negrach</translation>
+    </message>
+    <message>
+        <source>Seychelles</source>
+        <translation>Na h-Eileanan Sheiseall</translation>
+    </message>
+    <message>
+        <source>Sierra Leone</source>
+        <translation>Siarra Leòmhann</translation>
+    </message>
+    <message>
+        <source>Singapore</source>
+        <translation>Singeapòr</translation>
+    </message>
+    <message>
+        <source>Slovakia</source>
+        <translation>An t-Slòbhac</translation>
+    </message>
+    <message>
+        <source>Slovenia</source>
+        <translation>An t-Slòbhain</translation>
+    </message>
+    <message>
+        <source>Solomon Islands</source>
+        <translation>Eileanan Sholaimh</translation>
+    </message>
+    <message>
+        <source>Somalia</source>
+        <translation>Somàilia</translation>
+    </message>
+    <message>
+        <source>South Africa</source>
+        <translation>Afraga a Deas</translation>
+    </message>
+    <message>
+        <source>South Georgia And The South Sandwich Islands</source>
+        <translation>Seòrsea a Deas is na h-Eileanan Sandwich a Deas</translation>
+    </message>
+    <message>
+        <source>Spain</source>
+        <translation>An Spàinn</translation>
+    </message>
+    <message>
+        <source>Sri Lanka</source>
+        <translation>Sri Lanca</translation>
+    </message>
+    <message>
+        <source>Sudan</source>
+        <translation>Sudàn</translation>
+    </message>
+    <message>
+        <source>Suriname</source>
+        <translation>Suranam</translation>
+    </message>
+    <message>
+        <source>Svalbard And Jan Mayen</source>
+        <translation>Svalbard is Jan Mayen</translation>
+    </message>
+    <message>
+        <source>Swaziland</source>
+        <translation>Dùthaich nan Suasaidh</translation>
+    </message>
+    <message>
+        <source>Sweden</source>
+        <translation>An t-Suain</translation>
+    </message>
+    <message>
+        <source>Switzerland</source>
+        <translation>An Eilbheis</translation>
+    </message>
+    <message>
+        <source>Syrian Arab Republic</source>
+        <translation>Siridhea, Poblachd Arabach</translation>
+    </message>
+    <message>
+        <source>Taiwan, Province Of China</source>
+        <translation>Taidh-Bhàn, Mòr-roinn na Sìne</translation>
+    </message>
+    <message>
+        <source>Tajikistan</source>
+        <translation>Taidigeastàn</translation>
+    </message>
+    <message>
+        <source>Tanzania, United Republic Of</source>
+        <translation>An Tansan, Poblachd Aonaichte</translation>
+    </message>
+    <message>
+        <source>Thailand</source>
+        <translation>Dùthaich nan Tàidh</translation>
+    </message>
+    <message>
+        <source>Timor-Leste</source>
+        <translation>Tìomor an Ear</translation>
+    </message>
+    <message>
+        <source>Togo</source>
+        <translation>Togo</translation>
+    </message>
+    <message>
+        <source>Tokelau</source>
+        <translation>Tokelau</translation>
+    </message>
+    <message>
+        <source>Tonga</source>
+        <translation>Tonga</translation>
+    </message>
+    <message>
+        <source>Trinidad And Tobago</source>
+        <translation>Trianaid is Tobago</translation>
+    </message>
+    <message>
+        <source>Tunisia</source>
+        <translation>Tuinisea</translation>
+    </message>
+    <message>
+        <source>Turkey</source>
+        <translation>An Tuirc</translation>
+    </message>
+    <message>
+        <source>Turkmenistan</source>
+        <translation>Turcmanastàn</translation>
+    </message>
+    <message>
+        <source>Turks And Caicos Islands</source>
+        <translation>Na h-Eileanan Turcach is Caiceo</translation>
+    </message>
+    <message>
+        <source>Tuvalu</source>
+        <translation>Tubhalu</translation>
+    </message>
+    <message>
+        <source>Uganda</source>
+        <translation>Uganda</translation>
+    </message>
+    <message>
+        <source>Ukraine</source>
+        <translation>An Ucràin</translation>
+    </message>
+    <message>
+        <source>United Arab Emirates</source>
+        <translation>Na h-Iomaratan Arabach Aonaichte</translation>
+    </message>
+    <message>
+        <source>United Kingdom</source>
+        <translation>An Rìoghachd Aonaichte</translation>
+    </message>
+    <message>
+        <source>United States</source>
+        <translation>Na Stàitean Aonaichte</translation>
+    </message>
+    <message>
+        <source>United States Minor Outlying Islands</source>
+        <translation>Meanbh-Eileanan Iomallach nan Stàitean Aonaichte</translation>
+    </message>
+    <message>
+        <source>Uruguay</source>
+        <translation>Uruguaidh</translation>
+    </message>
+    <message>
+        <source>Uzbekistan</source>
+        <translation>Usbagastan</translation>
+    </message>
+    <message>
+        <source>Vanuatu</source>
+        <translation>Vanuatu</translation>
+    </message>
+    <message>
+        <source>Venezuela</source>
+        <translation>A&apos; Bheiniseala</translation>
+    </message>
+    <message>
+        <source>Viet Nam</source>
+        <translation>Bhiet-Nam</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, British</source>
+        <translation>Eileanan Breatannach na Maighdinn</translation>
+    </message>
+    <message>
+        <source>Virgin Islands, U.S.</source>
+        <translation>Eileanan na Maighdinn aig na Stàitean Aonaichte</translation>
+    </message>
+    <message>
+        <source>Wallis And Futuna</source>
+        <translation>Uallas agus Futuna</translation>
+    </message>
+    <message>
+        <source>Western Sahara</source>
+        <translation>Sathara an Iar</translation>
+    </message>
+    <message>
+        <source>Yemen</source>
+        <translation>An Eaman</translation>
+    </message>
+    <message>
+        <source>Zambia</source>
+        <translation>Sàimbia</translation>
+    </message>
+    <message>
+        <source>Zimbabwe</source>
+        <translation>An t-Sìombab</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to report the game name:
+&quot;%1&quot; as inappropriate?</source>
+        <translation>A bheil thu cinnteach gu bheil thu airson ainm a&apos; gheama:
+&quot;%1&quot; aithris mar mhì-iomchaidh?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to close the game:
+&quot;%1&quot;?</source>
+        <translation>A bheil thu cinnteach gu bheil thu airson an geama:
+&quot;%1&quot; a dhùnadh?</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to total kickban the player: &quot;%1&quot;?</source>
+        <translation>A bheil thu cinnteach gu bheil thu airson an cluicheadair: &quot;%1&quot; a thoirmeasg?</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Cha tèid an t-avatar agad a shealltainn tuilleadh</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Chan fhaic cluicheadairean eile an t-avatar agad tuilleadh: tha an dealbh nas motha na ghabhas am frithealaiche ris – ann am meud faidhle no ann am meudan an deilbh.
+
+Am bu chòir dha PokerTH a lughdachadh dhut? Bidh an t-avatar ùr an sàs an ath-thuras a chlàraicheas tu a-steach.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Mearachd le faidhle an avatar</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Cha b&apos; urrainn dhuinn an dealbh iompachadh.
+Tagh avatar eile anns na roghainnean!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Chaidh an t-avatar atharrachadh</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Chaidh an t-avatar agad a lughdachadh. Chì cluicheadairean eile e a-rithist às dèidh dhut clàradh a-steach an ath-thuras.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Log a-steach dha gheama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Ball clàraichte</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Ainm cleachdaiche:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Facal-faire:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Cuimhnich am facal-faire (cha mholamaid seo)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Log a-steach mar aoigh</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Log a-steach</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialogImpl</name>
+    <message>
+        <source>Create new user account</source>
+        <translation>Cruthaich cunntas cleachdaiche ùr</translation>
+    </message>
+</context>
 </TS>

@@ -7218,4 +7218,516 @@ Volte a ligar-se para continuar.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Insert emoji</source>
+        <translation>Inserir emoji</translation>
+    </message>
+    <message>
+        <source>Guests cannot receive private messages.</source>
+        <translation>Os convidados não podem receber mensagens privadas.</translation>
+    </message>
+    <message>
+        <source>private message sent to player: %1</source>
+        <translation>mensagem privado enviada para o jogador: %1</translation>
+    </message>
+    <message>
+        <source>Translation is currently unavailable. Please try again later.</source>
+        <translation>A tradução está indisponível de momento. Tente novamente mais tarde.</translation>
+    </message>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Não entregue: %1 ainda está a jogar e já tem mensagens tuas em espera. Poderás escrever novamente quando %1 voltar à sala.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 está a jogar neste momento. As tuas mensagens serão entregues quando %1 voltar à sala.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Erro de rede</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Gravar na configuração</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Não pode entra na sala de jogo com o &quot;nickname&quot; &quot;Human Player&quot;.
+Por favoer, escolha outro.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>&quot;Nickname&quot;:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>O nome pretendido já é utilizado por outro jogador.
+Por favor, escolha outro.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>O nome do jogador é muito pequeno, grande ou inválido. Por favor, escolha outro.</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>Já existe um jogo com o nome que você escolheu.
+Por favor, escolha outro!</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>No nome do seu jogo , existe uma palavra inválida.
+Por favor, escolha outra!</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Nome do jogo:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Ligar ao servidor</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Ligando ao servidor...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Resolvendo endereço...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Ligando ao servidor...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Iniciando sessão...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Ligação estabelecida!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Obtendo lista de servidor(es)...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Sala de jogo na internet</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Info sobre o jogo</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Tipo de jogo:</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Jogadores ligados</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>pesquisar pelo jogador...</translation>
+    </message>
+    <message>
+        <source>5 - Show open &amp; non-full &amp; ranking games</source>
+        <translation>5 Mostrar abertos &amp; não cheios &amp; jogos com classificação</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Dinheiro inicial:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Primeira &quot;small blind&quot;:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Intervalo para aumento de &quot;blinds&quot;:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Modo de aumento de &quot;blinds&quot;:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Preencher com computadores como adversários</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>&amp;Iniciar jogo</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>&amp;Expulsar jogador</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Ordenar alfabeticamente</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Ordenar por país</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Exibir jogadores inativos</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Lista de &quot;blind&quot; manuais:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>&amp;Sair do jogo</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>&amp;Criar jogo</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>E&amp;ntrar no jogo</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - sem filtro de jogos</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - Exibir jogos abertos</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - Exibir jogos abertos &amp; não completos</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - Exibir jogos abertos &amp; não completos &amp; públicos</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>3 - Exibir jogos abertos &amp; não completos &amp; privados</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Sala de &quot;chat&quot;</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Iniciando jogo. Por favor, aguarde...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Entrar num jogo privado</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Está prestes a entrar num jogo privado. Indique a sua senha!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>aberto</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Info sobre o jogo</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Jogo</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Jogadores</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Estado</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Jogadores disponíveis</translation>
+    </message>
+    <message>
+        <source>Suggest players</source>
+        <translation>Sugerir jogadores</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Convidar jogador</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Ignorar jogador</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Informações do jogador...</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Só para jogadores registados</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Só para jogadores convidados</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Jogo de classificação</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>a decorrer</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>jogos a decorrer: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>jogos abertos: %1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>Convidar %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>Ignorar %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 rejeitou o convite para %2.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 não pode entrar em %2. De momento, está ocupado.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>O jogo vai iniciar dentro de &lt;br&gt;&lt;b&gt;%1&lt;/b&gt; segundos.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Entrou num jogo disponível por convite.
+Sinta-se à vontade para convidar outros jogadores através da lista dos &quot;nicks&quot; disponíveis.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>Foi convidado por &lt;b&gt;%2&lt;/b&gt; para o jogo &lt;b&gt;%1&lt;/b&gt;.&lt;br&gt; Pretende entra neste jogo?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>A partir de agora, não receberá mais mensagens de &quot;chat&quot; ou convites deste utilizador.&lt;br&gt;Pretende colocar o jogador &lt;b&gt;%1&lt;/b&gt; na lista de ignorados?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>Jogadores ligados: %1</translation>
+    </message>
+    <message>
+        <source>Waiting for the start of the next hand to rejoin the game ...</source>
+        <translation>À espera pelo inicio da proxima mão para entrar de novo no jogo</translation>
+    </message>
+    <message>
+        <source>Show player stats</source>
+        <translation>Mostrar as estatisticas  do jogador</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>mãos</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>minutos</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>duplicar &quot;blinds&quot;</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>&quot;blinds&quot; manuais</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Erro do servidor</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Você não se pode expulsar deste jogo!</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>pesquisar pelo jogador...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>O &quot;chat&quot; só está disponível para jogadores registados.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Convidar jogador...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Ignorar jogador...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 está a jogar em &quot;%2&quot;.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>De momento, %1 não está a jogar.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>Poket TH - Informações</translation>
+    </message>
+    <message>
+        <source>%1 has been invited to %2 by %3.</source>
+        <translation>%1 foi convidado para %2 por %3.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - Pergunta</translation>
+    </message>
+    <message>
+        <source>Catalonia</source>
+        <translation>Catalunha</translation>
+    </message>
+    <message>
+        <source>Send private message</source>
+        <translation>Enviar mensagem privada</translation>
+    </message>
+    <message>
+        <source>Send private message to %1</source>
+        <translation>Enviar mensagem privada para %1</translation>
+    </message>
+    <message>
+        <source>Send private message ...</source>
+        <translation>Enviar mensagem privada ...</translation>
+    </message>
+    <message>
+        <source>Private message</source>
+        <translation>Mensagem privada</translation>
+    </message>
+    <message>
+        <source>Message to %1:</source>
+        <translation>Mensagem para %1:</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>O seu avatar já não é apresentado</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Os outros jogadores já não veem o seu avatar: a imagem excede o que o servidor aceita, no tamanho do ficheiro ou nas dimensões.
+
+O PokerTH deve reduzi-la por si? O novo avatar fica ativo no próximo início de sessão.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Erro no ficheiro &amp;quot;avatar&amp;quot;</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Não foi possível converter a imagem.
+Escolha outro avatar nas definições!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar ajustado</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>O seu avatar foi reduzido. Os outros jogadores voltarão a vê-lo após o próximo início de sessão.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Entrar no jogo na internet</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Utilizador registado</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Nome de utilizador:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Senha:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Lembrar senha (não recomendado)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Entrar como convidado</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
 </TS>

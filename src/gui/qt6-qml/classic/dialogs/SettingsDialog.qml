@@ -1,8 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Fusion
-import QtQuick.Templates as T
 
 import "../widgets"
+import "../components"
 import "settings"
 
 // settingsdialog.ui / settingsDialogImpl (geometry from the widget client):
@@ -14,65 +14,17 @@ WDialog {
     width: 785; height: 530
     minimumWidth: 785; minimumHeight: 530
 
-    // Geometry from Qt's layouts of settingsdialog.ui (ClassicFormGeometry):
-    // every item whose objectName is a widget of the form gets the widget's
-    // rectangle, relative to its nearest named ancestor – so the dialog
-    // follows the widget client's layouts in every language.
-    property bool layingOut: false
-    function relayout(w, h) {
-        var st = {}
-        for (var i = 0; i < stack.children.length; ++i) stack.children[i].formState(st)
-        collectTabs(dlg.contentItem, st)
-        var r = ClassicMode.forms.layout("settingsDialog", st, w || 0, h || 0)
-        if (!r.items) return
-        layingOut = true
-        minimumWidth = r.dialog.minW; minimumHeight = r.dialog.minH
-        width = r.dialog.w; height = r.dialog.h
-        place(dlg.contentItem, r.items, 0, 0)
-        layingOut = false
-    }
-    function collectTabs(item, st) {
-        for (var i = 0; i < item.children.length; ++i) {
-            var c = item.children[i]
-            if (c.objectName && c.tabs !== undefined && c.currentIndex !== undefined)
-                st[c.objectName] = Object.assign(st[c.objectName] || {}, { currentIndex: c.currentIndex })
-            collectTabs(c, st)
+    // Geometry from Qt's layouts of settingsdialog.ui; the pages report what
+    // settingsDialogImpl changes at run time (formState)
+    FormLayout {
+        id: formLayout
+        form: "settingsDialog"
+        window: dlg
+        collectState: function(st) {
+            for (var i = 0; i < stack.children.length; ++i) stack.children[i].formState(st)
         }
     }
-    // ox/oy: dialog position of the nearest named ancestor's origin.
-    // Controls are leaves: their internals (Fusion's IconLabel names its text
-    // "label") must not be taken for widgets of the form.
-    function isLeaf(c) {
-        return c instanceof T.AbstractButton || c instanceof T.ComboBox
-            || c instanceof T.SpinBox || c instanceof T.Slider
-            || c instanceof T.TextField || c instanceof T.TextArea
-            || c instanceof T.ScrollBar || c instanceof T.Popup
-    }
-    function place(item, items, ox, oy) {
-        for (var i = 0; i < item.children.length; ++i) {
-            var c = item.children[i], g = c.objectName ? items[c.objectName] : undefined
-            if (g) {
-                c.x = g.x - ox; c.y = g.y - oy; c.width = g.w; c.height = g.h
-                if (!isLeaf(c)) place(c, items, g.x, g.y)
-            } else if (!isLeaf(c)) {
-                place(c, items, ox + c.x, oy + c.y)
-            }
-        }
-    }
-    // resizing follows the layouts as well (the widget dialog is resizable)
-    Timer { id: relayoutTimer; interval: 50; onTriggered: dlg.relayout(dlg.width, dlg.height) }
-    onWidthChanged: if (!layingOut && visible) relayoutTimer.restart()
-    onHeightChanged: if (!layingOut && visible) relayoutTimer.restart()
-    // a tab widget's minimum size follows its current page (QStackedLayout)
-    function watchTabs(item) {
-        for (var i = 0; i < item.children.length; ++i) {
-            var c = item.children[i]
-            if (c.objectName && c.tabs !== undefined && c.currentIndexChanged !== undefined)
-                c.currentIndexChanged.connect(function() { if (dlg.visible) relayoutTimer.restart() })
-            watchTabs(c)
-        }
-    }
-    Component.onCompleted: watchTabs(dlg.contentItem)
+    function relayout() { formLayout.relayout() }
 
     property bool inGame: false
     signal settingsSaved()

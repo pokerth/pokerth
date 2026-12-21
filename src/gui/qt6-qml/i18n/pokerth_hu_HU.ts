@@ -7082,4 +7082,445 @@ Kérlek írd be a jelszót még egyszer és próbáld újra.</translation>
         <translation>PokerTH %1</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Nem kézbesítve: %1 még játszik, és már várakoznak nála tőled üzenetek. Újra írhatsz, amint %1 visszatér a lobbiba.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 éppen játszik. Az üzeneteidet kézbesítjük, amint %1 visszatér a lobbiba.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Hálózati hiba</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Név:</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>Konfiguráció mentése</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>Nem csatlakozhatsz az internetes játék társalgójába „Játékos” névvel.
+Kérlek válassz másik nevet.</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>Becenév:</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>A választott nevet már használja valaki.
+Kérlek válassz másikat.</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>A választott név túl rövid vagy érvénytelen. Kérlek válassz másikat.</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>Játéknév:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Kapcsolódás a kiszolgálóhoz</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Kapcsolódás a kiszolgálóhoz …</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Cím feloldása…</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Csatlakozás a kiszolgálóhoz…</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Kapcsolat létrehozása…</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Sikeres csatlakozás!</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>Kiszolgáló lista beolvasása…</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Társalgó</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Játék infó</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Csatlakozott játékosok</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Első kis vak:</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>Vakemelés gyakorisága:</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>Vakemelés módja:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Feltöltés számítógépes ellenfelekkel</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>Rendezés betűrendben</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>Rendezés ország szerint</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>Tétlen játékosok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Vaktétek listája:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Játéktípus:</translation>
+    </message>
+    <message>
+        <source>&amp;Leave Game</source>
+        <translation>Játék &amp;elhagyása</translation>
+    </message>
+    <message>
+        <source>&amp;Create Game</source>
+        <translation>Játék &amp;létrehozása</translation>
+    </message>
+    <message>
+        <source>&amp;Join Game</source>
+        <translation>Belépés a &amp;játékba</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 – Minden játék megjelenítése</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>játékos keresése …</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 – Nyitott játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 – Nyitott &amp; nem teli játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 – Nyitott &amp; nem teli &amp; nem privát játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>4 – Nyitott &amp; nem teli  &amp; privát játékok megjelenítése</translation>
+    </message>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Belépés internetes játékba</translation>
+    </message>
+    <message>
+        <source>&amp;Start Game</source>
+        <translation>Játék &amp;indítása</translation>
+    </message>
+    <message>
+        <source>&amp;Kick Player</source>
+        <translation>Játékos &amp;kidobása</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Game Info</source>
+        <translation>Játék infó</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Kiszolgáló hiba</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Nem tudod saját magadat kirúgni a játékból! </translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Csatlakozás
+ privát játékhoz</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>Játék</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>Játékosok</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>Állapot</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Egy privát játékot választottál. A csatlakozáshoz add meg a jelszót!</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>fut</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>nyitott</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>osztás</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>perc</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>vakok duplázása</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>egyéni vaksorrend</translation>
+    </message>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Játék indítása. Kérlek várj…</translation>
+    </message>
+    <message>
+        <source>P</source>
+        <translation>P</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>Elérhető játékosok</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>Játékos meghívás</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>Játékos tiltása</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>Játékos információk …</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Csak regisztrált játékosok</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Csak meghívott játékosok</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Ranglistás játék</translation>
+    </message>
+    <message>
+        <source>T</source>
+        <translation>T</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>futó játékok: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>nyitott játékok: %1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>%1 meghívása</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>%1 tiltása</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 elutasította a meghívást a(z) %2 játékba.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 nem tud csatlakozni a(z) %2 játékba, mert elfoglalt.&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>A játék &lt;br&gt;&lt;b&gt;%1&lt;/b&gt;  másodperc múlva indul.</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>Csatlakoztál egy „csak meghívásos” játékhoz.
+Lehetőséged van bárkit meghívni, csak kattints a játékos nevére jobb gombbal és meghívás.</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>&lt;b&gt;%2&lt;/b&gt; meghívott a(z) &lt;b&gt;%1&lt;/b&gt; nevű játékba.&lt;br&gt;Szeretnél csatlakozni?</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>Többé nem fogod megkapni az üzeneteket és a játék meghívásokat ettől a felhasználótól. &lt;br&gt; Biztosan tiltani szeretnéd &lt;b&gt;%1&lt;/b&gt; nevű felhasználót?</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>csatlakozott játékosok: %1</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>játékos keresése …</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>A csevegés csak regisztrált játékosoknak érhető el.</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>Játékos meghívása …</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>Játékos tiltása …</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 a következő szobában játszik:  %2.</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 jelenleg nem játszik.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH – Információk</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH – Kérdés</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Az avatarod már nem jelenik meg</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>A többi játékos már nem látja az avatarodat: a kép meghaladja azt, amit a kiszolgáló elfogad – fájlméretben vagy képméretben.
+
+Kicsinyítse le a PokerTH helyetted? Az új avatar a következő bejelentkezéskor lép életbe.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Avatar-fájl hiba</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>A képet nem sikerült átalakítani.
+Válassz másik avatart a beállításokban!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar módosítva</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Az avatarodat lekicsinyítettük. A többi játékos a következő bejelentkezésed után újra látni fogja.</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>Internetes játék bejelentkezés</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>Regisztrált felhasználó</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>Felhasználónév:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Jelszó:</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>Jelszó megjegyzése (nem ajánlott)</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>Bejelentkezés vendégként</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>Bejelentkezés</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+</context>
 </TS>

@@ -6163,4 +6163,184 @@ This first-small-blind-value will be set to maximum allowed value.</source>
         <translation>Изгонен си от сървъра.</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Не е доставено: %1 все още играе и вече има чакащи съобщения от вас. Можете да пишете отново, когато %1 се върне в лобито.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 играе в момента. Съобщенията ви ще бъдат доставени, когато %1 се върне в лобито.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Грешка във връзката</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>Име:</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Свързване към сървър</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Свързване към сървъра...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>Разрешаване на адреса...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>Свързване към сървъра...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>Стартиране на сесията...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>Връзката осъществена!</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>Лоби за интернет играта</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Информация за играта</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>Свързани играчи</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>Първи малък вход:</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>Попълни играта с компютърни играчи</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>Персонализиран лист за входа:</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>Лоби-чат</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>Стартиране на играта. Моля изчакайте ...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>Присъединяване към частна игра</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>Присъединявате се към частна игра. Моля вкарайте паролата!</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>отвори</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>Информация за играта</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>работи</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>течящи игри: %1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>отворени игри: %1</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>свързани играчи: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ръце</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>минути</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>удвои входа</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>персонализиран ред за входа</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>Грешка със сървъра</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>Не би трябвало да игонвате себе си от тази игра!</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Аватарът ти вече не се показва</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Другите играчи вече не виждат аватара ти: изображението надвишава приеманото от сървъра – по размер на файла или по размери.
+
+Да го намали ли PokerTH вместо теб? Новият аватар ще влезе в сила при следващото влизане.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Грешка във файла на аватара</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Изображението не можа да бъде преобразувано.
+Избери друг аватар в настройките!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Аватарът е променен</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Аватарът ти беше намален. Другите играчи ще го виждат отново след следващото ти влизане.</translation>
+    </message>
+</context>
 </TS>

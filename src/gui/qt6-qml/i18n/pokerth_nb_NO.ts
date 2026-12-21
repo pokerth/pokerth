@@ -5957,4 +5957,70 @@ og koble fra serveren?</translation>
         <translation>Nettverksfeil</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>Ikke levert: %1 spiller fortsatt og har allerede ventende meldinger fra deg. Du kan skrive igjen når %1 er tilbake i lobbyen.</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 spiller akkurat nå. Meldingene dine blir levert når %1 er tilbake i lobbyen.</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>Nettverksfeil</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>Koble til tjener</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>Kobler til tjener...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>Avataren din vises ikke lenger</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>Andre spillere ser ikke lenger avataren din: bildet overskrider det serveren godtar – i filstørrelse eller i mål.
+
+Skal PokerTH forminske det for deg? Den nye avataren blir aktiv ved neste innlogging.</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>Feil i avatar-fil</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>Bildet kunne ikke konverteres.
+Velg en annen avatar i innstillingene!</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>Avatar justert</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>Avataren din er forminsket. Andre spillere ser den igjen etter neste innlogging.</translation>
+    </message>
+</context>
 </TS>

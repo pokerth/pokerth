@@ -19,9 +19,16 @@
 #include "classicformgeometry.h"
 
 #include "ui_settingsdialog.h"
+#include "ui_gamelobbydialog.h"
+#include "ui_connecttoserverdialog.h"
+#include "ui_internetgamelogindialog.h"
+#include "ui_createinternetgamedialog.h"
 #include "qt/qttools/appstylesheet.h"
 
 #include <QComboBox>
+#include <QGridLayout>
+#include <QGroupBox>
+#include <QHBoxLayout>
 #include <QDialog>
 #include <QLabel>
 #include <QLayout>
@@ -36,15 +43,65 @@
 
 namespace
 {
-struct SettingsForm : QDialog {
-	Ui::settingsDialog ui;
-	SettingsForm()
+// A widget client form as its dialog builds it: the application style sheet
+// of the widget client (it changes sizes and gives the dialog buttons their
+// icons), then setupUi().
+template<class U>
+struct UiForm : QDialog {
+	U ui;
+	UiForm()
 	{
-		// the widget client's application style sheet (it changes sizes, and it
-		// gives the dialog buttons their icons)
 		setStyleSheet(AppStyleSheet::desktopFont() + AppStyleSheet::dialogButtons());
 		ui.setupUi(this);
-		// (settingsDialogImpl changes the layout only on Android)
+	}
+};
+
+// (settingsDialogImpl changes the layout only on Android)
+using SettingsForm = UiForm<Ui::settingsDialog>;
+
+// gameLobbyDialogImpl's constructor: a (hidden) "Suggest players" row above
+// the lobby chat
+struct LobbyForm : UiForm<Ui::gameLobbyDialog> {
+	LobbyForm()
+	{
+		auto *suggest = new QPushButton(QStringLiteral("Suggest players"), this);
+		suggest->setObjectName(QStringLiteral("pushButton_suggestPlayers"));
+		suggest->setVisible(false);
+		if (auto *chatGrid = qobject_cast<QGridLayout *>(ui.groupBox_lobbyChat->layout())) {
+			chatGrid->removeWidget(ui.textBrowser_ChatDisplay);
+			chatGrid->removeWidget(ui.lineEdit_ChatInput);
+			auto *row = new QHBoxLayout();
+			row->addStretch();
+			row->addWidget(suggest);
+			chatGrid->addLayout(row, 0, 0);
+			chatGrid->addWidget(ui.textBrowser_ChatDisplay, 1, 0);
+			chatGrid->addWidget(ui.lineEdit_ChatInput, 2, 0);
+		}
+		// ChatTools: the emoji action (22 px icon, BiggerActionIconStyle)
+		// makes the chat input 28 px high
+		ui.lineEdit_ChatInput->setMinimumHeight(28);
+		// classic only: the private message inbox as a link label (with the
+		// 16 px mail icon) in the status row, left of pokerth.net
+		auto *mailbox = new QLabel(this);
+		mailbox->setObjectName(QStringLiteral("label_mailbox"));
+		if (auto *row = qobject_cast<QHBoxLayout *>(findLayoutOf(layout(), ui.label_pokerthDotNet))) {
+			const int at = row->indexOf(ui.label_pokerthDotNet);
+			row->insertWidget(at, mailbox);
+			row->insertSpacing(at + 1, 12);
+		}
+	}
+	static QLayout *findLayoutOf(QLayout *l, QWidget *w)
+	{
+		if (!l)
+			return nullptr;
+		for (int i = 0; i < l->count(); ++i) {
+			QLayoutItem *it = l->itemAt(i);
+			if (it->widget() == w)
+				return l;
+			if (QLayout *r = findLayoutOf(it->layout(), w))
+				return r;
+		}
+		return nullptr;
 	}
 };
 } // namespace
@@ -61,6 +118,14 @@ QDialog *ClassicFormGeometry::form(const QString &name)
 	QDialog *d = nullptr;
 	if (name == QLatin1String("settingsDialog"))
 		d = new SettingsForm;
+	else if (name == QLatin1String("gameLobbyDialog"))
+		d = new LobbyForm;
+	else if (name == QLatin1String("connectToServerDialog"))
+		d = new UiForm<Ui::connectToServerDialog>;
+	else if (name == QLatin1String("internetGameLoginDialog"))
+		d = new UiForm<Ui::internetGameLoginDialog>;
+	else if (name == QLatin1String("createInternetGameDialog"))
+		d = new UiForm<Ui::createInternetGameDialog>;
 	if (d) {
 		d->setAttribute(Qt::WA_DontShowOnScreen);   // never shown
 		if (!m_formSize.contains(name))

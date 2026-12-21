@@ -6956,4 +6956,429 @@ Please reenter the password and try again.</source>
         <translation>サーバーメッセージ</translation>
     </message>
 </context>
+<context>
+    <name>ChatTools</name>
+    <message>
+        <source>Not delivered: %1 is still playing and already has messages from you waiting. You can write again once %1 is back in the lobby.</source>
+        <translation>配信されませんでした：%1 はまだプレイ中で、あなたからのメッセージがすでに待機しています。%1 がロビーに戻ったら、また送信できます。</translation>
+    </message>
+    <message>
+        <source>%1 is playing right now. Your messages will be delivered once %1 is back in the lobby.</source>
+        <translation>%1 は現在プレイ中です。メッセージは %1 がロビーに戻ったときに配信されます。</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialog</name>
+    <message>
+        <source>Network Error</source>
+        <translation>ネットワークエラー</translation>
+    </message>
+    <message>
+        <source>Name:</source>
+        <translation>名前：</translation>
+    </message>
+    <message>
+        <source>Save in configuration</source>
+        <translation>設定を保存</translation>
+    </message>
+</context>
+<context>
+    <name>changeContentDialogImpl</name>
+    <message>
+        <source>You cannot join Internet-Game-Lobby with &quot;Human Player&quot; as nickname.
+Please choose another one.</source>
+        <translation>インターネットゲームロビーにニックネーム &quot;Human Player&quot; では入室できません。
+別のニックネームを使用して下さい。</translation>
+    </message>
+    <message>
+        <source>Nick name:</source>
+        <translation>ニックネーム：</translation>
+    </message>
+    <message>
+        <source>Your player name is already used by another player.
+Please choose a different name.</source>
+        <translation>あなたのニックネームは既に他のプレイヤーに使用されています。
+別のニックネームを使用して下さい。</translation>
+    </message>
+    <message>
+        <source>The player name is too short, too long or invalid. Please choose another one.</source>
+        <translation>ニックネームが短すぎるか長すぎる、または不正です。別のニックネームを使用して下さい。</translation>
+    </message>
+    <message>
+        <source>There is already a game with your chosen game name.
+Please choose another one!</source>
+        <translation>選択したゲーム名は既に存在します。
+別のゲーム名を使用して下さい。</translation>
+    </message>
+    <message>
+        <source>There is a forbidden word in your chosen game name.
+Please choose another one!</source>
+        <translation>ゲーム名の中に禁止ワードが含まれています。
+別のゲーム名を使用して下さい。</translation>
+    </message>
+    <message>
+        <source>Game name:</source>
+        <translation>ゲーム名：</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialog</name>
+    <message>
+        <source>Connect to Server</source>
+        <translation>サーバーに接続</translation>
+    </message>
+    <message>
+        <source>Connecting to Server ...</source>
+        <translation>サーバーに接続中...</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>connectToServerDialogImpl</name>
+    <message>
+        <source>Resolving address...</source>
+        <translation>アドレスを解決中...</translation>
+    </message>
+    <message>
+        <source>Connecting to server...</source>
+        <translation>サーバーに接続中...</translation>
+    </message>
+    <message>
+        <source>Starting session...</source>
+        <translation>セッションを開始しています...</translation>
+    </message>
+    <message>
+        <source>Connection established!</source>
+        <translation>接続が確立されました。</translation>
+    </message>
+    <message>
+        <source>Reading server list...</source>
+        <translation>サーバーリストを読込中...</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialog</name>
+    <message>
+        <source>Internet Game Lobby</source>
+        <translation>インターネットゲームロビー</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>ゲーム情報</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>ゲームタイプ：</translation>
+    </message>
+    <message>
+        <source>Connected Players</source>
+        <translation>接続中のプレイヤー</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>プレイヤーを検索...</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>開始金額：</translation>
+    </message>
+    <message>
+        <source>First small blind:</source>
+        <translation>初期スモールブラインド：</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval:</source>
+        <translation>ブラインド上昇の間隔：</translation>
+    </message>
+    <message>
+        <source>Blinds raise mode:</source>
+        <translation>ブラインド上昇設定：</translation>
+    </message>
+    <message>
+        <source>Fill up with computer opponents</source>
+        <translation>空席をコンピューターで埋める</translation>
+    </message>
+    <message>
+        <source>Sort alphabetically</source>
+        <translation>アルファベット順に並び替え</translation>
+    </message>
+    <message>
+        <source>Sort by country</source>
+        <translation>国で並び替え</translation>
+    </message>
+    <message>
+        <source>Display idle players</source>
+        <translation>待機中のプレイヤーを表示</translation>
+    </message>
+    <message>
+        <source>Manual blinds list:</source>
+        <translation>手動ブラインド設定リスト：</translation>
+    </message>
+    <message>
+        <source>0 - No game list filter</source>
+        <translation>0 - フィルターなし</translation>
+    </message>
+    <message>
+        <source>1 - Show open games</source>
+        <translation>1 - オープンゲームを表示</translation>
+    </message>
+    <message>
+        <source>2 - Show open &amp; non-full games</source>
+        <translation>2 - オープン &amp; 埋まってない ゲームを表示</translation>
+    </message>
+    <message>
+        <source>3 - Show open &amp; non-full &amp; non-private games</source>
+        <translation>3 - オープン &amp; 埋まってない &amp; プライベートではない ゲームを表示</translation>
+    </message>
+    <message>
+        <source>4 - Show open &amp; non-full &amp; private games</source>
+        <translation>3 - オープン &amp; 埋まってない &amp; プライベートの ゲームを表示</translation>
+    </message>
+    <message>
+        <source>Lobby-Chat</source>
+        <translation>ロビーチャット</translation>
+    </message>
+</context>
+<context>
+    <name>gameLobbyDialogImpl</name>
+    <message>
+        <source>Starting game. Please wait ...</source>
+        <translation>ゲームを開始中。お待ち下さい...</translation>
+    </message>
+    <message>
+        <source>Joining a private Game</source>
+        <translation>プラベートゲームに参加しています</translation>
+    </message>
+    <message>
+        <source>You are about to join a private game. Please enter the password!</source>
+        <translation>プライベートゲームに参加しようとしています。パスワードを入力してください。</translation>
+    </message>
+    <message>
+        <source>open</source>
+        <translation>オープン</translation>
+    </message>
+    <message>
+        <source>Game Info</source>
+        <translation>ゲーム情報</translation>
+    </message>
+    <message>
+        <source>Game</source>
+        <translation>ゲーム</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <translation>プレイヤー</translation>
+    </message>
+    <message>
+        <source>State</source>
+        <translation>状態</translation>
+    </message>
+    <message>
+        <source>Available Players</source>
+        <translation>有効なプレイヤー</translation>
+    </message>
+    <message>
+        <source>Invite player</source>
+        <translation>プレイヤーを招待</translation>
+    </message>
+    <message>
+        <source>Ignore player</source>
+        <translation>プレイヤーを無視</translation>
+    </message>
+    <message>
+        <source>Player infos ...</source>
+        <translation>プレイヤー情報...</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>スタンダード</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>登録されたプレイヤーのみ</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>招待されたプレイヤーのみ</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>ランキングゲーム</translation>
+    </message>
+    <message>
+        <source>running</source>
+        <translation>進行中</translation>
+    </message>
+    <message>
+        <source>running games: %1</source>
+        <translation>進行中のゲーム：%1</translation>
+    </message>
+    <message>
+        <source>open games: %1</source>
+        <translation>オープンゲーム：%1</translation>
+    </message>
+    <message>
+        <source>Invite %1</source>
+        <translation>招待 %1</translation>
+    </message>
+    <message>
+        <source>Ignore %1</source>
+        <translation>無視 %1</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 has rejected the invitation to %2.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 は %2 への招待を拒否しました。&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;span style=&apos;color:red;&apos;&gt;%1 cannot join %2 because he is busy.&lt;/span&gt;</source>
+        <translation>&lt;span style=&apos;color:red;&apos;&gt;%1 は busy のため %2 に参加できません。&lt;/span&gt;</translation>
+    </message>
+    <message>
+        <source>The game will start in&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; seconds.</source>
+        <translation>&lt;br&gt;&lt;b&gt;%1&lt;/b&gt; 秒後にゲームが開始されます。</translation>
+    </message>
+    <message>
+        <source>You have entered a game with type &quot;invite-only&quot;.
+Feel free to invite other players by right-clicking on their nick in the available players list.</source>
+        <translation>招待専用のゲームに参加しています。
+右クリックでプレイヤーリストからニックネームを選択して他のプレイヤーを招待しましょう。</translation>
+    </message>
+    <message>
+        <source>You have been invited to the game &lt;b&gt;%1&lt;/b&gt; by &lt;b&gt;%2&lt;/b&gt;.&lt;br&gt;Would you like to join this game?</source>
+        <translation>ゲーム &quot;&lt;b&gt;%1&lt;/b&gt;&quot; に &quot;&lt;b&gt;%2&lt;/b&gt;&quot;より招待されています。&lt;br&gt;
+このゲームに参加しますか？</translation>
+    </message>
+    <message>
+        <source>You will no longer receive chat messages or game invitations from this user.&lt;br&gt;Do you really want to put player &lt;b&gt;%1&lt;/b&gt; on your ignore list?</source>
+        <translation>以後、このプレイヤーからのチャットメッセージとゲームの招待を受けることができなくなります &lt;br&gt; 本当にプレイヤー %1 を無視リストに入れますか？</translation>
+    </message>
+    <message>
+        <source>connected players: %1</source>
+        <translation>接続中プレイヤー: %1</translation>
+    </message>
+    <message>
+        <source>hands</source>
+        <translation>ハンド</translation>
+    </message>
+    <message>
+        <source>minutes</source>
+        <translation>分</translation>
+    </message>
+    <message>
+        <source>double blinds</source>
+        <translation>ブラインド倍増</translation>
+    </message>
+    <message>
+        <source>manual blinds order</source>
+        <translation>手動ブラインド設定</translation>
+    </message>
+    <message>
+        <source>Server Error</source>
+        <translation>サーバーエラー</translation>
+    </message>
+    <message>
+        <source>You should not kick yourself from this game!</source>
+        <translation>自分自身をゲームから kick することはできません。</translation>
+    </message>
+    <message>
+        <source>search for player ...</source>
+        <translation>プレイヤー検索...</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>チャットは登録したプレイヤーのみ使用することができます。</translation>
+    </message>
+    <message>
+        <source>Invite player ...</source>
+        <translation>プレイヤーを招待...</translation>
+    </message>
+    <message>
+        <source>Ignore player ...</source>
+        <translation>プレイヤーを無視...</translation>
+    </message>
+    <message>
+        <source>%1 is playing in &quot;%2&quot;.</source>
+        <translation>%1 は &quot;%2&quot; でゲームしています。</translation>
+    </message>
+    <message>
+        <source>%1 is not playing at the moment.</source>
+        <translation>%1 は現在プレイ中ではありません。</translation>
+    </message>
+    <message>
+        <source>PokerTH - Info Message</source>
+        <translation>PokerTH - 情報メッセージ</translation>
+    </message>
+    <message>
+        <source>PokerTH - Question</source>
+        <translation>PokerTH - 質問</translation>
+    </message>
+    <message>
+        <source>Your avatar is no longer shown</source>
+        <translation>アバターが表示されなくなりました</translation>
+    </message>
+    <message>
+        <source>Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.
+
+Shall PokerTH scale it down for you? The new avatar becomes active the next time you log in.</source>
+        <translation>他のプレイヤーにはあなたのアバターが表示されなくなりました。画像のファイルサイズまたは画像サイズがサーバーの許容範囲を超えています。
+
+PokerTH で縮小しますか？新しいアバターは次回のログインから有効になります。</translation>
+    </message>
+    <message>
+        <source>Avatar File Error</source>
+        <translation>アバターファイルエラー</translation>
+    </message>
+    <message>
+        <source>The picture could not be converted.
+Please choose a different avatar in the settings!</source>
+        <translation>画像を変換できませんでした。
+設定で別のアバターを選んでください！</translation>
+    </message>
+    <message>
+        <source>Avatar adjusted</source>
+        <translation>アバターを調整しました</translation>
+    </message>
+    <message>
+        <source>Your avatar has been scaled down. Other players will see it again after your next login.</source>
+        <translation>アバターを縮小しました。次回ログイン後、他のプレイヤーに再び表示されます。</translation>
+    </message>
+</context>
+<context>
+    <name>internetGameLoginDialog</name>
+    <message>
+        <source>Internet Game Login</source>
+        <translation>インターネットゲームにログイン</translation>
+    </message>
+    <message>
+        <source>Registered user</source>
+        <translation>登録ユーザー</translation>
+    </message>
+    <message>
+        <source>Username:</source>
+        <translation>ユーザー名：</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>パスワード：</translation>
+    </message>
+    <message>
+        <source>Remember password (not recommended)</source>
+        <translation>パスワードを記憶（非推奨）</translation>
+    </message>
+    <message>
+        <source>Login as guest</source>
+        <translation>ゲストとしてログイン</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <translation>ログイン</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
 </TS>

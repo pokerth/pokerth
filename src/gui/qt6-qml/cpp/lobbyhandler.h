@@ -494,6 +494,15 @@ public slots:
 	Q_INVOKABLE QVariantList playingPlayerEntries() const;
 	Q_INVOKABLE QString playerCountryByName(const QString &name) const;
 	Q_INVOKABLE QVariantList gamePlayersInGame(unsigned gameId) const;
+	// The spectators of a game: { playerId, playerName } (classic lobby).
+	Q_INVOKABLE QVariantList gameSpectatorsInGame(unsigned gameId) const;
+	// All lobby players unfiltered, in model order: { playerId, playerName,
+	// countryCode, isGuest, isAdmin, gameId } – the classic lobby sorts and
+	// filters them as the widget client does (re-read on playerListRevision).
+	// The chat history coloured for a light or dark background (classic: the
+	// background is the widget palette, not the QML theme). Depends on chatLog.
+	Q_INVOKABLE QStringList chatLogFor(bool dark) const;
+	Q_INVOKABLE QVariantList allPlayers() const;
 	Q_INVOKABLE bool canJoinGame(unsigned gameId) const;
 	Q_INVOKABLE bool canSpectateGame(unsigned gameId) const;
 	Q_INVOKABLE bool openExternalUrl(const QString &url) const;
