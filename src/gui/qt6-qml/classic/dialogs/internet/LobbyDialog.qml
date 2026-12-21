@@ -563,6 +563,14 @@ ApplicationWindow {
                       : qsTranslate("gameLobbyDialogImpl", "Send private message ...")
             onTriggered: lobby.mailboxRequested(nickMenu.player.playerName)
         }
+        // gameLobbyDialogImpl::openPlayerStats1(): the profile on pokerth.net
+        MenuItem {
+            icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
+            enabled: !!nickMenu.player && !nickMenu.player.isGuest
+            text: qsTranslate("PlayerListItem", "Show player stats")
+            onTriggered: Qt.openUrlExternally("https://www.pokerth.net/redirect_user_profile.php?nick="
+                                              + encodeURIComponent(nickMenu.player.playerName))
+        }
     }
     Connections {
         target: treeView_NickList

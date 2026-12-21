@@ -5,10 +5,16 @@ import QtQuick.Controls.Fusion
 WDialog {
     id: mb
     property string text
+    // QMessageBox::setInformativeText(): a second paragraph below the text
+    property string informativeText: ""
     property url iconSource: ""     // QMessageBox takes it from the style (todo)
-    // ["close"] (default) or ["yes", "no"] (QMessageBox::question)
+    property int iconSize: 32       // myMessageDialogImpl uses 64 px pictures
+    // ["close"] (default), ["ok"] or ["yes", "no"] (QMessageBox::question)
     property var buttons: ["close"]
     readonly property bool question: buttons.indexOf("yes") >= 0
+    readonly property bool okButton: buttons.indexOf("ok") >= 0
+    // the OK button of the timeout box is disabled once the countdown expired
+    property bool buttonsEnabled: true
     // fixed size from the content (separate values: min/max bound to the
     // window's own width/height would loop)
     readonly property int boxWidth: Math.max(260, row.implicitWidth + 40)
@@ -25,7 +31,11 @@ WDialog {
         id: row
         x: 20; y: 20
         spacing: 12
-        Image { visible: mb.iconSource != ""; source: mb.iconSource; width: 32; height: 32; sourceSize.width: 32; sourceSize.height: 32 }
+        Image { visible: mb.iconSource != ""; source: mb.iconSource
+                width: mb.iconSize; height: mb.iconSize; sourceSize.width: mb.iconSize; sourceSize.height: mb.iconSize }
+        Column {
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 12
         // QMessageBox: Qt::AutoText (server notices carry <br> and links) and
         // word wrap once the text is wider than the box allows.
         WLabel {
@@ -34,10 +44,18 @@ WDialog {
             textFormat: Text.AutoText
             wrapMode: Text.WordWrap
             width: Math.min(unwrapped.implicitWidth, 460)
-            anchors.verticalCenter: parent.verticalCenter
             onLinkActivated: function(link) { Qt.openUrlExternally(link) }
             HoverHandler { cursorShape: msgLabel.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor }
             WLabel { id: unwrapped; visible: false; text: mb.text; textFormat: Text.AutoText; font: msgLabel.font }
+        }
+        WLabel {
+            visible: mb.informativeText !== ""
+            text: mb.informativeText
+            textFormat: Text.AutoText
+            wrapMode: Text.WordWrap
+            width: Math.min(unwrappedInfo.implicitWidth, 460)
+            WLabel { id: unwrappedInfo; visible: false; text: mb.informativeText; textFormat: Text.AutoText }
+        }
         }
     }
     Row {
@@ -46,17 +64,27 @@ WDialog {
         anchors.margins: 11
         spacing: 6
         WPushButton { width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&Yes").replace("&", "")
-                      onClicked: mb.accept() }
+                      enabled: mb.buttonsEnabled; onClicked: mb.accept() }
         WPushButton { width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&No").replace("&", "")
                       onClicked: mb.reject() }
     }
     WPushButton {
-        visible: !mb.question
+        visible: !mb.question && !mb.okButton
         anchors.right: parent.right; anchors.bottom: parent.bottom
         anchors.margins: 11
         width: 80; height: 24
         text: qsTranslate("QDialogButtonBox", "Close")
         icon.source: "qrc:/gfx/dialog_close.png"
         onClicked: mb.reject()
+    }
+    WPushButton {
+        visible: mb.okButton
+        enabled: mb.buttonsEnabled
+        anchors.right: parent.right; anchors.bottom: parent.bottom
+        anchors.margins: 11
+        width: 80; height: 24
+        text: qsTranslate("QDialogButtonBox", "OK")
+        icon.source: "qrc:/gfx/dialog_ok_apply.png"
+        onClicked: mb.accept()
     }
 }
