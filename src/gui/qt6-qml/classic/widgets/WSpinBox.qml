@@ -32,12 +32,12 @@ SpinBox {
         width: sb.width
         height: sb.height - 2
         radius: 2
-        color: sb.palette.base
+        color: sb.enabled ? sb.palette.base : sb.palette.window
         border.color: sb.activeFocus ? sb.focusOutline : sb.outline
         // inner top shadow of the text field
         Rectangle { x: 1; y: 1; width: parent.width - 16; height: 1
                     color: sb.activeFocus ? Qt.rgba(sb.palette.highlight.r, sb.palette.highlight.g, sb.palette.highlight.b, 0.15)
-                                          : Qt.darker(sb.palette.base, 1.07) }
+                                          : Qt.darker(sb.enabled ? sb.palette.base : sb.palette.window, 1.07) }
         // the button column
         Rectangle {
             x: parent.width - 15; y: 1
@@ -68,7 +68,7 @@ SpinBox {
         leftPadding: 5
         text: sb.displayText
         font: sb.font
-        color: sb.palette.text
+        color: sb.enabled ? sb.palette.text : sb.palette.disabled.text
         selectionColor: sb.palette.highlight
         selectedTextColor: sb.palette.highlightedText
         horizontalAlignment: Qt.AlignLeft

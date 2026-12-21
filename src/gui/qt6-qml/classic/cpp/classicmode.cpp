@@ -109,6 +109,11 @@ void ClassicMode::loadRoot()
 {
 	installWidgetTranslator(m_active);
 	applyPalette();
+	// Classic: glyphs from the native rasterizer like the widget client
+	// (distance field text looks different at 12 px); applies to text
+	// items created from now on, i.e. the new root.
+	QQuickWindow::setTextRenderType(m_active ? QQuickWindow::NativeTextRendering
+											 : QQuickWindow::QtTextRendering);
 	m_engine->load(rootUrl());
 	const auto roots = m_engine->rootObjects();
 	if (!roots.isEmpty())

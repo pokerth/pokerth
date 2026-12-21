@@ -20,7 +20,7 @@ WDialog {
         useSaved.checked = true
         blindOverrides = ({})
     }
-    // set by the change blinds dialog (todo), otherwise empty → saved blinds
+    // set by the change blinds dialog, otherwise empty → saved blinds
     property var blindOverrides: ({})
     function values() {
         var v = { NumberOfPlayers: players.value, StartCash: startCash.value, GameSpeed: speed.value }
@@ -45,10 +45,19 @@ WDialog {
     }
     WRadioButton { id: useSaved; x: 35; y: 131; width: 193; height: 20; checked: true
                    text: qsTranslate("newGameDialog", "Use saved blinds settings") }
-    WRadioButton { id: changeBlinds; x: 35; y: 157; width: 193; height: 20
-                   text: qsTranslate("newGameDialog", "Change blinds settings ...") }
+    WRadioButton { id: changeBlinds; objectName: "radioButton_changeBlindsSettings"; x: 35; y: 157; width: 193; height: 20
+                   text: qsTranslate("newGameDialog", "Change blinds settings ...")
+                   // newGameDialogImpl::callChangeBlindsDialog()
+                   onClicked: { blindsDialog.load(); blindsDialog.open() } }
     WLabel { x: 23; y: 195; width: 162; height: 25; text: qsTranslate("newGameDialog", "Game Speed:") }
     WSpinBox { id: speed; x: 191; y: 195; width: 49; height: 25; from: 1; to: 11; value: 4 }
+
+    ChangeBlindsDialog {
+        id: blindsDialog
+        onAccepted: dlg.blindOverrides = values()
+        // cancelled: back to the saved blinds
+        onRejected: { dlg.blindOverrides = ({}); useSaved.checked = true }
+    }
 
     WDialogButtonBox {
         x: 86; y: 238

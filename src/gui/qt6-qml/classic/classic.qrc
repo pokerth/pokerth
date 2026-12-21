@@ -21,5 +21,8 @@
         <file>widgets/WPushButton.qml</file>
         <file>widgets/WDialogButtonBox.qml</file>
         <file>dialogs/NewGameDialog.qml</file>
+        <file>dialogs/ChangeBlindsDialog.qml</file>
+        <file>widgets/WListWidget.qml</file>
+        <file>widgets/WMessageBox.qml</file>
     </qresource>
 </RCC>

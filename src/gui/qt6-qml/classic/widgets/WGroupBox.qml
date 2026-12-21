@@ -10,7 +10,10 @@ Item {
     property string title
     // background of the parent (window or an enclosing group box)
     property color parentColor: palette.window
-    readonly property color fillColor: Qt.darker(parentColor, 1.017)
+    // Fusion fills the frame with a faint black overlay: 239 → 236 → 233
+    readonly property real fillAlpha: 0.0126
+    readonly property color fillColor: Qt.rgba(parentColor.r * (1 - fillAlpha), parentColor.g * (1 - fillAlpha),
+                                               parentColor.b * (1 - fillAlpha), 1)
     default property alias content: inner.data
 
     Rectangle {
@@ -29,7 +32,7 @@ Item {
     Text {
         x: 2; y: 2
         text: gb.title
-        color: palette.windowText
+        color: gb.enabled ? palette.windowText : palette.disabled.windowText
         visible: text !== ""
         Component.onCompleted: font = Qt.binding(function() { return gb.Window.window ? gb.Window.window.font : Qt.application.font })
     }
