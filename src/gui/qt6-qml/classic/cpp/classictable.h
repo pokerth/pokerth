@@ -21,8 +21,9 @@
 #include <QObject>
 #include <QVariantMap>
 #include <boost/shared_ptr.hpp>
+#include <functional>
 
-class Session;
+class Game;
 
 /**
  * Classic mode: raw engine values for the classic game table.
@@ -39,19 +40,21 @@ class ClassicTable : public QObject
 public:
 	explicit ClassicTable(QObject *parent = nullptr) : QObject(parent) {}
 
-	void setSession(boost::shared_ptr<Session> session) { m_session = session; }
+	// The game shown on the table: local, LAN and internet games all run
+	// through the GameHandler (one session per kind of game).
+	using GameProvider = std::function<boost::shared_ptr<Game>()>;
+	void setGameProvider(GameProvider provider) { m_gameProvider = std::move(provider); }
 
 	/**
 	 * The state of the current hand, empty without a game:
 	 *  round (0 preflop .. 4 post river), highestSet, minimumRaise, fullBetRule,
 	 *  smallBlind, activePlayers (size of the active player list),
-	 *  my{Cash,Set,Action,Button,SessionActive}, gameType (0 local, 1 network,
-	 *  2 internet), gameId, handId.
+	 *  my{Cash,Set,Action,Button,SessionActive}, gameId, handId.
 	 */
 	Q_INVOKABLE QVariantMap handState() const;
 
 private:
-	boost::shared_ptr<Session> m_session;
+	GameProvider m_gameProvider;
 };
 
 #endif // CLASSICTABLE_H

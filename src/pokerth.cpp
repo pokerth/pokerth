@@ -420,7 +420,7 @@ int main(int argc, char *argv[])
 	engine.rootContext()->setContextProperty("ClassicMode", classicMode);
 	engine.rootContext()->setContextProperty("ClassicStyle", classicMode->style());
 	engine.rootContext()->setContextProperty("ClassicTable", classicMode->table());
-	classicMode->table()->setSession(session);
+	classicMode->table()->setGameProvider([gameHandler]() { return gameHandler->currentGame(); });
 	classicMode->setRootLoadedCallback([](QQuickWindow *w) {
 		new ResizeRepaintGuard(w);
 	});
@@ -478,7 +478,7 @@ int main(int argc, char *argv[])
 	connectionHandler->setSession(boost::shared_ptr<Session>());
 	lobbyHandler->setSession(boost::shared_ptr<Session>());
 	gameHandler->setSession(boost::shared_ptr<Session>());
-	classicMode->table()->setSession(boost::shared_ptr<Session>());
+	classicMode->table()->setGameProvider(nullptr);
 	// Terminate + release the embedded network server (its ServerGuiWrapper
 	// references guiInterface) before guiInterface is deleted below.
 	networkGameHandler->shutdown();

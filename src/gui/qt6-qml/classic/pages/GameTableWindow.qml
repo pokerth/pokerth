@@ -384,7 +384,9 @@ ApplicationWindow {
                 x: canvas.seatPos[index][0]; y: canvas.seatPos[index][1] + canvas.dSeat[index]
                 seatId: index
                 player: table.players[index] || ({})
-                activeSeat: !!(table.players[index] && table.players[index].myTurn)
+                // network games: refreshGroupbox(id, 2) comes with the PlayersTurn
+                // message, together with the timeout animation
+                activeSeat: !!(table.players[index] && table.players[index].myTurn) || GameTable.timeoutSeatId === index
                 activePlayerCount: table.activePlayerCount
                 showBlindButtons: table.cfg("ShowBlindButtons") !== 0
                 flipside: ClassicStyle.flipside

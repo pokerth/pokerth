@@ -38,6 +38,14 @@ Item {
                        : (activeSeat ? st.PlayerTopSeatActive : st.PlayerTopSeatInactive)
     }
 
+    // label_Timeout<n> (gameTableImpl::startTimeoutAnimation / stopTimeoutAnimation)
+    TimeoutBar {
+        x: g.timeout[0]; y: g.timeout[1]
+        z: 1
+        running: GameTable.timeoutSeatId === seat.seatId
+        seconds: GameTable.timeoutSec
+    }
+
     // dealer / blind puck (gameTableImpl::refreshButton)
     Image {
         x: g.button[0]; y: g.button[1]; width: 40; height: 42

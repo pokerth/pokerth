@@ -18,7 +18,6 @@
 
 #include "classictable.h"
 
-#include <session.h>
 #include <game.h>
 #include <handinterface.h>
 #include <playerinterface.h>
@@ -27,9 +26,9 @@
 QVariantMap ClassicTable::handState() const
 {
 	QVariantMap s;
-	if (!m_session)
+	if (!m_gameProvider)
 		return s;
-	boost::shared_ptr<Game> game = m_session->getCurrentGame();
+	boost::shared_ptr<Game> game = m_gameProvider();
 	if (!game)
 		return s;
 	boost::shared_ptr<HandInterface> hand = game->getCurrentHand();
@@ -52,8 +51,6 @@ QVariantMap ClassicTable::handState() const
 	s["myAction"] = static_cast<int>(me->getMyAction());
 	s["myButton"] = me->getMyButton();
 	s["mySessionActive"] = me->isSessionActive();
-	s["gameType"] = m_session->getGameType() == Session::GAME_TYPE_LOCAL ? 0
-					: m_session->getGameType() == Session::GAME_TYPE_NETWORK ? 1 : 2;
 	s["gameId"] = game->getMyGameID();
 	s["handId"] = hand->getMyID();
 	return s;

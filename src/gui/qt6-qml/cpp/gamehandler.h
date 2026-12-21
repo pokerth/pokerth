@@ -244,6 +244,8 @@ public:
 	// does reporting an avatar make sense – as in the Qt widgets client, which shows
 	// "Report inappropriate avatar" exclusively for internet games.
 	Q_INVOKABLE bool isInternetGameRunning() const;
+	// The game on the table (local, LAN or internet), for the classic table.
+	boost::shared_ptr<Game> currentGame() const { return m_game; }
 	// Reports the avatar of the player at the given seat as inappropriate to
 	// the server (a port of MyAvatarLabel::reportBadAvatar). The avatar hash
 	// follows – as in the widgets client – from the base name of the avatar file.
