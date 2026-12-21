@@ -449,6 +449,14 @@ int main(int argc, char *argv[])
 		if (auto *w = qobject_cast<QQuickWindow *>(root))
 			w->hide();
 	}
+	// Then destroy the QML tree while its context objects (settingsMgr,
+	// styleProvider, langMgr – locals declared after the engine, so destroyed
+	// before it) are still alive: otherwise its bindings re-evaluate against
+	// null context properties during the unwind ("Cannot call method
+	// 'readConfigInt' of null").
+	const QList<QObject *> roots = engine.rootObjects();
+	for (QObject *root : roots)
+		delete root;
 
 	// Cleanup order matters:
 	// 1. Stop network thread first (before any owned objects are freed).

@@ -203,6 +203,9 @@ void SettingsManager::writeConfigIntList(const QString &key, const QList<int> &l
 void SettingsManager::saveConfig()
 {
 	m_config->writeBuffer();
+	// the classic settings dialog writes through ClassicSettings and
+	// saves once: its values reach the live bindings here
+	bumpConfigRevision();
 }
 
 // ── Player notes and ratings ────────────────────────────────────────────────

@@ -22,6 +22,15 @@ ApplicationWindow {
     // when it lies within the style's minimum/maximum size, otherwise the
     // style's (fixed or minimum) size. Unlike the widget client the saved size
     // also applies to fixed-size styles, as the classic table always scales.
+    // config value for bindings: re-evaluated whenever the config was written
+    // (settings dialog saved), so the table follows settings without restart
+    function cfg(k) { SettingsManager.configRevision; return SettingsManager.readConfigInt(k) }
+    // gameTableImpl::applySettings(): after the settings dialog, values that
+    // can also be toggled at the table (View menu) are set again
+    function applySettings() {
+        leftToolBox.visible = cfg("ShowLeftToolBox") !== 0
+        rightToolBox.visible = cfg("ShowRightToolBox") !== 0
+    }
     function styleNum(k, d) { var v = parseInt(ClassicStyle.table[k]); return isNaN(v) ? d : v }
     readonly property size initialSize: {
         var minW = styleNum("MinimumWindowWidth", 1024), minH = styleNum("MinimumWindowHeight", 621)
@@ -89,7 +98,8 @@ ApplicationWindow {
     signal settingsRequested()
 
     // poker strings of the style (gameTableImpl::refreshGameTableStyle)
-    readonly property var str: ({
+    // the style's action texts (I18NString); re-read when the style changes
+    readonly property var str: { ClassicStyle.table; ClassicStyle.dontTranslate; return ({
         raise: ClassicStyle.i18n("ActionRaise", "Raise"), bet: ClassicStyle.i18n("ActionBet", "Bet"),
         call: ClassicStyle.i18n("ActionCall", "Call"), check: ClassicStyle.i18n("ActionCheck", "Check"),
         fold: ClassicStyle.i18n("ActionFold", "Fold"), allIn: ClassicStyle.i18n("ActionAllIn", "All-In"),
@@ -98,7 +108,7 @@ ApplicationWindow {
         hand: ClassicStyle.i18n("Hand", "Hand"), preflop: ClassicStyle.i18n("Preflop", "Preflop"),
         flop: ClassicStyle.i18n("Flop", "Flop"), turn: ClassicStyle.i18n("Turn", "Turn"),
         river: ClassicStyle.i18n("River", "River")
-    })
+    }) }
 
     // ---- the action buttons (provideMyActions / myButtonsCheckable) -------
     property var acts: ({ fold: "", betRaise: "", callCheck: "", allIn: "", sliderEnabled: false,
@@ -260,10 +270,10 @@ ApplicationWindow {
     onClosing: function(close) { close.accepted = false; table.closeRequested() }
 
     // F-keys (keyPressEvent, AlternateFKeysUserActionMode 0)
-    Shortcut { sequence: "F1"; onActivated: SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? allInBtn.clicked() : foldBtn.clicked() }
-    Shortcut { sequence: "F2"; onActivated: SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? betRaiseBtn.clicked() : callCheckBtn.clicked() }
-    Shortcut { sequence: "F3"; onActivated: SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? callCheckBtn.clicked() : betRaiseBtn.clicked() }
-    Shortcut { sequence: "F4"; onActivated: SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? foldBtn.clicked() : allInBtn.clicked() }
+    Shortcut { sequence: "F1"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? allInBtn.clicked() : foldBtn.clicked() }
+    Shortcut { sequence: "F2"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? betRaiseBtn.clicked() : callCheckBtn.clicked() }
+    Shortcut { sequence: "F3"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? callCheckBtn.clicked() : betRaiseBtn.clicked() }
+    Shortcut { sequence: "F4"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? foldBtn.clicked() : allInBtn.clicked() }
 
     Item {
         id: canvas
@@ -289,7 +299,7 @@ ApplicationWindow {
                 player: table.players[index] || ({})
                 activeSeat: !!(table.players[index] && table.players[index].myTurn)
                 activePlayerCount: table.activePlayerCount
-                showBlindButtons: SettingsManager.readConfigInt("ShowBlindButtons") !== 0
+                showBlindButtons: table.cfg("ShowBlindButtons") !== 0
                 flipside: ClassicStyle.flipside
             }
         }
@@ -326,7 +336,7 @@ ApplicationWindow {
                     x: 3; y: 3; width: 48; height: 76
                     readonly property int card: GameTable.boardCards[index] !== undefined ? GameTable.boardCards[index] : -1
                     visible: card >= 0
-                    source: card >= 0 ? ClassicStyle.card(card) : ""
+                    source: card >= 0 ? (ClassicStyle.cardDir, ClassicStyle.card(card)) : ""
                 }
             }
         }
@@ -386,7 +396,7 @@ ApplicationWindow {
             x: 501; y: 399 + canvas.dControls; width: 95; height: 25
             kind: "AllIn"
             text: table.acts.allIn
-            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F1" : "F4") : ""
+            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F1" : "F4") : ""
             checkable: table.buttonsCheckable
             styleMode: table.buttonsCheckable ? 2 : (text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doAllIn()
@@ -401,7 +411,7 @@ ApplicationWindow {
         Row {
             x: 430; y: 441 + canvas.dControls
             spacing: 4
-            visible: SettingsManager.readConfigInt("ShowPotPercentButtons") !== 0
+            visible: table.cfg("ShowPotPercentButtons") !== 0
             Repeater {
                 model: [[qsTranslate("gameTable", "33%"), 1 / 3], [qsTranslate("gameTable", "50%"), 0.5], [qsTranslate("gameTable", "100%"), 1.0]]
                 AbstractButton {
@@ -431,7 +441,7 @@ ApplicationWindow {
             x: 428; y: 464 + canvas.dControls; width: 168; height: 43
             kind: "BetRaise"
             text: table.acts.betRaise
-            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F2" : "F3") : ""
+            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F2" : "F3") : ""
             checkable: table.buttonsCheckable && !(ClassicTable.handState().fullBetRule)
             styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doBetRaise()
@@ -442,7 +452,7 @@ ApplicationWindow {
             x: 428; y: 508 + canvas.dControls; width: 168; height: 43
             kind: "CheckCall"
             text: table.acts.callCheck
-            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F3" : "F2") : ""
+            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F3" : "F2") : ""
             checkable: table.buttonsCheckable
             styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doCallCheck()
@@ -453,7 +463,7 @@ ApplicationWindow {
             x: 428; y: 552 + canvas.dControls; width: 168; height: 43
             kind: "Fold"
             text: table.acts.fold
-            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F4" : "F1") : ""
+            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F4" : "F1") : ""
             checkable: table.buttonsCheckable
             styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doFold()

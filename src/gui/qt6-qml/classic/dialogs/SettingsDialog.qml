@@ -91,6 +91,7 @@ WDialog {
         for (var i = 0; i < stack.children.length; ++i)
             if (!stack.children[i].save()) ok = false
         SettingsManager.saveConfig()
+        ClassicStyle.reload()   // table and card styles, card back, poker strings
         for (var j = 0; j < stack.children.length; ++j)
             if (stack.children[j].afterSave) stack.children[j].afterSave()
         settingsSaved()

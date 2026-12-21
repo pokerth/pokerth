@@ -209,6 +209,8 @@ SettingsPage {
                 resizeToContents: true
                 rows: page.rowsOf(page.tableList, page.activeTable)
                 onActivated: function(row) { page.activeTable = page.tableList[row].file }
+                // showCurrent...StylePreview(): selecting a style activates it
+                onCurrentRowChanged: if (currentRow >= 0 && page.tableList[currentRow]) page.activeTable = page.tableList[currentRow].file
                 headers: [qsTranslate("settingsDialog", "Description"), qsTranslate("settingsDialog", "Maintainer"), qsTranslate("settingsDialog", "State")]
             }
         }
@@ -269,6 +271,8 @@ SettingsPage {
                 resizeToContents: true
                 rows: page.rowsOf(page.deckList, page.activeDeck)
                 onActivated: function(row) { page.activeDeck = page.deckList[row].file }
+                // showCurrent...StylePreview(): selecting a style activates it
+                onCurrentRowChanged: if (currentRow >= 0 && page.deckList[currentRow]) page.activeDeck = page.deckList[currentRow].file
                 headers: [qsTranslate("settingsDialog", "Description"), qsTranslate("settingsDialog", "Maintainer"), qsTranslate("settingsDialog", "State")]
             }
         }

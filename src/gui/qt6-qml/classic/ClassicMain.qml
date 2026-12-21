@@ -175,6 +175,9 @@ ApplicationWindow {
     }
 
     // settingsDialogImpl (the start window's "Configure PokerTH ...")
-    SettingsDialog { id: settingsDialog }
+    SettingsDialog {
+        id: settingsDialog
+        onSettingsSaved: if (gameTableLoader.item) gameTableLoader.item.applySettings()
+    }
 
 }

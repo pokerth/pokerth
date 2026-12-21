@@ -78,7 +78,7 @@ Item {
             // seat 0 keeps them, faded.
             visible: seat.playerActive && (seat.seatId === 0 || seat.rawAction !== 1)
             opacity: seat.seatId === 0 ? seat.myCardsOpacity : 1.0
-            source: card >= 0 ? ClassicStyle.card(card) : seat.flipside
+            source: card >= 0 ? (ClassicStyle.cardDir, ClassicStyle.card(card)) : seat.flipside
         }
     }
 
