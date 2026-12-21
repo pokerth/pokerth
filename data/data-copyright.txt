@@ -53,6 +53,223 @@ Styles contributed by their authors carry the author in their own style XML
     0.png - 51.png
         http://commons.wikimedia.org/wiki/Poker_(cards_deck)
 
+  bella_union/
+    all files
+        "Bella Union card deck", (c) Julio Gomez (20.07.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  bella_union_4c/
+    all files
+        "Bella Union 4 colours card deck", (c) Julio Gomez (20.07.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  fancy_cards/
+    all files
+        "fancy cards", (c) snark (10.10.2013)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  full_4c/
+    all files
+        "Full 4 colours card deck", (c) Nobus (Anatoly Shcherbina) (16.09.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  full_4c_modified/
+    all files
+        "Full 4 colours Modified", (c) Nobus (Anatoly Shcherbina) / texas_outlaw(Rudy Juarez) (04.10.2009 / 11.14.2011(modified))
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        based on full_4c
+
+  golden_palms/
+    all files
+        "Golden Palms (Deck) Version 1.1", (c) doc_dos (11.04.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        GPLv2, see license_goldenpalms_table.txt / license_goldenpalms_deck.txt
+
+  hylaas/
+    all files
+        "hylaas", (c) Jan Hein Dykstra (12.06.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        GPLv2 or later, partly adapted from the PySol/XSkat cardset, see readme.txt
+
+  lemming/
+    all files
+        "lemming deck 01", (c) lemming (2021 02 06)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  nobus_4c/
+    all files
+        "Nobus 4 colours card deck", (c) Nobus (Anatoly Shcherbina) (08.09.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  nobus_4c_classic/
+    all files
+        "Nobus 4 colours classic card deck", (c) Nobus (Anatoly Shcherbina) (11.09.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  nobus_4c_german/
+    all files
+        "Nobus 4 colours German card deck", (c) Nobus (Anatoly Shcherbina) (11.09.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  simple_4c/
+    all files
+        "Simple 4 colours card deck", (c) Nobus (Anatoly Shcherbina) (20.09.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  simple_colors/
+    all files
+        "SimpleColors", (c) Pablo (22.07.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  solitair_pack/
+    all files
+        "PokerTH Solitaire Card Deck", (c) Johannes E. (8.5.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  stardust/
+    all files
+        "Stardust PokerTH Card deck V1.1", (c) Etienne Graphic Designer (09.06.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  wanted/
+    all files
+        "Wanted PokerTH Card deck V1.0", (c) Etienne Graphic Designer (27.10.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_01/
+    all files
+        "xanax card deck 01", (c) Sebastien Kerguen (25.05.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_02/
+    all files
+        "xanax card deck 02", (c) Sebastien Kerguen (05.06.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_03/
+    all files
+        "xanax card deck 03", (c) Sebastien Kerguen (05.06.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        floor texture from cgtextures.com (modified), chair model from coolsc.net, see readme.txt
+
+  xanax_04/
+    all files
+        "xanax card deck 04", (c) Sebastien Kerguen (06.06.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_05/
+    all files
+        "xanax card deck 05", (c) Sebastien Kerguen (26.04.2010)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_06/
+    all files
+        "xanax card deck 06", (c) Sebastien Kerguen (17.02.2011)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+
+--------------------------------------------------------------------------------
+ gfx/gui/table/ - game tables of the Qt Widgets client and the QML classic mode
+--------------------------------------------------------------------------------
+
+  Gallery styles older than style file version 3 were updated to it: where the
+  "show my cards" button was missing, playeraction_purple.png and
+  playeraction_purple_hover.png were copied from default/.
+
+  danuxi1_multilanguage/
+    all files
+        "danuxi table design - German", (c) Daniel Hammer - Felix Hammer (11.04.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        German/Dutch variant of danuxi1 with translated action pictures
+
+  golden_palms/
+    all files
+        "Golden Palms (Table) Version 1.1", (c) doc_dos (11.04.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        GPLv2, see license_goldenpalms_table.txt / license_goldenpalms_deck.txt
+
+  lemming/
+    all files
+        "lemming TA01-MC", (c) lemming (20210210.0747)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  mute_01/
+    all files
+        "mute table 01", (c) mute design (22.08.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  mute_02/
+    all files
+        "mute table 02", (c) mute design (26.08.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  nick_k_green/
+    all files
+        "Nick K. Green", (c) Nick K. (10.10.2019)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  nick_k_red/
+    all files
+        "Nick K. Red", (c) Nick K. (10.10.2019)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  night_bright/
+    all files
+        "Night Bright", (c) Divisor (14.12.2017)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        see readme.txt
+
+  red_felt/
+    all files
+        "PokerTH Table Red Felt Version 0.2", (c) Johannes E. (May 2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  stardust/
+    all files
+        "Stardust PokerTH V 1.1", (c) Etienne Graphic Designer (09.06.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  teal/
+    all files
+        "PokerTH table TEAL style", (c) Pinboc (23.09.2020)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  terminus_assassin_green/
+    all files
+        "Terminus Hotel - Assassin Table Green", (c) BaShFX (01.04.2025)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  terminus_assassin_red/
+    all files
+        "Terminus Hotel - Assassin Table Red", (c) BaShFX (01.04.2025)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  tfkos/
+    all files
+        "Carbonish Style", (c) tfkos (25.03.2023)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        assembled from elements of other gallery table styles, see README.txt
+
+  tripsixes/
+    all files
+        "TripSixes table Ver. 1.0", (c) TripSixes (02.05.2013)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  wanted/
+    all files
+        "Wanted PokerTH V 1.0", (c) Etienne Graphic Designer (27.10.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_01/
+    all files
+        "xanax table 01", (c) Sebastien Kerguen (18.04.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+
+  xanax_03/
+    all files
+        "xanax table 03", (c) Sebastien Kerguen (20.05.2009)
+        from the pokerth.net style gallery (www.pokerth.net/app.php/gallery)
+        floor texture from cgtextures.com (modified), chair model from coolsc.net, see readme.txt
 
 --------------------------------------------------------------------------------
  gfx/qml/cards/ - card decks of the QML client

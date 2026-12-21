@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PokerTH>
+  <CardDeck>
+    <StyleDescription value="lemming deck 01" />
+    <StyleMaintainerName value="lemming" />
+    <StyleMaintainerEMail value="NULL" />
+    <StyleCreateDate value="2021 02 06" />
+    <PokerTHStyleFileVersion value="2" />
+    <Preview value="preview.png" />
+    <BigIndexesActionBottom value="1" />
+  </CardDeck>
+</PokerTH>

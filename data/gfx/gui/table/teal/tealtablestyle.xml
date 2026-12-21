@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PokerTH>
+  <TableStyle>
+     <StyleDescription value="PokerTH table TEAL style" /><!-- This string will be shown in settings/game table style list -->
+     <StyleMaintainerName value="Pinboc" /> <!-- This string should contain the name of the style maintainer and will be shown in style information -->
+     <StyleMaintainerEMail value="https://pinboc.wordpress.com/" /> <!-- This string should contain the email address of the style maintainer and will be shown in style information and also in error message if there is a problem with the style. If you dont like to post your mail address here please write value="NULL". -->
+     <StyleCreateDate value="23.09.2020" /> <!-- This string should contain the create date or last date of modification and will be shown in style information-->
+     <PokerTHStyleFileVersion value="3" /> <!-- This number matches the current PokerTH internal version that is supported, you should not change it unless PokerTH tells you to update the style -->
+     <Preview value="preview.png" /> <!-- This preview picture will be shown in settings/game table style if this style is selected. The value should contain a filename of the preview picture which have to be stored in the same folder as this xml file. -->
+     
+      <!-- Windows Settings --> 
+     <IfFixedWindowSize value="0" /><!-- value [1,0] 1 = fixed window size, 0 = resizeable window -->
+     <FixedWindowWidth value="1024" /> <!-- value [min 1024] This will set the fixed window width if IfFixedWindowsSize=1 -->
+     <FixedWindowHeight value="600" />  <!-- value [min 600] This will set the fixed window height if IfFixedWindowsSize=1 -->
+     <MinimumWindowWidth value="1024" /> <!-- value [min 1024] This will set the minimum window width if IfFixedWindowsSize=0 -->
+     <MinimumWindowHeight value="600" /> <!-- value [min 600] This will set the minimum window height if IfFixedWindowsSize=0 -->
+     <MaximumWindowWidth value="1980" /> <!-- value [min 1024] This will set the maximum window width if IfFixedWindowsSize=0 -->
+     <MaximumWindowHeight value="1200" /> <!-- value [min 600] This will set the maximum window height if IfFixedWindowsSize=0 -->
+     
+     <!-- Table Pictures - values should contain filenames of pictures which have to be stored in the same folder as this xml file. if you wanna have an item to be not shown please write "NULL" instead of the picture file name -->
+     <BigBlindPuck value="bigblindPuck.png" /> <!-- optimal size width:height in px [40:42] -->
+     <SmallBlindPuck value="smallblindPuck.png" />  <!-- optimal size width:height in px [40:42] -->
+     <DealerPuck value="dealerPuck.png" />  <!-- optimal size width:height in px [40:42] -->
+     <DefaultAvatar value="genereticAvatar.png" />  <!-- optimal size width:height in px [50:50] -->
+     <CardHolderFlop value="cardholder_flop.png" /> <!-- optimal size width:height in px [54:82] -->
+     <CardHolderTurn value="cardholder_turn.png" /> <!-- optimal size width:height in px [54:82] -->
+     <CardHolderRiver value="cardholder_river.png" /> <!-- optimal size width:height in px [54:82] -->
+     <FoldButtonDefault value="playeraction_black.png" /> <!-- optimal size width:height in px [168:43] -->
+     <FoldButtonHover value="playeraction_black_hover.png" /> <!-- optimal size width:height in px [168:43] -->
+     <FoldButtonChecked value="playeraction_black_checked.png" /> <!-- optimal size width:height in px [168:43] -->
+     <FoldButtonCheckedHover value="playeraction_black_checked_hover.png" /> <!-- optimal size width:height in px [168:43] -->
+     <CheckCallButtonDefault value="playeraction_blue.png" /> <!-- optimal size width:height in px [168:43] -->
+     <CheckCallButtonHover value="playeraction_blue_hover.png" /> <!-- optimal size width:height in px [168:43] -->
+     <CheckCallButtonChecked value="playeraction_blue_checked.png" /> <!-- optimal size width:height in px [168:43] -->
+     <CheckCallButtonCheckedHover value="playeraction_blue_checked_hover.png" /> <!-- optimal size width:height in px [168:43] -->
+     <BetRaiseButtonDefault value="playeraction_purple.png" /> <!-- optimal size width:height in px [168:43] -->
+     <BetRaiseButtonHover value="playeraction_purple_hover.png" /> <!-- optimal size width:height in px [168:43] -->
+     <BetRaiseButtonChecked value="playeraction_purple_checked.png" /> <!-- optimal size width:height in px [168:43] -->
+     <BetRaiseButtonCheckedHover value="playeraction_purple_checked_hover.png" /> <!-- optimal size width:height in px [168:43] -->
+     <AllInButtonDefault value="playeraction_red.png" /> <!-- optimal size width:height in px [95:25] -->
+     <AllInButtonHover value="playeraction_red_hover.png" /> <!-- optimal size width:height in px [95:25] -->
+     <AllInButtonChecked value="playeraction_red_checked.png" /> <!-- optimal size width:height in px [95:25] -->
+     <AllInButtonCheckedHover value="playeraction_red_checked_hover.png" /> <!-- optimal size width:height in px [95:25] -->
+     <RadioButtonPressed value="radiobutton_pressed.png" /> <!-- optimal size width:height in px [13:13] -->
+     <RadioButtonChecked value="radiobutton_checked.png" /> <!-- optimal size width:height in px [13:13] -->
+     <RadioButtonCheckedHover value="radiobutton_checked_hover.png" /> <!-- optimal size width:height in px [13:13] -->
+     <RadioButtonUnchecked value="radiobutton_unchecked.png" /> <!-- optimal size width:height in px [13:13] -->
+     <RadioButtonUncheckedHover value="radiobutton_unchecked_hover.png" /> <!-- optimal size width:height in px [13:13] -->
+     <PlayerTopSeatInactive value="playerSeatInactive.png" />  <!-- optimal size width:height in px [190:142] -->
+     <PlayerTopSeatActive value="playerSeatActive.png" />  <!-- optimal size width:height in px [190:142] -->
+     <PlayerBottomSeatInactive value="playerSeatInactive.png" />  <!-- optimal size width:height in px [190:142] -->
+     <PlayerBottomSeatActive value="playerSeatActive.png" />  <!-- optimal size width:height in px [190:142] -->
+     <Table value="table.png" /> <!-- minimal size width:height in px [1024:600] -->
+     <ToolBoxBackground value="toolboxbg.png" />  <!-- minimal size width:height in px [260:188] -->
+     <HandRanking value="handranking.png" />  <!-- minimal size width:height in px [240:153] -->
+     <ShowMyCardsButtonDefault value="playeraction_orange.png" /> <!-- optimal size width:height in px [100:25] -->
+     <ShowMyCardsButtonHover value="playeraction_orange_hover.png" /> <!-- optimal size width:height in px [100:25] -->
+     
+     <!-- Action*I18NPic: If you wanna set action pics with specific language strings you can set them here. If you wanna use the default english strings just write "NULL" instead of picture files names. PokerTH will automatically display the english ones. -->
+     <ActionAllInI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     <ActionRaiseI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     <ActionBetI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     <ActionCallI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     <ActionCheckI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     <ActionFoldI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     <ActionWinnerI18NPic value="NULL" /> <!-- optimal size width:height in px [100:40] -->
+     
+     <!-- I18NString: If you wanna set specific language strings for poker actions like call, check, raise etc. which will be shown on human players buttons for this style, and some other game strings you can define them here, If you wanna use the default english strings just write value="NULL". PokerTH will automatically display the english ones. -->
+     <ActionAllInI18NString value="NULL" />
+     <ActionRaiseI18NString value="NULL" />
+     <ActionBetI18NString value="NULL" />
+     <ActionCallI18NString value="NULL" />
+     <ActionCheckI18NString value="NULL" />
+     <ActionFoldI18NString value="NULL" />
+     <PotI18NString value="NULL" />
+     <TotalI18NString value="NULL" />
+     <BetsI18NString value="NULL" />
+     <GameI18NString value="NULL" />
+     <HandI18NString value="NULL" />
+     <PreflopI18NString value="NULL" />
+     <FlopI18NString value="NULL" />
+     <TurnI18NString value="NULL" />
+     <RiverI18NString value="NULL" />
+     
+      <!-- Table Colors - values should be set in hexcode RGB style without "#" -->
+     <FKeyIndicatorColor value="FFFFFF" />
+     <ChanceLabelPossibleColor value="00ffff" />
+     <ChanceLabelImpossibleColor value="006666" />
+     <ChatTextNickNotifyColor value="FFFF00" />
+     <ChatLogTextColor value="71FFFF" />
+     <ChatLogBgColor value="002B2B" />
+     
+     <ChatLogScrollBarBorderColor value="001515" />
+     <ChatLogScrollBarBgColor value="005151" />
+     <ChatLogScrollBarHandleBorderColor value="001515" />
+     <ChatLogScrollBarHandleBgColor value="002222" />
+     <ChatLogScrollBarArrowBorderColor value="002222" />
+     <ChatLogScrollBarArrowBgColor value="002222" />
+     
+     <LogWinnerMainPotColor value="00FF00" />
+     <LogWinnerSidePotColor value="FFff00" />
+     <LogPlayerSitsOutColor value="000000" />
+     <LogNewGameAdminColor value="ffffff" />
+     <TabWidgetBorderColor value="001111" />
+     <TabWidgetBgColor value="002323" />
+     <TabWidgetTextColor value="00CECE" />
+     <MenuBgColor value="ffffff" />
+     <MenuTextColor value="000000" />
+     <BreakLobbyButtonBgColor value="222222" />
+     <BreakLobbyButtonTextColor value="888888" />
+     <BreakLobbyButtonBgDisabledColor value="111111" />
+     <BreakLobbyButtonTextDisabledColor value="FF2600" />
+     <BreakLobbyButtonBgBlinkColor value="6E9E00" />
+     <BreakLobbyButtonTextBlinkColor value="000000" />
+     <PlayerCashTextColor value="80FF00" />
+     <PlayerBetTextColor value="FFFF00" />
+     <PlayerNickTextColor value="6D94ED" />
+     <BoardBigTextColor value="001020" />
+     <BoardSmallTextColor value="FF4000" />
+   
+
+     <AllInButtonTextColor value="FFC4D9" />
+     <AllInButtonCheckableTextColor value="FF91B7" />
+
+     <BetInputTextColor value="cccccc" />
+     <BetInputBgColor value="333333" />
+     <BetInputDisabledTextColor value="aaaaaa" />
+     <BetInputDisabledBgColor value="333333" />
+
+     <BetRaiseButtonTextColor value="E1CFF3" />
+     <BetRaiseButtonCheckableTextColor value="C4A0E7" />
+
+     <CheckCallButtonTextColor value="97C6FF" />
+     <CheckCallButtonCheckableTextColor value="71B0FF" />
+
+     <FoldButtonTextColor value="dddddd" /><!--  -->
+     <FoldButtonCheckableTextColor value="aaaaaa" />
+     
+     <VoteButtonBgColor value="1C7000" />
+     <VoteButtonTextColor value="99D500" />     
+     
+     <SpeedTextColor value="aaaaaa" />
+     <BetSpeedSliderGrooveBgColor value="333333" />
+     <BetSpeedSliderGrooveBorderColor value="111111" />
+     <BetSpeedSliderHandleBgColor value="555555" />
+     <BetSpeedSliderHandleBorderColor value="111111" />
+     
+     <ShowMyCardsButtonTextColor value="F0F0F0" />
+     <RatingStarsColor value="FFD700" />
+     <PlayerInfoHintTextColor value="FF00FF" />
+
+      <!-- Table Font Sizes - values should be set in px -->
+     <ChatLogTextSize value="11" />
+  </TableStyle>
+</PokerTH>

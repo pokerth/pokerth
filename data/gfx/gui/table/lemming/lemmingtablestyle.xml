@@ -1,0 +1,180 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PokerTH>
+  <TableStyle>
+
+    <StyleDescription			value="lemming TA01-MC"		/>
+    <StyleMaintainerName		value="lemming"			/>
+    <StyleMaintainerEMail		value="NULL"				/>
+    <StyleCreateDate			value="20210210.0747"			/>
+    <PokerTHStyleFileVersion		value="3" 				/>
+    <Preview 				value="zz-voorbeeld.png"		/>
+     
+<!-- Windows Settings								--> 
+
+    <IfFixedWindowSize 			value="0"				/>
+    <FixedWindowWidth 			value="1024"				/>
+    <FixedWindowHeight 			value="768"				/>
+
+    <MinimumWindowWidth			value="1024"				/>
+    <MinimumWindowHeight		value="768"				/>
+    <MaximumWindowWidth			value="1920"				/>
+    <MaximumWindowHeight		value="1080"				/>
+     
+<!-- Table Pictures								-->
+
+    <BigBlindPuck 			value="chip_-_blind-big.png" 		/>	<!-- [  40:42  ] -->
+    <SmallBlindPuck 			value="chip_-_blind-small.png"		/>	<!-- [  40:42  ] -->
+    <DealerPuck 			value="chip_-_dealer.png"		/>	<!-- [  40:42  ] -->
+
+    <DefaultAvatar			value="avatar.png"			/>	<!-- [  50:50  ] -->
+
+    <CardHolderFlop 			value="kaartbehang_01_flop.png"		/>	<!-- [  54:82  ] -->
+    <CardHolderTurn			value="kaartbehang_02_turn.png"		/>	<!-- [  54:82  ] -->
+    <CardHolderRiver			value="kaartbehang_03_river.png"	/>	<!-- [  54:82  ] -->
+
+    <FoldButtonDefault			value="knop_fold.png"			/>	<!-- [ 168:43  ] -->
+    <FoldButtonHover			value="knop_fold_hover.png"		/>	<!-- [ 168:43  ] -->
+    <FoldButtonChecked			value="knop_fold_preselect.png"		/>	<!-- [ 168:43  ] -->
+    <FoldButtonCheckedHover		value="knop_fold_preselect_hover.png"	/>	<!-- [ 168:43  ] -->
+
+    <CheckCallButtonDefault 		value="knop_call.png"			/>	<!-- [ 168:43  ] -->
+    <CheckCallButtonHover		value="knop_call_hover.png"		/>	<!-- [ 168:43  ] -->
+    <CheckCallButtonChecked		value="knop_call_preselect.png"		/>	<!-- [ 168:43  ] -->
+    <CheckCallButtonCheckedHover	value="knop_call_preselect_hover.png"	/>	<!-- [ 168:43  ] -->
+
+    <BetRaiseButtonDefault		value="knop_raise.png"			/>	<!-- [ 168:43  ] -->
+    <BetRaiseButtonHover		value="knop_raise_hover.png"		/>	<!-- [ 168:43  ] -->
+    <BetRaiseButtonChecked		value="knop_raise_preselect.png"	/>	<!-- [ 168:43  ] -->
+    <BetRaiseButtonCheckedHover		value="knop_raise_preselect_hover.png"	/>	<!-- [ 168:43  ] -->
+
+    <AllInButtonDefault			value="knop_all-in.png"			/>	<!-- [  95:25  ] -->
+    <AllInButtonHover			value="knop_all-in_hover.png"		/>	<!-- [  95:25  ] -->
+    <AllInButtonChecked			value="knop_all-in_preselect.png"	/>	<!-- [  95:25  ] -->
+    <AllInButtonCheckedHover		value="knop_all-in_preselect_hover.png"	/>	<!-- [  95:25  ] -->
+
+    <RadioButtonUnchecked		value="keuzeknop.png"			/>	<!-- [  13:13  ] -->
+    <RadioButtonUncheckedHover		value="keuzeknop_hover.png"		/>	<!-- [  13:13  ] -->
+    <RadioButtonChecked			value="keuzeknop_actief.png"		/>	<!-- [  13:13  ] -->
+    <RadioButtonCheckedHover		value="keuzeknop_actief_hover.png"	/>	<!-- [  13:13  ] -->
+    <RadioButtonPressed			value="keuzeknop_ingedrukt.png"		/>	<!-- [  13:13  ] -->
+
+    <PlayerTopSeatInactive		value="speler_beurt_boven_wachtend.png"	/>	<!-- [ 190:142 ] -->
+    <PlayerTopSeatActive		value="speler_beurt_boven.png"		/>	<!-- [ 190:142 ] -->
+
+    <PlayerBottomSeatInactive		value="speler_beurt_onder_wachtend.png"	/>	<!-- [ 190:142 ] -->
+    <PlayerBottomSeatActive		value="speler_beurt_onder.png"		/>	<!-- [ 190:142 ] -->
+
+    <Table				value="xx-muurpapier.png"		/>	<!-- [1920:1080] -->
+
+    <ToolBoxBackground			value="NULL"				/>	<!-- [ 260:188 ] -->
+    <HandRanking			value="handenoverzicht.png"		/>	<!-- [ 240:153 ] -->
+
+    <ShowMyCardsButtonDefault		value="knop_toon_kaarten.png"		/>	<!-- [ 100:25  ] -->
+    <ShowMyCardsButtonHover		value="knop_toon_kaarten_hover.png"	/>	<!-- [ 100:25  ] -->
+     
+<!-- Action*I18NPic								-->
+    <ActionAllInI18NPic			value="_png_all-in.png"				/>	<!-- [ 100:40  ] -->
+    <ActionRaiseI18NPic			value="_png_raise.png"				/>	<!-- [ 100:40  ] -->
+    <ActionBetI18NPic			value="_png_bet.png"				/>	<!-- [ 100:40  ] -->
+    <ActionCallI18NPic			value="_png_call.png"				/>	<!-- [ 100:40  ] -->
+    <ActionCheckI18NPic			value="_png_check.png"				/>	<!-- [ 100:40  ] -->
+    <ActionFoldI18NPic			value="_png_fold.png"				/>	<!-- [ 100:40  ] -->
+    <ActionWinnerI18NPic		value="_png_winner.png"				/>	<!-- [ 100:40  ] -->
+     
+<!-- I18NString									-->
+    <ActionAllInI18NString		value="ALL-IN"				/>
+    <ActionRaiseI18NString		value="RAISE"				/>
+    <ActionBetI18NString		value="BET"				/>
+    <ActionCallI18NString		value="CALL"				/>
+    <ActionCheckI18NString		value="CHECK"				/>
+    <ActionFoldI18NString		value="FOLD"				/>
+    <PotI18NString			value="POKER POT"			/>
+    <TotalI18NString			value="WORTH"				/>
+    <BetsI18NString			value="ROUND"				/>
+    <GameI18NString			value="GAME NR "			/>
+    <HandI18NString			value="HAND NR "			/>
+    <PreflopI18NString			value="PRE FLOP"			/>
+    <FlopI18NString			value="FLOP"				/>
+    <TurnI18NString			value="TURN"				/>
+    <RiverI18NString			value="RIVER"				/>
+
+<!-- Table Colors								-->
+    <FKeyIndicatorColor			value="cecece"				/>
+
+    <ChanceLabelPossibleColor		value="C2C2C2"				/>
+    <ChanceLabelImpossibleColor		value="222222"				/>
+
+  <ChatTextNickNotifyColor value="808000" />							<!-- FFFF00 -->
+
+    <ChatLogTextColor			value="AAAAAA"				/>
+    <ChatLogBgColor			value="444444"				/>
+    <ChatLogScrollBarBorderColor	value="444444"				/>
+    <ChatLogScrollBarBgColor		value="444444"				/>
+    <ChatLogScrollBarHandleBorderColor	value="666666"				/>
+    <ChatLogScrollBarHandleBgColor	value="444444"				/>
+    <ChatLogScrollBarArrowBorderColor	value="666666"				/>
+    <ChatLogScrollBarArrowBgColor	value="444444"				/>
+
+    <LogWinnerMainPotColor		value="FFFF00"				/>
+    <LogWinnerSidePotColor		value="BFBF00"				/>
+
+    <LogPlayerSitsOutColor		value="FF8840"				/>
+    <LogNewGameAdminColor		value="FFFFFF" />
+
+    <TabWidgetBorderColor		value="222222"				/>
+    <TabWidgetBgColor			value="444444"				/>
+    <TabWidgetTextColor			value="CECECE"				/>
+
+    <MenuBgColor			value="FFFFFF"				/>
+    <MenuTextColor			value="666666"				/>
+
+    <BreakLobbyButtonBgColor		value="444444"				/>
+    <BreakLobbyButtonBgBlinkColor	value="444444"				/>
+    <BreakLobbyButtonTextColor		value="888888"				/>
+    <BreakLobbyButtonTextBlinkColor	value="888888"				/>
+    <BreakLobbyButtonBgDisabledColor	value="444444"				/>
+    <BreakLobbyButtonTextDisabledColor	value="888888"				/>
+
+    <PlayerNickTextColor		value="646464"				/>
+    <PlayerCashTextColor		value="0073BF"				/>
+    <PlayerBetTextColor			value="FF9503"				/>
+
+    <BoardBigTextColor			value="888888"				/>
+    <BoardSmallTextColor		value="888888"				/>
+
+    <SpeedTextColor			value="0099FF"				/>
+
+  <VoteButtonBgColor value="FF0000" /><!-- 1C7000 -->
+  <VoteButtonTextColor value="99D500" />
+
+    <BetInputTextColor			value="666666"				/>
+    <BetInputBgColor			value="222222"				/>
+    <BetInputDisabledTextColor		value="222222"				/>
+    <BetInputDisabledBgColor		value="222222"				/>
+
+    <FoldButtonTextColor		value="BF0000"				/>
+    <FoldButtonCheckableTextColor	value="333333"				/>
+    <CheckCallButtonTextColor		value="0073BF"				/>
+    <CheckCallButtonCheckableTextColor	value="333333"				/>
+    <BetRaiseButtonTextColor		value="4D8000"				/>
+    <BetRaiseButtonCheckableTextColor	value="333333"				/>
+
+    <AllInButtonTextColor		value="807800"				/>
+    <AllInButtonCheckableTextColor	value="333333"				/>
+
+    <BetSpeedSliderGrooveBgColor	value="222222"				/>
+    <BetSpeedSliderGrooveBorderColor	value="444444"				/>
+    <BetSpeedSliderHandleBgColor	value="222222"				/>
+    <BetSpeedSliderHandleBorderColor	value="444444"				/>
+
+    <ShowMyCardsButtonTextColor		value="C4C4C4"				/>
+
+    <RatingStarsColor			value="444444"				/>
+
+  <PlayerInfoHintTextColor value="FFFF00" />							<!-- FFFF00 -->
+
+<!-- Table Font Sizes - values should be set in px -->
+    <ChatLogTextSize			value="12"				/>
+
+  </TableStyle>
+</PokerTH>
