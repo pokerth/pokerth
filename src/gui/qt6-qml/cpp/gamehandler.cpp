@@ -2152,37 +2152,55 @@ void GameHandler::startLocalGame()
 
 	// All values come from the configuration (settings → local game),
 	// exactly as in the widget client (startWindowImpl::startNewLocalGame without a dialog).
+	// Values from the config, single keys overridden by startLocalGameWith()
+	// (the classic new game dialog: its values are not saved, as in the widget client).
+	const QVariantMap overrides = m_localGameOverrides;
+	m_localGameOverrides.clear();
+	auto cfgInt = [&](const char *key) {
+		const QString k = QString::fromLatin1(key);
+		return overrides.contains(k) ? overrides.value(k).toInt() : m_config->readConfigInt(key);
+	};
+	auto cfgList = [&](const char *key) {
+		const QString k = QString::fromLatin1(key);
+		if (!overrides.contains(k))
+			return m_config->readConfigIntList(key);
+		std::list<int> l;
+		for (const QVariant &v : overrides.value(k).toList())
+			l.push_back(v.toInt());
+		return l;
+	};
+
 	GameData gameData;
 	if (m_config) {
-		gameData.maxNumberOfPlayers = m_config->readConfigInt("NumberOfPlayers");
-		gameData.startMoney         = m_config->readConfigInt("StartCash");
-		gameData.firstSmallBlind    = m_config->readConfigInt("FirstSmallBlind");
+		gameData.maxNumberOfPlayers = cfgInt("NumberOfPlayers");
+		gameData.startMoney         = cfgInt("StartCash");
+		gameData.firstSmallBlind    = cfgInt("FirstSmallBlind");
 
-		if (m_config->readConfigInt("RaiseBlindsAtHands")) {
+		if (cfgInt("RaiseBlindsAtHands")) {
 			gameData.raiseIntervalMode              = RAISE_ON_HANDNUMBER;
-			gameData.raiseSmallBlindEveryHandsValue = m_config->readConfigInt("RaiseSmallBlindEveryHands");
+			gameData.raiseSmallBlindEveryHandsValue = cfgInt("RaiseSmallBlindEveryHands");
 		} else {
 			gameData.raiseIntervalMode                = RAISE_ON_MINUTES;
-			gameData.raiseSmallBlindEveryMinutesValue = m_config->readConfigInt("RaiseSmallBlindEveryMinutes");
+			gameData.raiseSmallBlindEveryMinutesValue = cfgInt("RaiseSmallBlindEveryMinutes");
 		}
 
-		if (m_config->readConfigInt("AlwaysDoubleBlinds")) {
+		if (cfgInt("AlwaysDoubleBlinds")) {
 			gameData.raiseMode = DOUBLE_BLINDS;
 		} else {
 			gameData.raiseMode        = MANUAL_BLINDS_ORDER;
-			gameData.manualBlindsList = m_config->readConfigIntList("ManualBlindsList");
+			gameData.manualBlindsList = cfgList("ManualBlindsList");
 
-			if (m_config->readConfigInt("AfterMBAlwaysDoubleBlinds")) {
+			if (cfgInt("AfterMBAlwaysDoubleBlinds")) {
 				gameData.afterManualBlindsMode = AFTERMB_DOUBLE_BLINDS;
-			} else if (m_config->readConfigInt("AfterMBAlwaysRaiseAbout")) {
+			} else if (cfgInt("AfterMBAlwaysRaiseAbout")) {
 				gameData.afterManualBlindsMode = AFTERMB_RAISE_ABOUT;
-				gameData.afterMBAlwaysRaiseValue = m_config->readConfigInt("AfterMBAlwaysRaiseValue");
+				gameData.afterMBAlwaysRaiseValue = cfgInt("AfterMBAlwaysRaiseValue");
 			} else {
 				gameData.afterManualBlindsMode = AFTERMB_STAY_AT_LAST_BLIND;
 			}
 		}
 
-		gameData.guiSpeed = m_config->readConfigInt("GameSpeed");
+		gameData.guiSpeed = cfgInt("GameSpeed");
 	}
 	if (gameData.maxNumberOfPlayers < 2) gameData.maxNumberOfPlayers = 6;
 	if (gameData.startMoney <= 0)        gameData.startMoney         = 1500;
@@ -2206,6 +2224,12 @@ void GameHandler::startLocalGame()
 	// Sync m_game so action methods and refreshes work immediately
 	auto game = m_session->getCurrentGame();
 	if (game) setGame(game);
+}
+
+void GameHandler::startLocalGameWith(const QVariantMap &overrides)
+{
+	m_localGameOverrides = overrides;
+	startLocalGame();
 }
 
 void GameHandler::endLocalGame()

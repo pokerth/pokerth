@@ -1,0 +1,37 @@
+import QtQuick
+import QtQuick.Controls.Fusion
+
+// QGroupBox (Fusion), measured on the widget client: title in normal weight
+// at (2, 2), the frame from y = 17, x = 1 .. width-1, radius 2; the fill is a
+// shade darker than the parent background (nested boxes get darker).
+// Children are placed in the coordinates of the box.
+Item {
+    id: gb
+    property string title
+    // background of the parent (window or an enclosing group box)
+    property color parentColor: palette.window
+    readonly property color fillColor: Qt.darker(parentColor, 1.017)
+    default property alias content: inner.data
+
+    Rectangle {
+        x: 1; y: 17
+        width: gb.width - 1; height: gb.height - 17
+        radius: 2
+        color: gb.fillColor
+        border.color: Qt.darker(gb.parentColor, 1.11)
+        Rectangle {   // inner highlight line (top/left lighter, bottom/right darker)
+            anchors.fill: parent; anchors.margins: 1
+            radius: 1
+            color: "transparent"
+            border.color: Qt.darker(gb.fillColor, 1.017)
+        }
+    }
+    Text {
+        x: 2; y: 2
+        text: gb.title
+        color: palette.windowText
+        visible: text !== ""
+        Component.onCompleted: font = Qt.binding(function() { return gb.Window.window ? gb.Window.window.font : Qt.application.font })
+    }
+    Item { id: inner; anchors.fill: parent }
+}

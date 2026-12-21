@@ -227,6 +227,10 @@ public:
 
 	// Called from QML to start a local game
 	Q_INVOKABLE void startLocalGame();
+	// As startLocalGame(), but config keys (NumberOfPlayers, StartCash, GameSpeed,
+	// FirstSmallBlind, ..., ManualBlindsList as a list) are taken from overrides
+	// where given – without saving them (classic new game dialog).
+	Q_INVOKABLE void startLocalGameWith(const QVariantMap &overrides);
 	Q_INVOKABLE void endLocalGame();
 	Q_INVOKABLE bool isLocalGameRunning() const;
 	// Changes whenever a local game is started or left. The delayed
@@ -630,6 +634,7 @@ private:
 	void setWaitingForNextHand(bool waiting);
 	// Local game: clear the table and deal the next hand.
 	void startNextLocalHand();
+	QVariantMap m_localGameOverrides;
 
 	boost::shared_ptr<Session> m_session;
 	boost::shared_ptr<Game> m_game;

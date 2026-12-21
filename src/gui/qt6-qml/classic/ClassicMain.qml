@@ -4,6 +4,7 @@ import QtQuick.Controls.Fusion
 
 import "components"
 import "pages"
+import "dialogs"
 import "components/classic.js" as C
 
 // Classic mode: the start window of the widget client (startwindow.ui,
@@ -22,12 +23,22 @@ ApplicationWindow {
     font.family: C.fontFamily
     font.pixelSize: C.fontPx
 
-    // Without the new game dialog yet: start with the settings of the config
-    // (startWindowImpl::startNewLocalGame without a dialog).
+    // startWindowImpl::callNewGameDialog(): the dialog only if
+    // ShowGameSettingsDialogOnNewGame, otherwise the stored values.
     function startLocalGame() {
-        GameTable.startLocalGame()
+        if (SettingsManager.readConfigInt("ShowGameSettingsDialogOnNewGame"))
+            newGameDialog.open()
+        else
+            startNewLocalGame(({}))
+    }
+    function startNewLocalGame(values) {
+        GameTable.startLocalGameWith(values)
         gameTableLoader.active = true
         startWindow.hide()
+    }
+    NewGameDialog {
+        id: newGameDialog
+        onAccepted: startWindow.startNewLocalGame(values())
     }
     function closeGameTable() {
         GameTable.endLocalGame()
@@ -163,5 +174,4 @@ ApplicationWindow {
         }
     }
 
-    Dialog { id: newGameDialog; title: "todo"; standardButtons: Dialog.Close; anchors.centerIn: parent }
 }

@@ -53,6 +53,8 @@ Rectangle {
                         Layout.fillWidth: true
                         Layout.fillHeight: false
                         Layout.topMargin: 16
+                        // desktop only: mobile always uses the modern layout
+                        visible: typeof ClassicMode !== "undefined" && ClassicMode && ClassicMode.available
 
                         Label {
                             text: qsTr("Layout:")
@@ -78,7 +80,7 @@ Rectangle {
                     RowLayout {
                         Layout.fillWidth: true
                         Layout.fillHeight: false
-                        Layout.topMargin: 4
+                        Layout.topMargin: (typeof ClassicMode !== "undefined" && ClassicMode && ClassicMode.available) ? 4 : 16
 
                         Label {
                             text: qsTr("Dark Mode:")

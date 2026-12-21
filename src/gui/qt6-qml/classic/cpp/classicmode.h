@@ -44,6 +44,8 @@ class ClassicMode : public QObject
 {
 	Q_OBJECT
 	Q_PROPERTY(bool active READ active NOTIFY activeChanged)
+	// Classic mode is desktop only; mobile always uses the modern layout.
+	Q_PROPERTY(bool available READ available CONSTANT)
 	Q_PROPERTY(ClassicStyle *style READ style CONSTANT)
 	Q_PROPERTY(ClassicTable *table READ table CONSTANT)
 
@@ -52,6 +54,7 @@ public:
 	~ClassicMode() override;
 
 	bool active() const { return m_active; }
+	static bool available();
 	ClassicStyle *style() const { return m_style; }
 	ClassicTable *table() const { return m_table; }
 

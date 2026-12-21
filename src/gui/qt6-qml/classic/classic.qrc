@@ -11,5 +11,15 @@
         <file>components/GreenSlider.qml</file>
         <file>components/ChatLog.qml</file>
         <file>pages/GameTableWindow.qml</file>
+        <file>widgets/WDialog.qml</file>
+        <file>widgets/WLabel.qml</file>
+        <file>widgets/WSpinBox.qml</file>
+        <file>widgets/WSpinArrow.qml</file>
+        <file>widgets/WGroupBox.qml</file>
+        <file>widgets/WRadioButton.qml</file>
+        <file>widgets/WCheckBox.qml</file>
+        <file>widgets/WPushButton.qml</file>
+        <file>widgets/WDialogButtonBox.qml</file>
+        <file>dialogs/NewGameDialog.qml</file>
     </qresource>
 </RCC>

@@ -33,7 +33,16 @@ ClassicMode::ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<Config
 	// Remember the system palette before classic mode changes it, so that
 	// the modern layout gets it back after a switch.
 	DarkModeHelper::storeSystemPalette();
-	m_active = m_config && m_config->readConfigInt("QmlClassicMode") != 0;
+	m_active = available() && m_config && m_config->readConfigInt("QmlClassicMode") != 0;
+}
+
+bool ClassicMode::available()
+{
+#if defined(Q_OS_ANDROID) || defined(Q_OS_IOS)
+	return false;
+#else
+	return true;
+#endif
 }
 
 ClassicMode::~ClassicMode()
@@ -83,7 +92,7 @@ void ClassicMode::loadRoot()
 
 void ClassicMode::setActive(bool active)
 {
-	if (active == m_active)
+	if (active == m_active || (active && !available()))
 		return;
 	m_active = active;
 	if (m_config) {
