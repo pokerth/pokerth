@@ -393,6 +393,27 @@ ApplicationWindow {
         }
     }
 
+    // gameTableImpl::refreshSpectatorsDisplay(): internet games only, top
+    // right of the main window (over the menu bar), the count below the icon
+    Item {
+        objectName: "spectatorIcon"
+        parent: Overlay.overlay
+        visible: table.netMode === 2 && GameTable.spectatorCount > 0
+        x: parent ? parent.width - 33 : 0; y: 2; width: 32; height: 46; z: 1
+        Image { source: "qrc:/gfx/spectator.png"; width: 32; height: 32 }
+        Text {
+            y: 32; width: 32; height: 14
+            horizontalAlignment: Text.AlignHCenter
+            font.family: "DejaVu Sans"; font.pixelSize: 12; font.bold: true
+            color: table.st.MenuTextColor || "#99D500"
+            text: GameTable.spectatorCount
+        }
+        HoverHandler { id: spectatorHover }
+        ToolTip.visible: spectatorHover.hovered
+        ToolTip.text: "<b>" + qsTranslate("gameTableImpl", "Spectators") + ":</b><br>"
+                      + GameTable.spectatorNames.map(function(n) { return n.replace(/&/g, "&amp;").replace(/</g, "&lt;") }).join("<br>")
+    }
+
     menuBar: MenuBar {
         id: menu
         implicitHeight: 19
