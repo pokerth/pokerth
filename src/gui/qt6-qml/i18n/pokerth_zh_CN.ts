@@ -8426,4 +8426,98 @@ Please choose a different avatar in the settings!</source>
         <translation>取消</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>创建因特网游戏</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>因特网游戏设置</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>默认游戏名:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>游戏类型:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>标准比赛</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>仅限已注册的玩家的比赛</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>仅限受邀玩家的比赛</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>排名赛</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>玩家数上限:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>入场金额:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>盲注</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>使用已保存的盲注设置</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>更改盲注设置...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>玩家操作超时:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>密码:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>两成手之间的时间间隔:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>创建游戏</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>取消</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;首轮小盲注: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;每过 %1 成手将盲注翻倍&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 的游戏</translation>
+    </message>
+</context>
 </TS>

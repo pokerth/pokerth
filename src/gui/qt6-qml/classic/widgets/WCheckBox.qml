@@ -8,6 +8,17 @@ CheckBox {
     id: cb
     padding: 0
     spacing: 5
+    // QCheckBox with an icon (16x16): indicator, icon, text
+    property url iconSource: ""
+    Image {
+        visible: cb.iconSource != ""
+        x: cb.leftPadding + 14 + cb.spacing; anchors.verticalCenter: parent.verticalCenter
+        width: 16; height: 16; sourceSize.width: 16; sourceSize.height: 16
+        source: cb.iconSource
+        opacity: cb.enabled ? 1 : 0.5
+    }
+    Binding { target: cb.contentItem; property: "leftPadding"; when: cb.iconSource != ""
+              value: 14 + cb.spacing + 16 + 4 }
     indicator: Rectangle {
         x: cb.leftPadding
         y: cb.topPadding + Math.round((cb.availableHeight - height) / 2)

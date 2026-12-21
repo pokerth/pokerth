@@ -7730,4 +7730,110 @@ Escolha outro avatar nas definições!</translation>
         <translation>Cancelar</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Criar jogo na internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Definições do jogo na internet</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nome de jogo padrão:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Tipo de jogo:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Só para jogadores registados</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Só para jogadores convidados</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Jogo de classificação</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Número máximo de jogadores:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Dinheiro inicial:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>&quot;Blinds&quot;</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Utilizar definições de &quot;blinds&quot; gravadas</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Alterar definições de &quot;blinds&quot;...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Intervalo para ação do jogador:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Senha:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Tempo de espera entre mãos:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Criar jogo</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Primeira &quot;small blind&quot;:$%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Duplicar &quot;blinds&quot; a cada %1 mão(s)&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Community template:</source>
+        <translation>Modelo da comunidade:</translation>
+    </message>
+    <message>
+        <source>Own settings</source>
+        <translation>Definições próprias</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Jogo de %1&apos;</translation>
+    </message>
+</context>
 </TS>

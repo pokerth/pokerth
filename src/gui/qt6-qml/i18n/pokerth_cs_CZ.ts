@@ -8958,4 +8958,106 @@ Vyber v nastavení jiný avatar!</translation>
         <translation>Vytvořit nový uživatelský účet</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Vytvořit internetovou hru</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Nastavení internetové hry</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximální počet hráčů:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Počáteční obnos:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blindy</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Použít uložené nastavení blindů</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Změnit nastavení blindů ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Na hráče se čeká:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Heslo:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Vytvořit hru</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Výchozí název hry:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Typ hry:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standardní</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Pouze registrovaní hráči</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Pouze pozvaní hráči</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Hodnocená hra</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Pauza mezi rozdáními:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Povolit přihlíženícím sledovat hru</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Hra hráče %1</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;První malý blind: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Dvojité blindy každých %1 rozdání&lt;/i&gt;</translation>
+    </message>
+</context>
 </TS>

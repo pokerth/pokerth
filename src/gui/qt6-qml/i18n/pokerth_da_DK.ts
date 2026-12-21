@@ -7104,4 +7104,59 @@ Vælg en anden avatar i indstillingerne!</translation>
         <translation>Din avatar er blevet formindsket. Andre spillere kan se den igen efter dit næste login.</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Start internet-spil</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internet spil-indstillinger</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum antal spillere:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Start beløb:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>kr</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Brug gemte blind-indstillinger</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Skift blinds-indstillinger ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Tidsudløb for spillerhandling:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Adgangskode:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Opret spil</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
 </TS>

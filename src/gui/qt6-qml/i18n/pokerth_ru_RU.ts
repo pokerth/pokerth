@@ -9105,4 +9105,114 @@ Please choose a different avatar in the settings!</source>
         <translation>Создать новый аккаунт</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Создать игру</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимальное количество игроков:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Начальная сумма:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Пароль:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Задержка между раздачами:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Разрешить зрителям смотреть игру</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Создание игры в Интернете</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Настройки игры в Интернете</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Название игры по умолчанию:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Тип игры:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Стандартный</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Только зарегистрированнные игроки</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Только приглашённые игроки</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Рейтинговая игра</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Ставки</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Использовать сохранённые настройки ставок</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Изменить настройки ставок...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Время ожидания хода игрока:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> сек</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Начальная ставка: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Удваивать ставки каждую %1 раздачу&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Community template:</source>
+        <translation>Шаблон сообщества:</translation>
+    </message>
+    <message>
+        <source>Own settings</source>
+        <translation>Свои настройки</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Игра %1</translation>
+    </message>
+</context>
 </TS>

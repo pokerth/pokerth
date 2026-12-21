@@ -6342,4 +6342,59 @@ Please choose a different avatar in the settings!</source>
         <translation>Το άβαταρ σου σμικρύνθηκε. Οι άλλοι παίκτες θα το δουν ξανά μετά την επόμενη σύνδεσή σου.</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Νέο Παιχνίδι στο Internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Επιλογές Παιχνιδιού στο Internet</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Μέγιστος αριθμός παιχτών:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Αρχικό Ποσό:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Αποθηκευμένες επιλογές για τα blinds</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Αλλαγή επιλογών για τα blinds ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Χρόνος αναμονής για τον παίχτη:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Κωδικός:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Δημιουργία Παιχνιδιού</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
 </TS>

@@ -8938,4 +8938,106 @@ Escolle outra imaxe de usuario na configuración!</translation>
         <translation>Crear unha nova conta de usuario</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Crear unha partida de internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Configuración da partida</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Tipo:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Estándar</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Para xogadores rexistrados</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Acceso só con invitación</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Partida de puntuación</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Límite de xogadores:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Cartos iniciais:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>€</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Apostas obrigatorias</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Empregar a configuración local.</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Cambiar a configuración…</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Límite de tempo para cada xogador:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Contrasinal:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Descanso entre mans:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Permitier espectadores na partida.</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Crear a partida</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Aposta obrigatoria inicial pequena: %1 €&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;As apostas obrigatorias duplícanse cada %1 mans.&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Partida de %1</translation>
+    </message>
+</context>
 </TS>

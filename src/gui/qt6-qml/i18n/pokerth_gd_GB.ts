@@ -8947,4 +8947,106 @@ Tagh avatar eile anns na roghainnean!</translation>
         <translation>Cruthaich cunntas cleachdaiche ùr</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Cruthaich geama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Roghainnean a&apos; gheama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Ainm bunaiteach a&apos; gheama:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Seòrsa a&apos; gheama:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Àbhaisteach</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Cluicheadairean a chlàraich a-mhàin</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Cluicheadairean a fhuair cuireadh a-mhàin</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Geama rangachaidh</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>An àireamh as motha dhe chluicheadairean:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Airgead tòiseachaidh:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>£</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Cleachd roghainnean nam blinds air an sàbhaladh</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Atharraich roghainnean nam blinds ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Crìochan ùine airson gnìomhachd a&apos; chluicheadair:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> diog</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Facal-faire:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Dàil eadar làmhan:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Ceadaich amhairc</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Cruthaich geama</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;A&apos; chiad small blind: £%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Blinds dùbailte gach %1mh làmh&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>An geama aig %1</translation>
+    </message>
+</context>
 </TS>

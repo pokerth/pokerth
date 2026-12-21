@@ -8649,4 +8649,102 @@ Tria un altre avatar a la configuració!</translation>
         <translation>Cancel·la</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Crea una partida d&apos;internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Configuració de partida d&apos;internet</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nom de partida predeterminat:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Tipus de partida:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Estàndard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Només jugadors registrats</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Només jugadors invitats</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Partida de rànquing</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Nombre màxim de jugadors:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Diners inicials:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Cegues</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Utilitza la configuració desada de cegues</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Canvia configuració de les cegues...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Temps permès per acció del jugador:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Contrasenya:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Retard entre mans:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Crea una partida</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Primera cega petita: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Duplica les cegues cada %1a mà&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Partida de %1</translation>
+    </message>
+</context>
 </TS>

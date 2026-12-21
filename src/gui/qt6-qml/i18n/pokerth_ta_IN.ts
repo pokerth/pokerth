@@ -7188,4 +7188,86 @@ Please choose a different avatar in the settings!</source>
         <translation>வேண்டாம்</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>இணையதள விளையாட்டு உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>இணையதள விளையாட்டின் அமைப்பு</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>விளையாட்டிற்கு தானாகவே உபயோகிக்க வேண்டிய பெயர் :</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>விளையாட்டு முறை:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>சாதாரண விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>பதிவான விளையாட்டு வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>அழைப்பு பெற்ற வீரர்கள் மட்டும்</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>தரவரிசை விளையாட்டு</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>விளையாட்டு வீரர்களின்  அதிகபட்ச எண்ணிக்கை:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>பணம் செலுத்த ஆரம்பி:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>பந்தயத்தொகை</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>முன்பு பயன்படுத்திய பந்தயத்தொகை அமைப்பை உபயோகி</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>பந்தயத்தொகையின் அமைப்பை மாற்றுக ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>விளையாட்டு வீரர் ஒரு செயல் செய்ய காலவரம்பு:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>இரகசிய சொல்:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>ஒவ்வொரு சுற்றுக்கும் இடையிலான கால வரம்பு:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>விளையாட்டை உருவாக்குக</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 இன் விளையாட்டு</translation>
+    </message>
+</context>
 </TS>

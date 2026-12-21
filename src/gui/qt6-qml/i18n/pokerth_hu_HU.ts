@@ -7523,4 +7523,102 @@ Válassz másik avatart a beállításokban!</translation>
         <translation>Mégsem</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Játék létrehozása</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Játékosok maximális száma:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Kezdő zseton:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Jelszó:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Osztások közti szünet:</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Internetes játék létrehozása</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internetes játék beállításai</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Alapértelmezett játéknév:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Játéktípus:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Normál</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Csak regisztrált játékosok</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Csak meghívott játékosok</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Ranglistás játék</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Vaktétek</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Elmentett vakbeállítások használata</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Vaktétek beállítása…</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Játékos rendelkezésére álló idő:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> mp</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Első kis vak: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Vak duplázás minden %1. kör után&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 játéka</translation>
+    </message>
+</context>
 </TS>

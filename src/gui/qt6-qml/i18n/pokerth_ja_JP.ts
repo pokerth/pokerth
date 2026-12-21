@@ -7381,4 +7381,98 @@ Please choose a different avatar in the settings!</source>
         <translation>キャンセル</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>インターネットゲームを作成</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>インターネットゲーム設定</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>初期ゲーム名：</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>ゲームタイプ：</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>スタンダード</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>登録されたプレイヤーのみ</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>招待されたプレイヤーのみ</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>ランキングゲーム</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>プレイヤー人数の上限：</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>開始金額：</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>ブラインド</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>保存されたブラインド設定を使用</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>ブラインド設定を変更...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>プレイヤーアクションのタイムアウト：</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> 秒</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>パスワード：</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>ハンド毎のディレイ：</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>ゲーム作成</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;初期スモールブラインド： -$%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;%1 ハンド毎にブラインドが倍増&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 のゲーム</translation>
+    </message>
+</context>
 </TS>

@@ -455,13 +455,16 @@ public slots:
 	// Player actions (QML-invokable)
 	// manualBlinds: only relevant with raiseMode == MANUAL_BLINDS_ORDER (2);
 	// a fixed blind list, e.g. for the community templates (BBC steps).
+	// afterManualBlindsMode: AFTERMB_* (the classic dialog sets it as the
+	// widget client does), 0 = from the network game options.
 	Q_INVOKABLE void createGame(const QString &name, const QString &password,
 								int gameType, bool allowSpectators, int maxPlayers,
 								int startCash, int firstSmallBlind,
 								int raiseIntervalMode, int raiseEveryHands,
 								int raiseEveryMinutes, int raiseMode,
 								int playerActionTimeout, int delayBetweenHands,
-								const QVariantList &manualBlinds = QVariantList());
+								const QVariantList &manualBlinds = QVariantList(),
+								int afterManualBlindsMode = 0, int afterMBRaiseValue = 0);
 	Q_INVOKABLE void kickPlayer(unsigned playerId);
 	Q_INVOKABLE void invitePlayer(unsigned playerId);
 	Q_INVOKABLE bool isPlayerInAnyGame(unsigned playerId) const;

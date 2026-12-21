@@ -8629,4 +8629,102 @@ Vui lòng chọn hình đại diện khác trong phần cài đặt!</translatio
         <translation>Hủy bỏ</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Tạo màn chơi mạng online</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Chỉnh sửa màn chơi mạng online</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Tên mặc định cho màn chơi:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Thể loại màn chơi:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Tiêu Chuẩn</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Chỉ dành cho người chơi đã đăng ký</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Chỉ dành cho người chơi được mời</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Màn chơi được xếp hạng trên hệ thống máy chủ</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Số lượng tối đa người tham gia vào màn chơi:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Số tiền cho màn chơi:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Tỉ lệ cược</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Sử dụng thiết lập tỉ lệ cược được lưu trước đó</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Thay đổi tỉ lệ cược...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Thời gian chờ tối đa với mỗi người chơi:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation>giây</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Mật khẩu:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Thời gian giữa các lượt chơi:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Tạo màn chơi</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy bỏ</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Số tiền cược nhỏ đầu tiên: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Tăng gấp đôi tỉ lệ tiền cược mỗi %1&apos;th lượt&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Ván của %1</translation>
+    </message>
+</context>
 </TS>

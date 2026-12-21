@@ -8611,4 +8611,102 @@ Wybierz inny awatar w ustawieniach!</translation>
         <translation>Utwórz nowe konto</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Utwórz grę</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksymalna liczba graczy:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Początkowe żetony:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Hasło:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Przerwa między rękami:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Pozwól innym oglądać rozgrywkę</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Utwórz grę online</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Ustawienia gry online</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Domyślna nazwa gry:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Typ gry:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standardowa</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Tylko dla zarejestrowanych</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Tylko dla zaproszonych</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Gra rankingowa</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Ciemne</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Użyj zapisanych ustawień ciemnych</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Zmień ustawienia ciemnych...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Czas na ruch:</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Pierwsza mała ciemna: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Podwajaj ciemne co %1 rąk&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Gra %1</translation>
+    </message>
+</context>
 </TS>

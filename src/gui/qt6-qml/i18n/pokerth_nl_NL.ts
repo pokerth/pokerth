@@ -7546,4 +7546,102 @@ Kies een andere avatar in de instellingen!</translation>
         <translation>Annuleren</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Spel maken</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximale aantal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startgeld:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Wachtwoord:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Pauze tussen handen:</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Internetspel maken</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Instellingen van internetspel</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Standaard spelnaam:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltype:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Alleen geregistreerde spelers</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Alleen uitgenodigde spelers</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Spel voor ranking</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Opgeslagen instellingen gebruiken voor de blinds</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Instellingen van de blinds wijzigen ...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Denktijd voor de spelers:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Eerste kleine blind: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Blinds verdubbelen na %1 hand(en)&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Spel van %1</translation>
+    </message>
+</context>
 </TS>

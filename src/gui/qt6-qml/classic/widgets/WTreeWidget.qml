@@ -52,7 +52,10 @@ Rectangle {
         return c === 0 ? (row.icon0 || "") : c === 2 ? (row.icon2 || "") : ""
     }
     readonly property int headerHeight: headerVisible ? 18 : 0
-    readonly property int rowHeight: 18
+    // 18 with icons; QTreeWidget rows without a decoration are 14 px high
+    property int rowHeight: 18
+    // QTreeView root decoration (rootIsDecorated): the rows start further in
+    property int indent: 0
 
     function colX(i) { var x = 0; for (var k = 0; k < i; ++k) x += (columnWidths[k] || 100); return x }
 
@@ -113,13 +116,15 @@ Rectangle {
             id: rowItem
             required property int index
             required property var modelData
-            width: view.contentWidth; height: tv.rowHeight
+            x: tv.indent
+            width: view.contentWidth - tv.indent; height: tv.rowHeight
             readonly property bool sel: index === tv.currentRow
             color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : (modelData.bg || "transparent")
             Repeater {
                 model: tv.headers.length
                 Item {
-                    x: tv.colX(index); width: tv.columnWidths[index] || 100; height: rowItem.height
+                    x: index === 0 ? 0 : tv.colX(index) - tv.indent
+                    width: (tv.columnWidths[index] || 100) - (index === 0 ? tv.indent : 0); height: rowItem.height
                     readonly property url ic: tv.iconOf(rowItem.modelData, index)
                     Image { id: icon; x: 3; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16
                             sourceSize.width: 16; sourceSize.height: 16

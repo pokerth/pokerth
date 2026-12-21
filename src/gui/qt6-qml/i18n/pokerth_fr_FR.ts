@@ -9102,4 +9102,114 @@ Veuillez choisir un autre avatar dans les paramètres !</translation>
         <translation>Créer un nouveau compte utilisateur</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Créer une partie</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Nombre maximal de joueurs : </translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Bourse initiale : </translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Mot de passe : </translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Délai entre chaque main : </translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Permettre aux spectateurs de voir la partie</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Créer une partie sur Internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Paramètres pour la partie sur Internet</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nom de partie par défault : </translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Type : </translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Que les joueurs enregistrés</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Que les joueurs invités</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Classement</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blinds</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Utiliser les préférences pour les blinds</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Modifier les paramètres des blinds ...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Temps de réponse du joueur : </translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Première petite blind : $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Double les blinds toutes les %1 mains&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Community template:</source>
+        <translation>Modèle communautaire :</translation>
+    </message>
+    <message>
+        <source>Own settings</source>
+        <translation>Paramètres personnels</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Partie de %1</translation>
+    </message>
+</context>
 </TS>

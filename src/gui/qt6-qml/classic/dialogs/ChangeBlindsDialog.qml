@@ -15,23 +15,38 @@ WDialog {
     minimumWidth: 454; minimumHeight: 397
 
     property var blinds: []
+    // "" = the local game keys, "Net" = the network game keys (createInternetGameDialog)
+    property string keyPrefix: ""
+    // createInternetGameDialogImpl: fixed values (ranking game, community
+    // template) – raiseOnHands, everyHands, everyMinutes, firstSmallBlind, blinds
+    function apply(p) {
+        firstSB.value = p.firstSmallBlind
+        atHands.checked = p.raiseOnHands; atMinutes.checked = !p.raiseOnHands
+        everyHands.value = p.raiseEveryHands
+        if (p.raiseEveryMinutes !== undefined) everyMinutes.value = p.raiseEveryMinutes
+        var bl = p.blinds || []
+        alwaysDouble.checked = bl.length === 0; manualOrder.checked = bl.length > 0
+        blinds = sorted(bl)
+        if (bl.length > 0) { afterDouble.checked = true; afterRaise.checked = false; afterStay.checked = false }
+        input.from = firstSB.value + 1
+    }
 
     // newGameDialogImpl::exec(): fill from the config
     function load() {
-        firstSB.value = SettingsManager.readConfigInt("FirstSmallBlind")
-        atHands.checked = SettingsManager.readConfigInt("RaiseBlindsAtHands") !== 0
-        atMinutes.checked = SettingsManager.readConfigInt("RaiseBlindsAtMinutes") !== 0
-        everyHands.value = SettingsManager.readConfigInt("RaiseSmallBlindEveryHands")
-        everyMinutes.value = SettingsManager.readConfigInt("RaiseSmallBlindEveryMinutes")
-        alwaysDouble.checked = SettingsManager.readConfigInt("AlwaysDoubleBlinds") !== 0
-        manualOrder.checked = SettingsManager.readConfigInt("ManualBlindsOrder") !== 0
-        blinds = sorted(SettingsManager.readConfigIntList("ManualBlindsList"))
+        firstSB.value = SettingsManager.readConfigInt(keyPrefix + "FirstSmallBlind")
+        atHands.checked = SettingsManager.readConfigInt(keyPrefix + "RaiseBlindsAtHands") !== 0
+        atMinutes.checked = SettingsManager.readConfigInt(keyPrefix + "RaiseBlindsAtMinutes") !== 0
+        everyHands.value = SettingsManager.readConfigInt(keyPrefix + "RaiseSmallBlindEveryHands")
+        everyMinutes.value = SettingsManager.readConfigInt(keyPrefix + "RaiseSmallBlindEveryMinutes")
+        alwaysDouble.checked = SettingsManager.readConfigInt(keyPrefix + "AlwaysDoubleBlinds") !== 0
+        manualOrder.checked = SettingsManager.readConfigInt(keyPrefix + "ManualBlindsOrder") !== 0
+        blinds = sorted(SettingsManager.readConfigIntList(keyPrefix + "ManualBlindsList"))
         list.currentRow = -1
         input.from = firstSB.value + 1
-        afterDouble.checked = SettingsManager.readConfigInt("AfterMBAlwaysDoubleBlinds") !== 0
-        afterRaise.checked = SettingsManager.readConfigInt("AfterMBAlwaysRaiseAbout") !== 0
-        afterRaiseValue.value = SettingsManager.readConfigInt("AfterMBAlwaysRaiseValue")
-        afterStay.checked = SettingsManager.readConfigInt("AfterMBStayAtLastBlind") !== 0
+        afterDouble.checked = SettingsManager.readConfigInt(keyPrefix + "AfterMBAlwaysDoubleBlinds") !== 0
+        afterRaise.checked = SettingsManager.readConfigInt(keyPrefix + "AfterMBAlwaysRaiseAbout") !== 0
+        afterRaiseValue.value = SettingsManager.readConfigInt(keyPrefix + "AfterMBAlwaysRaiseValue")
+        afterStay.checked = SettingsManager.readConfigInt(keyPrefix + "AfterMBStayAtLastBlind") !== 0
     }
     // QSpinBox::setValue() leaves the cursor at the start
     onVisibleChanged: if (visible) { firstSB.forceActiveFocus(); firstSB.contentItem.cursorPosition = 0 }

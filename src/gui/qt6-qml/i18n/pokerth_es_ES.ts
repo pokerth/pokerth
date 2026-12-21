@@ -9109,4 +9109,114 @@ Please choose a different avatar in the settings!</source>
         <translation>Crear nueva cuenta de usuario</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Game</source>
+        <translation>Crear partida</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Número máximo de jugadores:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Dinero inicial:</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Contraseña:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Espera entre manos:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Permitir espectadores en la partida</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Crear partida en Internet</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Opciones de partida en Internet</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Nombre de partida:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Tipo de partida:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Normal</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Sólo registrados</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Sólo invitados</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Clasificatoria</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Ciegas</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Utilizar configuración guardada de ciegas</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Cambiar configuración de ciegas...</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Límite de tiempo por mano:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Primera ciega pequeña: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Duplicar ciegas cada %1 manos&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Community template:</source>
+        <translation>Plantilla de la comunidad:</translation>
+    </message>
+    <message>
+        <source>Own settings</source>
+        <translation>Ajustes propios</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Partida de %1</translation>
+    </message>
+</context>
 </TS>

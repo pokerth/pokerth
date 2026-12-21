@@ -6813,4 +6813,59 @@ Ayarlardan başka bir avatar seç!</translation>
         <translation>Avatarın küçültüldü. Diğer oyuncular bir sonraki girişinden sonra onu yeniden görecek.</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>İnternet Oyunu Oluştur</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>İnternet Oyunu Ayarları</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>En fazla oyuncu sayısı:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Ödemeyi Başlat:</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Teklifler</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Kayıtlı teklif ayarlarını kullan</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Teklif ayarlarını değiştir ...</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Parola:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Oyun Yarat</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Oyuncu hamlesi için zaman bitti:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+</context>
 </TS>

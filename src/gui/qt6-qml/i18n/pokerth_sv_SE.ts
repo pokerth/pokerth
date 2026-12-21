@@ -9111,4 +9111,114 @@ Välj en annan avatar i inställningarna!</translation>
         <translation>Skapa nytt användarkonto</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Skapa internetspel</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Inställningar för internetspel</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Standardnamn för spel:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltyp:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Endast registrerade spelare</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Endast inbjudna spelare</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Rankningsspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maximalt antal spelare:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Startkapital:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Mörkar</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Använd sparade mörkinställningar</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Ändra mörkinställningar ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Betänketid:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Lösenord:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Paus mellan händer:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Tillåt åskådare att titta på spelet</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skapa spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Första lilla mörken: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Antal händer mellan dubbleringar av mörkarna: %1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>Community template:</source>
+        <translation>Community-mall:</translation>
+    </message>
+    <message>
+        <source>Own settings</source>
+        <translation>Egna inställningar</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Spel av %1</translation>
+    </message>
+</context>
 </TS>

@@ -7899,4 +7899,102 @@ Valitse asetuksista toinen avatar!</translation>
         <translation>Peruuta</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Luo internet-peli</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internet-pelin asetukset</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Oletuspelinimi:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Pelityyppi:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Tavallinen</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Vain rekisteröityneet pelaajat</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Vain kutsutut pelaajat</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Sijoituspeli</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Pelaajien maksimimäärä:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Aloitusraha:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>€</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Sokkopanokset</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Käytä tallennettuja sokkopanosasetuksia</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Muuta sokkopanosasetuksia ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Aikaraja pelaajan toiminnalle:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Salasana:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Viive käsien välillä:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Luo peli</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Ensimmäinen pieni sokko: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Tuplaa sokot %1:n käden välein&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>Pelaajan %1 peli</translation>
+    </message>
+</context>
 </TS>

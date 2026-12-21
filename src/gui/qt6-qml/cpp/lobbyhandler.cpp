@@ -2598,7 +2598,8 @@ void LobbyHandler::createGame(const QString &name, const QString &password,
 							  int raiseIntervalMode, int raiseEveryHands,
 							  int raiseEveryMinutes, int raiseMode,
 							  int playerActionTimeout, int delayBetweenHands,
-							  const QVariantList &manualBlinds)
+							  const QVariantList &manualBlinds,
+							  int afterManualBlindsMode, int afterMBRaiseValue)
 {
 	if (!m_session) {
 		emit errorOccurred(tr("Not connected to server"));
@@ -2622,7 +2623,13 @@ void LobbyHandler::createGame(const QString &name, const QString &password,
 	// The behaviour after the manual blind list and the GUI speed
 	// have no controls on the create page; as in the
 	// widget client they come from the options.
-	if (m_config) {
+	if (afterManualBlindsMode >= AFTERMB_DOUBLE_BLINDS && afterManualBlindsMode <= AFTERMB_STAY_AT_LAST_BLIND) {
+		gameData.afterManualBlindsMode = static_cast<AfterManualBlindsMode>(afterManualBlindsMode);
+		if (gameData.afterManualBlindsMode == AFTERMB_RAISE_ABOUT)
+			gameData.afterMBAlwaysRaiseValue = afterMBRaiseValue;
+		if (m_config)
+			gameData.guiSpeed = m_config->readConfigInt("GameSpeed");
+	} else if (m_config) {
 		if (m_config->readConfigInt("NetAfterMBAlwaysRaiseAbout")) {
 			gameData.afterManualBlindsMode   = AFTERMB_RAISE_ABOUT;
 			gameData.afterMBAlwaysRaiseValue = m_config->readConfigInt("NetAfterMBAlwaysRaiseValue");

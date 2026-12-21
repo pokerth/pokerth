@@ -47,6 +47,8 @@
         <file>dialogs/internet/ConnectToServerDialog.qml</file>
         <file>dialogs/internet/InternetLoginDialog.qml</file>
         <file>dialogs/internet/LobbyDialog.qml</file>
+        <file>dialogs/internet/CreateInternetGameDialog.qml</file>
+        <file>widgets/WIconComboBox.qml</file>
         <file>dialogs/internet/MailboxWindow.qml</file>
         <file>widgets/WNavList.qml</file>
         <file>widgets/WListWidget.qml</file>

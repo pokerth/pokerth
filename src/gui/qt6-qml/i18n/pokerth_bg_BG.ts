@@ -6343,4 +6343,59 @@ Please choose a different avatar in the settings!</source>
         <translation>Аватарът ти беше намален. Другите играчи ще го виждат отново след следващото ти влизане.</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Създай игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Настройки на игра в мрежата</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Максимален брой играчи:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Първоначални пари:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Вход</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Използвай запазените настройки за входа</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Промени настройките за входа...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Време за действие на играча:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> сек</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Парола:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Създай игра</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
 </TS>

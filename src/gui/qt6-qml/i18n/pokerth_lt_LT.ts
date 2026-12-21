@@ -7546,4 +7546,102 @@ Nustatymuose pasirink kitą avatarą!</translation>
         <translation>Atšaukti</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Sukurti žaidimą internetu</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Žaidimo internetu nuostatos</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Numatytas žaidimo pavadinimas:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Žaidimo tipas:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standartinis</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Tik užsiregistravusiems žaidėjams</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Tik pakviestiems žaidėjams</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Žaidimas dėl reitingų</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Didžiausias žaidėjų skaičius:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Pradiniai pinigai:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Statymai</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Naudoti įrašytas statymų nuostatas</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Keisti statymų nuostatas ...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Pertraukėlė žaidėjo veiksmui atlikti:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation>s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Slaptažodis:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Delsti tarp rankų:</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Sukurti žaidimą</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Pirmasis mažasis statymas: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Dvigubas statymas kiekvieną %1 ranką&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 žaidimas</translation>
+    </message>
+</context>
 </TS>

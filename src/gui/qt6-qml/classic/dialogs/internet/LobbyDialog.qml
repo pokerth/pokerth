@@ -278,6 +278,8 @@ ApplicationWindow {
         }
     }
     WInputDialog { id: passwordDialog }
+    CreateInternetGameDialog { id: createDialog }
+    property alias createDialog: createDialog
 
     // ---- widgets of the form ---------------------------------------------
     WLineEdit {
@@ -347,7 +349,7 @@ ApplicationWindow {
         x: 389; y: 283; width: 108; height: 24
         label: lobby.tr("&Create Game")
         icon.source: "qrc:/gfx/list_add.png"
-        onClicked: lobby.createGameRequested()
+        onClicked: createDialog.start(lobby.guestMode, Lobby.myPlayerName)
     }
     WPushButton {
         id: pushButton_JoinGame; objectName: "pushButton_JoinGame"
@@ -402,6 +404,7 @@ ApplicationWindow {
                 visible: tabWidget_playerSpectators.currentIndex === 0
                 WTreeWidget {
                     id: treeWidget_connectedPlayers; objectName: "treeWidget_connectedPlayers"
+                    rowHeight: 14; indent: 15
                     x: 0; y: 0; width: 248; height: 194
                     headers: [""]; headerVisible: false; sortIndicator: false
                     columnWidths: [246]
@@ -414,6 +417,7 @@ ApplicationWindow {
                 visible: tabWidget_playerSpectators.currentIndex === 1
                 WTreeWidget {
                     id: treeWidget_connectedSpectators; objectName: "treeWidget_connectedSpectators"
+                    rowHeight: 14; indent: 15
                     x: 0; y: 0; width: 248; height: 194
                     headers: [""]; headerVisible: false; sortIndicator: false
                     columnWidths: [246]
@@ -457,6 +461,7 @@ ApplicationWindow {
         WCheckBox {
             id: checkBox_fillUpWithComputerOpponents; objectName: "checkBox_fillUpWithComputerOpponents"
             visible: false
+            iconSource: "qrc:/gfx/swbuttonlocalgame.png"
             text: lobby.tr("Fill up with computer opponents")
         }
         WPushButton {

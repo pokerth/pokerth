@@ -104,6 +104,31 @@ struct LobbyForm : UiForm<Ui::gameLobbyDialog> {
 		return nullptr;
 	}
 };
+// createInternetGameDialogImpl: the ranking labels in the blinds group and
+// the community template row at the bottom of the settings grid.
+struct CreateInternetForm : UiForm<Ui::createInternetGameDialog> {
+	CreateInternetForm()
+	{
+		auto *startBlind = new QLabel(this);
+		startBlind->setObjectName(QStringLiteral("label_startBlind"));
+		auto *raiseMode = new QLabel(this);
+		raiseMode->setObjectName(QStringLiteral("label_raiseMode"));
+		startBlind->hide();
+		raiseMode->hide();
+		if (auto *g = qobject_cast<QGridLayout *>(ui.groupBox_blinds->layout())) {
+			g->addWidget(startBlind, 0, 0, 1, 1);
+			g->addWidget(raiseMode, 1, 0, 1, 1);
+		}
+		auto *label = new QLabel(this);
+		label->setObjectName(QStringLiteral("label_communityTemplate"));
+		auto *combo = new QComboBox(this);
+		combo->setObjectName(QStringLiteral("comboBox_communityTemplate"));
+		auto *row = new QHBoxLayout();
+		row->addWidget(label);
+		row->addWidget(combo);
+		ui.gridLayout->addLayout(row, ui.gridLayout->rowCount(), 0, 1, 2);
+	}
+};
 } // namespace
 
 ClassicFormGeometry::ClassicFormGeometry(QObject *parent) : QObject(parent) {}
@@ -125,7 +150,7 @@ QDialog *ClassicFormGeometry::form(const QString &name)
 	else if (name == QLatin1String("internetGameLoginDialog"))
 		d = new UiForm<Ui::internetGameLoginDialog>;
 	else if (name == QLatin1String("createInternetGameDialog"))
-		d = new UiForm<Ui::createInternetGameDialog>;
+		d = new CreateInternetForm;
 	if (d) {
 		d->setAttribute(Qt::WA_DontShowOnScreen);   // never shown
 		if (!m_formSize.contains(name))

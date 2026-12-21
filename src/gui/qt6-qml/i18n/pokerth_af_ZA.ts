@@ -8912,4 +8912,106 @@ Kies asseblief &apos;n ander avatar in die instellings!</translation>
         <translation>Skep nuwe gebruikerrekening</translation>
     </message>
 </context>
+<context>
+    <name>createInternetGameDialog</name>
+    <message>
+        <source>Create Internet Game</source>
+        <translation>Internetspel skep</translation>
+    </message>
+    <message>
+        <source>Internet Game Settings</source>
+        <translation>Internetspel-instellings</translation>
+    </message>
+    <message>
+        <source>Default game name:</source>
+        <translation>Verstek spelnaam:</translation>
+    </message>
+    <message>
+        <source>Game type:</source>
+        <translation>Speltipe:</translation>
+    </message>
+    <message>
+        <source>Standard</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>Registered players only</source>
+        <translation>Net geregistreerde spelers</translation>
+    </message>
+    <message>
+        <source>Invited players only</source>
+        <translation>Net genooide spelers</translation>
+    </message>
+    <message>
+        <source>Ranking game</source>
+        <translation>Gradeerspel</translation>
+    </message>
+    <message>
+        <source>Maximum number of players:</source>
+        <translation>Maksimum getal spelers:</translation>
+    </message>
+    <message>
+        <source>Start Cash:</source>
+        <translation>Begingeld:</translation>
+    </message>
+    <message>
+        <source>$</source>
+        <translation>$</translation>
+    </message>
+    <message>
+        <source>Blinds</source>
+        <translation>Blindes</translation>
+    </message>
+    <message>
+        <source>Use saved blinds settings</source>
+        <translation>Gebruik gestoorde blindesinstellings</translation>
+    </message>
+    <message>
+        <source>Change blinds settings ...</source>
+        <translation>Verander blindesinstellings...</translation>
+    </message>
+    <message>
+        <source>Timeout for player action:</source>
+        <translation>Uittelling vir speleraksie:</translation>
+    </message>
+    <message>
+        <source> s</source>
+        <translation> s</translation>
+    </message>
+    <message>
+        <source>Password:</source>
+        <translation>Wagwoord:</translation>
+    </message>
+    <message>
+        <source>Delay between hands:</source>
+        <translation>Wagtyd tussen hande:</translation>
+    </message>
+    <message>
+        <source>Allow spectators to watch the game</source>
+        <translation>Laat toeskouers toe om die spel te kyk</translation>
+    </message>
+    <message>
+        <source>Create Game</source>
+        <translation>Skep spel</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
+<context>
+    <name>createInternetGameDialogImpl</name>
+    <message>
+        <source>&lt;i&gt;First small blind: $%1&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Eerste klein blinde: $%1&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>&lt;i&gt;Double blinds every %1&apos;th hand&lt;/i&gt;</source>
+        <translation>&lt;i&gt;Dubbelblindes elke %1&apos;e hand&lt;/i&gt;</translation>
+    </message>
+    <message>
+        <source>%1&apos;s game</source>
+        <translation>%1 se spel</translation>
+    </message>
+</context>
 </TS>
