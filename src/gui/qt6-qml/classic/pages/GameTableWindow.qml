@@ -311,6 +311,7 @@ ApplicationWindow {
         }
         function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
         function onCanActChanged() { preActionTimer.restart() }
+        function onHoleCardsRevealed(seatId) { var s = seatBoxes.itemAt(seatId); if (s) s.reveal() }
         // the hand ended with Stop pressed (or PauseBetweenHands): Start blinks
         function onWaitingForNextHandChanged() {
             if (GameTable.waitingForNextHand) table.breakState = 2
@@ -418,6 +419,7 @@ ApplicationWindow {
         readonly property var seatPos: [[416, 249], [209, 249], [2, 213], [2, 36], [209, 0],
                                         [416, 0], [623, 0], [832, 36], [832, 213], [623, 249]]
         Repeater {
+            id: seatBoxes
             model: 10
             SeatBox {
                 x: canvas.seatPos[index][0]; y: canvas.seatPos[index][1] + canvas.dSeat[index]
@@ -429,6 +431,10 @@ ApplicationWindow {
                 activePlayerCount: table.activePlayerCount
                 showBlindButtons: table.cfg("ShowBlindButtons") !== 0
                 flipside: ClassicStyle.flipside
+                gameSpeed: speedSlider.value
+                flipAnimation: table.cfg("ShowFlipCardsAnimation") !== 0
+                fadeAnimation: table.cfg("ShowFadeOutCardsAnimation") !== 0
+                antiPeek: table.cfg("AntiPeekMode") !== 0
             }
         }
 
@@ -460,11 +466,20 @@ ApplicationWindow {
                 Image {
                     source: index < 3 ? (table.st.CardHolderFlop || "") : index === 3 ? (table.st.CardHolderTurn || "") : (table.st.CardHolderRiver || "")
                 }
-                Image {
-                    x: 3; y: 3; width: 48; height: 76
-                    readonly property int card: GameTable.boardCards[index] !== undefined ? GameTable.boardCards[index] : -1
+                // boardCardsArray: turned over when dealt, faded in the showdown
+                ClassicCard {
+                    x: 3; y: 3
+                    card: GameTable.boardCards[index] !== undefined ? GameTable.boardCards[index] : -1
                     visible: card >= 0
-                    source: card >= 0 ? (ClassicStyle.cardDir, ClassicStyle.card(card)) : ""
+                    flipside: ClassicStyle.flipside
+                    speed: speedSlider.value
+                    faded: table.cfg("ShowFadeOutCardsAnimation") !== 0 && !!GameTable.boardCardFade[index]
+                    property int lastCard: card
+                    onCardChanged: {
+                        if (lastCard < 0 && card >= 0 && table.cfg("ShowFlipCardsAnimation"))
+                            startFlip()
+                        lastCard = card
+                    }
                 }
             }
         }

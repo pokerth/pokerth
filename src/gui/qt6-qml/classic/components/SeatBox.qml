@@ -11,7 +11,11 @@ Item {
     property int activePlayerCount: 0
     property bool showBlindButtons: true
     property url flipside
-    property real myCardsOpacity: 1.0   // seat 0: fade out after a fold
+    property int gameSpeed: 4            // guiGameSpeed
+    property bool flipAnimation: true    // ShowFlipCardsAnimation
+    property bool fadeAnimation: true    // ShowFadeOutCardsAnimation
+    property bool antiPeek: false        // AntiPeekMode
+    property bool peek: false
 
     readonly property bool isBottom: seatId <= 2 || seatId >= 8
     readonly property var st: ClassicStyle.table
@@ -75,18 +79,51 @@ Item {
         source: seat.present ? (player.avatar && player.avatar !== "" ? player.avatar : (st.DefaultAvatar || "")) : ""
     }
 
-    // hole cards (MyCardsPixmapLabel)
+    // hole cards (MyCardsPixmapLabel): flip when revealed, fade in the
+    // showdown / after the own fold, anti-peek for seat 0
     Repeater {
+        id: holeCards
         model: 2
-        Image {
-            x: g.cards[0] + index * 24; y: g.cards[1]; width: 48; height: 76
-            readonly property int card: index === 0 ? (player.card0 !== undefined ? player.card0 : -1)
-                                                    : (player.card1 !== undefined ? player.card1 : -1)
+        ClassicCard {
+            id: hc
+            x: g.cards[0] + index * 24; y: g.cards[1]
+            card: index === 0 ? (player.card0 !== undefined ? player.card0 : -1)
+                              : (player.card1 !== undefined ? player.card1 : -1)
+            flipside: seat.flipside
+            speed: seat.gameSpeed
             // Folded opponents: no cards (refreshAction sets 1px);
-            // seat 0 keeps them, faded.
+            // seat 0 keeps them and fades them out (startFadeOut(10)).
             visible: seat.playerActive && (seat.seatId === 0 || seat.rawAction !== 1)
-            opacity: seat.seatId === 0 ? seat.myCardsOpacity : 1.0
-            source: card >= 0 ? (ClassicStyle.cardDir, ClassicStyle.card(card)) : seat.flipside
+            readonly property bool ownFold: seat.seatId === 0 && seat.rawAction === 1
+            fadeSpeed: ownFold ? 10 : seat.gameSpeed
+            faded: ownFold || (seat.fadeAnimation && seat.present
+                   && (!!player.fadeAll || (index === 0 ? !!player.fade0 : !!player.fade1)))
+            hideFront: seat.seatId === 0 && seat.antiPeek && !seat.peek && !seat.ownRevealed
+        }
+    }
+    // gameTableImpl::showHoleCards() (GameTable.holeCardsRevealed): the cards
+    // are turned over – the own ones too, which ends the anti-peek cover
+    property bool ownRevealed: false
+    function reveal() {
+        if (seatId === 0) ownRevealed = true
+        if (flipAnimation)
+            for (var i = 0; i < 2; ++i) if (holeCards.itemAt(i).card >= 0) holeCards.itemAt(i).startFlip()
+    }
+    Connections {
+        target: GameTable
+        function onHandNumberChanged() { seat.ownRevealed = false; seat.peek = false }
+    }
+
+    // anti-peek: pressing the own cards (or the action picture) shows them
+    // (gameTableImpl::mouseOverFlipCards: only while seat 0 is active)
+    Repeater {
+        model: [[g.cards[0], g.cards[1], 72, 76], [g.status[0], g.status[1], 111, 40]]
+        MouseArea {
+            x: modelData[0]; y: modelData[1]; width: modelData[2]; height: modelData[3]
+            enabled: seat.seatId === 0 && seat.antiPeek && seat.playerActive
+            onPressed: seat.peek = true
+            onReleased: seat.peek = false
+            onCanceled: seat.peek = false
         }
     }
 

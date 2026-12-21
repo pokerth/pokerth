@@ -10,6 +10,7 @@
         <file>components/GreenTabWidget.qml</file>
         <file>components/ChanceLabel.qml</file>
         <file>components/TimeoutBar.qml</file>
+        <file>components/ClassicCard.qml</file>
         <file>components/GreenSlider.qml</file>
         <file>components/ChatLog.qml</file>
         <file>components/FormLayout.qml</file>

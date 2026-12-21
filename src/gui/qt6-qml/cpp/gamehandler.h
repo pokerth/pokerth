@@ -567,6 +567,9 @@ signals:
 	// the winner message (a new game / back to the menu). winnerSeatId == 0
 	// means: the human player has won.
 	void localGameFinished(const QString &winnerName, int winnerSeatId);
+	// The cards of this seat have just been turned over (showdown, all-in
+	// runout, shown voluntarily) – the classic table animates the flip.
+	void holeCardsRevealed(int seatId);
 
 protected:
 	// An app-wide filter: real user activity (mouse/keyboard) → a ResetTimeout
@@ -691,6 +694,10 @@ private:
 	QVariantList m_boardCardFade = {false, false, false, false, false};
 	QSet<int> m_holeFade0;
 	QSet<int> m_holeFade1;
+	// Revealed losers (not folded, no pot won): the classic table fades both
+	// of their cards like gameTableImpl::postRiverRunAnimation3 (key fadeAll).
+	QSet<int> m_holeFadeAll;
+	QSet<int> m_revealedSeats;  // seats whose cards are turned over (holeCardsRevealed)
 	int m_timeoutSeatId = -1;   // The seat with a running action timeout (−1 = none)
 	int m_timeoutSec = 0;       // The duration of the action timeout in seconds
 	GameLogModel m_gameLogModel; // The live action log (game history) for the overlay

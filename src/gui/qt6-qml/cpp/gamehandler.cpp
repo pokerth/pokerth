@@ -130,6 +130,7 @@ GameHandler::GameHandler(QObject *parent)
 		p["card1"]   = -1;
 		p["fade0"]   = false;
 		p["fade1"]   = false;
+		p["fadeAll"] = false;
 		p["playerId"] = 0;
 		p["countryCode"] = QString("");
 		p["isGuest"] = false;
@@ -322,6 +323,7 @@ void GameHandler::setGame(boost::shared_ptr<Game> game)
 	m_winningHandText.clear();
 	m_holeFade0.clear();
 	m_holeFade1.clear();
+	m_holeFadeAll.clear();
 	m_boardCardFade = QVariantList{false, false, false, false, false};
 	setShowdownActive(false);
 	m_gameLogModel.clear();
@@ -547,6 +549,7 @@ void GameHandler::refreshPlayerData()
 {
 	// Build a fresh 10-slot list
 	QVariantList newPlayers;
+	QSet<int> newRevealed;
 	for (int i = 0; i < 10; ++i) {
 		QVariantMap p;
 		p["name"]   = QString("");
@@ -561,6 +564,7 @@ void GameHandler::refreshPlayerData()
 		p["card1"]  = -1;
 		p["fade0"]  = false;
 		p["fade1"]  = false;
+		p["fadeAll"] = false;
 		p["playerId"] = 0;
 		p["countryCode"] = QString("");
 		p["isGuest"] = false;
@@ -683,6 +687,8 @@ void GameHandler::refreshPlayerData()
 				// showdown), so reveal separately.
 				const bool postRiverShown = m_postRiverShownPlayers.contains((*it)->getMyUniqueID());
 				const bool faceUp = cardsKnown && (id == 0 || showdownReveal || allInReveal || postRiverShown);
+				if (cardsKnown && (showdownReveal || allInReveal || postRiverShown))
+					newRevealed.insert(id);
 				if (id != 0 && m_allInRevealed) {
 					qDebug() << "[ALLIN] refreshPD seat" << id
 							 << "cardsKnown=" << cardsKnown
@@ -782,6 +788,7 @@ void GameHandler::refreshPlayerData()
 				// otherwise empty → fade0/fade1 false).
 				p["fade0"]  = m_holeFade0.contains(id);
 				p["fade1"]  = m_holeFade1.contains(id);
+				p["fadeAll"] = m_holeFadeAll.contains(id);
 				if (id == 0) {
 					// qDebug() << "[DBG] seat0 cards:" << cards[0] << cards[1]
 					//          << "faceUp:" << faceUp;
@@ -800,6 +807,14 @@ void GameHandler::refreshPlayerData()
 
 	m_players = newPlayers;
 	emit playersChanged();
+
+	// gameTableImpl::showHoleCards(): report the seats whose cards have just
+	// been turned over (showdown, all-in, shown voluntarily), the own included
+	const QSet<int> oldRevealed = m_revealedSeats;
+	m_revealedSeats = newRevealed;
+	for (int id : std::as_const(newRevealed))
+		if (!oldRevealed.contains(id))
+			emit holeCardsRevealed(id);
 
 	// Update the odds + the current hand (a fold/active change, new hole cards).
 	refreshChanceAndHand();
@@ -1874,6 +1889,7 @@ void GameHandler::onNextRoundCleanGui()
 	// Reset the showdown spotlight for the new hand (the hole and board fade).
 	m_holeFade0.clear();
 	m_holeFade1.clear();
+	m_holeFadeAll.clear();
 	const QVariantList noBoardFade = {false, false, false, false, false};
 	if (m_boardCardFade != noBoardFade) {
 		m_boardCardFade = noBoardFade;
@@ -2530,7 +2546,7 @@ void GameHandler::onShowdown()
 	// (the actual fading is done by QML, depending on ShowFadeOutCardsAnimation).
 	// A board card stays bright as soon as it counts towards ANY winning hand
 	// (cleaner with split pots than the per-winner fading of the widgets client).
-	QSet<int> newHoleFade0, newHoleFade1;
+	QSet<int> newHoleFade0, newHoleFade1, newHoleFadeAll;
 	QVariantList newBoardFade = {false, false, false, false, false};
 	if (nonFold > 1) {
 		bool boardUsed[5] = {false, false, false, false, false};
@@ -2557,9 +2573,22 @@ void GameHandler::onShowdown()
 				newBoardFade[i] = !boardUsed[i];
 		}
 	}
-	if (newHoleFade0 != m_holeFade0 || newHoleFade1 != m_holeFade1) {
+	// "hide revealed opponents as well": everyone still in the hand who won
+	// nothing (side pot winners keep their cards bright)
+	if (activeList && activeList->size() != 1) {
+		for (auto it = activeList->begin(); it != activeList->end(); ++it) {
+			const auto &p = *it;
+			if (showdownFolded(p->getMyUniqueID(), p->getMyAction() == PLAYER_ACTION_FOLD))
+				continue;
+			const bool isW = std::find(winners.begin(), winners.end(), p->getMyUniqueID()) != winners.end();
+			if (!(isW && p->getLastMoneyWon() > 0))
+				newHoleFadeAll.insert(p->getMyID());
+		}
+	}
+	if (newHoleFade0 != m_holeFade0 || newHoleFade1 != m_holeFade1 || newHoleFadeAll != m_holeFadeAll) {
 		m_holeFade0 = newHoleFade0;
 		m_holeFade1 = newHoleFade1;
+		m_holeFadeAll = newHoleFadeAll;
 		refreshPlayerData(); // it pushes fade0/fade1 into the seat data
 	}
 	if (newBoardFade != m_boardCardFade) {
