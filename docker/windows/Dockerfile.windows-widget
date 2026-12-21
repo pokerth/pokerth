@@ -31,7 +31,10 @@ RUN ln -snf /usr/share/zoneinfo/$TZ /etc/localtime && echo $TZ > /etc/timezone
 
 # ── vcpkg ─────────────────────────────────────────────────────────────────────
 RUN mkdir -p ${ROOT}
+# Pinned: abseil 20260817.0 (vcpkg 67c4de7a) fails for x64-mingw-static.
+ARG VCPKG_COMMIT=9dfcf0f26387c9daa9752731671593a3fa5c773e
 RUN git clone https://github.com/Microsoft/vcpkg.git ${ROOT}/vcpkg \
+    && git -C ${ROOT}/vcpkg checkout --detach ${VCPKG_COMMIT} \
     && ${ROOT}/vcpkg/bootstrap-vcpkg.sh
 
 ENV VCPKG_ROOT=${ROOT}/vcpkg

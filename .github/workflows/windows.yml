@@ -42,6 +42,11 @@ jobs:
     env:
       # Matches the ARG in Dockerfile.windows-combined.
       QT_VERSION: "6.9.3"
+      # vcpkg master is a moving target: abseil 20260817.0 (vcpkg 67c4de7a,
+      # 2026-12-15) no longer builds for x64-mingw-static (O_NONBLOCK in
+      # cctz/time_zone_info.cc). Pinned to the commit before that bump; matches
+      # the ARG in the Dockerfiles. Raise it once abseil builds for MinGW again.
+      VCPKG_COMMIT: "9dfcf0f26387c9daa9752731671593a3fa5c773e"
       # build_windows.sh passes ${TARGET} unquoted to `cmake --build --target`,
       # so both GUI clients come out of one configure. The string contains
       # "qml", which is what makes the script collect the superset (all Qt6
@@ -116,10 +121,15 @@ jobs:
       - name: Build vcpkg dependencies
         run: |
           set -euo pipefail
-          if [ ! -x "$ROOT/vcpkg/vcpkg" ]; then
+          if [ ! -d "$ROOT/vcpkg/.git" ]; then
             git clone https://github.com/Microsoft/vcpkg.git "$ROOT/vcpkg"
-            "$ROOT/vcpkg/bootstrap-vcpkg.sh"
           fi
+          # A restored cache may hold an older or newer checkout: always move it
+          # to the pin, and re-bootstrap so the tool matches the scripts.
+          git -C "$ROOT/vcpkg" cat-file -e "$VCPKG_COMMIT^{commit}" 2>/dev/null \
+            || git -C "$ROOT/vcpkg" fetch origin
+          git -C "$ROOT/vcpkg" checkout --detach "$VCPKG_COMMIT"
+          "$ROOT/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
           "$ROOT/vcpkg/vcpkg" install --triplet=x64-mingw-static \
               boost-system \
               boost-thread \
