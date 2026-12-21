@@ -156,6 +156,9 @@ ApplicationWindow {
             callBlockTimer.restart()
         }
         acts = r
+        // provideMyActions(): really disabled → myButtonsCheckable(false)
+        if (r.disabled || !r.checkable)
+            buttonsCheckable = false
         if (r.sliderMax > 0) {
             betSlider.from = r.sliderMin
             betSlider.to = r.sliderMax
@@ -215,22 +218,75 @@ ApplicationWindow {
 
     Timer { id: callBlockTimer; interval: 1000; onTriggered: callCheckBtn.eatEvents = false }
 
+    // F-key / click on an action button: toggles a pre-action while checkable
+    function press(btn) {
+        if (btn.checkable) { if (btn.text !== "") btn.toggle() }
+        else btn.clicked()
+    }
+    // pushButton*Clicked(true): one pre-action at a time, switches to manual mode
+    function preChecked(btn) {
+        var all = [foldBtn, callCheckBtn, betRaiseBtn, allInBtn]
+        for (var i = 0; i < all.length; ++i)
+            if (all[i] !== btn) all[i].checked = false
+        playingMode = 0
+    }
+    // gameTableImpl::updateMyButtonsState(): while an opponent acts the
+    // buttons are checkable pre-actions (GameTable.canAct mirrors
+    // getPreviousPlayerID() != 0)
+    property int lastPreRound: -1
+    function updatePreActions() {
+        if (GameTable.myTurn || GameTable.awaitingMyAction)
+            return
+        var s = ClassicTable.handState()
+        if (s.round === undefined)
+            return
+        if (!GameTable.canAct) {
+            if (buttonsCheckable || acts.fold !== "") clearButtons()
+            return
+        }
+        if (s.myAction === L.ACTION_ALLIN)
+            return
+        // mode 0 only from dealFlop/Turn/RiverCards, preflop uses the default
+        var mode = (s.round !== lastPreRound && s.round > 0) ? 0 : -1
+        lastPreRound = s.round
+        var lastCall = callCheckBtn.text, lastBet = parseInt(betRaiseBtn.text.replace(/[^0-9]/g, "")) || 0
+        buttonsCheckable = true
+        provide(mode)
+        // provideMyActions(): a changed call text or a bet below the new
+        // minimum drops the remembered pre-action
+        if ((callCheckBtn.checked && callCheckBtn.text !== lastCall)
+                || (betRaiseBtn.checked && lastBet < acts.sliderMin))
+            foldBtn.checked = callCheckBtn.checked = betRaiseBtn.checked = allInBtn.checked = false
+    }
+    Timer { id: preActionTimer; interval: 0; onTriggered: table.updatePreActions() }
+
     Connections {
         target: GameTable
         function onMeInActionTriggered() {
+            var lastFold = foldBtn.text
             table.buttonsCheckable = false
             table.provide(-1)
             // remembered pre-actions (meInAction)
             if (betRaiseBtn.checked) { betRaiseBtn.checked = false; table.doBetRaise() }
             else if (callCheckBtn.checked) { callCheckBtn.checked = false; table.doCallCheck() }
-            else if (foldBtn.checked) { foldBtn.checked = false; table.doFold() }
+            else if (foldBtn.checked) {
+                foldBtn.checked = false
+                if (lastFold === table.str.check + " /\n" + table.str.fold && table.acts.callCheck === table.str.check)
+                    table.doCallCheck()
+                else { GameTable.fold(); table.clearButtons() }
+            }
             else if (allInBtn.checked) { allInBtn.checked = false; table.doAllIn() }
             else if (table.playingMode === 1) table.doCallCheck()
             else if (table.playingMode === 2) {
                 if (table.acts.callCheck === table.str.check) table.doCallCheck(); else GameTable.fold()
             }
         }
-        function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons() }
+        function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
+        function onCanActChanged() { preActionTimer.restart() }
+        function onPlayersChanged() { preActionTimer.restart() }
+        function onBoardCardsChanged() { preActionTimer.restart() }
+        function onTotalPotChanged() { preActionTimer.restart() }
+        function onCallAmountChanged() { preActionTimer.restart() }
     }
 
 
@@ -301,10 +357,10 @@ ApplicationWindow {
     onClosing: function(close) { close.accepted = false; table.closeRequested() }
 
     // F-keys (keyPressEvent, AlternateFKeysUserActionMode 0)
-    Shortcut { sequence: "F1"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? allInBtn.clicked() : foldBtn.clicked() }
-    Shortcut { sequence: "F2"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? betRaiseBtn.clicked() : callCheckBtn.clicked() }
-    Shortcut { sequence: "F3"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? callCheckBtn.clicked() : betRaiseBtn.clicked() }
-    Shortcut { sequence: "F4"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? foldBtn.clicked() : allInBtn.clicked() }
+    Shortcut { sequence: "F1"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(allInBtn) : table.press(foldBtn) }
+    Shortcut { sequence: "F2"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(betRaiseBtn) : table.press(callCheckBtn) }
+    Shortcut { sequence: "F3"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(callCheckBtn) : table.press(betRaiseBtn) }
+    Shortcut { sequence: "F4"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(foldBtn) : table.press(allInBtn) }
 
     Item {
         id: canvas
@@ -465,6 +521,7 @@ ApplicationWindow {
             checkable: table.buttonsCheckable
             styleMode: table.buttonsCheckable ? 2 : (text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doAllIn()
+            onCheckedChanged: if (checked) table.preChecked(this)
         }
         GreenSlider {
             id: betSlider
@@ -510,6 +567,7 @@ ApplicationWindow {
             checkable: table.buttonsCheckable && !(ClassicTable.handState().fullBetRule)
             styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doBetRaise()
+            onCheckedChanged: if (checked) table.preChecked(this)
         }
         ActionButton {
             id: callCheckBtn
@@ -521,6 +579,7 @@ ApplicationWindow {
             checkable: table.buttonsCheckable
             styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doCallCheck()
+            onCheckedChanged: if (checked) table.preChecked(this)
         }
         ActionButton {
             id: foldBtn
@@ -532,6 +591,7 @@ ApplicationWindow {
             checkable: table.buttonsCheckable
             styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doFold()
+            onCheckedChanged: if (checked) table.preChecked(this)
         }
 
         // ---- right tool box (Log / Away / Chance, speed, break) --------------
