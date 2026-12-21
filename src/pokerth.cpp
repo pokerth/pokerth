@@ -547,6 +547,7 @@ int main(int argc, char *argv[])
 #include "startsplash.h"
 #include "game_defs.h"
 #include "darkmodehelper.h"
+#include "appstylesheet.h"
 #include <net/socket_startup.h>
 
 
@@ -710,11 +711,8 @@ int main( int argc, char **argv )
 	// system FreeType version (COLRv1 only from 2.13 on).
 	QFontDatabase::addApplicationFont (myAppDataPath +"fonts/NotoColorEmoji.ttf");
 
-#ifdef _WIN32
-	QString font1String("QApplication, QWidget, QDialog { font-size: 12px; }");
-#elif __APPLE__
-	//            QString font1String("font-family: \"Lucida Grande\";");
-	QString font1String("QApplication, QWidget, QDialog { font-size: 11px; }");
+#if defined(_WIN32) || defined(__APPLE__)
+	QString font1String(AppStyleSheet::desktopFont());
 #elif ANDROID
 	// Auto-scale fonts for high-DPI Android screens.
 	// The 800×480 mobile layout was designed with 26px base font at exactly
@@ -770,11 +768,11 @@ int main( int argc, char **argv )
 	p.setColor(QPalette::LinkVisited, QColor::fromRgb(192,192,255));
 	a.setPalette(p);
 #else
-	QString font1String("QApplication, QWidget, QDialog { font-family: \"Nimbus Sans L\"; font-size: 12px; }");
+	QString font1String(AppStyleSheet::desktopFont());
 	// Apply dark mode palette based on config setting
 	DarkModeHelper::applyPalette(myConfig);
 #endif
-	qApp->setStyleSheet(font1String + " QDialogButtonBox, QMessageBox { dialogbuttonbox-buttons-have-icons: 1; dialog-ok-icon: url(:/gfx/dialog_ok_apply.png); dialog-cancel-icon: url(:/gfx/dialog_close.png); dialog-close-icon: url(:/gfx/dialog_close.png); dialog-yes-icon: url(:/gfx/dialog_ok_apply.png); dialog-no-icon: url(:/gfx/dialog_close.png) }");
+	qApp->setStyleSheet(font1String + AppStyleSheet::dialogButtons());
 
 #ifdef ANDROID
 	//check if custom background pictures for the resolution are there. Otherwise create them!

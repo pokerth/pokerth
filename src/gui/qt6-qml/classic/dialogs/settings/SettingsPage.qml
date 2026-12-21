@@ -28,6 +28,10 @@ Item {
     }
     // settingsDialogImpl::prepareDialog() / isAccepted() for this page;
     // save() returns false when a value is not accepted (settingsCorrect).
+    // runtime state that changes the widget layout (ClassicFormGeometry):
+    // st[objectName] = { visible: false } / { items: [...] } for what
+    // settingsDialogImpl changes at run time
+    function formState(st) {}
     function load(inGame) { loadBindings() }
     function save() { saveBindings(); return true }
 }

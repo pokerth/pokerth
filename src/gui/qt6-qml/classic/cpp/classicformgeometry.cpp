@@ -1,0 +1,152 @@
+/*****************************************************************************
+ * PokerTH - The open source texas holdem engine                             *
+ * Copyright (C) 2006-2026 PokerTH developers                                *
+ *                                                                           *
+ * This program is free software: you can redistribute it and/or modify      *
+ * it under the terms of the GNU Affero General Public License as            *
+ * published by the Free Software Foundation, either version 3 of the        *
+ * License, or (at your option) any later version.                           *
+ *                                                                           *
+ * This program is distributed in the hope that it will be useful,           *
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of            *
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the             *
+ * GNU Affero General Public License for more details.                       *
+ *                                                                           *
+ * You should have received a copy of the GNU Affero General Public License  *
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.     *
+ *****************************************************************************/
+#include <memory>
+#include "classicformgeometry.h"
+
+#include "ui_settingsdialog.h"
+#include "qt/qttools/appstylesheet.h"
+
+#include <QComboBox>
+#include <QDialog>
+#include <QLabel>
+#include <QLayout>
+#include <QAbstractButton>
+#include <QCoreApplication>
+#include <QResizeEvent>
+#include <QStackedWidget>
+#include <QTabWidget>
+#include <QDialogButtonBox>
+#include <QPushButton>
+#include <QStyle>
+
+namespace
+{
+struct SettingsForm : QDialog {
+	Ui::settingsDialog ui;
+	SettingsForm()
+	{
+		// the widget client's application style sheet (it changes sizes, and it
+		// gives the dialog buttons their icons)
+		setStyleSheet(AppStyleSheet::desktopFont() + AppStyleSheet::dialogButtons());
+		ui.setupUi(this);
+		// (settingsDialogImpl changes the layout only on Android)
+	}
+};
+} // namespace
+
+ClassicFormGeometry::ClassicFormGeometry(QObject *parent) : QObject(parent) {}
+
+ClassicFormGeometry::~ClassicFormGeometry() = default;
+
+// A fresh form for every layout: like a dialog the widget client opens anew.
+// (A reused form keeps size hints cached from its first show – QComboBox's
+// AdjustToContentsOnFirstShow – and would drift from the widget client.)
+QDialog *ClassicFormGeometry::form(const QString &name)
+{
+	QDialog *d = nullptr;
+	if (name == QLatin1String("settingsDialog"))
+		d = new SettingsForm;
+	if (d) {
+		d->setAttribute(Qt::WA_DontShowOnScreen);   // never shown
+		if (!m_formSize.contains(name))
+			m_formSize.insert(name, d->size());      // the .ui size
+	}
+	return d;
+}
+
+// Lays out w's subtree top-down as Qt does for shown widgets. The form is
+// shown (off screen), but only the current page of a stack is visible – and
+// tab widgets lay out their pages only while visible (setUpLayout) – so every
+// page of every stack is made current once while its subtree is placed.
+void ClassicFormGeometry::place(QWidget *w)
+{
+	if (auto *tw = qobject_cast<QTabWidget *>(w)) {
+		QResizeEvent ev(tw->size(), tw->size());
+		QCoreApplication::sendEvent(tw, &ev);
+	}
+	if (w->layout())
+		w->layout()->setGeometry(w->testAttribute(Qt::WA_LayoutOnEntireRect) ? w->rect() : w->contentsRect());
+	if (auto *sw = qobject_cast<QStackedWidget *>(w)) {
+		const int current = sw->currentIndex();
+		for (int i = 0; i < sw->count(); ++i) {
+			sw->setCurrentIndex(i);
+			sw->widget(i)->setGeometry(sw->contentsRect());
+			place(sw->widget(i));
+		}
+		sw->setCurrentIndex(current);
+		return;
+	}
+	for (QObject *o : w->children())
+		if (auto *c = qobject_cast<QWidget *>(o); c && !c->isWindow())
+			place(c);
+}
+
+QVariantMap ClassicFormGeometry::layout(const QString &formName, const QVariantMap &state, int width, int height)
+{
+	QVariantMap result;
+	const std::unique_ptr<QDialog> form_(form(formName));
+	QDialog *d = form_.get();
+	if (!d)
+		return result;
+
+
+	const QList<QWidget *> widgets = d->findChildren<QWidget *>();
+	for (QWidget *w : widgets) {
+		const QVariantMap st = state.value(w->objectName()).toMap();
+		if (st.isEmpty())
+			continue;
+		if (st.contains("visible"))
+			w->setVisible(st.value("visible").toBool());   // hidden widgets leave the layout
+		if (auto *c = qobject_cast<QComboBox *>(w); c && st.contains("items")) {
+			c->clear();
+			c->addItems(st.value("items").toStringList());
+		}
+		if (st.contains("currentIndex")) {
+			if (auto *tw = qobject_cast<QTabWidget *>(w))
+				tw->setCurrentIndex(st.value("currentIndex").toInt());
+			else if (auto *sw = qobject_cast<QStackedWidget *>(w))
+				sw->setCurrentIndex(st.value("currentIndex").toInt());
+		}
+		if (st.contains("text")) {
+			if (auto *l = qobject_cast<QLabel *>(w))
+				l->setText(st.value("text").toString());
+			else if (auto *b = qobject_cast<QAbstractButton *>(w))
+				b->setText(st.value("text").toString());
+		}
+	}
+
+	// size as the widget client shows the dialog: its .ui size, at least the
+	// minimum size of its layout
+	for (QWidget *w : widgets)
+		w->ensurePolished();
+	const QSize min = d->minimumSizeHint().expandedTo(d->minimumSize());
+	QSize size = (width > 0 && height > 0) ? QSize(width, height) : m_formSize.value(formName, d->size());
+	d->resize(size.expandedTo(min));
+	d->show();   // WA_DontShowOnScreen: no window appears
+	place(d);
+	QVariantMap items;
+	for (QWidget *w : widgets) {
+		if (w->objectName().isEmpty() || w->objectName().startsWith(QLatin1String("qt_")))
+			continue;
+		const QPoint p = w->mapTo(d, QPoint(0, 0));
+		items.insert(w->objectName(), QVariantMap{ { "x", p.x() }, { "y", p.y() }, { "w", w->width() }, { "h", w->height() } });
+	}
+	result["items"] = items;
+	result["dialog"] = QVariantMap{ { "w", d->width() }, { "h", d->height() }, { "minW", min.width() }, { "minH", min.height() } };
+	return result;
+}

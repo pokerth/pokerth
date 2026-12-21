@@ -20,6 +20,11 @@ SettingsPage {
         [checkBox_InternetServerUseTls, "checked", "InternetServerUseTls", "int"],
         [checkBox_InternetServerUseSctp, "checked", "InternetServerUseSctp", "int"],
     ]
+    // SCTP is hidden until SCTP support returns (settingsDialogImpl)
+    function formState(st) {
+        st["checkBox_InternetServerUseSctp"] = { visible: false }
+        st["label_whatIsSctp"] = { visible: false }
+    }
     WLabel {
         id: label_30; objectName: "label_30"
         x: 9; y: 9; width: 549; height: 14

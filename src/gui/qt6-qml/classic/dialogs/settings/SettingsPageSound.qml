@@ -19,6 +19,8 @@ SettingsPage {
         [checkBox_playNetworkGameNotification, "checked", "PlayNetworkGameNotification", "int"],
         [checkBox_playBlindRaiseSound, "checked", "PlayBlindRaiseNotification", "int"],
     ]
+    // the volume label shows the slider value (setNum connection in the .ui)
+    function formState(st) { st["label_soundVolume"] = { text: label_soundVolume.text } }
     WLabel {
         id: label_26; objectName: "label_26"
         x: 9; y: 9; width: 549; height: 14
@@ -44,7 +46,7 @@ SettingsPage {
         WLabel {
             id: label_soundVolume; objectName: "label_soundVolume"
             x: 109; y: 29; width: 20; height: 15
-            text: qsTranslate("settingsDialog", "10")
+            text: String(Math.round(horizontalSlider_soundVolume.value))
             horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WSlider {

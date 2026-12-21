@@ -9,6 +9,13 @@ SettingsPage {
     id: page
     objectName: "page_9"
     width: 567; height: 469
+    // the note is shown only during a running game (settingsDialogImpl)
+    function load(isInGame) {
+        loadBindings()
+        label_resetNote.visible = !!isInGame
+        pushButton_resetSettings.enabled = !isInGame
+    }
+    function formState(st) { st["label_resetNote"] = { visible: label_resetNote.visible } }
     WLabel {
         id: label_44; objectName: "label_44"
         x: 9; y: 9; width: 549; height: 14

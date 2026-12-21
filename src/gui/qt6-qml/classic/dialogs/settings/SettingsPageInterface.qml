@@ -39,9 +39,23 @@ SettingsPage {
     // (the classic layout does not use them); the strings come from the modern
     // settings (context GuiSettings), so that they are translated only once.
     property bool inGame: false
+    // the language list is filled at run time
+    function formState(st) { st["comboBox_switchLanguage"] = { items: comboBox_switchLanguage.model } }
+    // settingsDialogImpl's language list (codes of the config file), in a
+    // fixed order (the widget client's QSet order is random)
+    property var languages: []
     function load(isInGame) {
         loadBindings()
         inGame = isInGame
+        languages = ClassicMode.settings.languages()
+        var cur = String(SettingsManager.language).split("_")[0]
+        var idx = 0
+        for (var i = 0; i < languages.length; ++i)
+            if (languages[i].code === cur) idx = i
+        comboBox_switchLanguage.currentIndex = idx
+        // DarkMode: config 0=Light, 1=Dark, 2=Auto -> index 0=Auto, 1=Light, 2=Dark
+        var dm = SettingsManager.readConfigInt("DarkMode")
+        comboBox_darkMode.currentIndex = (dm === 2) ? 0 : (dm === 0) ? 1 : 2
         comboBox_layout.currentIndex = 1
         checkBox_reduceEffects.checked = SettingsManager.readConfigInt("QmlReduceEffects") !== 0
         checkBox_chatTimestamp.checked = SettingsManager.readConfigInt("ShowChatTimestamp") !== 0
@@ -53,6 +67,22 @@ SettingsPage {
     }
     function save() {
         saveBindings()
+        // the language takes effect right away (the widget client needed a
+        // restart): QML retranslates the whole interface
+        var lang = languages[comboBox_switchLanguage.currentIndex]
+        if (lang && lang.code !== String(SettingsManager.language).split("_")[0]) {
+            SettingsManager.language = lang.code
+            var locale = Config.StaticData.configLanguageToLocale(lang.code)
+            Config.Parameters.language = locale
+            LanguageManager.switchLanguage(locale)
+        }
+        var dmIdx = comboBox_darkMode.currentIndex
+        var dmCfg = (dmIdx === 0) ? 2 : (dmIdx === 1) ? 0 : 1
+        if (dmCfg !== SettingsManager.readConfigInt("DarkMode")) {
+            SettingsManager.writeConfigInt("DarkMode", dmCfg)
+            Config.StaticData.darkMode = dmCfg
+            Config.Theme.darkMode = dmCfg
+        }
         // the QML client keeps a runtime copy (Config.Parameters)
         Config.Parameters.showCommunityContent = checkBox_ShowCommunityContent.checked
         return true
@@ -91,7 +121,7 @@ SettingsPage {
             WComboBox {
                 id: comboBox_switchLanguage; objectName: "comboBox_switchLanguage"
                 x: 79; y: 9; width: 253; height: 22
-                model: [qsTranslate("settingsDialog", "Vietnamese (Tiếng Việt)"), qsTranslate("settingsDialog", "Slovak (Slovenčina)"), qsTranslate("settingsDialog", "Swedish (svenska)"), qsTranslate("settingsDialog", "Afrikaans (Afrikaans)"), qsTranslate("settingsDialog", "Danish (Dansk)"), qsTranslate("settingsDialog", "Bulgarian (Български)"), qsTranslate("settingsDialog", "Italian (italiano)"), qsTranslate("settingsDialog", "Lithuania (Lietuviškai)"), qsTranslate("settingsDialog", "Czech (čeština)"), qsTranslate("settingsDialog", "English (English)"), qsTranslate("settingsDialog", "Dutch (Nederlands)"), qsTranslate("settingsDialog", "Turkish (Tϋrkçe)"), qsTranslate("settingsDialog", "Spanish (Español)"), qsTranslate("settingsDialog", "Japanese (日本語)"), qsTranslate("settingsDialog", "Catalan (Català)"), qsTranslate("settingsDialog", "Polish (polski)"), qsTranslate("settingsDialog", "Hungarian (Magyar)"), qsTranslate("settingsDialog", "Russian (Pyccĸий)"), qsTranslate("settingsDialog", "Scottish Gaelic (Gàidhlig)"), qsTranslate("settingsDialog", "Tamil (தமிழ்)"), qsTranslate("settingsDialog", "Portuguese-Brazilian (português brasileiro)"), qsTranslate("settingsDialog", "Greek (Ελληνικά)"), qsTranslate("settingsDialog", "Galician (Galego)"), qsTranslate("settingsDialog", "French (français)"), qsTranslate("settingsDialog", "Norwegian (Norsk)"), qsTranslate("settingsDialog", "German (Deutsch)"), qsTranslate("settingsDialog", "Portuguese-Portuguese (português português)"), qsTranslate("settingsDialog", "Chinese (简体中文)"), qsTranslate("settingsDialog", "Finnish (suomi)")]
+                model: page.languages.map(function(l) { return l.label })
             }
             WLabel {
                 id: label_darkMode; objectName: "label_darkMode"
@@ -225,7 +255,8 @@ SettingsPage {
         }
         Item {
             id: tab_layout; objectName: "tab_layout"
-            x: 2; y: 26; width: 545; height: 394
+            // not part of settingsdialog.ui: the geometry of the other tab pages
+            x: tab_7.x; y: tab_7.y; width: tab_7.width; height: tab_7.height
             WLabel {
                 x: 9; y: 9; width: 64; height: 22
                 text: qsTranslate("GuiSettings", "Layout:")

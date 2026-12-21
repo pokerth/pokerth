@@ -29,6 +29,7 @@ class QQuickWindow;
 #include "classicstyle.h"
 #include "classictable.h"
 #include "classicsettings.h"
+#include "classicformgeometry.h"
 
 /**
  * Switches the QML client between the modern layout (qrc:/pokerth.qml) and
@@ -53,6 +54,7 @@ class ClassicMode : public QObject
 	Q_PROPERTY(ClassicStyle *style READ style CONSTANT)
 	Q_PROPERTY(ClassicTable *table READ table CONSTANT)
 	Q_PROPERTY(ClassicSettings *settings READ settings CONSTANT)
+	Q_PROPERTY(ClassicFormGeometry *forms READ forms CONSTANT)
 
 public:
 	ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent = nullptr);
@@ -66,6 +68,7 @@ public:
 	ClassicStyle *style() const { return m_style; }
 	ClassicTable *table() const { return m_table; }
 	ClassicSettings *settings() const { return m_settings; }
+	ClassicFormGeometry *forms() const { return m_forms; }
 
 	// Load the root of the current mode (once at the start).
 	void loadRoot();
@@ -89,6 +92,7 @@ private:
 	ClassicStyle *m_style;
 	ClassicTable *m_table;
 	ClassicSettings *m_settings;
+	ClassicFormGeometry *m_forms;
 	bool m_active = false;
 	std::function<void(QQuickWindow *)> m_rootLoaded;
 };

@@ -29,7 +29,7 @@
 
 ClassicMode::ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent)
 	: QObject(parent), m_engine(engine), m_config(config), m_style(new ClassicStyle(config, this)), m_table(new ClassicTable(this)),
-	  m_settings(new ClassicSettings(config, this))
+	  m_settings(new ClassicSettings(config, this)), m_forms(new ClassicFormGeometry(this))
 {
 	// message box icons of the style (QMessageBox look), image://classicicon/<kind>
 	m_engine->addImageProvider(QStringLiteral("classicicon"), new ClassicIconProvider);
