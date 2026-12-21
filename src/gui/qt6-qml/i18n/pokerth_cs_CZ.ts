@@ -9748,4 +9748,103 @@ Chcete jej přepsat?</translation>
         <translation>Nemůžete se sám vyhodit!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Open-Source Texas Holdem engine</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Lobby</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Zavírání PokerTH během síťové hry</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Hostujete server. Opravdu chcete zavřít PokerTH?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Zpráva internetové hry</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Pozor! Opravdu chcete opustit současnou hru
+a vrátit se zpět do lobby?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Šance</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Vyhodit</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Chcete &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;vyhodit z této hry?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>zbývá &lt;b&gt;%1&lt;/b&gt; sekund</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>hlas</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>hlasy</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Hráč &lt;b&gt;%1&lt;/b&gt; má proti sobě &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;hlasy. Pro vyhození ještě schází &lt;b&gt;%4&lt;/b&gt; hlasů.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Máte proti sobě &lt;b&gt;%1&lt;/b&gt; %2 hlasy. Pro vyhození je potřeba ještě&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; hlasů.</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chat je dostupný pouze registrovaným hráčům.</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - Opustit hru?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Poznámka: Zavřením tohoto okna opustíte aktuální hru a vrátíte se do lobby.
+Samotný PokerTH nebude ukončen.
+
+Opravdu chcete opustit hru?</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Přihlížející</translation>
+    </message>
+</context>
 </TS>

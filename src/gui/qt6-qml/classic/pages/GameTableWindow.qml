@@ -49,6 +49,7 @@ ApplicationWindow {
     width: initialSize.width
     height: initialSize.height
     Component.onCompleted: {
+        GameTable.setChatPaletteOverride(chatPalette)
         width = initialSize.width; height = initialSize.height     // fixed from now on
         if (SettingsManager.readConfigInt("GameTableFullScreenSave"))
             table.visibility = Window.FullScreen
@@ -96,6 +97,19 @@ ApplicationWindow {
 
     signal closeRequested()
     signal settingsRequested()
+
+    // gameTableImpl::networkGameModification(): 0 local, 1 network (LAN),
+    // 2 internet game: the chat tab, the break button (hidden / "Lobby")
+    property int netMode: 0
+    readonly property bool guest: netMode === 2 && Lobby.isMyPlayerGuest
+
+    // chat and history in the colours of the widget table style
+    readonly property var chatPalette: ({
+        text: st.ChatLogTextColor || "#F0F0F0", accent: st.ChatTextNickNotifyColor || "#FFFF00",
+        winner: st.LogWinnerMainPotColor || "#FFFF00", winnerSide: st.LogWinnerSidePotColor || "#FFFF00",
+        board: st.LogPlayerSitsOutColor || "#FFFF00" })
+    onChatPaletteChanged: GameTable.setChatPaletteOverride(chatPalette)
+    Component.onDestruction: GameTable.setChatPaletteOverride({})
 
     // poker strings of the style (gameTableImpl::refreshGameTableStyle)
     // the style's action texts (I18NString); re-read when the style changes
@@ -248,7 +262,8 @@ ApplicationWindow {
             title: qsTranslate("gameTable", "&View")
             Action { text: qsTranslate("gameTable", "Fullscreen"); icon.source: "qrc:/gfx/view-fullscreen.png"; shortcut: "Ctrl+F"
                      onTriggered: table.visibility === Window.FullScreen ? table.showNormal() : table.showFullScreen() }
-            Action { text: qsTranslate("gameTable", "Show/Hide Chat Window"); shortcut: "Ctrl+T" }
+            Action { text: qsTranslate("gameTable", "Show/Hide Chat Window"); shortcut: "Ctrl+T"
+                     onTriggered: if (table.netMode) leftTabs.currentIndex = 1 }
             Action { text: qsTranslate("gameTable", "Show/Hide Hands Window"); shortcut: "Ctrl+H"
                      onTriggered: leftToolBox.visible = !leftToolBox.visible }
             Action { text: qsTranslate("gameTable", "Show/Hide Log Window"); shortcut: "Ctrl+L"
@@ -348,12 +363,46 @@ ApplicationWindow {
             visible: SettingsManager.readConfigInt("ShowLeftToolBox") !== 0
             Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
             GreenTabWidget {
+                id: leftTabs
                 x: 4; y: 4; width: 252; height: 180
-                tabs: [qsTranslate("gameTable", "Hands")]
+                tabs: table.netMode ? [qsTranslate("gameTable", "Hands"), qsTranslate("gameTable", "Chat")]
+                                    : [qsTranslate("gameTable", "Hands")]
+                currentIndex: table.netMode ? 1 : 0
                 Item {
                     // QLabel centring rounds up (measured)
                     Image { id: handRank; source: table.st.HandRanking || ""
                             x: Math.ceil((parent.width - implicitWidth) / 2); y: Math.ceil((parent.height - implicitHeight) / 2) }
+                }
+                // tab_Chat: textBrowser_Chat, lineEdit_ChatInput (setChatInputStyle)
+                Item {
+                    ChatLog {
+                        width: parent.width; height: parent.height - 25
+                        text: table.netMode ? C.colorNicks(GameTable.chatLog, C.nickColor(table.st.ChatLogBgColor || "#1D3B00")).join("<br>") : ""
+                    }
+                    TextField {
+                        id: chatInput
+                        y: parent.height - 25; width: parent.width; height: 25
+                        enabled: !table.guest
+                        text: table.guest ? qsTranslate("gameTableImpl", "Chat is only available to registered players.") : ""
+                        maximumLength: 120
+                        font.family: C.fontFamily; font.pixelSize: table.st.ChatLogTextSize || 11
+                        color: table.st.ChatLogTextColor || "#F0F0F0"
+                        leftPadding: 2; rightPadding: 48; topPadding: 2; bottomPadding: 0
+                        background: Rectangle {
+                            color: table.st.ChatLogBgColor || "#1D3B00"
+                            Rectangle { width: parent.width; height: 2; color: table.st.TabWidgetBorderColor || "#286400" }
+                        }
+                        onAccepted: { if (text.trim() !== "") GameTable.sendChat(text); text = "" }
+                        // ChatTools: reaction and emoji actions
+                        Row {
+                            anchors.right: parent.right; anchors.rightMargin: 4
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 6
+                            opacity: chatInput.enabled ? 1 : 0.4
+                            Text { text: "🎉"; font.pixelSize: 15 }
+                            Text { text: "🙂"; font.pixelSize: 15 }
+                        }
+                    }
                 }
             }
         }
@@ -535,7 +584,10 @@ ApplicationWindow {
             Button {
                 id: breakBtn
                 x: 176; y: 164; width: 80; height: 20
-                text: qsTranslate("gameTable", "Stop")
+                visible: table.netMode !== 1
+                text: table.netMode === 2 ? qsTranslate("gameTableImpl", "Lobby") : qsTranslate("gameTable", "Stop")
+                // breakButtonClicked(): "Lobby" leaves the internet game
+                onClicked: if (table.netMode === 2) table.closeRequested()
                 focusPolicy: Qt.NoFocus
                 palette.button: table.st.BreakLobbyButtonBgColor || "#145300"
                 palette.buttonText: enabled ? (table.st.BreakLobbyButtonTextColor || "#99D500") : (table.st.BreakLobbyButtonTextDisabledColor || "#486F3E")

@@ -8008,4 +8008,81 @@ Would you like to overwrite it?</source>
         <translation>Nem tudod saját magadat kirúgni a játékból!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Start</source>
+        <translation>Indítás</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Leállítás</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Csevegés</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>PokerTH bezárása hálózati játék alatt</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Te vagy a hálózati kiszolgáló. Biztosan bezárod az alkalmazást?</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - A nyílt forrású Texas Holdem motor</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Társalgó</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH – Internetes játék üzenetei</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Figyelem! Biztosan elhagyod az aktuális játékot,
+és kilépsz a társalgóba?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Esélyek</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Kidobás</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Ki akarod dobni &lt;b&gt;%1&lt;/b&gt;-t&lt;br&gt;a játékból?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; mp. maradt</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>szavazat</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>szavazat</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>A csevegés csak regisztrált játékosok számára érhető el.</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; játékos elllen &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;gyűlt össze. &lt;b&gt;%4&lt;/b&gt; szavat kell a kidobáshoz.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; %2 gyűlt össze ellened.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; szavazat kell a kidobáshoz.</translation>
+    </message>
+</context>
 </TS>

@@ -9725,4 +9725,102 @@ Would you like to overwrite it?</source>
         <translation>Non debería expulsarse a si mesmo da partida!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Deter</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 — O motor libre de Texas Hold’em</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Comezar</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Sala de espera</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Conversa</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Pechar PokerTH durante unha partida de rede</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>A súa máquina está a aloxar a partida de rede. Está seguro de que quere pechar PokerTH?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH — Deixar o xogo</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Nota: Ao pechar esta fiestra abandonarase o xogo actual e volverase ao vestíbulo.
+O propio PokerTH NON se pechará.
+
+Estás seguro de que queres abandonar o xogo?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH — Mensaxe dunha partida por internet</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Atención: está seguro de que quere saír da partida actual e volver á sala de espera?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Só os xogadores rexistrados poden participar na conversa.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Espectadores</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Probabilidade</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Expulsar</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Está seguro de que quere expulsar&lt;br&gt;a&lt;b&gt;%1&lt;/b&gt;da partida?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>Restan &lt;b&gt;%1&lt;/b&gt; segundos.</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>voto</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>votos</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Hai &lt;b&gt;%2&lt;/b&gt; %3 contra o xogador &lt;b&gt;%1&lt;/b&gt;.&lt;br&gt;Necesítanse &lt;b&gt;%4&lt;/b&gt; votos para expulsalo.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Hai &lt;b&gt;%1&lt;/b&gt; %2 contra vostede.&lt;br&gt;Faltan &lt;b&gt;%3&lt;/b&gt; votos para que o expulsen.</translation>
+    </message>
+</context>
 </TS>

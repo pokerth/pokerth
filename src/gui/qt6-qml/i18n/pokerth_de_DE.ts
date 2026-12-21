@@ -9914,4 +9914,107 @@ Möchten Sie es überschreiben?</translation>
         <translation>Sie sollten sich nicht selbst des Spieles verweisen!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>PokerTH während eines Netzwerkspiels beenden</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Sie sind der Gastgeber dieses Spiels. Möchten Sie PokerTH trotzdem beenden?</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Die Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Lobby</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internetspiel-Meldung</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Vorsicht! Möchten Sie das aktuelle Spiel wirklich verlassen
+und zur Lobby zurückkehren?</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Chance</translation>
+    </message>
+    <message>
+        <source>Send reaction</source>
+        <translation>Reaktion senden</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - Spiel verlassen?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Hinweis: Durch Schließen dieses Fensters verlassen Sie das aktuelle Spiel und kehren zur Lobby zurück.
+PokerTH selbst wird NICHT beendet.
+
+Möchten Sie das Spiel wirklich verlassen?</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Rauswurf</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Möchten Sie &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;aus diesem Spiel entfernen?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; Sekunde(n) verbleiben</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>Stimme</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>Stimmen</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chat nur für registrierte Spieler.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Zuschauer</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Spieler &lt;b&gt;%1&lt;/b&gt; hat &lt;b&gt;%2&lt;/b&gt; %3 gegen&lt;br&gt;sich. Noch &lt;b&gt;%4&lt;/b&gt; Stimme(n), um ihn rauszuwerfen.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Sie haben &lt;b&gt;%1&lt;/b&gt; %2 gegen sich.&lt;br&gt;Noch &lt;b&gt;%3&lt;/b&gt; Stimme(n) bis zum Rauswurf.</translation>
+    </message>
+</context>
 </TS>

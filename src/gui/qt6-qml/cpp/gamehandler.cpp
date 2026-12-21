@@ -240,16 +240,30 @@ void GameHandler::setStyleProvider(StyleProvider *styleProvider)
 	refreshTableChatPalette();
 }
 
+void GameHandler::setChatPaletteOverride(const QVariantMap &colors)
+{
+	m_chatPaletteOverride = colors;
+	refreshTableChatPalette();
+}
+
 void GameHandler::refreshTableChatPalette()
 {
-	if (!m_styleProvider)
-		return;
 	TableChatColors::Palette palette;
-	palette.color[TableChatColors::Text]       = m_styleProvider->chatLogText();
-	palette.color[TableChatColors::Accent]     = m_styleProvider->chatLogAccent();
-	palette.color[TableChatColors::Winner]     = m_styleProvider->chatLogWinner();
-	palette.color[TableChatColors::WinnerSide] = m_styleProvider->chatLogWinnerSide();
-	palette.color[TableChatColors::Board]      = m_styleProvider->chatLogBoard();
+	if (!m_chatPaletteOverride.isEmpty()) {
+		palette.color[TableChatColors::Text]       = m_chatPaletteOverride.value("text").toString();
+		palette.color[TableChatColors::Accent]     = m_chatPaletteOverride.value("accent").toString();
+		palette.color[TableChatColors::Winner]     = m_chatPaletteOverride.value("winner").toString();
+		palette.color[TableChatColors::WinnerSide] = m_chatPaletteOverride.value("winnerSide").toString();
+		palette.color[TableChatColors::Board]      = m_chatPaletteOverride.value("board").toString();
+	} else {
+		if (!m_styleProvider)
+			return;
+		palette.color[TableChatColors::Text]       = m_styleProvider->chatLogText();
+		palette.color[TableChatColors::Accent]     = m_styleProvider->chatLogAccent();
+		palette.color[TableChatColors::Winner]     = m_styleProvider->chatLogWinner();
+		palette.color[TableChatColors::WinnerSide] = m_styleProvider->chatLogWinnerSide();
+		palette.color[TableChatColors::Board]      = m_styleProvider->chatLogBoard();
+	}
 	m_tableChatPalette = palette;
 	m_gameLogModel.setPalette(palette);
 	// chatLog() delivers the new colours from now on – the boxes rebuild their

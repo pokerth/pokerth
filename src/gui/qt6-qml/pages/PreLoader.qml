@@ -36,10 +36,19 @@ Rectangle {
             // in onCompleted of the initialItem).
             var resumeGame = preLoaderPage.liveSwitch
                     && typeof GameTable !== "undefined" && GameTable && GameTable.isLocalGameRunning()
+            // switched during an internet session (connected to the server):
+            // the lobby, the waiting room of the joined game, the running table
+            var resumeLobby = preLoaderPage.liveSwitch
+                    && typeof GameTable !== "undefined" && GameTable && GameTable.isInternetGameRunning()
             Qt.callLater(function() {
                 mainStackView.replaceCurrentItem(mainWindow.startPage)
-                if (resumeGame)
+                if (resumeGame) {
                     mainStackView.push("GamePage.qml")
+                } else if (resumeLobby) {
+                    mainStackView.push("LobbyPage.qml")
+                    if (Lobby.isInGame) mainStackView.push("GameWaitPage.qml")
+                    if (Lobby.atRunningTable) mainStackView.push("GamePage.qml")
+                }
             })
         }
     }

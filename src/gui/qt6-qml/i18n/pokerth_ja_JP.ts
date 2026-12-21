@@ -7836,4 +7836,79 @@ Would you like to overwrite it?</source>
         <translation>自分自身をゲームから kick することはできません。</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>開始</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>ロビー</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>チャット</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>ネットワークゲーム中に PokerTH を閉じる</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>あなたはサーバーをホストしています。本当に PokerTH を閉じますか？</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - ゲームを退出しますか？</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>注意：このウィンドウを閉じると、現在のゲームを退出してロビーに戻ります。
+PokerTH 自体は終了しません。
+
+本当にゲームを退出しますか？</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - インターネットゲームメッセージ</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>注意！
+本当にこのゲームを離れ、ロビーに戻ってもよろしいですか？</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>チャットは登録したプレイヤーのみ使用することができます。</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>チャンス</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;&lt;br&gt;をこのゲームから kick しますか？</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>残り &lt;b&gt;%1&lt;/b&gt; 秒</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>投票</translation>
+    </message>
+</context>
 </TS>

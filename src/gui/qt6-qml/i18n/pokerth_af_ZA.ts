@@ -9702,4 +9702,88 @@ Wil jy dit oorheenskryf?</translation>
         <translation>Jy moenie jouself uit hierdie spel skop nie!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Die oopbron-Texas Holdem-enjin</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Begin</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Voorkamer</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Klets</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>PokerTH tydens netwerkspel toemaak</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Jy is die gasheerbediener. Wil jy nog steeds PokerTH toemaak?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internetspelboodskap</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Let op! Wil jy regtig die huidige spel verlaat en na die voorkamer terugkeer?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Klets werk net vir geregistreerde spelers.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Toeskouers</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Kans</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Skop</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Wil jy &lt;b&gt;%1&lt;/b&gt;&lt;br&gt; uit hierdie spel skop?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sek oor</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>stem</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>stemme</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Speler &lt;b&gt;%1&lt;/b&gt; het &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt; teen hom. &lt;b&gt;%4&lt;/b&gt; stem(e) nodig om te skop.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Jy het &lt;b&gt;%1&lt;/b&gt; %2 teen jou.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; stem(e) nodig om te skop.</translation>
+    </message>
+</context>
 </TS>

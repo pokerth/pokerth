@@ -9733,4 +9733,89 @@ A bheil thu airson sgrìobhadh thairis air?</translation>
         <translation>Cha bu chòir dhut a&apos; bhròg a thoirt dhut fhèin!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stad</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1- An t-einnsean Open-Source Texas Holdem</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Tòisich</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Lobaidh</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Cabadaich</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>A&apos; dùnadh PokerTH rè geama lìonraidh</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>&apos;S e an t-òstair a th&apos; annad. A bheil thu airson PokerTH a dhùnadh co-dhiù?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Brath a&apos; gheama eadar-lìn</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>An aire! A bheil thu cinnteach gu bheil thu airson an geama seo fhàgail
+is tilleadh dhan lobaidh?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chan eil a&apos; chabadaich ri làimh ach airson chluicheadairean a&apos; chlàraich.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Amhairc</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Seans</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Thoir a&apos; bhròg</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>A bheil thu airson a&apos; bhròg a thoirt dha &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;on gheama seo?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; diog air fhàgail</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>bhòta</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>bhòtaichean</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Tha &lt;b&gt;%2&lt;/b&gt; %3 an aghaidh cluicheadair &lt;b&gt;%1&lt;/b&gt;.&lt;br&gt;Tha &lt;b&gt;%4&lt;/b&gt; bhòta(ichean) a dhìth gus a&apos; bhròg a thoirt dha.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Tha &lt;b&gt;%1&lt;/b&gt; %2 nad aghaidh.&lt;br&gt;Tha &lt;b&gt;%3&lt;/b&gt; bhòta(ichean) a dhìth gus am faigh thu a&apos; bhròg.</translation>
+    </message>
+</context>
 </TS>

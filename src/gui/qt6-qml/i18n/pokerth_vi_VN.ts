@@ -9160,4 +9160,99 @@ Bạn có muốn ghi đè lên hồ sơ này không?</translation>
         <translation>Bạn không nên tự đuổi mình ra khỏi màn chơi!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Dừng lại</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - The Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Bắt đầu</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Phòng chờ hệ thống</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Tán gẫu</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Đóng lại chương trình sau khi chơi xong màn chơi online</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Bạn đang là người chủ của màn chơi này. Bạn có muốn thoát chương trình không?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - Rời khỏi trò chơi?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Lưu ý: Đóng cửa sổ này sẽ rời khỏi trò chơi hiện tại và trở về sảnh chờ.
+Bản thân PokerTH sẽ KHÔNG bị đóng.
+
+Bạn có thực sự muốn rời khỏi trò chơi không?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Thông báo của màn chơi online</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Chú ý! Bạn có thật sự muốn thoát ra khỏi màn chơi này
+và quay lại phòng chờ của hệ thống không?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Phần tán gẫu/chat chỉ dành riêng cho các người chơi đã đăng ký.</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Cơ hội</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Đuổi</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Bạn có thật sự muốn đuổi &lt;b&gt;%1&lt;/b&gt;&lt;br&gt; khỏi màn chơi này không?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>còn lại &lt;b&gt;%1&lt;/b&gt; giây nữa</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>bỏ phiếu</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>bỏ phiếu</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Người chơi &lt;b&gt;%1&lt;/b&gt; đã &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;muốn đuổi người chơi này. &lt;b&gt;%4&lt;/b&gt; bình chọn để đuổi người chơi.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Bạn nhận được &lt;b&gt;%1&lt;/b&gt; %2 yêu cầu đuổi bạn.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; phiếu cần để đuổi.</translation>
+    </message>
+</context>
 </TS>

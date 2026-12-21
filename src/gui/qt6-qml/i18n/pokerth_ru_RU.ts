@@ -9915,4 +9915,107 @@ Would you like to overwrite it?</source>
         <translation>Вы не можете исключить себя из игры.</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Стоп</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Старт</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Чат</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Закрытие PokerTH во время сетевой игры</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Вы являетесь сервером игры. Вы точно хотите закрыть PokerTH?</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 — Покер Texas Holdem c открытым кодом</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Общая комната</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH — Сообщение игры в Интернете</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Внимание! Вы действительно хотите покинуть текущую игру
+и вернуться в общую комнату?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Шансы</translation>
+    </message>
+    <message>
+        <source>Send reaction</source>
+        <translation>Отправить реакцию</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH — Покинуть игру?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Примечание: Закрытие этого окна покинет текущую игру и вернёт вас в лобби.
+PokerTH при этом НЕ завершится.
+
+Вы действительно хотите покинуть игру?</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Отключить</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Вы действительно хотите исключить &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;из игры?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt;сек. осталось</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>голос</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>голосов</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>У игрока &lt;b&gt;%1&lt;/b&gt; &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;против него. &lt;b&gt;%4&lt;/b&gt; голоса(ов) необходимо для отключения.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>У вас &lt;b&gt;%1&lt;/b&gt; %2 против вас.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; голоса(ов) необходимо для отключения.</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Чат доступен только для зарегистрированных игроков.</translation>
+    </message>
+    <message>
+        <source>Spectators</source>
+        <translation>Зрители</translation>
+    </message>
+</context>
 </TS>

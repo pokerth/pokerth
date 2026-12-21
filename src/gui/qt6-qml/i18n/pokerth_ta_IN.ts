@@ -7645,4 +7645,77 @@ Would you like to overwrite it?</source>
         <translation>உங்களை நீங்களே இந்த விளையாட்டிலிருந்து நீக்க கூடாது!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>நிறுத்து</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>போகர்டெஹோ %1 - சுதந்திர-மூலநிரல் டெக்சாஸ் ஹோல்தேம் பொறி</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>ஆரம்பி</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>வரவேற்ப்பறை</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>உரையாடல்</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>விளையாட்டு வலையில் போகர்டேஹோ வை மூடும் பொழுது</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>நீங்கள்தான் இந்த விளையாட்டை ஆரம்பித்தீர்கள். நீங்கள் போகர்டேஹோ வை நிச்சயம் மூட வேண்டுமா?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>போகர்டேஹோ - இணையதள விளையாட்டு செய்தி</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>கவனிக்க! தற்சமயம் விளையாடும் விளையாட்டிலிருந்து நிச்சயம் நீங்கள் விலகி
+வரவேர்ப்பரைக்கு திரும்பி செல்ல விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>ஜெயிக்கும் வாய்ப்பு</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>துரத்து</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>நீங்கள் &lt;b&gt;%1&lt;/b&gt;என்பவரை &lt;br&gt;விளையாட்டிலிருந்து துரத்த விரும்புகிறீர்களா?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; நொடிகள் மீதமுள்ளது</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>ஒட்டு</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>ஒட்டுகள்</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>விளையாட்டு வீரர் &lt;b&gt;%1&lt;/b&gt; என்பவருக்கு எதிராக &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;உள்ளது. அவரை துரத்த &lt;b&gt;%4&lt;/b&gt; ஓட்டுகள் தேவை.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>உங்களுக்கு எதிராக &lt;b&gt;%1&lt;/b&gt; %2 உள்ளது.&lt;br&gt;உங்களை வெளியேற்ற &lt;b&gt;%3&lt;/b&gt; ஓட்டுகள் தேவை.</translation>
+    </message>
+</context>
 </TS>

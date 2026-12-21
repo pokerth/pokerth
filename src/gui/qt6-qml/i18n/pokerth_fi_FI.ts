@@ -8390,4 +8390,95 @@ Korvataanko vanha?</translation>
         <translation>Sinun ei tule potkaista itseäsi tästä pelistä!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Pysäytä</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Avoimen lähdekoodin Texas Holdem -alusta</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Aloita</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Aula</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Suljetaan PokerTH verkkopelin aikana</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Ylläpidät palvelinta. Haluatko silti sulkea PokerTH:n?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internet-peliviesti</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Huomio! Haluatko todella jättää nykyisen pelin
+ja palata aulaan?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Todennäköisyys</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - Poistu pelistä?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Huom: Tämän ikkunan sulkeminen poistuu nykyisestä pelistä ja palaa aulaan.
+PokerTH itsessään EI sulkeudu.
+
+Haluatko todella poistua pelistä?</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Potkaise</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Haluatko potkaista &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;tästä pelistä?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sekunttia jäljellä</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>ääni</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>ääntä</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Chat on saatavilla vain rekistöröityneille pelaajille.</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Pelaajalla &lt;b&gt;%1&lt;/b&gt; on &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;häntä vastaan. &lt;b&gt;%4&lt;/b&gt; ääntä tarvitaan potkaisuun.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Sinulla on &lt;b&gt;%1&lt;/b&gt; %2 itseäsi vastaan.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; ääntä tarvitaan potkaisuun.</translation>
+    </message>
+</context>
 </TS>

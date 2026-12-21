@@ -68,12 +68,12 @@ Rectangle {
                             Layout.maximumWidth: 250
                             model: [qsTr("Modern"), qsTr("Classic (widget client)")]
                             currentIndex: (typeof ClassicMode !== "undefined" && ClassicMode && ClassicMode.active) ? 1 : 0
-                            // A local game is taken over by the classic layout; the
-                            // classic layout has no lobby yet, so not during an
-                            // internet game or deeper in the network pages.
+                            // A local game and an internet session (lobby, waiting
+                            // room, table) are taken over by the classic layout; not
+                            // a network (LAN) game or the pages that lead to one.
                             enabled: typeof mainStackView !== "undefined"
-                                     && !(GameTable && GameTable.isInternetGameRunning())
-                                     && (mainStackView.depth <= 2 || (GameTable && GameTable.isLocalGameRunning()))
+                                     && (mainStackView.depth <= 2
+                                         || (GameTable && (GameTable.isLocalGameRunning() || GameTable.isInternetGameRunning())))
                             onActivated: {
                                 if (typeof ClassicMode !== "undefined" && ClassicMode)
                                     ClassicMode.setActive(currentIndex === 1)

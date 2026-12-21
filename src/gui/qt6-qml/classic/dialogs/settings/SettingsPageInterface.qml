@@ -269,10 +269,10 @@ SettingsPage {
             }
             WComboBox {
                 id: comboBox_layout; objectName: "comboBox_layout"
-                // switching replaces the whole window; a local game is taken
-                // over by the other layout (classic has no lobby yet, so not
-                // during an internet game)
-                enabled: !GameTable.isInternetGameRunning()
+                // switching replaces the whole window; a local game and an
+                // internet session are taken over by the other layout, a network
+                // (LAN) game is not
+                enabled: !(Lobby.isInGame && !GameTable.isInternetGameRunning())
                 x: 79; y: 9; width: 253; height: 22
                 model: [qsTranslate("GuiSettings", "Modern"), qsTranslate("GuiSettings", "Classic (widget client)")]
             }

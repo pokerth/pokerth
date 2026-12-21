@@ -6268,4 +6268,15 @@ Velg et mindre bilde!</translation>
         <translation>Du burde ikke kaste deg selv ut fra spillet!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Stopp</translation>
+    </message>
+</context>
 </TS>

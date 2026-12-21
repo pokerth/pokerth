@@ -8037,4 +8037,95 @@ Galbūt norėtumėte pakeisti ?</translation>
         <translation>Jūs negalėsite išmesti savęs iš šio žaidimo!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stabdyti</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - atviro kodo Texas Holdem varikliukas</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Pradėti</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Fojė</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Pokalbis</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Uždaromas PokerTH per tinklo žaidimą</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Jūs esate prieglobos serveris. Ar norite vistiek uždaryti PokerTH?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - Palikti žaidimą?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Pastaba: Uždarius šį langą, paliksite dabartinį žaidimą ir grįšite į registratūrą.
+Pats PokerTH nebus uždarytas.
+
+Ar tikrai norite palikti žaidimą?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - žaidimo internetu žinutė</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Dėmesio! Ar tikrai norite palikti esamą žaidimą
+ir grįžti į fojė?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>Pokalbis yra prieinamas tik užsiregistravusiems žaidėjams.</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Keisti</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Pašalinti</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Ar norite pašalinti &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;iš šio žaidimo?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sek. liko</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>balsavimas</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>balsai</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Žaidėjas &lt;b&gt;%1&lt;/b&gt; yra &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;prieš jį. &lt;b&gt;%4&lt;/b&gt; balso ar balsų reikia pašalinimui.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Jūs turite &lt;b&gt;%1&lt;/b&gt; %2 prieš tave.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; balso ar balsų reikia pašalinimui.</translation>
+    </message>
+</context>
 </TS>

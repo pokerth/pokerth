@@ -27,6 +27,14 @@ ApplicationWindow {
                 gameTableLoader.active = true
                 startWindow.hide()
             })
+        // … or during an internet session: the lobby, or the running table
+        else if (ClassicMode.liveSwitch && GameTable.isInternetGameRunning())
+            Qt.callLater(function() {
+                startWindow.lobbyUp = true
+                startWindow.hide()
+                if (Lobby.atRunningTable) gameTableLoader.active = true
+                else lobbyDialog.start()
+            })
     }
     objectName: "classicStartWindow"
 
@@ -82,7 +90,11 @@ ApplicationWindow {
         id: gameTableLoader
         active: false
         sourceComponent: GameTableWindow {
+            // a top-level window of its own: with the start window as transient
+            // parent it would only appear once the (hidden) start window shows
+            transientParent: null
             visible: true
+            netMode: startWindow.lanGame ? 1 : GameTable.isInternetGameRunning() ? 2 : 0
             onCloseRequested: startWindow.closeGameTable()
             onSettingsRequested: settingsDialog.openDialog(true)
         }
@@ -164,8 +176,37 @@ ApplicationWindow {
     }
     MailboxWindow { id: mailbox }
     WMessageBox { id: netError }
+    // startWindowImpl::showClientDialog(): the network game is over (or we
+    // were removed) – the table gives way to the waiting room / the lobby
+    function leaveNetworkTable() {
+        if (!gameTableLoader.active) return false
+        if (gameTableLoader.item) gameTableLoader.item.saveGeometry()
+        gameTableLoader.active = false
+        return true
+    }
+    WMessageBox { id: netNotice }
     Connections {
         target: Lobby
+        function onReturnToWaitRoom() {
+            if (!startWindow.leaveNetworkTable()) return
+            if (startWindow.lanGame) { startWindow.show(); startWindow.showLanWaitingRoom() }
+            else if (startWindow.lobbyUp) lobbyDialog.start()
+        }
+        function onRemovedFromGame(reason) {
+            var tableWasUp = startWindow.leaveNetworkTable()
+            if (startWindow.lanGame) {
+                // the only game of the network server: back to the start window
+                startWindow.leaveLanGame()
+                if (startNetworkLoader.item) startNetworkLoader.item.close()
+                startWindow.show()
+            } else if (tableWasUp && startWindow.lobbyUp) {
+                lobbyDialog.start()
+            }
+        }
+        // startWindowImpl::networkNotification()
+        function onNetworkMessageReceived(message) {
+            netNotice.warning(qsTranslate("startWindowImpl", "Network Notification"), message)
+        }
         // MSG_NET_GAME_CLIENT_START: the lobby gives way to the table
         function onGameStarted() {
             if (startWindow.lanGame) {

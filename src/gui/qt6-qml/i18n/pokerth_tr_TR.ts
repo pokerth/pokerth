@@ -7257,4 +7257,69 @@ Would you like to overwrite it?</source>
         <translation>Bu oyunda kendi kendinizi tekmeleyemezsiniz!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Start</source>
+        <translation>Başlat</translation>
+    </message>
+    <message>
+        <source>Stop</source>
+        <translation>Dur</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Sohbet</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Ağ oyunu sırasında PokerTH kapatılıyor</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Siz ana sunucusunuz. Yinede PokerTH programını kapatmak istiyor musunuz? </translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - Açık-Kaynak Texas Holdem Motoru</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Kulis</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internet Oyunu Mesajı</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Dikkat! Bu oyunu gerçekten bırakmak 
+ve lobiye dönmek istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Şans</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Tekmele</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation> &lt;b&gt;%1&lt;/b&gt;&lt;br&gt; kişisini oyundan atmak istiyormusunuz?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; saniye kaldı</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>oy</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>oylar</translation>
+    </message>
+</context>
 </TS>

@@ -9187,4 +9187,99 @@ Voleu sobreescriure&apos;l?</translation>
         <translation>No es pot expulsar-vos a vos mateix de la partida!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Atura</translation>
+    </message>
+    <message>
+        <source>PokerTH %1</source>
+        <translation>PokerTH %1</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 -El motor de Texas Hold&apos;em de codi font obert</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Comença</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Sala</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Xat</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>S&apos;està tancant el PokerTH durant la partida de xarxa</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Sou l&apos;ordinador central. Voleu sortir del PokerTH de totes maneres?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - Deixar la partida?</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>Nota: Tancar aquesta finestra abandonarà la partida actual i tornarà al vestíbul.
+El PokerTH en si NO es tancarà.
+
+Esteu segur que voleu abandonar la partida?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Missatge de partida d&apos;internet</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Atenció! Realment voleu abandonar la partida actual
+i tornar a la sala?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>El xat només està disponible per a jugadors registrats.</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Probabilitat</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Expulsa</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Voleu expulsar a &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;de la partida?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>Queden&lt;b&gt;%1&lt;/b&gt; segons</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>vot</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>vots</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>El jugador &lt;b&gt;%1&lt;/b&gt; té &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;contra ell. Manquen&lt;b&gt;%4&lt;/b&gt; vot(s) per expulsar-lo.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Teniu &lt;b&gt;%1&lt;/b&gt; %2 en contra.&lt;br&gt;Manquen&lt;b&gt;%3&lt;/b&gt; vot(s) per expulsar-vos.</translation>
+    </message>
+</context>
 </TS>

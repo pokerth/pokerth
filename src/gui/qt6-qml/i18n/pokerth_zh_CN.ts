@@ -8893,4 +8893,95 @@ Would you like to overwrite it?</source>
         <translation>你不能把自己踢出游戏!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>停止</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - 开源德州扑克引擎</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>开始</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>大厅</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>聊天</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>在网络游戏过程中关闭 PokerTH</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>你现在是主机. 你还是希望关闭 PokerTH 么?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Leave Game?</source>
+        <translation>PokerTH - 离开游戏？</translation>
+    </message>
+    <message>
+        <source>Note: Closing this window will leave the current game and return you to the lobby.
+PokerTH itself will NOT be closed.
+
+Do you really want to leave the game?</source>
+        <translation>注意：关闭此窗口将退出当前游戏并返回大厅。
+PokerTH 本身不会被关闭。
+
+您确定要离开游戏吗？</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - 因特网游戏消息</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>注意! 你真的想离开当前的游戏
+并返回大厅吗?</translation>
+    </message>
+    <message>
+        <source>Chat is only available to registered players.</source>
+        <translation>聊天功能仅供已注册玩家使用.</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>几率</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>踢出</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>你希望把 &lt;b&gt;%1&lt;/b&gt; 踢出这场游戏吗?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; 秒剩余</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>投票</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>已有 %2 票反对玩家 %1, 将其踢出游戏还需要 %4 票.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>已有 %1 票反对你, 再有 %3 人投出反对票的话你就要被踢出游戏了.</translation>
+    </message>
+</context>
 </TS>

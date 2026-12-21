@@ -419,6 +419,10 @@ public:
 	// In-game chat: append a received message / send one to the table.
 	Q_INVOKABLE void appendChat(const QString &playerName, const QString &message);
 	Q_INVOKABLE void sendChat(const QString &message);
+	// Classic mode: the colours of chat and history from the widget table style
+	// ({ text, accent, winner, winnerSide, board }); an empty map returns to the
+	// colours of the QML table theme.
+	Q_INVOKABLE void setChatPaletteOverride(const QVariantMap &colors);
 
 	// Called from QmlGuiInterface callbacks (must be Q_INVOKABLE for invokeMethod)
 	Q_INVOKABLE void onRefreshSet();
@@ -689,6 +693,7 @@ private:
 	// lives in main() and can die before this handler → QPointer.
 	QPointer<StyleProvider> m_styleProvider;
 	TableChatColors::Palette m_tableChatPalette;
+	QVariantMap m_chatPaletteOverride;
 	// Is a bundled chatLogChanged notification already running? (notifyChatLogChanged)
 	bool m_chatLogNotifyPending = false;
 	ChatTranslator *m_chatTranslator = nullptr; // it appends the translate symbols and translates them

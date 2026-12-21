@@ -7548,4 +7548,77 @@ Would you like to overwrite it?</source>
         <translation>Du skal ikke smide dig selv ud af dette spil!</translation>
     </message>
 </context>
+<context>
+    <name>gameTableImpl</name>
+    <message>
+        <source>Stop</source>
+        <translation>Stop</translation>
+    </message>
+    <message>
+        <source>PokerTH %1 - The Open-Source Texas Holdem Engine</source>
+        <translation>PokerTH %1 - The Open-Source Texas Holdem Engine</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Lobby</source>
+        <translation>Lobby</translation>
+    </message>
+    <message>
+        <source>Chat</source>
+        <translation>Chat</translation>
+    </message>
+    <message>
+        <source>Closing PokerTH during network game</source>
+        <translation>Lukker PokerTH under et netværksspil</translation>
+    </message>
+    <message>
+        <source>You are the hosting server. Do you want to close PokerTH anyway?</source>
+        <translation>Du er vært for serveren. Ønsker du stadig at afslutte PokerTH?</translation>
+    </message>
+    <message>
+        <source>PokerTH - Internet Game Message</source>
+        <translation>PokerTH - Internet-spil besked</translation>
+    </message>
+    <message>
+        <source>Attention! Do you really want to leave the current game
+and go back to the lobby?</source>
+        <translation>Advarsel! Ønsker du virkelig at forlade spillet
+og gå tilbage til lobby&apos;en?</translation>
+    </message>
+    <message>
+        <source>Chance</source>
+        <translation>Chance</translation>
+    </message>
+    <message>
+        <source>Kick</source>
+        <translation>Smid ud</translation>
+    </message>
+    <message>
+        <source>Do you want to kick &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;from this game?</source>
+        <translation>Ønsker du at smide &lt;b&gt;%1&lt;/b&gt;&lt;br&gt;ud fra dette spil?</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;%1&lt;/b&gt; secs left</source>
+        <translation>&lt;b&gt;%1&lt;/b&gt; sekunder tilbage</translation>
+    </message>
+    <message>
+        <source>vote</source>
+        <translation>Stem</translation>
+    </message>
+    <message>
+        <source>votes</source>
+        <translation>Stemmer</translation>
+    </message>
+    <message>
+        <source>Player &lt;b&gt;%1&lt;/b&gt; has &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;against him. &lt;b&gt;%4&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Spiller &lt;b&gt;%1&lt;/b&gt; er &lt;b&gt;%2&lt;/b&gt; %3&lt;br&gt;imod ham. &lt;b&gt;%4&lt;/b&gt; stemme(r) nødvendige for udsmidning.</translation>
+    </message>
+    <message>
+        <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
+        <translation>Du har &lt;b&gt;%1&lt;/b&gt; %2 imod dig.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; stemme(r) nødvendige for udsmid.</translation>
+    </message>
+</context>
 </TS>
