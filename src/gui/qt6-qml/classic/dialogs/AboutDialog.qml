@@ -60,7 +60,7 @@ WDialog {
                 id: label_3; objectName: "label_3"
                 textFormat: Text.RichText
                 horizontalAlignment: Text.AlignRight
-                text: "<a href=\"https://www.pokerth.net\">http://www.pokerth.net</a>"
+                text: "<a href=\"https://www.pokerth.net\">https://www.pokerth.net</a>"
                 onLinkActivated: function(link) { Qt.openUrlExternally(link) }
             }
         }
@@ -78,7 +78,7 @@ WDialog {
         Item {
             id: tab_5; objectName: "tab_5"
             WTextBrowser { id: textBrowser_4; objectName: "textBrowser_4"
-                           autoScroll: false; text: dlg.texts.translation || ""
+                           autoScroll: false; text: SettingsManager.translatorsHtml()
                            onLinkActivated: function(link) { Qt.openUrlExternally(link) } }
         }
         Item {

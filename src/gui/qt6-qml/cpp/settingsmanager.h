@@ -149,6 +149,9 @@ public:
 	Q_INVOKABLE QString appVersion() const;
 	Q_INVOKABLE QString licenseHtml() const;
 	Q_INVOKABLE QString thirdPartyLibsText() const;
+	// Translators per language (endonyms, names only) for the about pages of
+	// the modern and the classic layout.
+	Q_INVOKABLE QString translatorsHtml() const;
 	Q_INVOKABLE QString changelogText() const;
 
 	// List of the available QML styles under <AppDataDir>/gfx/qml/<table|cards>/*

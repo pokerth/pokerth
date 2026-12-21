@@ -6575,7 +6575,7 @@ Please choose a smaller picture!</source>
     </message>
     <message>
         <source>Translation</source>
-        <translation>Translation</translation>
+        <translation>Μετάφραση</translation>
     </message>
     <message>
         <source>Thanks to</source>

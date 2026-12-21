@@ -427,6 +427,56 @@ QString SettingsManager::thirdPartyLibsText() const
 	return readMiscFile(QStringLiteral("third_party_libs.txt"));
 }
 
+QString SettingsManager::translatorsHtml() const
+{
+	// Languages without a named human translator were translated by Claude,
+	// which also fills the gaps of the other languages.
+	static const char *const claude = "Claude (Anthropic)";
+	static const struct {
+		const char *language;
+		const char *translators;
+	} list[] = {
+		{"Afrikaans", "Samuel Murray"},
+		{"Български", claude},
+		{"Català", claude},
+		{"Čeština", "Martin Lukeš"},
+		{"Dansk", claude},
+		{"Deutsch", "Mirko Albrecht, Felix Hammer, Bernd Arnold"},
+		{"Ελληνικά", claude},
+		{"English", "Acts1631"},
+		{"Español", "Miguel Revilla Rodríguez"},
+		{"Suomi", "Rami Selin"},
+		{"Français", claude},
+		{"Gàidhlig", "GunChleoc"},
+		{"Galego", "Adrián Chaves Fernández (Gallaecio)"},
+		{"Magyar", "Richard Somlói, mRaRa, GeG"},
+		{"Italiano", "Emiliano Volta"},
+		{"日本語", "Akicks"},
+		{"Lietuvių", claude},
+		{"Norsk bokmål", claude},
+		{"Nederlands", claude},
+		{"Polski", claude},
+		{"Português (Brasil)", "Maxputoi"},
+		{"Português (Portugal)", claude},
+		{"Русский", "Олеся Герасименко, Артем Демин (artem78)"},
+		{"Slovenčina", "Jozef Říha"},
+		{"Svenska", "Niklas Bolmdahl, Jonatan Nyberg (NickWick13)"},
+		{"தமிழ்", claude},
+		{"Türkçe", claude},
+		{"Українська", "Viktor Djachenko (viteck1048)"},
+		{"Tiếng Việt", claude},
+		{"简体中文", claude},
+	};
+	const QString indent = QStringLiteral("&nbsp;&nbsp;&nbsp;&nbsp;");
+	QString html;
+	for (const auto &entry : list) {
+		html += QStringLiteral("<b>") + QString::fromUtf8(entry.language) + QStringLiteral("</b><br>") + indent
+				+ QString::fromUtf8(entry.translators).toHtmlEscaped() + QStringLiteral("<br>");
+	}
+	html += QStringLiteral("<br>") + QString::fromUtf8(claude);
+	return html;
+}
+
 QString SettingsManager::changelogText() const
 {
 	// misc/ChangeLog is mirrored by CMake from the ChangeLog in the project root

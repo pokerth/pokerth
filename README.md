@@ -68,8 +68,8 @@ share the whole engine, networking and database layer below the GUI:
 
 | Target | GUI | Status |
 | --- | --- | --- |
-| `pokerth_qml-client` | Qt Quick / QML ([src/gui/qt6-qml](src/gui/qt6-qml)) | current client, all platforms, scales from phone to desktop |
-| `pokerth_client` | Qt Widgets ([src/gui/qt](src/gui/qt)) | the classic desktop client; discontinued, 2.1.9 is its final version (bugfix builds only, currently 2.1.9.4) |
+| `pokerth_qml-client` | Qt Quick / QML ([src/gui/qt6-qml](src/gui/qt6-qml)) | current client, all platforms, scales from phone to desktop; on the desktop its **Classic mode** (Settings → User Interface → Layout) shows the familiar Qt Widgets look |
+| `pokerth_client` | Qt Widgets ([src/gui/qt](src/gui/qt)) | the old desktop client; discontinued and superseded by the QML client's Classic mode, 2.1.9 is its final version (bugfix builds only, currently 2.1.9.4) |
 
 On the server side, there are two server binaries: `pokerth_dedicated_server` for
 everybody who wants to host games, and `pokerth_official_server`, which adds the
@@ -154,8 +154,10 @@ Helper tools around the server:
 Game table, card deck and card back are three separate style categories, and
 all of them are pure data — an XML file plus its graphics, no code. The QML
 client ships 20 table themes, 11 card decks and 16 card backs in
-[data/gfx/qml](data/gfx/qml); the Qt Widgets client has its own sets in
-[data/gfx/gui](data/gfx/gui) and [data/gfx/cards](data/gfx/cards).
+[data/gfx/qml](data/gfx/qml). The Classic mode uses the widget-style sets in
+[data/gfx/gui](data/gfx/gui) and [data/gfx/cards](data/gfx/cards), which also
+contain the tables and decks from the style gallery on pokerth.net (credits in
+[data/data-copyright.txt](data/data-copyright.txt)).
 
 In the QML client "Settings" → "Style" lists the installed styles with their
 preview, imports a new one from a ZIP archive and exports any of them back into
@@ -170,9 +172,9 @@ get it into the style gallery on pokerth.net.
 ## Translations
 
 The UI is available in 29 languages. Translations live in
-[src/gui/qt6-qml/i18n](src/gui/qt6-qml/i18n) for the QML client and in
-[ts](ts) for the Qt Widgets client, as standard Qt `.ts` files that can be
-edited with Qt Linguist. New or corrected translations are very welcome as pull
+[src/gui/qt6-qml/i18n](src/gui/qt6-qml/i18n) for the QML client, Classic mode
+included, and in [ts](ts) for the discontinued Qt Widgets client, as standard
+Qt `.ts` files that can be edited with Qt Linguist. New or corrected translations are very welcome as pull
 requests.
 
 ## Contributing

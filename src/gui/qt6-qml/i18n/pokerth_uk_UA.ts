@@ -5777,4 +5777,11 @@ and disconnect from the server?</source>
         <translation>Ігнорувати</translation>
     </message>
 </context>
+<context>
+    <name>aboutPokerth</name>
+    <message>
+        <source>Translation</source>
+        <translation>Переклад</translation>
+    </message>
+</context>
 </TS>

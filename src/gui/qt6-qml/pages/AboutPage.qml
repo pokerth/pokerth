@@ -168,7 +168,10 @@ Rectangle {
 
         CustomTabBar {
             id: aboutTabBar
+            // "Translation" comes from the about dialog of the classic layout,
+            // which already has it in every language.
             model: [qsTr("About"), qsTr("Changelog"), qsTr("Project"),
+                    qsTranslate("aboutPokerth", "Translation"),
                     qsTr("Thanks to"), qsTr("License"), qsTr("Third party libs")]
         }
 
@@ -276,6 +279,11 @@ Rectangle {
                     t += role + qsTr("web client development") + "<br>"
                     return t
                 }
+            }
+
+            // Tab: Translation – translators per language
+            TextPanel {
+                text: SettingsManager.translatorsHtml()
             }
 
             // Tab: Dank an
