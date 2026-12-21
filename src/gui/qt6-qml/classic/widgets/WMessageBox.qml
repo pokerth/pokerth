@@ -26,7 +26,19 @@ WDialog {
         x: 20; y: 20
         spacing: 12
         Image { visible: mb.iconSource != ""; source: mb.iconSource; width: 32; height: 32; sourceSize.width: 32; sourceSize.height: 32 }
-        WLabel { text: mb.text; anchors.verticalCenter: parent.verticalCenter }
+        // QMessageBox: Qt::AutoText (server notices carry <br> and links) and
+        // word wrap once the text is wider than the box allows.
+        WLabel {
+            id: msgLabel
+            text: mb.text
+            textFormat: Text.AutoText
+            wrapMode: Text.WordWrap
+            width: Math.min(unwrapped.implicitWidth, 460)
+            anchors.verticalCenter: parent.verticalCenter
+            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            HoverHandler { cursorShape: msgLabel.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor }
+            WLabel { id: unwrapped; visible: false; text: mb.text; textFormat: Text.AutoText; font: msgLabel.font }
+        }
     }
     Row {
         visible: mb.question
