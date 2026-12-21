@@ -9,13 +9,28 @@ import "../components/tablelogic.js" as L
 // The game table of the widget client (gametable.ui, gameTableImpl) at its
 // native geometry (1024x621, positions dumped from the widget client).
 // Coordinates are relative to the central widget (window y - 19).
+//
+// Unlike the widget client the window is always resizable (also for styles
+// with IfFixedWindowSize, e.g. danuxi1): the 1024x602 (danuxi1: 1024x581) layout is drawn on a
+// canvas that is scaled uniformly to the window, the table picture scales
+// with it, anchored bottom centre like in the widget client.
 ApplicationWindow {
     id: table
     objectName: "classicGameTable"
-    width: 1024
-    height: 621
-    minimumWidth: ClassicStyle.table.MinimumWindowWidth || 1024
-    minimumHeight: ClassicStyle.table.MinimumWindowHeight || 621
+    readonly property bool fixedStyle: (ClassicStyle.table.IfFixedWindowSize || 0) !== 0
+    width: fixedStyle ? (ClassicStyle.table.FixedWindowWidth || 1024) : 1024
+    height: fixedStyle ? (ClassicStyle.table.FixedWindowHeight || 621) : 621
+    minimumWidth: 640
+    minimumHeight: 375
+
+    // Height of the central widget the style was made for: 602 (1024x621
+    // window), danuxi1 is fixed to 1024x600, i.e. 581. The widget layouts
+    // squeeze their spacers then; the offsets below are measured from the
+    // widget client at 581 and interpolated in between.
+    readonly property int baseHeight: Math.max(581, Math.min(602,
+        (fixedStyle ? (ClassicStyle.table.FixedWindowHeight || 621) : 621) - 19))
+    // the scaled canvas of the 1024 x baseHeight layout
+    readonly property real canvasScale: Math.min(contentItem.width / 1024, contentItem.height / baseHeight)
     title: qsTranslate("gameTable", "PokerTH 0.6-beta - The Open-Source Texas Holdem Engine")
     font.family: C.fontFamily
     font.pixelSize: C.fontPx
@@ -136,11 +151,18 @@ ApplicationWindow {
     }
 
     // ---- window background: table.png bottom centre, not scaled ----------
-    background: Item {
+    background: Rectangle {
+        color: "black"
         clip: true
         Image {
-            anchors.bottom: parent.bottom
-            anchors.horizontalCenter: parent.horizontalCenter
+            id: tableImage
+            // bottom centre of the canvas, scaled like the canvas
+            width: sourceSize.width * table.canvasScale
+            height: sourceSize.height * table.canvasScale
+            x: (parent.width - width) / 2
+            y: table.menuBar.height + canvas.y + table.baseHeight * table.canvasScale - height
+            smooth: true
+            mipmap: table.canvasScale < 1
             source: table.st.Table || ""
         }
     }
@@ -150,7 +172,9 @@ ApplicationWindow {
         implicitHeight: 19
         font.pixelSize: 12
         leftPadding: 3
-        background: Rectangle { color: table.st.MenuBgColor || "#145300" }
+        // transparent like the widget client (WA_TranslucentBackground in
+        // GameTableStyleReader::setMenuBarStyle): the table picture shows through
+        background: Item {}
         delegate: MenuBarItem {
             id: mi
             implicitHeight: 19
@@ -196,257 +220,271 @@ ApplicationWindow {
     Shortcut { sequence: "F3"; onActivated: SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? callCheckBtn.clicked() : betRaiseBtn.clicked() }
     Shortcut { sequence: "F4"; onActivated: SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? foldBtn.clicked() : allInBtn.clicked() }
 
-    // ---- the seats -------------------------------------------------------
-    readonly property var seatPos: [[416, 249], [209, 249], [2, 213], [2, 36], [209, 0],
-                                    [416, 0], [623, 0], [832, 36], [832, 213], [623, 249]]
-    Repeater {
-        model: 10
-        SeatBox {
-            x: table.seatPos[index][0]; y: table.seatPos[index][1]
-            seatId: index
-            player: table.players[index] || ({})
-            activeSeat: !!(table.players[index] && table.players[index].myTurn)
-            activePlayerCount: table.activePlayerCount
-            showBlindButtons: SettingsManager.readConfigInt("ShowBlindButtons") !== 0
-            flipside: ClassicStyle.flipside
-        }
-    }
-
-    // ---- board (groupBox_Board) -----------------------------------------
-    component BoardText: Text {
-        font.family: "DejaVu Sans"; font.bold: true; font.pixelSize: 13
-        color: table.st.BoardSmallTextColor || "#669900"
-        verticalAlignment: Text.AlignVCenter
-    }
-    BoardText { x: 212; y: 155; width: 144; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
-                horizontalAlignment: Text.AlignHCenter; text: table.str.pot }
-    BoardText { x: 212; y: 187; width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
-    BoardText { x: 289; y: 187; width: 90; height: 16; text: L.amount(GameTable.pot) }
-    BoardText { x: 212; y: 205; width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
-    BoardText { x: 289; y: 205; width: 90; height: 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
-
-    BoardText { x: 670; y: 155; width: 142; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
-                horizontalAlignment: Text.AlignHCenter
-                text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
-    BoardText { x: 670; y: 187; width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
-    BoardText { x: 743; y: 187; width: 69; height: 16; text: GameTable.gameId }
-    BoardText { x: 670; y: 205; width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
-    BoardText { x: 743; y: 205; width: 69; height: 16; text: GameTable.handNumber }
-
-    Repeater {
-        model: 5
-        Item {
-            x: 389 + index * 55; y: 154; width: 54; height: 82
-            Image {
-                source: index < 3 ? (table.st.CardHolderFlop || "") : index === 3 ? (table.st.CardHolderTurn || "") : (table.st.CardHolderRiver || "")
-            }
-            Image {
-                x: 3; y: 3; width: 48; height: 76
-                readonly property int card: GameTable.boardCards[index] !== undefined ? GameTable.boardCards[index] : -1
-                visible: card >= 0
-                source: card >= 0 ? ClassicStyle.card(card) : ""
-            }
-        }
-    }
-
-    // ---- left tool box (Hands) -------------------------------------------
     Item {
-        id: leftToolBox
-        x: 2; y: 414; width: 260; height: 188
-        visible: SettingsManager.readConfigInt("ShowLeftToolBox") !== 0
-        Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
-        GreenTabWidget {
-            x: 4; y: 4; width: 252; height: 180
-            tabs: [qsTranslate("gameTable", "Hands")]
-            Item {
-                // QLabel centring rounds up (measured)
-                Image { id: handRank; source: table.st.HandRanking || ""
-                        x: Math.ceil((parent.width - implicitWidth) / 2); y: Math.ceil((parent.height - implicitHeight) / 2) }
-            }
-        }
-    }
+        id: canvas
+        width: 1024; height: table.baseHeight
+        readonly property real squeeze: (602 - table.baseHeight) / 21
+        readonly property int dBoard: Math.round(-5 * squeeze)
+        readonly property int dControls: Math.round(-11 * squeeze)
+        readonly property int dToolBox: Math.round(-21 * squeeze)
+        readonly property var dSeat: [-11, -11, -7, -4, 0, 0, 0, -4, -7, -11].map(function(d) { return Math.round(d * squeeze) })
+        x: (parent.width - width * scale) / 2
+        y: (parent.height - height * scale) / 2
+        scale: table.canvasScale
+        transformOrigin: Item.TopLeft
 
-    // ---- controls (groupBoxControls) -------------------------------------
-    SpinBox {
-        id: betSpin
-        x: 428; y: 399; width: 73; height: 25
-        enabled: table.acts.sliderEnabled
-        editable: true
-        from: 0; to: 1000000
-        font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
-        up.indicator: Item {}
-        down.indicator: Item {}
-        leftPadding: 3; rightPadding: 3
-        background: Rectangle {
-            color: betSpin.enabled ? (table.st.BetInputBgColor || "#1D3B00") : (table.st.BetInputDisabledBgColor || "#316300")
-            border.color: betSpin.activeFocus ? palette.highlight : "#00000000"
-        }
-        contentItem: TextInput {
-            text: betSpin.displayText
-            font: betSpin.font
-            color: betSpin.enabled ? (table.st.BetInputTextColor || "#F0F0F0") : (table.st.BetInputDisabledTextColor || "#6d7b5f")
-            selectionColor: palette.highlight
-            selectedTextColor: palette.highlightedText
-            verticalAlignment: Qt.AlignVCenter
-            readOnly: !betSpin.editable
-            validator: betSpin.validator
-            inputMethodHints: Qt.ImhDigitsOnly
-            selectByMouse: true
-        }
-        onValueModified: { betSlider.value = value; table.syncButtonFromSpin() }
-        onValueChanged: table.syncButtonFromSpin()
-        Keys.onReturnPressed: betRaiseBtn.clicked()
-        Keys.onEnterPressed: betRaiseBtn.clicked()
-    }
-    ActionButton {
-        id: allInBtn
-        objectName: "pushButton_AllIn"
-        x: 501; y: 399; width: 95; height: 25
-        kind: "AllIn"
-        text: table.acts.allIn
-        fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F1" : "F4") : ""
-        checkable: table.buttonsCheckable
-        styleMode: table.buttonsCheckable ? 2 : (text === table.str.allIn ? 0 : 1)
-        onClicked: if (!checkable) table.doAllIn()
-    }
-    GreenSlider {
-        id: betSlider
-        x: 428; y: 425; width: 168; height: 15
-        enabled: table.acts.sliderEnabled
-        stepSize: 10
-        onMoved: table.syncSpinFromSlider()
-    }
-    Row {
-        x: 430; y: 441
-        spacing: 4
-        visible: SettingsManager.readConfigInt("ShowPotPercentButtons") !== 0
+        // ---- the seats -------------------------------------------------------
+        readonly property var seatPos: [[416, 249], [209, 249], [2, 213], [2, 36], [209, 0],
+                                        [416, 0], [623, 0], [832, 36], [832, 213], [623, 249]]
         Repeater {
-            model: [[qsTranslate("gameTable", "33%"), 1 / 3], [qsTranslate("gameTable", "50%"), 0.5], [qsTranslate("gameTable", "100%"), 1.0]]
-            AbstractButton {
-                id: potBtn
-                width: 52; height: 22
-                enabled: table.acts.sliderEnabled
-                hoverEnabled: true
-                focusPolicy: Qt.NoFocus
-                text: modelData[0]
-                background: Rectangle {
-                    radius: 6
-                    color: !potBtn.enabled ? "#5a8f5a" : potBtn.down ? "#3d8b40" : potBtn.hovered ? "#45a049" : "#4CAF50"
-                }
-                contentItem: Text {
-                    text: potBtn.text
-                    font.pixelSize: 11; font.bold: true; font.family: C.fontFamily
-                    color: potBtn.enabled ? "white" : "#b0d0b0"
-                    horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
-                }
-                onClicked: table.potFraction(modelData[1])
+            model: 10
+            SeatBox {
+                x: canvas.seatPos[index][0]; y: canvas.seatPos[index][1] + canvas.dSeat[index]
+                seatId: index
+                player: table.players[index] || ({})
+                activeSeat: !!(table.players[index] && table.players[index].myTurn)
+                activePlayerCount: table.activePlayerCount
+                showBlindButtons: SettingsManager.readConfigInt("ShowBlindButtons") !== 0
+                flipside: ClassicStyle.flipside
             }
         }
-    }
-    ActionButton {
-        id: betRaiseBtn
-        objectName: "pushButton_BetRaise"
-        x: 428; y: 464; width: 168; height: 43
-        kind: "BetRaise"
-        text: table.acts.betRaise
-        fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F2" : "F3") : ""
-        checkable: table.buttonsCheckable && !(ClassicTable.handState().fullBetRule)
-        styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
-        onClicked: if (!checkable) table.doBetRaise()
-    }
-    ActionButton {
-        id: callCheckBtn
-        objectName: "pushButton_CallCheck"
-        x: 428; y: 508; width: 168; height: 43
-        kind: "CheckCall"
-        text: table.acts.callCheck
-        fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F3" : "F2") : ""
-        checkable: table.buttonsCheckable
-        styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
-        onClicked: if (!checkable) table.doCallCheck()
-    }
-    ActionButton {
-        id: foldBtn
-        objectName: "pushButton_Fold"
-        x: 428; y: 552; width: 168; height: 43
-        kind: "Fold"
-        text: table.acts.fold
-        fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F4" : "F1") : ""
-        checkable: table.buttonsCheckable
-        styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
-        onClicked: if (!checkable) table.doFold()
-    }
 
-    // ---- right tool box (Log / Away / Chance, speed, break) --------------
-    Item {
-        id: rightToolBox
-        x: 762; y: 414; width: 260; height: 188
-        visible: SettingsManager.readConfigInt("ShowRightToolBox") !== 0
-        Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
-        GreenTabWidget {
-            id: rightTabs
-            x: 4; y: 4; width: 252; height: 158
-            tabs: [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away"), qsTranslate("gameTable", "Chance")]
-            ChatLog { text: GameTable.gameLog ? GameTable.gameLog.html : "" }
-            Column {
-                topPadding: 9; leftPadding: 9; spacing: 6
-                Repeater {
-                    model: [qsTranslate("gameTable", "Manual Action (default)"),
-                            qsTranslate("gameTable", "Auto-Check / Auto-Fold"),
-                            qsTranslate("gameTable", "Auto-Check / Auto-Call-Any")]
-                    RadioButton {
-                        id: rb
-                        text: modelData
-                        checked: index === [0, 2, 1][table.playingMode]
-                        onClicked: table.playingMode = [0, 2, 1][index]
-                        padding: 0
-                        spacing: 4
-                        indicator: Image {
-                            y: (rb.height - 13) / 2; width: 13; height: 13
-                            source: rb.down ? (table.st.RadioButtonPressed || "")
-                                  : rb.checked ? (rb.hovered ? table.st.RadioButtonCheckedHover : table.st.RadioButtonChecked) || ""
-                                  : (rb.hovered ? table.st.RadioButtonUncheckedHover : table.st.RadioButtonUnchecked) || ""
-                        }
-                        contentItem: Text {
-                            leftPadding: 17
-                            text: rb.text
-                            font.family: C.fontFamily; font.pixelSize: C.fontPx
-                            color: table.st.TabWidgetTextColor || "#99D500"
-                            verticalAlignment: Text.AlignVCenter
+        // ---- board (groupBox_Board) -----------------------------------------
+        component BoardText: Text {
+            font.family: "DejaVu Sans"; font.bold: true; font.pixelSize: 13
+            color: table.st.BoardSmallTextColor || "#669900"
+            verticalAlignment: Text.AlignVCenter
+        }
+        BoardText { x: 212; y: 155 + canvas.dBoard; width: 144; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+                    horizontalAlignment: Text.AlignHCenter; text: table.str.pot }
+        BoardText { x: 212; y: 187 + canvas.dBoard; width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
+        BoardText { x: 289; y: 187 + canvas.dBoard; width: 90; height: 16; text: L.amount(GameTable.pot) }
+        BoardText { x: 212; y: 205 + canvas.dBoard; width: 74; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
+        BoardText { x: 289; y: 205 + canvas.dBoard; width: 90; height: 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
+
+        BoardText { x: 670; y: 155 + canvas.dBoard; width: 142; height: 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+                    horizontalAlignment: Text.AlignHCenter
+                    text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
+        BoardText { x: 670; y: 187 + canvas.dBoard; width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
+        BoardText { x: 743; y: 187 + canvas.dBoard; width: 69; height: 16; text: GameTable.gameId }
+        BoardText { x: 670; y: 205 + canvas.dBoard; width: 70; height: 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
+        BoardText { x: 743; y: 205 + canvas.dBoard; width: 69; height: 16; text: GameTable.handNumber }
+
+        Repeater {
+            model: 5
+            Item {
+                x: 389 + index * 55; y: 154 + canvas.dBoard; width: 54; height: 82
+                Image {
+                    source: index < 3 ? (table.st.CardHolderFlop || "") : index === 3 ? (table.st.CardHolderTurn || "") : (table.st.CardHolderRiver || "")
+                }
+                Image {
+                    x: 3; y: 3; width: 48; height: 76
+                    readonly property int card: GameTable.boardCards[index] !== undefined ? GameTable.boardCards[index] : -1
+                    visible: card >= 0
+                    source: card >= 0 ? ClassicStyle.card(card) : ""
+                }
+            }
+        }
+
+        // ---- left tool box (Hands) -------------------------------------------
+        Item {
+            id: leftToolBox
+            x: 2; y: 414 + canvas.dToolBox; width: 260; height: 188
+            visible: SettingsManager.readConfigInt("ShowLeftToolBox") !== 0
+            Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
+            GreenTabWidget {
+                x: 4; y: 4; width: 252; height: 180
+                tabs: [qsTranslate("gameTable", "Hands")]
+                Item {
+                    // QLabel centring rounds up (measured)
+                    Image { id: handRank; source: table.st.HandRanking || ""
+                            x: Math.ceil((parent.width - implicitWidth) / 2); y: Math.ceil((parent.height - implicitHeight) / 2) }
+                }
+            }
+        }
+
+        // ---- controls (groupBoxControls) -------------------------------------
+        SpinBox {
+            id: betSpin
+            x: 428; y: 399 + canvas.dControls; width: 73; height: 25
+            enabled: table.acts.sliderEnabled
+            editable: true
+            from: 0; to: 1000000
+            font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
+            up.indicator: Item {}
+            down.indicator: Item {}
+            leftPadding: 3; rightPadding: 3
+            background: Rectangle {
+                color: betSpin.enabled ? (table.st.BetInputBgColor || "#1D3B00") : (table.st.BetInputDisabledBgColor || "#316300")
+                border.color: betSpin.activeFocus ? palette.highlight : "#00000000"
+            }
+            contentItem: TextInput {
+                text: betSpin.displayText
+                font: betSpin.font
+                color: betSpin.enabled ? (table.st.BetInputTextColor || "#F0F0F0") : (table.st.BetInputDisabledTextColor || "#6d7b5f")
+                selectionColor: palette.highlight
+                selectedTextColor: palette.highlightedText
+                verticalAlignment: Qt.AlignVCenter
+                readOnly: !betSpin.editable
+                validator: betSpin.validator
+                inputMethodHints: Qt.ImhDigitsOnly
+                selectByMouse: true
+            }
+            onValueModified: { betSlider.value = value; table.syncButtonFromSpin() }
+            onValueChanged: table.syncButtonFromSpin()
+            Keys.onReturnPressed: betRaiseBtn.clicked()
+            Keys.onEnterPressed: betRaiseBtn.clicked()
+        }
+        ActionButton {
+            id: allInBtn
+            objectName: "pushButton_AllIn"
+            x: 501; y: 399 + canvas.dControls; width: 95; height: 25
+            kind: "AllIn"
+            text: table.acts.allIn
+            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F1" : "F4") : ""
+            checkable: table.buttonsCheckable
+            styleMode: table.buttonsCheckable ? 2 : (text === table.str.allIn ? 0 : 1)
+            onClicked: if (!checkable) table.doAllIn()
+        }
+        GreenSlider {
+            id: betSlider
+            x: 428; y: 425 + canvas.dControls; width: 168; height: 15
+            enabled: table.acts.sliderEnabled
+            stepSize: 10
+            onMoved: table.syncSpinFromSlider()
+        }
+        Row {
+            x: 430; y: 441 + canvas.dControls
+            spacing: 4
+            visible: SettingsManager.readConfigInt("ShowPotPercentButtons") !== 0
+            Repeater {
+                model: [[qsTranslate("gameTable", "33%"), 1 / 3], [qsTranslate("gameTable", "50%"), 0.5], [qsTranslate("gameTable", "100%"), 1.0]]
+                AbstractButton {
+                    id: potBtn
+                    width: 52; height: 22
+                    enabled: table.acts.sliderEnabled
+                    hoverEnabled: true
+                    focusPolicy: Qt.NoFocus
+                    text: modelData[0]
+                    background: Rectangle {
+                        radius: 6
+                        color: !potBtn.enabled ? "#5a8f5a" : potBtn.down ? "#3d8b40" : potBtn.hovered ? "#45a049" : "#4CAF50"
+                    }
+                    contentItem: Text {
+                        text: potBtn.text
+                        font.pixelSize: 11; font.bold: true; font.family: C.fontFamily
+                        color: potBtn.enabled ? "white" : "#b0d0b0"
+                        horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                    }
+                    onClicked: table.potFraction(modelData[1])
+                }
+            }
+        }
+        ActionButton {
+            id: betRaiseBtn
+            objectName: "pushButton_BetRaise"
+            x: 428; y: 464 + canvas.dControls; width: 168; height: 43
+            kind: "BetRaise"
+            text: table.acts.betRaise
+            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F2" : "F3") : ""
+            checkable: table.buttonsCheckable && !(ClassicTable.handState().fullBetRule)
+            styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
+            onClicked: if (!checkable) table.doBetRaise()
+        }
+        ActionButton {
+            id: callCheckBtn
+            objectName: "pushButton_CallCheck"
+            x: 428; y: 508 + canvas.dControls; width: 168; height: 43
+            kind: "CheckCall"
+            text: table.acts.callCheck
+            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F3" : "F2") : ""
+            checkable: table.buttonsCheckable
+            styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
+            onClicked: if (!checkable) table.doCallCheck()
+        }
+        ActionButton {
+            id: foldBtn
+            objectName: "pushButton_Fold"
+            x: 428; y: 552 + canvas.dControls; width: 168; height: 43
+            kind: "Fold"
+            text: table.acts.fold
+            fKeyText: text !== "" ? (SettingsManager.readConfigInt("AlternateFKeysUserActionMode") ? "F4" : "F1") : ""
+            checkable: table.buttonsCheckable
+            styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
+            onClicked: if (!checkable) table.doFold()
+        }
+
+        // ---- right tool box (Log / Away / Chance, speed, break) --------------
+        Item {
+            id: rightToolBox
+            x: 762; y: 414 + canvas.dToolBox; width: 260; height: 188
+            visible: SettingsManager.readConfigInt("ShowRightToolBox") !== 0
+            Image { source: table.st.ToolBoxBackground || ""; fillMode: Image.Tile; anchors.fill: parent }
+            GreenTabWidget {
+                id: rightTabs
+                x: 4; y: 4; width: 252; height: 158
+                tabs: [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away"), qsTranslate("gameTable", "Chance")]
+                ChatLog { text: GameTable.gameLog ? GameTable.gameLog.html : "" }
+                Column {
+                    topPadding: 9; leftPadding: 9; spacing: 6
+                    Repeater {
+                        model: [qsTranslate("gameTable", "Manual Action (default)"),
+                                qsTranslate("gameTable", "Auto-Check / Auto-Fold"),
+                                qsTranslate("gameTable", "Auto-Check / Auto-Call-Any")]
+                        RadioButton {
+                            id: rb
+                            text: modelData
+                            checked: index === [0, 2, 1][table.playingMode]
+                            onClicked: table.playingMode = [0, 2, 1][index]
+                            padding: 0
+                            spacing: 4
+                            indicator: Image {
+                                y: (rb.height - 13) / 2; width: 13; height: 13
+                                source: rb.down ? (table.st.RadioButtonPressed || "")
+                                      : rb.checked ? (rb.hovered ? table.st.RadioButtonCheckedHover : table.st.RadioButtonChecked) || ""
+                                      : (rb.hovered ? table.st.RadioButtonUncheckedHover : table.st.RadioButtonUnchecked) || ""
+                            }
+                            contentItem: Text {
+                                leftPadding: 17
+                                text: rb.text
+                                font.family: C.fontFamily; font.pixelSize: C.fontPx
+                                color: table.st.TabWidgetTextColor || "#99D500"
+                                verticalAlignment: Text.AlignVCenter
+                            }
                         }
                     }
                 }
+                Item { }   // Chance: todo (MyChanceLabel)
             }
-            Item { }   // Chance: todo (MyChanceLabel)
-        }
-        Text {
-            x: 4; y: 164; width: 42; height: 20
-            text: qsTranslate("gameTable", "Speed") + ":"
-            color: table.st.SpeedTextColor || "#99D500"
-            font.family: C.fontFamily; font.pixelSize: C.fontPx
-            verticalAlignment: Text.AlignVCenter
-        }
-        Text {
-            x: 52; y: 164; width: 18; height: 20
-            text: speedSlider.value
-            color: table.st.SpeedTextColor || "#99D500"
-            font.family: C.fontFamily; font.pixelSize: C.fontPx
-            verticalAlignment: Text.AlignVCenter
-        }
-        GreenSlider {
-            id: speedSlider
-            x: 76; y: 164; width: 94; height: 20
-            from: 1; to: 11; stepSize: 1; snapMode: Slider.SnapAlways
-            value: SettingsManager.readConfigInt("GameSpeed") || 4
-            onMoved: SettingsManager.writeConfigInt("GameSpeed", value)
-        }
-        Button {
-            id: breakBtn
-            x: 176; y: 164; width: 80; height: 20
-            text: qsTranslate("gameTable", "Stop")
-            focusPolicy: Qt.NoFocus
-            palette.button: table.st.BreakLobbyButtonBgColor || "#145300"
-            palette.buttonText: enabled ? (table.st.BreakLobbyButtonTextColor || "#99D500") : (table.st.BreakLobbyButtonTextDisabledColor || "#486F3E")
+            Text {
+                x: 4; y: 164; width: 42; height: 20
+                text: qsTranslate("gameTable", "Speed") + ":"
+                color: table.st.SpeedTextColor || "#99D500"
+                font.family: C.fontFamily; font.pixelSize: C.fontPx
+                verticalAlignment: Text.AlignVCenter
+            }
+            Text {
+                x: 52; y: 164; width: 18; height: 20
+                text: speedSlider.value
+                color: table.st.SpeedTextColor || "#99D500"
+                font.family: C.fontFamily; font.pixelSize: C.fontPx
+                verticalAlignment: Text.AlignVCenter
+            }
+            GreenSlider {
+                id: speedSlider
+                x: 76; y: 164; width: 94; height: 20
+                from: 1; to: 11; stepSize: 1; snapMode: Slider.SnapAlways
+                value: SettingsManager.readConfigInt("GameSpeed") || 4
+                onMoved: SettingsManager.writeConfigInt("GameSpeed", value)
+            }
+            Button {
+                id: breakBtn
+                x: 176; y: 164; width: 80; height: 20
+                text: qsTranslate("gameTable", "Stop")
+                focusPolicy: Qt.NoFocus
+                palette.button: table.st.BreakLobbyButtonBgColor || "#145300"
+                palette.buttonText: enabled ? (table.st.BreakLobbyButtonTextColor || "#99D500") : (table.st.BreakLobbyButtonTextDisabledColor || "#486F3E")
+            }
         }
     }
 }
