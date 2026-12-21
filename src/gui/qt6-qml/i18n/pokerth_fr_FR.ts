@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Suggérer des joueurs dans vos propres parties communautaires</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Disposition</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Disposition :</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderne</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Classique (client widget)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Disposition moderne uniquement :</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Rendu logiciel – pour le matériel graphique ancien (après redémarrage)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Veuillez redémarrer PokerTH pour que les fichiers journaux y soient enregistré
         <location line="+54"/>
         <source>Send</source>
         <translation>Envoyer</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Conversations</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Conversation avec %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Aucune conversation sélectionnée</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Messages</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Messages (%1)</translation>
     </message>
 </context>
 <context>

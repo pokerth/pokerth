@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>自分のコミュニティゲームでプレイヤーを提案する</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>レイアウト</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>レイアウト:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>モダン</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>クラシック（ウィジェットクライアント）</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>モダンレイアウトのみ:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>ソフトウェアレンダリング – 古いグラフィックハードウェア向け（再起動後に有効）</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <location line="+54"/>
         <source>Send</source>
         <translation>送信</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>会話</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>%1 との会話</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>会話が選択されていません</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>メッセージ</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>メッセージ (%1)</translation>
     </message>
 </context>
 <context>
@@ -7909,6 +7953,65 @@ and go back to the lobby?</source>
     <message>
         <source>votes</source>
         <translation>投票</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>保存</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>開く</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>キャンセル</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>閉じる</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>適用</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>ヘルプ</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>はい(&amp;Y)</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>全てはい(&amp;A)</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>いいえ(&amp;N)</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>全ていいえ(&amp;O)</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>中止</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>再試行</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>無視</translation>
     </message>
 </context>
 </TS>

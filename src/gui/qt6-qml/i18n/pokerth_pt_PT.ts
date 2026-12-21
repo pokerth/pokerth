@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Sugerir jogadores nos seus próprios jogos da comunidade</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Esquema</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Esquema:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderno</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Clássico (cliente widget)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Apenas esquema moderno:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Renderização por software – para hardware gráfico antigo (após reiniciar)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Reinicie o PokerTH para que os ficheiros de registo sejam guardados nessa pasta.
         <location line="+54"/>
         <source>Send</source>
         <translation>Enviar</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Conversas</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Conversa com %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Nenhuma conversa selecionada</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Mensagens</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Mensagens (%1)</translation>
     </message>
 </context>
 <context>
@@ -8334,6 +8378,65 @@ voltar para a sala?</translation>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Você tem &lt;b&gt;%1&lt;/b&gt; %2 contra si.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; voto(s) precisos para a expulsão.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Guardar</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Abrir</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ajuda</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Sim</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Sim para &amp;todos</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Não</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;ão para todos</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Abortar</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Tentar novamente</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorar</translation>
     </message>
 </context>
 </TS>

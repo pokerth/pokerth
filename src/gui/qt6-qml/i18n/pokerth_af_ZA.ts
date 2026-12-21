@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Stel spelers voor in jou eie gemeenskapspelle</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Uitleg</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Uitleg:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klassiek (widget-kliënt)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Slegs moderne uitleg:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Sagteware-weergawe – vir ou grafiese hardeware (na herbegin)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Herbegin asseblief PokerTH sodat die loglêers daar gestoor word.</translation>
         <location line="+54"/>
         <source>Send</source>
         <translation>Stuur</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Gesprekke</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Gesprek met %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Geen gesprek gekies nie</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Boodskappe</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Boodskappe (%1)</translation>
     </message>
 </context>
 <context>
@@ -9784,6 +9828,65 @@ and go back to the lobby?</source>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Jy het &lt;b&gt;%1&lt;/b&gt; %2 teen jou.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; stem(e) nodig om te skop.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Stoor</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Open</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sluit</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Pas toe</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Hulp</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ja</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ja vir &amp;almal</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nee</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;ee vir almal</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Staak</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Probeer weer</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignoreer</translation>
     </message>
 </context>
 </TS>

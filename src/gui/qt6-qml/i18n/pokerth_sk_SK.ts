@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Navrhovať hráčov vo vlastných komunitných hrách</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Rozloženie</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Rozloženie:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderné</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klasické (widget klient)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Iba moderné rozloženie:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Softvérové vykresľovanie – pre starší grafický hardvér (po reštarte)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Reštartujte, prosím, PokerTH, aby sa súbory záznamu ukladali tam.</translati
         <location line="+54"/>
         <source>Send</source>
         <translation>Odoslať</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Konverzácie</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Konverzácia s %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Nie je vybraná žiadna konverzácia</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Správy</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Správy (%1)</translation>
     </message>
 </context>
 <context>
@@ -8150,6 +8194,65 @@ Naozaj chcete opustiť hru?</translation>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Je proti vám &lt;b&gt;%1&lt;/b&gt; %2. &lt;br&gt;&lt;b&gt;Na vykopnutie je potrebných &lt;b&gt;%3&lt;/b&gt; hlasy(ov).</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložiť</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otvoriť</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavrieť</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Použiť</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Pomocník</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>Án&amp;o</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Áno pre &amp;všetko</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nie</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Nie pre všetk&amp;o</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Prerušiť</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Skúsiť znova</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorovať</translation>
     </message>
 </context>
 </TS>

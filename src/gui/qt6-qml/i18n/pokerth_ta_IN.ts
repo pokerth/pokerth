@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>உங்கள் சமூக விளையாட்டுகளில் வீரர்களை பரிந்துரை</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>தளவமைப்பு</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>தளவமைப்பு:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>நவீன</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>பாரம்பரிய (widget கிளையண்ட்)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>நவீன தளவமைப்புக்கு மட்டும்:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>மென்பொருள் ரெண்டரிங் – பழைய கிராஃபிக்ஸ் வன்பொருளுக்கு (மறுதொடக்கத்திற்குப் பிறகு)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <location line="+54"/>
         <source>Send</source>
         <translation>அனுப்பு</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>உரையாடல்கள்</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>%1 உடன் உரையாடல்</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>உரையாடல் எதுவும் தேர்ந்தெடுக்கப்படவில்லை</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>செய்திகள்</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>செய்திகள் (%1)</translation>
     </message>
 </context>
 <context>
@@ -7716,6 +7760,65 @@ and go back to the lobby?</source>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>உங்களுக்கு எதிராக &lt;b&gt;%1&lt;/b&gt; %2 உள்ளது.&lt;br&gt;உங்களை வெளியேற்ற &lt;b&gt;%3&lt;/b&gt; ஓட்டுகள் தேவை.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>சரி</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>சேமி</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>திற</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>ரத்துசெய்</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>மூடு</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>பயன்படுத்து</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>உதவி</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;ஆம்</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>அனைத்திற்கும் &amp;ஆம்</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;இல்லை</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>அனைத்திற்கும் இ&amp;ல்லை</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>கைவிடு</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>மீண்டும் முயல்</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>புறக்கணி</translation>
     </message>
 </context>
 </TS>

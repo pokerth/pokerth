@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Πρόταση παικτών στα δικά σας παιχνίδια κοινότητας</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Διάταξη</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Διάταξη:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Μοντέρνα</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Κλασική (widget client)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Μόνο μοντέρνα διάταξη:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Απόδοση μέσω λογισμικού – για παλιό υλικό γραφικών (μετά από επανεκκίνηση)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <source>Send</source>
         <translation>Αποστολή</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Συνομιλίες</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Συνομιλία με %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Δεν έχει επιλεγεί συνομιλία</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Μηνύματα</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Μηνύματα (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -6784,6 +6828,65 @@ Would you like to overwrite it?</source>
     <message>
         <source>You should not kick yourself from this game!</source>
         <translation>Δεν χρειάζεται να διώξεις τον εαυτό σου απ&apos; το παιχνίδι!</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Αποθήκευση</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Άνοιγμα</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Άκυρο</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Κλείσιμο</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Εφαρμογή</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Βοήθεια</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ναι</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ναι σε &amp;όλα</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>Ό&amp;χι</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Όχ&amp;ι σε όλα</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Ματαίωση</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Επανάληψη</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Παράβλεψη</translation>
     </message>
 </context>
 </TS>

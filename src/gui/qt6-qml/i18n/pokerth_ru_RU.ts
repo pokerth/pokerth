@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Предлагать игроков в собственных играх сообщества</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Оформление</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Оформление:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Современное</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Классическое (виджет-клиент)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Только для современного оформления:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Программный рендеринг – для старого графического оборудования (после перезапуска)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <location line="+54"/>
         <source>Send</source>
         <translation>Отправить</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Беседы</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Беседа с %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Беседа не выбрана</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Сообщения</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Сообщения (%1)</translation>
     </message>
 </context>
 <context>

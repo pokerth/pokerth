@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Mol cluicheadairean sna geamannan coimhearsnachd agad fhèin</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Co-dhealbhachd</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Co-dhealbhachd:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Ùr-nodha</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Clasaigeach (cliant widget)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Co-dhealbhachd ùr-nodha a-mhàin:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Reandaradh bathar-bog – airson seann bhathar-cruaidh grafaigeachd (às dèidh ath-thòiseachadh)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Tòisich PokerTH às ùr ach an tèid na faidhlichean loga a shàbhaladh an-siud
         <location line="+54"/>
         <source>Send</source>
         <translation>Cuir</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Còmhraidhean</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Còmhradh le %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Cha deach còmhradh a thaghadh</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Teachdaireachdan</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Teachdaireachdan (%1)</translation>
     </message>
 </context>
 <context>
@@ -9816,6 +9860,65 @@ is tilleadh dhan lobaidh?</translation>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Tha &lt;b&gt;%1&lt;/b&gt; %2 nad aghaidh.&lt;br&gt;Tha &lt;b&gt;%3&lt;/b&gt; bhòta(ichean) a dhìth gus am faigh thu a&apos; bhròg.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>Ceart ma-thà</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Sàbhail</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Fosgail</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Dùin</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Cuir an sàs</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Cobhair</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Tha</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>“Tha” leis n&amp;a h-uile</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Chan eil</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>“Chan eil” leis na h-&amp;uile</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Sguir dheth</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Feuch a-rithist</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Leig seachad</translation>
     </message>
 </context>
 </TS>

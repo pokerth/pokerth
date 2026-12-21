@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Siūlyti žaidėjus savo bendruomenės žaidimuose</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Išdėstymas</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Išdėstymas:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modernus</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klasikinis (widget klientas)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Tik moderniam išdėstymui:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Programinis atvaizdavimas – senai grafikos įrangai (paleidus iš naujo)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Paleiskite PokerTH iš naujo, kad žurnalo failai būtų įrašomi ten.</transla
         <location line="+54"/>
         <source>Send</source>
         <translation>Siųsti</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Pokalbiai</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Pokalbis su %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Nepasirinktas joks pokalbis</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Žinutės</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Žinutės (%1)</translation>
     </message>
 </context>
 <context>

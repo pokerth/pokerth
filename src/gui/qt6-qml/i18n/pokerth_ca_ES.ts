@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Suggereix jugadors a les partides pròpies de la comunitat</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Disseny</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Disseny:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Clàssic (client widget)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Només disseny modern:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Renderitzat per programari – per a maquinari gràfic antic (després de reiniciar)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Reinicieu PokerTH perquè els fitxers de registre s&apos;hi desin.</translation>
         <location line="+54"/>
         <source>Send</source>
         <translation>Envia</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Converses</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Conversa amb %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Cap conversa seleccionada</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Missatges</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Missatges (%1)</translation>
     </message>
 </context>
 <context>
@@ -9280,6 +9324,65 @@ i tornar a la sala?</translation>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Teniu &lt;b&gt;%1&lt;/b&gt; %2 en contra.&lt;br&gt;Manquen&lt;b&gt;%3&lt;/b&gt; vot(s) per expulsar-vos.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>D&apos;acord</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Desa</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Obre</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Tanca</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplica</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ajuda</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Sí</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Sí &amp;a tot</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;No</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;o a tot</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Interromp</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Reintenta</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignora</translation>
     </message>
 </context>
 </TS>

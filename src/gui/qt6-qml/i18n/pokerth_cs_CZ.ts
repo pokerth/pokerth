@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Navrhovat hráče ve vlastních komunitních hrách</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Rozvržení</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Rozvržení:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderní</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klasické (widget klient)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Pouze moderní rozvržení:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Softwarové vykreslování – pro starší grafický hardware (po restartu)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Restartujte prosím PokerTH, aby se soubory záznamů ukládaly tam.</translatio
         <location line="+54"/>
         <source>Send</source>
         <translation>Odeslat</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Konverzace</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Konverzace s %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Není vybrána žádná konverzace</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Zprávy</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Zprávy (%1)</translation>
     </message>
 </context>
 <context>
@@ -9845,6 +9889,65 @@ Opravdu chcete opustit hru?</translation>
     <message>
         <source>Spectators</source>
         <translation>Přihlížející</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Uložit</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Otevřít</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Zavřít</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Použít</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Nápověda</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Ano</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Ano, &amp;vše</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ne</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>N&amp;e, žádné</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Zrušit</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Opakovat</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ignorovat</translation>
     </message>
 </context>
 </TS>

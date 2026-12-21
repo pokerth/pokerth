@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Spelers voorstellen in eigen communityspellen</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Indeling</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Indeling:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klassiek (widget-client)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Alleen moderne indeling:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Softwarematige weergave – voor oude grafische hardware (na herstart)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Start PokerTH opnieuw op zodat de logbestanden daar worden opgeslagen.</translat
         <location line="+54"/>
         <source>Send</source>
         <translation>Verzenden</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Gesprekken</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Gesprek met %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Geen gesprek geselecteerd</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Berichten</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Berichten (%1)</translation>
     </message>
 </context>
 <context>

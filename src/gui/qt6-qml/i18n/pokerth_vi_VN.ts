@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Gợi ý người chơi trong các màn chơi cộng đồng của bạn</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Bố cục</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Bố cục:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Hiện đại</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Cổ điển (widget client)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Chỉ bố cục hiện đại:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Kết xuất bằng phần mềm – cho phần cứng đồ họa cũ (sau khi khởi động lại)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Vui lòng khởi động lại PokerTH để các tệp nhật ký được lưu
         <location line="+54"/>
         <source>Send</source>
         <translation>Gửi</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Cuộc trò chuyện</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Trò chuyện với %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Chưa chọn cuộc trò chuyện</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Tin nhắn</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Tin nhắn (%1)</translation>
     </message>
 </context>
 <context>
@@ -9253,6 +9297,65 @@ và quay lại phòng chờ của hệ thống không?</translation>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Bạn nhận được &lt;b&gt;%1&lt;/b&gt; %2 yêu cầu đuổi bạn.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; phiếu cần để đuổi.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Lưu</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Mở</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Đóng</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Áp dụng</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Trợ giúp</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Có</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Có tất &amp;cả</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Không</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>K&amp;hông tất cả</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Hủy bỏ</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Thử lại</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Bỏ qua</translation>
     </message>
 </context>
 </TS>

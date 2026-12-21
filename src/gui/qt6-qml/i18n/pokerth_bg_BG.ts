@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Предлагай играчи в собствените игри на общността</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Оформление</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Оформление:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Модерно</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Класическо (widget клиент)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Само за модерното оформление:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Софтуерно изобразяване – за стар графичен хардуер (след рестарт)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4207,6 +4231,26 @@ Please restart PokerTH so that the log files are stored there.</source>
         <source>Send</source>
         <translation>Изпрати</translation>
     </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Разговори</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Разговор с %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Няма избран разговор</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Съобщения</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Съобщения (%1)</translation>
+    </message>
 </context>
 <context>
     <name>QObject</name>
@@ -6779,6 +6823,65 @@ Would you like to overwrite it?</source>
     <message>
         <source>You should not kick yourself from this game!</source>
         <translation>Не се самоизгонвайте от играта!</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>Добре</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Запазване</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Отваряне</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Затваряне</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Прилагане</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Помощ</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Да</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Да за &amp;всички</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Не</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Н&amp;е за всички</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Прекъсване</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Повторен опит</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Пренебрегване</translation>
     </message>
 </context>
 </TS>

@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Suxerir xogadores nas partidas propias da comunidade</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Deseño</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Deseño:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderno</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Clásico (cliente widget)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Só deseño moderno:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Renderizado por software – para hardware gráfico antigo (despois de reiniciar)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Reinicie PokerTH para que os ficheiros de historial se garden alí.</translation
         <location line="+54"/>
         <source>Send</source>
         <translation>Enviar</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Conversas</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Conversa con %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Ningunha conversa seleccionada</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Mensaxes</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Mensaxes (%1)</translation>
     </message>
 </context>
 <context>

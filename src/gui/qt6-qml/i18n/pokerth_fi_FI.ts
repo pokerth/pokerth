@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Ehdota pelaajia omissa yhteisöpeleissä</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Asettelu</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Asettelu:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Moderni</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klassinen (widget-asiakas)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Vain moderni asettelu:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Ohjelmistorenderöinti – vanhalle grafiikkalaitteistolle (uudelleenkäynnistyksen jälkeen)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Käynnistä PokerTH uudelleen, jotta lokitiedostot tallennetaan sinne.</translat
         <location line="+54"/>
         <source>Send</source>
         <translation>Lähetä</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Keskustelut</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Keskustelu: %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Keskustelua ei ole valittu</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Viestit</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Viestit (%1)</translation>
     </message>
 </context>
 <context>
@@ -8479,6 +8523,65 @@ Haluatko todella poistua pelistä?</translation>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>Sinulla on &lt;b&gt;%1&lt;/b&gt; %2 itseäsi vastaan.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; ääntä tarvitaan potkaisuun.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Tallenna</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Avaa</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peru</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Sulje</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Käytä</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Ohje</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Kyllä</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Kyllä k&amp;aikkiin</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Ei</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>E&amp;i kaikkiin</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Keskeytä</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Yritä uudelleen</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Ohita</translation>
     </message>
 </context>
 </TS>

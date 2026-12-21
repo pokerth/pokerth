@@ -1538,6 +1538,30 @@
         <source>Suggest players in your own community games</source>
         <translation>Játékosok ajánlása a saját közösségi játékaidban</translation>
     </message>
+    <message>
+        <source>Layout</source>
+        <translation>Elrendezés</translation>
+    </message>
+    <message>
+        <source>Layout:</source>
+        <translation>Elrendezés:</translation>
+    </message>
+    <message>
+        <source>Modern</source>
+        <translation>Modern</translation>
+    </message>
+    <message>
+        <source>Classic (widget client)</source>
+        <translation>Klasszikus (widget kliens)</translation>
+    </message>
+    <message>
+        <source>Modern layout only:</source>
+        <translation>Csak modern elrendezés:</translation>
+    </message>
+    <message>
+        <source>Software rendering – for old graphics hardware (after restart)</source>
+        <translation>Szoftveres renderelés – régi grafikus hardverhez (újraindítás után)</translation>
+    </message>
 </context>
 <context>
     <name>GuideOverlay</name>
@@ -4206,6 +4230,26 @@ Kérlek indítsd újra a PokerTH-t, hogy a naplófájlok oda kerüljenek.</trans
         <location line="+54"/>
         <source>Send</source>
         <translation>Küldés</translation>
+    </message>
+    <message>
+        <source>Conversations</source>
+        <translation>Beszélgetések</translation>
+    </message>
+    <message>
+        <source>Conversation with %1</source>
+        <translation>Beszélgetés: %1</translation>
+    </message>
+    <message>
+        <source>No conversation selected</source>
+        <translation>Nincs kiválasztott beszélgetés</translation>
+    </message>
+    <message>
+        <source>Messages</source>
+        <translation>Üzenetek</translation>
+    </message>
+    <message>
+        <source>Messages (%1)</source>
+        <translation>Üzenetek (%1)</translation>
     </message>
 </context>
 <context>
@@ -8083,6 +8127,65 @@ and go back to the lobby?</source>
     <message>
         <source>You have &lt;b&gt;%1&lt;/b&gt; %2 against you.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; vote(s) needed to kick.</source>
         <translation>&lt;b&gt;%1&lt;/b&gt; %2 gyűlt össze ellened.&lt;br&gt;&lt;b&gt;%3&lt;/b&gt; szavazat kell a kidobáshoz.</translation>
+    </message>
+</context>
+<context>
+    <name>QDialogButtonBox</name>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <translation>Mentés</translation>
+    </message>
+    <message>
+        <source>Open</source>
+        <translation>Megnyitás</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégse</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <translation>Bezárás</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Alkalmaz</translation>
+    </message>
+    <message>
+        <source>Help</source>
+        <translation>Súgó</translation>
+    </message>
+    <message>
+        <source>&amp;Yes</source>
+        <translation>&amp;Igen</translation>
+    </message>
+    <message>
+        <source>Yes to &amp;All</source>
+        <translation>Igen, &amp;mindre</translation>
+    </message>
+    <message>
+        <source>&amp;No</source>
+        <translation>&amp;Nem</translation>
+    </message>
+    <message>
+        <source>N&amp;o to All</source>
+        <translation>Nem, min&amp;dre</translation>
+    </message>
+    <message>
+        <source>Abort</source>
+        <translation>Megszakítás</translation>
+    </message>
+    <message>
+        <source>Retry</source>
+        <translation>Újra</translation>
+    </message>
+    <message>
+        <source>Ignore</source>
+        <translation>Mellőzés</translation>
     </message>
 </context>
 </TS>
