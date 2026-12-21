@@ -869,6 +869,16 @@ ApplicationWindow {
                                   : enabled ? (table.st.BreakLobbyButtonTextColor || "#99D500")
                                   : (table.st.BreakLobbyButtonTextDisabledColor || "#486F3E")
                 font.weight: enabled || table.breakBlink ? Font.Normal : Font.Black
+                // own label: the Fusion IconLabel has no renderType (sharp when scaled)
+                contentItem: Text {
+                    renderType: ClassicMode.tableTextRender
+                    text: breakBtn.text
+                    font: breakBtn.font
+                    color: breakBtn.palette.buttonText
+                    horizontalAlignment: Text.AlignHCenter
+                    verticalAlignment: Text.AlignVCenter
+                    elide: Text.ElideRight
+                }
             }
         }
     }
