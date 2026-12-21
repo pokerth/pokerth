@@ -418,7 +418,7 @@ ConfigFile::ConfigFile(char *argv0, bool readonly) : noWriteAccess(readonly)
 	// (In the QML client showCommunityContent additionally controls the ranking pages –
 	// which do not exist in the widget, hence exactly one switch here.) Off by default:
 	// only relevant for the few BBC/WEC admins.
-	configList.push_back(ConfigInfo("ShowCommunityContent", CONFIG_TYPE_INT, "0"));
+	configList.push_back(ConfigInfo("ShowCommunityContent", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("UseLobbyChat", CONFIG_TYPE_INT, "1"));
 	configList.push_back(ConfigInfo("UseChatCleaner", CONFIG_TYPE_INT, "0"));
 	configList.push_back(ConfigInfo("ChatCleanerHostAddress", CONFIG_TYPE_STRING, "localhost"));

@@ -8,6 +8,9 @@ import QtQuick.Controls.Fusion
 Item {
     id: gb
     property string title
+    // QGroupBox::checkable: a check box in the title; unchecked disables the content
+    property bool checkable: false
+    property bool checked: true
     // background of the parent (window or an enclosing group box)
     property color parentColor: palette.window
     // Fusion fills the frame with a faint black overlay: 239 → 236 → 233
@@ -29,12 +32,20 @@ Item {
             border.color: Qt.darker(gb.fillColor, 1.017)
         }
     }
+    WCheckBox {
+        id: titleCheck
+        visible: gb.checkable
+        x: 2; y: 0
+        text: gb.title
+        checked: gb.checked
+        onToggled: gb.checked = checked
+    }
     Text {
+        visible: !gb.checkable && text !== ""
         x: 2; y: 2
         text: gb.title
         color: gb.enabled ? palette.windowText : palette.disabled.windowText
-        visible: text !== ""
         Component.onCompleted: font = Qt.binding(function() { return gb.Window.window ? gb.Window.window.font : Qt.application.font })
     }
-    Item { id: inner; anchors.fill: parent }
+    Item { id: inner; anchors.fill: parent; enabled: !gb.checkable || gb.checked }
 }

@@ -28,8 +28,11 @@
 #include <QTimer>
 
 ClassicMode::ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent)
-	: QObject(parent), m_engine(engine), m_config(config), m_style(new ClassicStyle(config, this)), m_table(new ClassicTable(this))
+	: QObject(parent), m_engine(engine), m_config(config), m_style(new ClassicStyle(config, this)), m_table(new ClassicTable(this)),
+	  m_settings(new ClassicSettings(config, this))
 {
+	// message box icons of the style (QMessageBox look), image://classicicon/<kind>
+	m_engine->addImageProvider(QStringLiteral("classicicon"), new ClassicIconProvider);
 	// Remember the system palette before classic mode changes it, so that
 	// the modern layout gets it back after a switch.
 	DarkModeHelper::storeSystemPalette();
@@ -71,28 +74,11 @@ bool ClassicMode::softwareRenderingActive()
 	return QQuickWindow::sceneGraphBackend() == QLatin1String("software");
 }
 
-ClassicMode::~ClassicMode()
-{
-	installWidgetTranslator(false);
-}
+ClassicMode::~ClassicMode() = default;
 
 QUrl ClassicMode::rootUrl() const
 {
 	return QUrl(m_active ? QStringLiteral("qrc:/classic/ClassicMain.qml") : QStringLiteral("qrc:/pokerth.qml"));
-}
-
-void ClassicMode::installWidgetTranslator(bool install)
-{
-	if (m_translatorInstalled) {
-		QCoreApplication::removeTranslator(&m_widgetTranslator);
-		m_translatorInstalled = false;
-	}
-	if (!install || !m_config)
-		return;
-	const QString dataDir = QString::fromUtf8(m_config->readConfigString("AppDataDir").c_str());
-	const QString lang = QString::fromUtf8(m_config->readConfigString("Language").c_str());
-	if (m_widgetTranslator.load(dataDir + "translations/pokerth_" + lang))
-		m_translatorInstalled = QCoreApplication::installTranslator(&m_widgetTranslator);
 }
 
 void ClassicMode::applyPalette()
@@ -107,7 +93,8 @@ void ClassicMode::applyPalette()
 
 void ClassicMode::loadRoot()
 {
-	installWidgetTranslator(m_active);
+	// The widget client's strings are part of the QML translations
+	// (classic/tools/import_widget_translations.py); the root installs them.
 	applyPalette();
 	// Classic: glyphs from the native rasterizer like the widget client
 	// (distance field text looks different at 12 px); applies to text

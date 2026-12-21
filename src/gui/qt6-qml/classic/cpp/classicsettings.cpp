@@ -1,0 +1,422 @@
+/*****************************************************************************
+ * PokerTH - The open source texas holdem engine                             *
+ * Copyright (C) 2006-2026 PokerTH developers                                *
+ *                                                                           *
+ * This program is free software: you can redistribute it and/or modify      *
+ * it under the terms of the GNU Affero General Public License as            *
+ * published by the Free Software Foundation, either version 3 of the        *
+ * License, or (at your option) any later version.                           *
+ *                                                                           *
+ * This program is distributed in the hope that it will be useful,           *
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of            *
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the             *
+ * GNU Affero General Public License for more details.                       *
+ *                                                                           *
+ * You should have received a copy of the GNU Affero General Public License  *
+ * along with this program.  If not, see <http://www.gnu.org/licenses/>.     *
+ *****************************************************************************/
+#include "classicsettings.h"
+
+#include "configfile.h"
+#include "core/appimage_utils.h"
+#include "net/socket_startup.h"
+#include "qt/styles/cardbackstylereader.h"
+
+#include <QApplication>
+#include <QCoreApplication>
+#include <QDir>
+#include <QFileDialog>
+#include <QDomDocument>
+#include <QDomElement>
+#include <QFile>
+#include <QFileInfo>
+#include <QImageReader>
+#include <QStyle>
+#include <QUrl>
+#include <algorithm>
+#include <cstdlib>
+
+namespace
+{
+
+// enum StyleType of settingsDialogImpl
+enum { POKERTH_DISTRIBUTED_STYLE, ADDITIONAL_STYLE };
+
+const int GT_STYLE_FILE_VERSION = 3;   // POKERTH_GT_STYLE_FILE_VERSION
+const int CD_STYLE_FILE_VERSION = 2;   // POKERTH_CD_STYLE_FILE_VERSION
+
+QString wtr(const char *context, const char *text)
+{
+	return QCoreApplication::translate(context, text);
+}
+
+bool isPicture(const QString &value)
+{
+	const QString v = value.toLower();
+	return v.endsWith(".png") || v.endsWith(".jpg") || v.endsWith(".jpeg")
+		   || v.endsWith(".gif") || v.endsWith(".svg") || v.endsWith(".bmp");
+}
+
+// tag -> value of one section of a style file
+QMap<QString, QString> readSection(const QString &file, const QString &section, bool *otherSection = nullptr,
+								   const QString &other = QString())
+{
+	QMap<QString, QString> m;
+	QFile f(file);
+	if (!f.open(QIODevice::ReadOnly))
+		return m;
+	QDomDocument doc;
+	doc.setContent(f.readAll());
+	if (doc.documentElement().isNull())
+		return m;
+	if (otherSection)
+		*otherSection = !other.isEmpty() && !doc.documentElement().firstChildElement(other).isNull();
+	const QDomElement list = doc.documentElement().firstChildElement(section);
+	for (QDomElement n = list.firstChildElement(); !n.isNull(); n = n.nextSiblingElement())
+		m.insert(n.tagName(), n.attribute("value"));
+	return m;
+}
+
+QVariantMap baseEntry(const QString &file, const QString &description, const QString &maintainer, bool distributed)
+{
+	QVariantMap e;
+	e["file"] = file;
+	e["description"] = description;
+	e["maintainer"] = maintainer;
+	e["distributed"] = distributed;
+	e["type"] = distributed ? POKERTH_DISTRIBUTED_STYLE : ADDITIONAL_STYLE;
+	return e;
+}
+
+// the preview as the widget client shows it: scaled into 160x120 when it is
+// higher than 160 or wider than 120 (sic, settingsDialogImpl)
+void setPreview(QVariantMap &e, const QString &previewFile)
+{
+	e["preview"] = previewFile.isEmpty() ? QUrl() : QUrl::fromLocalFile(previewFile);
+	const QSize s = QImageReader(previewFile).size();
+	e["scalePreview"] = s.height() > 160 || s.width() > 120;
+}
+
+} // namespace
+
+ClassicSettings::ClassicSettings(boost::shared_ptr<ConfigFile> config, QObject *parent)
+	: QObject(parent), m_config(std::move(config))
+{
+}
+
+QString ClassicSettings::dataPath() const
+{
+	return m_config ? QString::fromUtf8(m_config->readConfigString("AppDataDir").c_str()) : QString();
+}
+
+// GameTableStyleReader::readStyleFile() with myW set (settings dialog):
+// fields missing against the default style, pictures that do not exist,
+// the style file version.
+QVariantMap ClassicSettings::tableStyle(const QString &file, bool distributed) const
+{
+	const QString defaultFile = dataPath() + "gfx/gui/table/default/defaulttablestyle.xml";
+	bool fallback = !QFile::exists(file);
+	const QString current = fallback ? defaultFile : file;
+	const QString dir = QFileInfo(current).absolutePath() + "/";
+
+	bool isDeck = false;
+	const QMap<QString, QString> st = readSection(current, "TableStyle", &isDeck, "CardDeck");
+	const QMap<QString, QString> def = readSection(defaultFile, "TableStyle");
+
+	QVariantMap e = baseEntry(file, st.value("StyleDescription"), st.value("StyleMaintainerName"), distributed);
+	e["fallback"] = fallback;
+	e["loaded"] = !st.isEmpty() && !isDeck;
+	if (st.isEmpty())
+		return e;
+
+	bool fieldsLeft = false, picsLeft = false;
+	for (auto it = def.constBegin(); it != def.constEnd(); ++it) {
+		const QString v = st.value(it.key());
+		if (v.isEmpty()) {
+			fieldsLeft = true;
+		} else if (isPicture(it.value()) && v != "NULL" && !QFile::exists(dir + v)) {
+			picsLeft = true;
+		}
+	}
+	const QString version = st.value("PokerTHStyleFileVersion");
+	QString tip;
+	bool ok = false;
+	if (!fieldsLeft && !picsLeft && !version.isEmpty() && version.toInt() == GT_STYLE_FILE_VERSION) {
+		ok = true;
+		tip = wtr("GameTableStyleReader", "Everything OK!");
+	} else if (!version.isEmpty() && version.toInt() != GT_STYLE_FILE_VERSION) {
+		tip = wtr("GameTableStyleReader", "This style is outdated, please contact style maintainer for this issue.");
+	} else if (picsLeft) {
+		tip = wtr("GameTableStyleReader", "Some pictures are missing, please contact style maintainer for this issue.");
+	} else if (fieldsLeft) {
+		tip = wtr("GameTableStyleReader", "Some style fields are missing, please contact style maintainer for this issue.");
+	}
+	e["ok"] = ok;
+	e["stateTip"] = tip;
+
+	// settingsDialogImpl::showCurrentGameTableStylePreview()
+	auto field = [&](const QString &k) { const QString v = st.value(k); return v.isEmpty() ? def.value(k) : v; };
+	const QString maintainerName = wtr("settingsDialogImpl", "Maintainer Name");
+	QString windows;
+	if (field("IfFixedWindowSize").toInt()) {
+		windows = "<b>" + wtr("settingsDialogImpl", "Window behavior") + ":</b> " + wtr("settingsDialogImpl", "fixed")
+				  + "<br><b>" + wtr("settingsDialogImpl", "Fixed Size") + ":</b> " + field("FixedWindowWidth") + "x"
+				  + field("FixedWindowHeight");
+	} else {
+		windows = "<b>" + wtr("settingsDialogImpl", "Window behavior") + ":</b> " + wtr("settingsDialogImpl", "scalable")
+				  + "<br><b>" + wtr("settingsDialogImpl", "Minimum Size") + ":</b> " + field("MinimumWindowWidth") + "x"
+				  + field("MinimumWindowHeight") + "<br><b>" + wtr("settingsDialogImpl", "Maximum Size") + ":</b> "
+				  + field("MaximumWindowWidth") + "x" + field("MaximumWindowHeight");
+	}
+	QString mail;
+	const QString m = st.value("StyleMaintainerEMail");
+	if (m != "NULL" && !m.isEmpty())
+		mail = "<b>" + wtr("settingsDialogImpl", "Maintainer EMail") + ":</b> " + m + "<br>";
+	e["info"] = "<b>" + maintainerName + ":</b> " + st.value("StyleMaintainerName") + "<br>" + mail + "<b>"
+				+ wtr("settingsDialogImpl", "Create Date") + ":</b> " + st.value("StyleCreateDate") + "<br>" + windows
+				+ "<br><b>" + wtr("settingsDialogImpl", "State") + ": </b>" + tip;
+	const QString preview = st.value("Preview");
+	setPreview(e, preview.isEmpty() ? QString() : dir + preview);
+	return e;
+}
+
+// CardDeckStyleReader::readStyleFile() with myW set
+QVariantMap ClassicSettings::cardDeckStyle(const QString &file, bool distributed) const
+{
+	const QString defaultFile = dataPath() + "gfx/cards/default_800x480/defaultdeckstyle_800x480.xml";
+	bool fallback = !QFile::exists(file);
+	const QString current = fallback ? defaultFile : file;
+	const QString dir = QFileInfo(current).absolutePath() + "/";
+
+	bool isTable = false;
+	const QMap<QString, QString> st = readSection(current, "CardDeck", &isTable, "TableStyle");
+	QVariantMap e = baseEntry(file, st.value("StyleDescription"), st.value("StyleMaintainerName"), distributed);
+	e["fallback"] = fallback;
+	e["loaded"] = !isTable && QFile::exists(current);
+	if (isTable)
+		return e;
+
+	bool fieldsLeft = false;
+	for (const char *k : { "StyleDescription", "StyleMaintainerName", "StyleMaintainerEMail", "StyleCreateDate",
+						   "PokerTHStyleFileVersion", "BigIndexesActionBottom" })
+		if (st.value(k).isEmpty())
+			fieldsLeft = true;
+	bool cardsLeft = !QDir(dir).exists("flipside.png");
+	for (int i = 0; i < 52 && !cardsLeft; ++i)
+		cardsLeft = !QDir(dir).exists(QString::number(i) + ".png");
+
+	const QString version = st.value("PokerTHStyleFileVersion");
+	QString tip;
+	bool ok = false;
+	if (!fieldsLeft && !cardsLeft && !version.isEmpty() && version.toInt() == CD_STYLE_FILE_VERSION) {
+		ok = true;
+		tip = wtr("CardDeckStyleReader", "Everything OK!");
+	} else if (!version.isEmpty() && version.toInt() != CD_STYLE_FILE_VERSION) {
+		tip = wtr("CardDeckStyleReader", "This style is outdated, please contact style maintainer for this issue.");
+	} else if (cardsLeft) {
+		tip = wtr("CardDeckStyleReader", "Some pictures are missing, please contact style maintainer for this issue.");
+	} else if (fieldsLeft) {
+		tip = wtr("CardDeckStyleReader", "Some style fields are missing, please contact style maintainer for this issue.");
+	}
+	e["ok"] = ok;
+	e["stateTip"] = tip;
+
+	// settingsDialogImpl::showCurrentCardDeckStylePreview()
+	QString mail;
+	const QString m = st.value("StyleMaintainerEMail");
+	if (m != "NULL" && !m.isEmpty())
+		mail = "<b>" + wtr("settingsDialogImpl", "Maintainer EMail") + ":</b> " + m + "<br>";
+	e["info"] = "<b>" + wtr("settingsDialogImpl", "Maintainer Name") + ":</b> " + st.value("StyleMaintainerName")
+				+ "<br>" + mail + "<b>" + wtr("settingsDialogImpl", "Create Date") + ":</b> " + st.value("StyleCreateDate");
+	const QString preview = st.value("Preview");
+	setPreview(e, preview.isEmpty() ? QString() : dir + preview);
+	return e;
+}
+
+QVariantMap ClassicSettings::cardBackStyle(const QString &file) const
+{
+	CardBackStyleReader r;
+	r.readStyleFile(file);
+	QVariantMap e = baseEntry(file, r.getStyleDescription(), r.getStyleMaintainerName(), true);
+	e["loaded"] = r.getLoadedSuccessfull();
+	e["ok"] = r.getState() == 0;
+	e["stateTip"] = r.getMyStateToolTipInfo();
+	e["preview"] = r.getBackside().isEmpty() ? QUrl() : QUrl::fromLocalFile(r.getBackside());
+	e["scalePreview"] = false;
+	return e;
+}
+
+namespace
+{
+void sortStyles(QVariantList &l)
+{
+	// QTreeWidget::sortItems(0, Qt::AscendingOrder)
+	std::stable_sort(l.begin(), l.end(), [](const QVariant &a, const QVariant &b) {
+		return QString::compare(a.toMap().value("description").toString(), b.toMap().value("description").toString(),
+								Qt::CaseInsensitive) < 0;
+	});
+}
+// The style XMLs (*<suffix>) in the subdirectories of dir.
+QStringList distributedStyleFiles(const QString &dir, const QString &suffix, const QStringList &excludeDirs)
+{
+	QStringList files;
+	const QDir base(dir);
+	for (const QString &sub : base.entryList(QDir::Dirs | QDir::NoDotAndDotDot, QDir::Name)) {
+		if (excludeDirs.contains(sub))
+			continue;
+		const QDir d(base.filePath(sub));
+		for (const QString &f : d.entryList({ "*" + suffix }, QDir::Files, QDir::Name))
+			files << d.filePath(f);
+	}
+	return files;
+}
+} // namespace
+
+QVariantList ClassicSettings::tableStyles() const
+{
+	QVariantList l;
+	auto add = [&](const QVariantMap &e) { if (!e.value("fallback").toBool() && e.value("loaded").toBool()) l.append(e); };
+	// Every table style below gfx/gui/table ships with PokerTH (the widget
+	// client's five plus the gallery styles); default_800x480 is Android only.
+	for (const QString &f : distributedStyleFiles(dataPath() + "gfx/gui/table", "tablestyle.xml", { "default_800x480" }))
+		add(tableStyle(f, true));
+	if (m_config)
+		for (const std::string &s : m_config->readConfigStringList("GameTableStylesList"))
+			add(tableStyle(QString::fromUtf8(s.c_str()), false));
+	sortStyles(l);
+	return l;
+}
+
+QVariantList ClassicSettings::cardDeckStyles() const
+{
+	QVariantList l;
+	for (const QString &f : distributedStyleFiles(dataPath() + "gfx/cards", "deckstyle.xml", {}) +
+								 distributedStyleFiles(dataPath() + "gfx/cards", "deckstyle_800x480.xml", {})) {
+		const QVariantMap e = cardDeckStyle(f, true);
+		if (e.value("loaded").toBool())
+			l.append(e);
+	}
+	if (m_config)
+		for (const std::string &s : m_config->readConfigStringList("CardDeckStylesList")) {
+			const QVariantMap e = cardDeckStyle(QString::fromUtf8(s.c_str()), false);
+			if (!e.value("fallback").toBool() && e.value("loaded").toBool())
+				l.append(e);
+		}
+	sortStyles(l);
+	return l;
+}
+
+QVariantList ClassicSettings::cardBackStyles() const
+{
+	QVariantList l;
+	for (const char *f : { "gfx/gui/backside/mile_high_club/milehighclubbacksidestyle.xml",
+						   "gfx/gui/backside/terminus_hotel_2/terminushotel2backsidestyle.xml",
+						   "gfx/gui/backside/bbc_anthem/bbcanthembacksidestyle.xml" }) {
+		const QVariantMap e = cardBackStyle(dataPath() + f);
+		if (e.value("loaded").toBool())
+			l.append(e);
+	}
+	sortStyles(l);
+	return l;
+}
+
+QVariantList ClassicSettings::languages() const
+{
+	// settingsDialogImpl: code, label (English name and native name)
+	static const char *langs[][3] = {
+		{ "af", "Afrikaans", "Afrikaans" }, { "bg", "Bulgarian", "Български" }, { "ca", "Catalan", "Català" },
+		{ "zhcn", "Chinese", "简体中文" }, { "cz", "Czech", "čeština" }, { "dk", "Danish", "Dansk" },
+		{ "nl", "Dutch", "Nederlands" }, { "en", "English", "English" }, { "fi", "Finnish", "suomi" },
+		{ "fr", "French", "français" }, { "gl", "Galician", "Galego" }, { "de", "German", "Deutsch" },
+		{ "gr", "Greek", "Ελληνικά" }, { "hu", "Hungarian", "Magyar" }, { "it", "Italian", "italiano" },
+		{ "jp", "Japanese", "日本語" }, { "lt", "Lithuania", "Lietuviškai" }, { "no", "Norwegian", "Norsk" },
+		{ "pl", "Polish", "polski" }, { "ptbr", "Portuguese-Brazilian", "português brasileiro" },
+		{ "ptpt", "Portuguese-Portuguese", "português português" }, { "ru", "Russian", "Pyccĸий" },
+		{ "gd", "Scottish Gaelic", "Gàidhlig" }, { "sk", "Slovak", "Slovenčina" }, { "es", "Spanish", "Español" },
+		{ "sv", "Swedish", "svenska" }, { "ta", "Tamil", "தமிழ்" }, { "tr", "Turkish", "Tϋrkçe" },
+		{ "vi", "Vietnamese", "Tiếng Việt" } };
+	QVariantList l;
+	for (const auto &lang : langs) {
+		// settingsDialogImpl::Language::getLanguageLabel()
+		const QString label = wtr("settingsDialogImpl", lang[1]) + " (" + QString::fromUtf8(lang[2]) + ")";
+		l.append(QVariantMap { { "code", QString::fromLatin1(lang[0]) }, { "label", label } });
+	}
+	return l;
+}
+
+bool ClassicSettings::hasIpv6() const { return socket_has_ipv6(); }
+bool ClassicSettings::hasSctp() const { return socket_has_sctp(); }
+bool ClassicSettings::fileExists(const QString &path) const { return !path.isEmpty() && QFileInfo(path).isFile(); }
+bool ClassicSettings::dirExists(const QString &path) const { return !path.isEmpty() && QDir(path).exists(); }
+QString ClassicSettings::localPath(const QUrl &url) const { return url.isLocalFile() ? url.toLocalFile() : url.toString(); }
+QUrl ClassicSettings::fileUrl(const QString &path) const { return path.isEmpty() ? QUrl() : QUrl::fromLocalFile(path); }
+
+void ClassicSettings::writeInt(const QString &key, int value)
+{
+	if (m_config)
+		m_config->writeConfigInt(key.toStdString(), value);
+}
+
+void ClassicSettings::writeString(const QString &key, const QString &value)
+{
+	if (m_config)
+		m_config->writeConfigString(key.toStdString(), value.toUtf8().constData());
+}
+
+void ClassicSettings::writeStringList(const QString &key, const QStringList &list)
+{
+	if (!m_config)
+		return;
+	std::list<std::string> l;
+	for (const QString &s : list)
+		l.push_back(s.toUtf8().constData());
+	m_config->writeConfigStringList(key.toStdString(), l);
+}
+
+void ClassicSettings::writeIntList(const QString &key, const QVariantList &list)
+{
+	if (!m_config)
+		return;
+	std::list<int> l;
+	for (const QVariant &v : list)
+		l.push_back(v.toInt());
+	m_config->writeConfigIntList(key.toStdString(), l);
+}
+
+void ClassicSettings::resetAndQuit()
+{
+	if (m_config)
+		m_config->deleteConfigFile();
+	std::exit(0);
+}
+
+QPixmap ClassicIconProvider::requestPixmap(const QString &id, QSize *size, const QSize &requestedSize)
+{
+	QStyle::StandardPixmap sp = QStyle::SP_MessageBoxInformation;
+	if (id == "warning")
+		sp = QStyle::SP_MessageBoxWarning;
+	else if (id == "question")
+		sp = QStyle::SP_MessageBoxQuestion;
+	else if (id == "critical")
+		sp = QStyle::SP_MessageBoxCritical;
+	// QMessageBox: PM_MessageBoxIconSize of the style
+	const int ext = QApplication::style()->pixelMetric(QStyle::PM_MessageBoxIconSize);
+	const QSize s = requestedSize.isValid() && !requestedSize.isEmpty() ? requestedSize : QSize(ext, ext);
+	const QPixmap pm = QApplication::style()->standardIcon(sp).pixmap(s);
+	if (size)
+		*size = pm.size();
+	return pm;
+}
+
+QString ClassicSettings::openFileName(const QString &title, const QString &dir, const QString &filter) const
+{
+	return QFileDialog::getOpenFileName(QApplication::activeWindow(), title, dir, filter, nullptr,
+										AppImageUtils::fileDialogOptions());
+}
+
+QString ClassicSettings::existingDirectory(const QString &title, const QString &dir) const
+{
+	return QFileDialog::getExistingDirectory(QApplication::activeWindow(), title, dir,
+											 QFileDialog::ShowDirsOnly | QFileDialog::DontResolveSymlinks
+												 | AppImageUtils::fileDialogOptions());
+}

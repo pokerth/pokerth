@@ -6,10 +6,13 @@ WDialog {
     id: mb
     property string text
     property url iconSource: ""     // QMessageBox takes it from the style (todo)
-    width: Math.max(260, row.implicitWidth + 40)
-    height: row.implicitHeight + 70
-    minimumWidth: width; maximumWidth: width
-    minimumHeight: height; maximumHeight: height
+    // fixed size from the content (separate values: min/max bound to the
+    // window's own width/height would loop)
+    readonly property int boxWidth: Math.max(260, row.implicitWidth + 40)
+    readonly property int boxHeight: row.implicitHeight + 70
+    width: boxWidth; height: boxHeight
+    minimumWidth: boxWidth; maximumWidth: boxWidth
+    minimumHeight: boxHeight; maximumHeight: boxHeight
 
     function warning(title, text) { mb.title = title; mb.text = text; open() }
 

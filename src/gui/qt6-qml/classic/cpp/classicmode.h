@@ -19,7 +19,6 @@
 #define CLASSICMODE_H
 
 #include <QObject>
-#include <QTranslator>
 #include <QUrl>
 #include <functional>
 #include <boost/shared_ptr.hpp>
@@ -29,6 +28,7 @@ class QQmlApplicationEngine;
 class QQuickWindow;
 #include "classicstyle.h"
 #include "classictable.h"
+#include "classicsettings.h"
 
 /**
  * Switches the QML client between the modern layout (qrc:/pokerth.qml) and
@@ -52,6 +52,7 @@ class ClassicMode : public QObject
 	Q_PROPERTY(bool softwareRenderingActive READ softwareRenderingActive NOTIFY softwareRenderingChanged)
 	Q_PROPERTY(ClassicStyle *style READ style CONSTANT)
 	Q_PROPERTY(ClassicTable *table READ table CONSTANT)
+	Q_PROPERTY(ClassicSettings *settings READ settings CONSTANT)
 
 public:
 	ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<ConfigFile> config, QObject *parent = nullptr);
@@ -64,6 +65,7 @@ public:
 	static bool softwareRenderingActive();
 	ClassicStyle *style() const { return m_style; }
 	ClassicTable *table() const { return m_table; }
+	ClassicSettings *settings() const { return m_settings; }
 
 	// Load the root of the current mode (once at the start).
 	void loadRoot();
@@ -81,15 +83,13 @@ signals:
 
 private:
 	QUrl rootUrl() const;
-	void installWidgetTranslator(bool install);
 
 	QQmlApplicationEngine *m_engine;
 	boost::shared_ptr<ConfigFile> m_config;
 	ClassicStyle *m_style;
 	ClassicTable *m_table;
+	ClassicSettings *m_settings;
 	bool m_active = false;
-	QTranslator m_widgetTranslator;
-	bool m_translatorInstalled = false;
 	std::function<void(QQuickWindow *)> m_rootLoaded;
 };
 

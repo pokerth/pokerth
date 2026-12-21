@@ -5,16 +5,6 @@ import QtCore
 Settings {
     property string language: StaticData.findSupportedLocale(Qt.locale().name)
 
-    property bool displayRightToolboxCheckbox: true
-    property bool displayLeftToolboxCheckbox: true
-    property bool fadeOutLosingCardsAnimationCheckbox: true
-    property bool animatedCardsCheckbox: true
-    property bool reverseFKeysOrderCheckbox: false
-    property bool showBlindButtonsCheckbox: true
-    property bool showOwnCardsOnMouseClickCheckbox: false
-    property bool disableSplashScreenOnStartupCheckbox: false
-    property bool doNotTranslatePokerTermsCheckbox: true
-
     property bool tableZoomEnabled: true
 
     // Keep seats of players who have left the table (disconnect, kick, leave,
@@ -23,7 +13,12 @@ Settings {
     // without the free seat (the boxes move up).
     property bool keepEmptySeats: true
 
+    // Runtime copy of the ConfigFile key "ShowCommunityContent", which the
+    // classic mode and the widgets client read as well (pokerth.qml syncs it at
+    // start, GuiSettings writes both). communityContentMigrated: the value
+    // stored here before was taken over into the ConfigFile once.
     property bool showCommunityContent: true
+    property bool communityContentMigrated: false
 
     // Forum news (newspaper icon in the top bar with a counter of unread posts,
     // list + post view). Independent of the community content: the forum is the
@@ -50,12 +45,4 @@ Settings {
     property bool guideOn: false
     property bool guideOffered: false
     property string guideSeen: "{}"
-
-    // From the networkTab ColumnLayout
-    property bool showCountryFlagOnAvatarCheckbox: true
-    property bool showNetworkStatusColorOnAvatarCheckbox: true
-    property bool focusBetInputOnTurnCheckbox: false
-    property bool preventAccidentalCallAfterBigRaiseCheckbox: true
-    property bool doNotHideIgnoredPlayerAvatarsCheckbox: false
-    property bool showLobbyChatCheckbox: true
 }

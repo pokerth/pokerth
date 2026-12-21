@@ -22,6 +22,24 @@
         <file>widgets/WDialogButtonBox.qml</file>
         <file>dialogs/NewGameDialog.qml</file>
         <file>dialogs/ChangeBlindsDialog.qml</file>
+        <file>dialogs/SettingsDialog.qml</file>
+        <file>dialogs/settings/SettingsPage.qml</file>
+        <file>dialogs/settings/SettingsPageInterface.qml</file>
+        <file>dialogs/settings/SettingsPageStyle.qml</file>
+        <file>dialogs/settings/SettingsPageSound.qml</file>
+        <file>dialogs/settings/SettingsPageLocalGame.qml</file>
+        <file>dialogs/settings/SettingsPageNetworkGame.qml</file>
+        <file>dialogs/settings/SettingsPageInternetGame.qml</file>
+        <file>dialogs/settings/SettingsPageNicks.qml</file>
+        <file>dialogs/settings/SettingsPageLog.qml</file>
+        <file>dialogs/settings/SettingsPageFactory.qml</file>
+        <file>widgets/WLineEdit.qml</file>
+        <file>widgets/WComboBox.qml</file>
+        <file>widgets/WSlider.qml</file>
+        <file>widgets/WLine.qml</file>
+        <file>widgets/WTabWidget.qml</file>
+        <file>widgets/WTreeWidget.qml</file>
+        <file>widgets/WNavList.qml</file>
         <file>widgets/WListWidget.qml</file>
         <file>widgets/WMessageBox.qml</file>
     </qresource>

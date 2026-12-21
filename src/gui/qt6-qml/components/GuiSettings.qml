@@ -313,7 +313,10 @@ Rectangle {
                         objectName: "showCommunityContentCheckbox"
                         text: qsTr("Show community content")
                         checked: Config.Parameters.showCommunityContent
-                        onCheckedChanged: Config.Parameters.showCommunityContent = checked
+                        onCheckedChanged: {
+                            Config.Parameters.showCommunityContent = checked
+                            if (SettingsManager) SettingsManager.writeConfigInt("ShowCommunityContent", checked ? 1 : 0)
+                        }
                     }
 
                     // Preselected source for table info and player stats.
@@ -399,6 +402,46 @@ Rectangle {
                         text: qsTr("Disable emoji reactions")
                         configKey: "DisableEmojiReactions"
                         defaultChecked: false
+                    }
+
+                    ConfigCheckBox {
+                        objectName: "dontHideAvatarsOfIgnoredCheckbox"
+                        text: qsTranslate("settingsDialog", "Do not hide avatars of players which are on the ignore list")
+                        configKey: "DontHideAvatarsOfIgnored"
+                        defaultChecked: false
+                    }
+
+                    // Options of the classic layout (widget client look) – one
+                    // option set for both layouts; the modern layout ignores
+                    // these, so they are shown greyed out (desktop only).
+                    ColumnLayout {
+                        id: classicOnly
+                        Layout.fillWidth: true
+                        Layout.topMargin: 16
+                        visible: typeof ClassicMode !== "undefined" && ClassicMode && ClassicMode.available
+                        readonly property bool active: visible && ClassicMode.active
+                        spacing: 0
+
+                        Label {
+                            Layout.fillWidth: true
+                            text: qsTr("Classic layout only:")
+                            color: Config.StaticData.palette.secondary.col200
+                            font.pointSize: 12
+                            wrapMode: Text.WordWrap
+                        }
+                        ConfigCheckBox { objectName: "classicShowLeftToolBoxCheckbox"; enabled: classicOnly.active
+                                         text: qsTranslate("settingsDialog", "Show left toolbox"); configKey: "ShowLeftToolBox" }
+                        ConfigCheckBox { objectName: "classicShowRightToolBoxCheckbox"; enabled: classicOnly.active
+                                         text: qsTranslate("settingsDialog", "Show right toolbox"); configKey: "ShowRightToolBox" }
+                        ConfigCheckBox { objectName: "classicShowCardsChanceMonitorCheckbox"; enabled: classicOnly.active
+                                         text: qsTranslate("settingsDialog", "Show cards chance monitor"); configKey: "ShowCardsChanceMonitor" }
+                        ConfigCheckBox { objectName: "classicShowCountryFlagCheckbox"; enabled: classicOnly.active
+                                         text: qsTranslate("settingsDialog", "Show country flag in the corner of avatar"); configKey: "ShowCountryFlagInAvatar" }
+                        ConfigCheckBox { objectName: "classicUseLobbyChatCheckbox"; enabled: classicOnly.active
+                                         text: qsTranslate("settingsDialog", "Show lobby chat"); configKey: "UseLobbyChat" }
+                        ConfigCheckBox { objectName: "classicSoftwareRenderingCheckbox"; enabled: classicOnly.active
+                                         text: qsTr("Software rendering – for old graphics hardware (after restart)")
+                                         configKey: "QmlSoftwareRendering"; defaultChecked: false }
                     }
                     } // ColumnLayout
                 }

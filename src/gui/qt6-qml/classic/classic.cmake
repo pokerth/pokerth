@@ -9,6 +9,8 @@ list(APPEND POKERTH_QML_CLIENT_SRC
     classic/cpp/classicmode.cpp
     classic/cpp/classicstyle.cpp
     classic/cpp/classictable.cpp
+    classic/cpp/classicsettings.cpp
+    ../qt/styles/cardbackstylereader.cpp
     ../qt/qttools/darkmodehelper.cpp)
 
 qt_add_resources(POKERTH_QML_CLIENT_SRC classic/classic.qrc)

@@ -6,12 +6,17 @@ import "components"
 import "pages"
 import "dialogs"
 import "components/classic.js" as C
+import "../config" as Config
 
 // Classic mode: the start window of the widget client (startwindow.ui,
 // startWindowImpl). Further windows (game table, lobby, dialogs) are
 // separate windows as in the widget client.
 ApplicationWindow {
     id: startWindow
+    // One translation source: the QML client's .qm (the widget strings are
+    // imported there), installed for the configured language as pokerth.qml does.
+    Component.onCompleted: LanguageManager.switchLanguage(
+        Config.StaticData.configLanguageToLocale(SettingsManager ? SettingsManager.language : ""))
     objectName: "classicStartWindow"
 
     width: 450
@@ -41,6 +46,7 @@ ApplicationWindow {
         onAccepted: startWindow.startNewLocalGame(values())
     }
     function closeGameTable() {
+        if (gameTableLoader.item) gameTableLoader.item.saveGeometry()
         GameTable.endLocalGame()
         gameTableLoader.active = false
         startWindow.show()
@@ -58,7 +64,7 @@ ApplicationWindow {
     function createNetworkGame() { console.log("[classic] create network game: todo") }
     function joinNetworkGame() { console.log("[classic] join network game: todo") }
     function showLogs() { console.log("[classic] logs: todo") }
-    function showSettings() { settingsDialog.open() }
+    function showSettings() { settingsDialog.openDialog(false) }
     function showAbout() { console.log("[classic] about: todo") }
 
     menuBar: StartMenuBar {
@@ -159,27 +165,7 @@ ApplicationWindow {
         }
     }
 
-    // Temporary until the classic settings dialog exists: the way back
-    // to the modern layout.
-    Dialog {
-        id: settingsDialog
-        title: "Settings"
-        anchors.centerIn: parent
-        modal: true
-        standardButtons: Dialog.Close
-        Column {
-            CheckBox {
-                text: "Classic mode (widget layout)"
-                checked: true
-                onToggled: if (!checked) ClassicMode.setActive(false)
-            }
-            CheckBox {
-                objectName: "softwareRenderingCheck"
-                text: qsTr("Software rendering (old graphics hardware, after restart)")
-                checked: ClassicMode.softwareRendering
-                onToggled: ClassicMode.softwareRendering = checked
-            }
-        }
-    }
+    // settingsDialogImpl (the start window's "Configure PokerTH ...")
+    SettingsDialog { id: settingsDialog }
 
 }

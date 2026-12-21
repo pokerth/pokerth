@@ -19,6 +19,7 @@
         <file>components/SettingsHeader.qml</file>
         <file>components/AppCheckBox.qml</file>
         <file>components/ConfigCheckBox.qml</file>
+        <file>components/ClassicOnlyChoice.qml</file>
         <file>components/RankingFilterField.qml</file>
         <file>components/CustomButton.qml</file>
         <file>components/CustomCheckBox.qml</file>
@@ -187,7 +188,7 @@
         <file>resources/power.svg</file>
         <file>resources/Inter-VariableFont.ttf</file>
         <file>resources/Inter-OFL.txt</file>
-        <file>resources/NotoColorEmoji.ttf</file>
+        <file alias="resources/NotoColorEmoji.ttf">../../../data/fonts/NotoColorEmoji.ttf</file>
         <file>resources/NotoColorEmoji-OFL.txt</file>
         <file>resources/cards-simple-attribution.txt</file>
         <file>resources/minus.svg</file>
@@ -198,20 +199,20 @@
         <file>resources/settings.svg</file>
         <file>resources/spade.svg</file>
         <file>resources/speaker.svg</file>
-        <file>resources/sounds/default/allin.wav</file>
-        <file>resources/sounds/default/bet.wav</file>
-        <file>resources/sounds/default/blinds_raises_level1.wav</file>
-        <file>resources/sounds/default/blinds_raises_level2.wav</file>
-        <file>resources/sounds/default/blinds_raises_level3.wav</file>
-        <file>resources/sounds/default/call.wav</file>
-        <file>resources/sounds/default/check.wav</file>
-        <file>resources/sounds/default/dealtwocards.wav</file>
-        <file>resources/sounds/default/fold.wav</file>
-        <file>resources/sounds/default/lobbychatnotify.wav</file>
-        <file>resources/sounds/default/onlinegameready.wav</file>
-        <file>resources/sounds/default/playerconnected.wav</file>
-        <file>resources/sounds/default/raise.wav</file>
-        <file>resources/sounds/default/yourturn.wav</file>
+        <file alias="resources/sounds/default/allin.wav">../../../data/sounds/default/allin.wav</file>
+        <file alias="resources/sounds/default/bet.wav">../../../data/sounds/default/bet.wav</file>
+        <file alias="resources/sounds/default/blinds_raises_level1.wav">../../../data/sounds/default/blinds_raises_level1.wav</file>
+        <file alias="resources/sounds/default/blinds_raises_level2.wav">../../../data/sounds/default/blinds_raises_level2.wav</file>
+        <file alias="resources/sounds/default/blinds_raises_level3.wav">../../../data/sounds/default/blinds_raises_level3.wav</file>
+        <file alias="resources/sounds/default/call.wav">../../../data/sounds/default/call.wav</file>
+        <file alias="resources/sounds/default/check.wav">../../../data/sounds/default/check.wav</file>
+        <file alias="resources/sounds/default/dealtwocards.wav">../../../data/sounds/default/dealtwocards.wav</file>
+        <file alias="resources/sounds/default/fold.wav">../../../data/sounds/default/fold.wav</file>
+        <file alias="resources/sounds/default/lobbychatnotify.wav">../../../data/sounds/default/lobbychatnotify.wav</file>
+        <file alias="resources/sounds/default/onlinegameready.wav">../../../data/sounds/default/onlinegameready.wav</file>
+        <file alias="resources/sounds/default/playerconnected.wav">../../../data/sounds/default/playerconnected.wav</file>
+        <file alias="resources/sounds/default/raise.wav">../../../data/sounds/default/raise.wav</file>
+        <file alias="resources/sounds/default/yourturn.wav">../../../data/sounds/default/yourturn.wav</file>
         <file>resources/square.svg</file>
         <file>resources/startWindowBackground.png</file>
         <file>resources/tableGreen.png</file>

@@ -18,8 +18,44 @@ ApplicationWindow {
     id: table
     objectName: "classicGameTable"
     readonly property bool fixedStyle: (ClassicStyle.table.IfFixedWindowSize || 0) !== 0
-    width: fixedStyle ? (ClassicStyle.table.FixedWindowWidth || 1024) : 1024
-    height: fixedStyle ? (ClassicStyle.table.FixedWindowHeight || 621) : 621
+    // gameTableImpl::restoreGameTableGeometry(): full screen, or the saved size
+    // when it lies within the style's minimum/maximum size, otherwise the
+    // style's (fixed or minimum) size. Unlike the widget client the saved size
+    // also applies to fixed-size styles, as the classic table always scales.
+    function styleNum(k, d) { var v = parseInt(ClassicStyle.table[k]); return isNaN(v) ? d : v }
+    readonly property size initialSize: {
+        var minW = styleNum("MinimumWindowWidth", 1024), minH = styleNum("MinimumWindowHeight", 621)
+        var maxW = styleNum("MaximumWindowWidth", 1980), maxH = styleNum("MaximumWindowHeight", 1200)
+        var w = SettingsManager.readConfigInt("GameTableWidthSave"), h = SettingsManager.readConfigInt("GameTableHeightSave")
+        if (w >= minW && w <= maxW && h >= minH && h <= maxH) {
+            // clamped to the available desktop like the widget client (not
+            // for the 800x600 virtual screen of the offscreen UI tests)
+            if (Qt.platform.pluginName === "offscreen") return Qt.size(w, h)
+            return Qt.size(Math.min(w, Screen.desktopAvailableWidth || w), Math.min(h, Screen.desktopAvailableHeight || h))
+        }
+        if (fixedStyle)
+            return Qt.size(styleNum("FixedWindowWidth", 1024), styleNum("FixedWindowHeight", 621))
+        return Qt.size(Math.max(1024, minW), Math.max(621, minH))
+    }
+    width: initialSize.width
+    height: initialSize.height
+    Component.onCompleted: {
+        width = initialSize.width; height = initialSize.height     // fixed from now on
+        if (SettingsManager.readConfigInt("GameTableFullScreenSave"))
+            table.visibility = Window.FullScreen
+    }
+    // gameTableImpl::saveGameTableGeometry()
+    function saveGeometry() {
+        var cs = ClassicMode.settings
+        if (table.visibility === Window.FullScreen) {
+            cs.writeInt("GameTableFullScreenSave", 1)
+        } else {
+            cs.writeInt("GameTableFullScreenSave", 0)
+            cs.writeInt("GameTableHeightSave", table.height)
+            cs.writeInt("GameTableWidthSave", table.width)
+        }
+        SettingsManager.saveConfig()
+    }
     minimumWidth: 640
     minimumHeight: 375
 

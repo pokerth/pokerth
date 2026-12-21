@@ -287,6 +287,16 @@ ApplicationWindow {
         Config.Parameters.language = Config.StaticData.configLanguageToLocale(
                     SettingsManager ? SettingsManager.language : "")
         LanguageManager.switchLanguage(Config.Parameters.language)
+        // "Show community content" lives in the ConfigFile (shared with the classic
+        // mode); the value formerly kept only in Parameters is taken over once.
+        if (SettingsManager) {
+            if (!Config.Parameters.communityContentMigrated) {
+                SettingsManager.writeConfigInt("ShowCommunityContent", Config.Parameters.showCommunityContent ? 1 : 0)
+                Config.Parameters.communityContentMigrated = true
+            } else {
+                Config.Parameters.showCommunityContent = SettingsManager.readConfigInt("ShowCommunityContent") !== 0
+            }
+        }
         // Initialise dark/light mode from the stored preference. "Automatic"
         // (2) follows the system – the value comes from C++ (darkmode.h) and is
         // updated by systemDarkSync when the system theme changes.
