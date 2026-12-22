@@ -65,9 +65,16 @@ RUN wget -q https://github.com/protocolbuffers/protobuf/releases/download/v21.12
     && ldconfig \
     && rm -rf protobuf-src protobuf-all-21.12.tar.gz protobuf-build
 
+# Like .github/workflows/appimage.yml, which installs the packages fresh on
+# every run: the apt layer above stays cached (Boost/Protobuf build on it),
+# this one brings it up to date per build (build_appimage_*.sh passes a new
+# APT_REFRESH every time).
+ARG APT_REFRESH=0
+RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /opt/pokerth
 
-# Build-Kontext muss das Projekt-Root sein (docker build -f ... <projekt-root>)
+# Build context: the committed project tree (build_appimage_*.sh: git archive HEAD)
 COPY . .
 
 # --- PokerTH Qt-Widgets-Client bauen (System-Qt via apt) ---
