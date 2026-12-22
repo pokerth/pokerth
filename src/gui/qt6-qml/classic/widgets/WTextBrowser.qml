@@ -33,14 +33,27 @@ Rectangle {
     function updateBar() { vbar = edit.implicitHeight > flick.height }
 
     // QTextBrowser keeps the end in view only while it is scrolled to the end:
-    // a reader who scrolled back is not pulled down by every new line.
+    // a reader who scrolled back is not pulled down by every new line. As the
+    // modern ChatBox: following is decided by the reader's own gestures only
+    // (the Flickable's own position fix-up on a height change - a new line,
+    // a line wrapping when the translate symbol appears - must not count),
+    // and every height change re-pins the end or restores the reading
+    // position (the text is replaced completely with every line).
     property bool _follow: true
-    property bool _scrolling: false
-    function scrollToEnd() {
-        if (!tb._follow) return
-        tb._scrolling = true
-        flick.contentY = Math.max(0, flick.contentHeight - flick.height)
-        tb._scrolling = false
+    property real _savedY: 0
+    function scrollToEnd() { _follow = true; _pin() }
+    function _pin() { if (tb._follow) flick.contentY = Math.max(0, flick.contentHeight - flick.height) }
+    function _keep() {
+        if (!autoScroll || flick.moving || bar.pressed)
+            return
+        if (_follow) { _pin(); Qt.callLater(_pin) }    // before and after the polish
+        else flick.contentY = Math.min(_savedY, Math.max(0, flick.contentHeight - flick.height))
+    }
+    function _gestureStarted() { _follow = false }
+    function _gestureEnded() {
+        _savedY = flick.contentY
+        _follow = flick.contentY >= flick.contentHeight - flick.height - 4
+        if (_follow) _pin()
     }
 
     Flickable {
@@ -51,10 +64,15 @@ Rectangle {
         contentHeight: edit.implicitHeight
         boundsBehavior: Flickable.StopAtBounds
         clip: true
-        ScrollBar.vertical: WScrollBar { policy: tb.vbar ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
-        onHeightChanged: Qt.callLater(tb.updateBar)
-        onContentYChanged: if (!tb._scrolling)
-            tb._follow = contentY >= contentHeight - height - 2
+        ScrollBar.vertical: WScrollBar {
+            id: bar
+            policy: tb.vbar ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff
+            onPressedChanged: pressed ? tb._gestureStarted() : tb._gestureEnded()
+        }
+        onHeightChanged: { Qt.callLater(tb.updateBar); tb._keep() }
+        onContentHeightChanged: tb._keep()
+        onMovementStarted: tb._gestureStarted()
+        onMovementEnded: tb._gestureEnded()
 
         TextEdit {
             id: edit
@@ -80,5 +98,5 @@ Rectangle {
             }
         }
     }
-    onTextChanged: if (autoScroll) Qt.callLater(scrollToEnd)
+    onTextChanged: Qt.callLater(_keep)
 }

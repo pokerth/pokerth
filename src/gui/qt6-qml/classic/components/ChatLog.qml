@@ -26,36 +26,40 @@ ScrollView {
     background: Rectangle { color: view.st.ChatLogBgColor || "#1D3B00" }
     ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
     // like QTextBrowser: new lines keep the end in view only while the log is
-    // scrolled to the end; scrolled back, it stays where the reader is
+    // scrolled to the end; scrolled back, it stays where the reader is. As
+    // WTextBrowser / the modern ChatBox: following is decided by the reader's
+    // gestures only, every height change (a new line, a line wrapping for the
+    // translate symbol) re-pins the end or restores the reading position.
     property bool follow: true
-    property bool scrolling: false
     property real readY: 0
-    // only the reader's own scrolling decides (the content's growth moves the
-    // scroll bar's position, not contentY)
+    readonly property Flickable flick: contentItem
+    function pin() { if (follow && flick) flick.contentY = Math.max(0, flick.contentHeight - flick.height) }
+    function keep() {
+        if (!flick || flick.moving || view.ScrollBar.vertical.pressed)
+            return
+        if (follow) { pin(); Qt.callLater(pin) }
+        else flick.contentY = Math.min(readY, Math.max(0, flick.contentHeight - flick.height))
+    }
+    function gestureStarted() { follow = false }
+    function gestureEnded() {
+        if (!flick) return
+        readY = flick.contentY
+        follow = flick.contentY >= flick.contentHeight - flick.height - 4
+        if (follow) pin()
+    }
     Connections {
-        target: view.contentItem
-        function onContentYChanged() {
-            if (view.scrolling) return
-            var f = view.contentItem
-            view.readY = f.contentY
-            view.follow = f.contentY >= f.contentHeight - f.height - 2
-        }
+        target: view.flick
+        function onContentHeightChanged() { view.keep() }
+        function onHeightChanged() { view.keep() }
+        function onMovementStarted() { view.gestureStarted() }
+        function onMovementEnded() { view.gestureEnded() }
     }
     Component.onCompleted: area.text = text
     onTextChanged: {
         translateHover.reset()
-        scrolling = true
         area.text = text
-        scrolling = false
         // deferred (layout first); the view may be gone by then (layout switch)
-        Qt.callLater(function() {
-            var f = view ? view.contentItem : null
-            if (!f) return
-            view.scrolling = true
-            var end = Math.max(0, f.contentHeight - f.height)
-            f.contentY = view.follow ? end : Math.min(view.readY, end)
-            view.scrolling = false
-        })
+        Qt.callLater(function() { if (view) view.keep() })
     }
     ScrollBar.vertical: ScrollBar {
         parent: view
@@ -64,6 +68,7 @@ ScrollView {
         width: 15
         policy: ScrollBar.AsNeeded
         visible: size < 1.0
+        onPressedChanged: pressed ? view.gestureStarted() : view.gestureEnded()
         contentItem: Rectangle {
             radius: 1
             color: view.st.ChatLogScrollBarHandleBgColor || "#176400"
