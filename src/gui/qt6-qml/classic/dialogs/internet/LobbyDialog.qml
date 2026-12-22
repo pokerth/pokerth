@@ -369,6 +369,7 @@ ApplicationWindow {
             x: 10; y: 22; width: 396; height: 170
             // (Lobby.chatLog: the dependency on new lines)
             text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
+            chatTranslator: Lobby.chatTranslator
             onLinkActivated: function(link) { Qt.openUrlExternally(link) }
         }
         WLineEdit {

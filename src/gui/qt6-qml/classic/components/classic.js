@@ -2,9 +2,25 @@
 // Helpers of the classic mode (the layout of the widget client).
 
 // The application font of the widget client (pokerth.cpp, QApplication style
-// sheet): Nimbus Sans L 12px on Linux, 12px on Windows, 11px on macOS.
-var fontFamily = Qt.platform.os === "linux" ? "Nimbus Sans L" : ""
-var fontPx = Qt.platform.os === "osx" || Qt.platform.os === "macos" ? 11 : 12
+// sheet): Nimbus Sans L 12px on Linux, the system font with 12px on Windows and
+// 11px on macOS. Never an empty family: Windows resolves "" to the bitmap font
+// "MS Sans Serif", and every text layout then logs "Failed to compute
+// left/right minimum bearings".
+var isMac = Qt.platform.os === "osx" || Qt.platform.os === "macos"
+var fontFamily = Qt.platform.os === "linux" ? "Nimbus Sans L" : Qt.application.font.family
+var fontPx = isMac ? 11 : 12
+
+// The game table fonts per platform (GameTableStyleReader's constructor):
+// font1 for the chat/log and the tabs, font2 (bold) for names, money, the
+// board texts, the bet value and the action buttons.
+var tf = Qt.platform.os === "windows"
+    ? { font1: "Arial", font2: "DejaVu Sans", cash: 11, set: 11, name: 11,
+        smallBoard: 13, bigBoard: 18, button: 14, betValue: 11 }
+    : isMac
+    ? { font1: "Lucida Grande", font2: "Lucida Grande", cash: 10, set: 10, name: 11,
+        smallBoard: 13, bigBoard: 17, button: 12, betValue: 10 }
+    : { font1: "Nimbus Sans L", font2: "DejaVu Sans", cash: 10, set: 10, name: 11,
+        smallBoard: 13, bigBoard: 17, button: 12, betValue: 10 }
 
 // "&1 Start Local Game" → rich text with the underlined mnemonic, as the
 // widget client draws it ("&&" is a literal "&").

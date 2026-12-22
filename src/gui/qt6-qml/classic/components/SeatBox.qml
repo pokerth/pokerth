@@ -1,4 +1,5 @@
 import QtQuick
+import "classic.js" as C
 
 // A player seat of the widget table (groupBox0..9 in gametable.ui) with the
 // geometry of the widget client: seats 0-2, 8, 9 are bottom seats (name at
@@ -23,6 +24,10 @@ Item {
     readonly property var st: ClassicStyle.table
     readonly property bool present: player && player.name !== undefined && player.name !== ""
     readonly property bool playerActive: present && !!player.active
+    // getCurrentSeatState(): SEAT_STAYONTABLE (knocked out, still seated) and
+    // SEAT_AUTOFOLD (connection lost) draw the avatar at 40 % and the nick
+    // with alpha 80 (MyAvatarLabel / MyNameLabel "transparent")
+    readonly property bool faded: present && (!playerActive || !!player.offline)
     readonly property int rawAction: present ? (player.rawAction || 0) : 0
 
     width: 190
@@ -76,7 +81,7 @@ Item {
     Image {
         x: g.avatar[0]; y: g.avatar[1]; width: 50; height: 50
         visible: seat.present
-        opacity: player.offline ? 0.4 : 1.0
+        opacity: seat.faded ? 0.4 : 1.0
         fillMode: Image.PreserveAspectFit
         source: seat.present ? (player.avatar && player.avatar !== "" ? player.avatar : (st.DefaultAvatar || "")) : ""
     }
@@ -135,7 +140,7 @@ Item {
         x: g.set[0]; y: g.set[1]; width: 104; height: 14
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
+        font.family: C.tf.font2; font.pixelSize: C.tf.set; font.bold: true
         color: st.PlayerBetTextColor || "#FFFF00"
         text: seat.playerActive && player.bet > 0 ? "$" + Number(player.bet).toLocaleString(Qt.locale("en_US"), "f", 0) : ""
     }
@@ -145,7 +150,7 @@ Item {
         renderType: ClassicMode.tableTextRender
         x: g.cash[0]; y: g.cash[1]; width: 104; height: g.cashH
         verticalAlignment: Text.AlignVCenter
-        font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
+        font.family: C.tf.font2; font.pixelSize: C.tf.cash; font.bold: true
         color: st.PlayerCashTextColor || "#FFFF00"
         opacity: player.offline ? 0.4 : 1.0
         text: seat.present && (seat.playerActive || player.stack > 0)
@@ -158,9 +163,9 @@ Item {
         x: g.name[0]; y: g.name[1]; width: 104; height: 14
         verticalAlignment: Text.AlignVCenter
         elide: Text.ElideRight
-        font.family: "DejaVu Sans"; font.pixelSize: 11; font.bold: true
+        font.family: C.tf.font2; font.pixelSize: C.tf.name; font.bold: true
         color: st.PlayerNickTextColor || "#F0F0F0"
-        opacity: player.offline ? 0.4 : 1.0
+        opacity: seat.faded ? 80 / 255 : 1.0
         text: seat.present ? player.name : ""
         visible: !seat.nameHidden
     }

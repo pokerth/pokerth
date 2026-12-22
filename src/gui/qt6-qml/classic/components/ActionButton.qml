@@ -1,4 +1,5 @@
 import QtQuick
+import "classic.js" as C
 import QtQuick.Controls.Fusion
 
 // MyActionButton of the widget table with the style sheet of
@@ -46,8 +47,8 @@ AbstractButton {
             anchors.centerIn: parent
             horizontalAlignment: Text.AlignHCenter
             text: btn.text
-            font.family: "DejaVu Sans"
-            font.pixelSize: 12
+            font.family: C.tf.font2
+            font.pixelSize: C.tf.button
             font.bold: true
             color: btn.styleMode === 2 && !btn.isShowMyCards
                    ? (btn.st[btn.kind + "ButtonCheckableTextColor"] || "#F0F0F0")
@@ -58,7 +59,7 @@ AbstractButton {
             x: btn.kind === "AllIn" || btn.isShowMyCards ? 6 : 8
             y: btn.kind === "AllIn" || btn.isShowMyCards ? 6 : 15
             text: btn.isShowMyCards ? (Qt.platform.os === "android" ? "" : "F5") : btn.fKeyText
-            font.family: "DejaVu Sans"
+            font.family: C.tf.font2
             font.pixelSize: 9
             color: btn.st.FKeyIndicatorColor || "#FFFFFF"
             opacity: 0.5

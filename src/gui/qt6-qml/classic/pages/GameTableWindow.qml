@@ -187,10 +187,18 @@ ApplicationWindow {
         betSpin.value = Math.max(t, betSlider.from)
     }
     // gameTableImpl::spinBoxBetValueChanged(): spin box → button text
-    function syncButtonFromSpin() {
+    function syncButtonFromSpin() { syncButtonFromValue(betSpin.value) }
+    // QSpinBox::keyboardTracking: a typed amount reaches the button with every
+    // key, not only when the spin box loses the focus - otherwise a click on
+    // Raise right after typing (the field keeps the focus) sends the old value.
+    function syncButtonFromText(t) {
+        var v = parseInt(String(t).replace(/[^0-9]/g, ""))
+        if (!isNaN(v)) syncButtonFromValue(v)
+    }
+    function syncButtonFromValue(value) {
         if (!acts.sliderEnabled || acts.betRaise === "") return
         var head = acts.betRaise.split("\n")[0]
-        var v = Math.max(betSlider.from, Math.min(betSpin.value, betSlider.to))
+        var v = Math.max(betSlider.from, Math.min(value, betSlider.to))
         var a = acts; a.betRaise = head + "\n" + L.amount(v); acts = a
     }
     function potFraction(f) {
@@ -420,7 +428,7 @@ ApplicationWindow {
         Text {
             y: 32; width: 32; height: 14
             horizontalAlignment: Text.AlignHCenter
-            font.family: "DejaVu Sans"; font.pixelSize: 12; font.bold: true
+            font.family: C.tf.font2; font.pixelSize: 12; font.bold: true
             color: table.st.MenuTextColor || "#99D500"
             text: GameTable.spectatorCount
         }
@@ -540,7 +548,7 @@ ApplicationWindow {
         // ---- board (groupBox_Board) -----------------------------------------
         component BoardText: Text {
             renderType: ClassicMode.tableTextRender
-            font.family: "DejaVu Sans"; font.bold: true; font.pixelSize: 13
+            font.family: C.tf.font2; font.bold: true; font.pixelSize: C.tf.smallBoard
             color: table.st.BoardSmallTextColor || "#669900"
             verticalAlignment: Text.AlignVCenter
         }
@@ -564,14 +572,14 @@ ApplicationWindow {
                                          + "/" + s + "/" + encodeURIComponent(GameTable.winningHandText) : ""
             }
         }
-        BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: table.sdLayout ? 20 : 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+        BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: table.sdLayout ? 20 : 32; font.pixelSize: C.tf.bigBoard; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter; text: table.potBlinkHidden ? "" : table.str.pot }
         BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
         BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 11 : 16; text: L.amount(GameTable.pot) }
         BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 10 : 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
         BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 10 : 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
 
-        BoardText { x: 670 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 142; height: table.sdLayout ? 20 : 32; font.pixelSize: 17; color: table.st.BoardBigTextColor || "#669900"
+        BoardText { x: 670 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 142; height: table.sdLayout ? 20 : 32; font.pixelSize: C.tf.bigBoard; color: table.st.BoardBigTextColor || "#669900"
                     horizontalAlignment: Text.AlignHCenter
                     text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
         BoardText { x: 670 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 70; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
@@ -625,6 +633,7 @@ ApplicationWindow {
                 Item {
                     ChatLog {
                         width: parent.width; height: parent.height - 25
+                        chatTranslator: table.netMode ? GameTable.chatTranslator : null
                         text: table.netMode ? C.colorNicks(GameTable.chatLog, C.nickColor(table.st.ChatLogBgColor || "#1D3B00")).join("<br>") : ""
                     }
                     TextField {
@@ -634,7 +643,7 @@ ApplicationWindow {
                         enabled: !table.guest
                         text: table.guest ? qsTranslate("gameTableImpl", "Chat is only available to registered players.") : ""
                         maximumLength: 120
-                        font.family: C.fontFamily; font.pixelSize: table.st.ChatLogTextSize || 11
+                        font.family: C.tf.font1; font.pixelSize: table.st.ChatLogTextSize || 11
                         color: table.st.ChatLogTextColor || "#F0F0F0"
                         leftPadding: 2; rightPadding: 26; topPadding: 2; bottomPadding: 0
                         background: Rectangle {
@@ -659,11 +668,12 @@ ApplicationWindow {
         // ---- controls (groupBoxControls) -------------------------------------
         SpinBox {
             id: betSpin
+            objectName: "spinBox_betValue"
             x: 428 + canvas.ox(0.5); y: 399 + canvas.dControls + canvas.ey; width: 73; height: 25
             enabled: table.acts.sliderEnabled
             editable: true
             from: 0; to: 1000000
-            font.family: "DejaVu Sans"; font.pixelSize: 10; font.bold: true
+            font.family: C.tf.font2; font.pixelSize: C.tf.betValue; font.bold: true
             up.indicator: Item {}
             down.indicator: Item {}
             leftPadding: 3; rightPadding: 3
@@ -681,13 +691,16 @@ ApplicationWindow {
                 verticalAlignment: Qt.AlignVCenter
                 readOnly: !betSpin.editable
                 validator: betSpin.validator
+                onTextEdited: table.syncButtonFromText(text)
                 inputMethodHints: Qt.ImhDigitsOnly
                 selectByMouse: true
+                // on the input itself: it would otherwise take Return as its
+                // own "accepted" and the spin box would never see it
+                Keys.onReturnPressed: betRaiseBtn.clicked()
+                Keys.onEnterPressed: betRaiseBtn.clicked()
             }
             onValueModified: { betSlider.value = value; table.syncButtonFromSpin() }
             onValueChanged: table.syncButtonFromSpin()
-            Keys.onReturnPressed: betRaiseBtn.clicked()
-            Keys.onEnterPressed: betRaiseBtn.clicked()
         }
         ActionButton {
             id: allInBtn

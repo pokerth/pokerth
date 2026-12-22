@@ -77,55 +77,17 @@ Item {
     }
 
     // ── The translate symbol only on the line under the mouse cursor ──────
-    // The history is ONE rich text document (not a ListView), so a "line" is
-    // the index in chatModel. The entries are joined with <br> and are thus present
-    // in the document separated by line separators (U+2028): the
-    // line index at a position = the number of separators before it. chatModel
-    // entries themselves never contain line breaks (one chat line = one
-    // entry), so the mapping is 1:1.
-    // _hoverFrom/_hoverTo cache the range of the currently marked line, so that
-    // only the (cheap) position query is needed per mouse movement and not
-    // counting through the whole history.
-    property int _hoverFrom: -1
-    property int _hoverTo: -1
-
-    function _isLineSep(code) { return code === 0x2028 || code === 0x2029 }
-
-    function _updateHoverLine(x, y) {
-        if (!chatTranslator)
-            return
-        // While something is selected, do NOT write into the document: showing/
-        // hiding the symbol replaces msgText.text completely and would destroy the
-        // selection (or a drag in progress).
-        if (msgText.selectedText.length > 0)
-            return
-        var pos = msgText.positionAt(x, y)
-        if (pos >= _hoverFrom && pos <= _hoverTo)
-            return                       // still the same line
-        var all = msgText.getText(0, msgText.length)
-        var line = 0, from = 0, i
-        for (i = 0; i < pos && i < all.length; ++i) {
-            if (_isLineSep(all.charCodeAt(i))) { ++line; from = i + 1 }
-        }
-        var to = all.length
-        for (i = pos; i < all.length; ++i) {
-            if (_isLineSep(all.charCodeAt(i))) { to = i; break }
-        }
-        _hoverFrom = from
-        _hoverTo = to
-        chatTranslator.setHoveredLine(line)
+    // (shared with the classic layout: ChatTranslateHover)
+    property ChatTranslateHover translateHover: ChatTranslateHover {
+        translator: root.chatTranslator
+        textEdit: msgText
     }
-
-    function _clearHoverLine() {
-        _hoverFrom = -1
-        _hoverTo = -1
-        if (chatTranslator)
-            chatTranslator.setHoveredLine(-1)
-    }
+    function _updateHoverLine(x, y) { translateHover.update(x, y) }
+    function _clearHoverLine() { translateHover.clear() }
 
     // A new message (or a symbol being shown/hidden) shifts all
     // positions behind it → discard the cached line range.
-    onChatModelChanged: { _hoverFrom = -1; _hoverTo = -1 }
+    onChatModelChanged: translateHover.reset()
 
     // If the box disappears (a page change lobby/waiting room – both hang off the
     // same translator), a symbol would otherwise stay on the line the mouse
@@ -438,10 +400,7 @@ Item {
                         }
                         // The globe symbol is a pseudo link "pokerthtranslate:<id>".
                         // Do NOT open it externally, but have the line translated.
-                        if (link.indexOf("pokerthtranslate:") === 0) {
-                            if (root.chatTranslator)
-                                root.chatTranslator.requestTranslation(
-                                    parseInt(link.substring(17)))
+                        if (root.translateHover.handleLink(link)) {
                             // The tap on the symbol must not leave a (yellow) text selection
                             // behind – a selection stays possible otherwise, though.
                             // callLater: clean up after the line has been re-rendered.

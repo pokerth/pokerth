@@ -23,6 +23,7 @@
 #include "qt/qttools/darkmodehelper.h"
 
 #include <QApplication>
+#include <QFontDatabase>
 #include <QQmlApplicationEngine>
 #include <QQuickWindow>
 #include <QTimer>
@@ -36,6 +37,14 @@ ClassicMode::ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<Config
 	// Remember the system palette before classic mode changes it, so that
 	// the modern layout gets it back after a switch.
 	DarkModeHelper::storeSystemPalette();
+	// The table's bold font (GameTableStyleReader's font2) as the widget client
+	// registers it in pokerth.cpp - Windows has no DejaVu Sans of its own.
+	if (m_config) {
+		const QString fontFile = QString::fromUtf8(m_config->readConfigString("AppDataDir").c_str())
+								 + QStringLiteral("fonts/DejaVuSans-Bold.ttf");
+		if (QFontDatabase::families().indexOf(QStringLiteral("DejaVu Sans")) < 0)
+			QFontDatabase::addApplicationFont(fontFile);
+	}
 	m_active = available() && m_config && m_config->readConfigInt("QmlClassicMode") != 0;
 }
 

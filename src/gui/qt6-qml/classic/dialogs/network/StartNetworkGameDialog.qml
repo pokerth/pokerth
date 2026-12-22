@@ -89,6 +89,7 @@ WDialog {
         WTextBrowser {
             id: textBrowser_ChatDisplay; objectName: "textBrowser_ChatDisplay"
             text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
+            chatTranslator: Lobby.chatTranslator
             onLinkActivated: function(link) { Qt.openUrlExternally(link) }
         }
         WLineEdit {

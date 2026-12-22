@@ -22,7 +22,7 @@ Item {
 
     signal tabClicked(int index)
 
-    FontMetrics { id: fm; font.family: C.fontFamily; font.pixelSize: 11 }
+    FontMetrics { id: fm; font.family: C.tf.font1; font.pixelSize: 11 }
     function tabWidth(i) { return Math.ceil(fm.advanceWidth(tw.tabs[i])) + 20 }
     function tabX(i) { var x = 5; for (var k = 0; k < i; ++k) x += tabWidth(k); return x }
 
@@ -81,7 +81,7 @@ Item {
                 anchors.horizontalCenterOffset: (sel && !tw.onlyOne ? ((first ? 0 : 1) - (last ? 0 : 1)) : 0) - (tw.onlyOne ? 1 : 0)
                 anchors.verticalCenterOffset: 1   // measured against the widget client
                 text: tw.tabs[index]
-                font.family: C.fontFamily
+                font.family: C.tf.font1
                 font.pixelSize: 11
                 color: tw.textColor
             }
