@@ -352,7 +352,7 @@ Rectangle {
                 text: postPage.translateError
                 horizontalAlignment: Text.AlignRight
                 elide: Text.ElideRight
-                color: Config.Theme.colorDanger
+                color: Config.Theme.colorDangerText
                 font.pixelSize: Config.Theme.fontSizeCaption
             }
         }

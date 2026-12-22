@@ -25,7 +25,9 @@ Rectangle {
         text: qsTr("Admin")
         font.pixelSize: 10
         font.bold: true
-        color: badge.adminColor
+        // the text a step darker (light) / lighter (dark) than the badge
+        // tone: readable on its tinted ground in both modes
+        color: Config.Theme.isDark ? "#81c784" : "#1b5e20"
     }
 
     MouseArea {

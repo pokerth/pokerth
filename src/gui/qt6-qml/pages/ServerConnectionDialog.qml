@@ -307,7 +307,7 @@ Rectangle {
                         Layout.preferredHeight: Config.Theme.touchTarget
                         font.family: Config.StaticData.loadedFont.font.family
                         color: Config.StaticData.palette.secondary.col200
-                        placeholderTextColor: Config.StaticData.palette.secondary.col400
+                        placeholderTextColor: Config.Theme.colorTextMuted
                         background: Rectangle {
                             color: Config.StaticData.palette.secondary.col600
                             border.color: Config.StaticData.palette.secondary.col500
@@ -324,7 +324,7 @@ Rectangle {
                         Layout.preferredHeight: Config.Theme.touchTarget
                         font.family: Config.StaticData.loadedFont.font.family
                         color: Config.StaticData.palette.secondary.col200
-                        placeholderTextColor: Config.StaticData.palette.secondary.col400
+                        placeholderTextColor: Config.Theme.colorTextMuted
                         background: Rectangle {
                             color: Config.StaticData.palette.secondary.col600
                             border.color: Config.StaticData.palette.secondary.col500

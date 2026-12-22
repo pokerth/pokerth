@@ -144,7 +144,7 @@ QtObject {
     })
     readonly property var _light: ({
         secondary: { col100:"#1d222b", col200:"#394150", col300:"#576378",
-                     col400:"#7787a3", col500:"#a0acc4", col600:"#dce2ec", col700:"#e3e8f0" }
+                     col400:"#66758f", col500:"#a0acc4", col600:"#dce2ec", col700:"#e3e8f0" }
     })
     property var palette: isDark ? _dark : _light
 

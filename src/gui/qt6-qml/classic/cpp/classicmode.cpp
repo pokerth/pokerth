@@ -95,10 +95,24 @@ void ClassicMode::applyPalette()
 	if (m_active) {
 		DarkModeHelper::applyPalette(m_config.get());
 	} else {
-		QApplication::setPalette(DarkModeHelper::createLightPalette());
+		QPalette pal = DarkModeHelper::createLightPalette();
+		if (m_modernLink.isValid()) {
+			pal.setColor(QPalette::Link, m_modernLink);
+			pal.setColor(QPalette::LinkVisited, m_modernLink);
+		}
+		QApplication::setPalette(pal);
 	}
 	m_style->reload();
 	emit paletteChanged();
+}
+
+void ClassicMode::setModernLinkColor(const QColor &color)
+{
+	if (color == m_modernLink)
+		return;
+	m_modernLink = color;
+	if (!m_active)
+		applyPalette();
 }
 
 QVariantMap ClassicMode::paletteMap() const

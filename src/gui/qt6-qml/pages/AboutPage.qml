@@ -236,7 +236,10 @@ Rectangle {
                         id: projectLink
                         Layout.alignment: Qt.AlignRight
                         Layout.bottomMargin: 12
-                        textFormat: Text.RichText
+                        // StyledText: only there Text.linkColor applies (RichText
+                        // took Qt's palette blue, unreadable on the dark ground)
+                        textFormat: Text.StyledText
+                        linkColor: Config.Theme.colorLink
                         text: "<a href='https://www.pokerth.net'>https://www.pokerth.net</a>"
                         font.pixelSize: Config.Theme.fontSizeBody
 

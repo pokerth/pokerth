@@ -605,7 +605,7 @@ Popup {
                         font.pixelSize: 13
                         color: Config.StaticData.palette.secondary.col100
                         placeholderText: qsTr("Message …")
-                        placeholderTextColor: Config.StaticData.palette.secondary.col400
+                        placeholderTextColor: Config.Theme.colorTextMuted
                         selectByMouse: true
                         background: Rectangle {
                             color: Config.Theme.colorField

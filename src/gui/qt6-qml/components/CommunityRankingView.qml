@@ -429,7 +429,7 @@ Rectangle {
                                                               : qsTr("No matches."))
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        color: view.errorText !== "" ? "#d05050"
+        color: view.errorText !== "" ? Config.Theme.colorDangerText
                                      : Config.StaticData.palette.secondary.col300
         font.pixelSize: Config.Theme.fontSizeBody
     }

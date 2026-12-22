@@ -532,7 +532,7 @@ Rectangle {
         text: playerView.errorText
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        color: "#d05050"
+        color: Config.Theme.colorDangerText
         font.pixelSize: Config.Theme.fontSizeBody
     }
 }

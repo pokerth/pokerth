@@ -192,7 +192,7 @@ Rectangle {
                         Layout.bottomMargin: 4
                         wrapMode: Text.Wrap
                         text: qsTr("Translation uses an external service (Google Translate, or MyMemory as a fallback). Nothing is sent until you tap the symbol of a message or a forum post; the target language is the one selected above.")
-                        color: Config.StaticData.palette.secondary.col400
+                        color: Config.Theme.colorTextMuted
                         font.pointSize: 10
                     }
 

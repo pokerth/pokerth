@@ -168,7 +168,7 @@ Rectangle {
                         placeholderText: qsTr("IP address or hostname")
                         font.family: Config.StaticData.loadedFont.font.family
                         color: Config.StaticData.palette.secondary.col100
-                        placeholderTextColor: Config.StaticData.palette.secondary.col400
+                        placeholderTextColor: Config.Theme.colorTextMuted
                         background: Rectangle {
                             radius: 6
                             color: Config.StaticData.palette.secondary.col600
@@ -268,7 +268,7 @@ Rectangle {
                         placeholderText: qsTr("Name of the profile")
                         font.family: Config.StaticData.loadedFont.font.family
                         color: Config.StaticData.palette.secondary.col100
-                        placeholderTextColor: Config.StaticData.palette.secondary.col400
+                        placeholderTextColor: Config.Theme.colorTextMuted
                         // Profile name = XML tag name in serverprofiles.xml: it must start
                         // with a letter, followed by letters/digits (as in the
                         // Qt widgets client), so that both clients share the same file.

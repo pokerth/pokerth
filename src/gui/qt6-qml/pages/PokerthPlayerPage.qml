@@ -381,7 +381,7 @@ Rectangle {
                                 text: qsTr("#%1").arg(gameRow.modelData.place)
                                 Layout.preferredWidth: 40
                                 color: gameRow.modelData.place === 1
-                                       ? Config.Theme.colorAccent
+                                       ? Config.Theme.colorAccentText
                                        : Config.StaticData.palette.secondary.col100
                                 font.pixelSize: Config.Theme.fontSizeBody
                                 font.bold: gameRow.modelData.place === 1
@@ -449,7 +449,7 @@ Rectangle {
         text: playerPage.errorText
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        color: "#d05050"
+        color: Config.Theme.colorDangerText
         font.pixelSize: Config.Theme.fontSizeBody
     }
 }

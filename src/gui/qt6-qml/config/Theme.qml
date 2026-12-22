@@ -123,7 +123,7 @@ QtObject {
     readonly property color colorBackground:    isDark ? "#1d222b" : "#e3e8f0"   // col700
     readonly property color colorSurface:       isDark ? "#394150" : "#dce2ec"   // col600
     readonly property color colorSurfaceMid:    isDark ? "#576378" : "#a0acc4"   // col500
-    readonly property color colorSurfaceLight:  isDark ? "#7787a3" : "#7787a3"   // col400
+    readonly property color colorSurfaceLight:  isDark ? "#7787a3" : "#66758f"   // col400
 
     // ── Surface roles: page background vs. content box ───────────────────────
     // The direction flips between the modes, so a common
@@ -156,6 +156,13 @@ QtObject {
     // Accent (poker gold — used for active player, chips, highlights)
     readonly property color colorAccent:        "#E3C800"
     readonly property color colorAccentDim:     "#b09a00"
+    // Gold as TEXT on the page/box ground: on the light ground the bright gold
+    // is unreadable (1.3:1), so a dark gold there (4.5:1 and more).
+    readonly property color colorAccentText:    isDark ? colorAccent : "#7a6400"
+    // Links in rich text (chat, about, forum): Qt's palette blue #0000ff is
+    // unreadable on the dark ground; pokerth.qml hands this to the
+    // application palette, from which rich text takes its link colour.
+    readonly property color colorLink:          isDark ? "#7cb4ff" : "#1a5fb4"
 
     // Action timeout progress bar: a slim bar with a contour + a shadow.
     // A blue fill (a bit brighter in the self box), a dark "empty" track.
@@ -164,7 +171,10 @@ QtObject {
     readonly property color colorTimeoutTrack:   "#0e1a30"
 
     // Semantic
-    readonly property color colorDanger:        "#e05050"
+    readonly property color colorDanger:        isDark ? "#e05050" : "#b3261e"
+    // Error TEXT on the page and the boxes: the badge red is too dark for text
+    // on the dark surfaces (2.7:1), so a lighter red there.
+    readonly property color colorDangerText:    isDark ? "#f28b82" : "#b3261e"
     readonly property color colorSuccess:       "#50c878"
 
     // ── Action colours (fold / check-call / bet-raise / all-in) ──────────────

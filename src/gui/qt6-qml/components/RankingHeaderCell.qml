@@ -25,7 +25,7 @@ AppLabel {
 
     text: label + (active ? (ascending ? "  ▲" : "  ▼") : "")
     color: (active || hover.hovered)
-           ? Config.Theme.colorAccent
+           ? Config.Theme.colorAccentText
            : Config.StaticData.palette.secondary.col200
     font.pixelSize: Config.Theme.fontSizeCaption
     font.bold: true

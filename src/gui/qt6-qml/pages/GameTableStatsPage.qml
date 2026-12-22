@@ -454,7 +454,7 @@ Rectangle {
                             Layout.preferredWidth: tableStatsPage.compact ? 48 : 60
                             // Highlight the top 3 of the overall ranking.
                             color: statsDelegate.modelData.rank_pos <= 3
-                                   ? Config.Theme.colorAccent
+                                   ? Config.Theme.colorAccentText
                                    : Config.StaticData.palette.secondary.col100
                             font.pixelSize: Config.Theme.fontSizeBody
                             font.bold: statsDelegate.modelData.rank_pos <= 3
@@ -465,7 +465,7 @@ Rectangle {
                             Layout.fillWidth: true
                             elide: Text.ElideRight
                             // Clickable → player page (by player_id, otherwise username).
-                            color: nickHover.hovered ? Config.Theme.colorAccent
+                            color: nickHover.hovered ? Config.Theme.colorAccentText
                                                      : Config.StaticData.palette.secondary.col100
                             font.pixelSize: Config.Theme.fontSizeBody
                             font.underline: nickHover.hovered
@@ -538,7 +538,7 @@ Rectangle {
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
                 color: tableStatsPage.errorText !== ""
-                       ? "#d05050" : Config.StaticData.palette.secondary.col300
+                       ? Config.Theme.colorDangerText : Config.StaticData.palette.secondary.col300
                 font.pixelSize: Config.Theme.fontSizeBody
             }
         }

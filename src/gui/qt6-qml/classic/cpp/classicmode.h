@@ -20,6 +20,7 @@
 
 #include <QObject>
 #include <QUrl>
+#include <QColor>
 #include <QVariantMap>
 #include <functional>
 #include <boost/shared_ptr.hpp>
@@ -103,6 +104,10 @@ public:
 	Q_INVOKABLE void setActive(bool active);
 	// Re-apply the widget palette after a dark mode change (classic only).
 	Q_INVOKABLE void applyPalette();
+	// The modern client's link colour (Theme.colorLink, per dark/light):
+	// rich text (chat, about, forum) takes its links from the application
+	// palette, whose default blue is unreadable on the dark modern ground.
+	Q_INVOKABLE void setModernLinkColor(const QColor &color);
 
 signals:
 	void activeChanged();
@@ -116,6 +121,7 @@ private:
 	QQmlApplicationEngine *m_engine;
 	boost::shared_ptr<ConfigFile> m_config;
 	ClassicStyle *m_style;
+	QColor m_modernLink;
 	ClassicTable *m_table;
 	ClassicSettings *m_settings;
 	ClassicFormGeometry *m_forms;

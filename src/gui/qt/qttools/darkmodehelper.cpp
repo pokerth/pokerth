@@ -130,7 +130,10 @@ QPalette DarkModeHelper::createDarkPalette()
 	darkPalette.setColor(QPalette::Disabled, QPalette::WindowText, disabledText);
 	darkPalette.setColor(QPalette::Disabled, QPalette::Text, disabledText);
 	darkPalette.setColor(QPalette::Disabled, QPalette::ButtonText, disabledText);
-	darkPalette.setColor(QPalette::Disabled, QPalette::HighlightedText, disabledText);
+	// a selection in a disabled view: grey like Fusion's, not the active
+	// blue (the grey disabled text on it would be unreadable)
+	darkPalette.setColor(QPalette::Disabled, QPalette::Highlight, QColor(80, 80, 80));
+	darkPalette.setColor(QPalette::Disabled, QPalette::HighlightedText, QColor(160, 160, 160));
 	darkPalette.setColor(QPalette::Disabled, QPalette::Base, disabledBackground);
 	darkPalette.setColor(QPalette::Disabled, QPalette::Window, disabledBackground);
 	darkPalette.setColor(QPalette::Disabled, QPalette::Button, disabledBackground);

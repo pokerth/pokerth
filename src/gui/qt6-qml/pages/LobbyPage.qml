@@ -1575,7 +1575,7 @@ Rectangle {
                     border.width: 1
                     Behavior on border.color { ColorAnimation { duration: 140 } }
                 }
-                placeholderTextColor: Config.StaticData.palette.secondary.col400
+                placeholderTextColor: Config.Theme.colorTextMuted
                 Keys.onReturnPressed: joinPasswordPopup.doJoin()
             }
 

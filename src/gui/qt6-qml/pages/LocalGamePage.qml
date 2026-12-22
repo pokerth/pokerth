@@ -175,7 +175,7 @@ Rectangle {
                         Label {
                             Layout.leftMargin: 28
                             text: localGamePagePage.blindsSummary()
-                            color: Config.StaticData.palette.secondary.col400
+                            color: Config.Theme.colorTextMuted
                             font.pixelSize: 12
                             wrapMode: Text.WordWrap
                             Layout.fillWidth: true

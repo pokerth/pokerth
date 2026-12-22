@@ -47,7 +47,18 @@ Rectangle {
         columnWidths = w
     }
     onRowsChanged: if (resizeToContents) fitColumns()
-    onCurrentRowChanged: if (currentRow >= 0) view.positionViewAtIndex(currentRow, ListView.Contain)
+    // QAbstractItemView::scrollTo(): the current row is kept in view – also
+    // when it was set while the list had no size yet (a dialog that is filled
+    // before it is shown)
+    // (the rows are of equal height; the room of the horizontal bar does not count)
+    function ensureCurrentVisible() {
+        if (currentRow < 0 || view.height <= 0) return
+        var h = view.height - view.hbarHeight
+        var top = view.originY + currentRow * rowHeight
+        if (top < view.contentY) view.contentY = top
+        else if (top + rowHeight > view.contentY + h) view.contentY = top + rowHeight - h
+    }
+    onCurrentRowChanged: Qt.callLater(ensureCurrentVisible)
     onHeadersChanged: if (resizeToContents) fitColumns()
 
     function iconOf(row, c) {
@@ -113,8 +124,13 @@ Rectangle {
         flickableDirection: Flickable.AutoFlickIfNeeded
         // QAbstractScrollArea: a scroll bar stays visible while the content
         // overflows and takes its room from the viewport
-        readonly property int vbarWidth: contentHeight > height ? 14 : 0
+        readonly property int vbarWidth: contentHeight > height - (tv.totalWidth > width ? 14 : 0) ? 14 : 0
+        readonly property int hbarHeight: tv.totalWidth > width - vbarWidth ? 14 : 0
         contentWidth: Math.max(width - vbarWidth, tv.totalWidth)
+        // the horizontal bar lies over the last row: that room is no viewport
+        bottomMargin: hbarHeight
+        onHeightChanged: Qt.callLater(tv.ensureCurrentVisible)
+        onCountChanged: Qt.callLater(tv.ensureCurrentVisible)
         ScrollBar.vertical: WScrollBar { policy: view.vbarWidth > 0 ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
         ScrollBar.horizontal: WScrollBar { policy: view.contentWidth > view.width - view.vbarWidth ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
         delegate: Rectangle {
@@ -125,16 +141,25 @@ Rectangle {
             // first cell's content; the row background spans the full width)
             width: view.contentWidth; height: tv.rowHeight
             readonly property bool sel: index === tv.currentRow
-            color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : (modelData.bg || "transparent")
-            // A row colour without its own text colour gets dark or light text by
-            // the colour as it shows on the base (also translucent ones, e.g.
-            // the lobby's green): readable in light and dark mode.
+            color: sel ? (tv.enabled ? tv.palette.highlight : tv.palette.disabled.highlight) : (modelData.bg || "transparent")
+            // The text of a row: the palette's text on a selection or a row colour
+            // as long as it stays readable there; otherwise black or white by
+            // the colour as it shows on the base (translucent row colours such as
+            // the lobby's green, the light grey inactive selection of some
+            // platform palettes): readable in light and dark mode.
             readonly property color rowText: {
-                if (!modelData.bg) return tv.enabled ? tv.palette.text : tv.palette.disabled.text
-                var c = Qt.color(modelData.bg), b = tv.palette.base, a = c.a
-                var r = c.r * a + b.r * (1 - a), g = c.g * a + b.g * (1 - a), bl = c.b * a + b.b * (1 - a)
+                var pref = sel ? (tv.enabled ? tv.palette.highlightedText : tv.palette.disabled.highlightedText)
+                               : (tv.enabled ? tv.palette.text : tv.palette.disabled.text)
+                if (!sel && !modelData.bg) return pref
+                var c = Qt.color(color), b = tv.palette.base, a = c.a
                 function lin(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
-                var L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(bl)
+                function lum(r, g, bl) { return 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(bl) }
+                var L = lum(c.r * a + b.r * (1 - a), c.g * a + b.g * (1 - a), c.b * a + b.b * (1 - a))
+                var P = lum(pref.r, pref.g, pref.b)
+                var cr = (Math.max(L, P) + 0.05) / (Math.min(L, P) + 0.05)
+                // 3:1 keeps the platform's usual white on the selection blue
+                // (Fusion: 3.95:1); a disabled text may stay dimmer
+                if (cr >= (tv.enabled ? 3.0 : 2.5)) return pref
                 // the WCAG contrast of black (L+0.05)/0.05 against white 1.05/(L+0.05)
                 return (L + 0.05) * (L + 0.05) > 0.0525 ? "black" : "white"
             }
@@ -159,8 +184,7 @@ Rectangle {
                         font.italic: !!rowItem.modelData.italic
                         font.bold: !!rowItem.modelData.bold
                         width: parent.width - x - 3; elide: Text.ElideRight
-                        color: rowItem.sel ? tv.palette.highlightedText
-                             : (rowItem.modelData.fg || rowItem.rowText)
+                        color: !rowItem.sel && rowItem.modelData.fg ? rowItem.modelData.fg : rowItem.rowText
                     }
                 }
             }

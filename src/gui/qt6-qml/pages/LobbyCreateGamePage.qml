@@ -331,7 +331,7 @@ Rectangle {
                 : Config.StaticData.palette.secondary.col400
             border.width: 1
         }
-        placeholderTextColor: Config.StaticData.palette.secondary.col400
+        placeholderTextColor: Config.Theme.colorTextMuted
     }
 
     ScrollView {

@@ -17,6 +17,12 @@ ApplicationWindow {
 
     Universal.theme: Config.StaticData.isDark ? Universal.Dark : Universal.Light
 
+    // Links in rich text (chat, about, forum) take their colour from the
+    // application palette: hand over the theme's link colour, also on every
+    // dark/light change (Qt's default blue is unreadable on the dark ground).
+    readonly property color richTextLinkColor: Config.Theme.colorLink
+    onRichTextLinkColorChanged: if (typeof ClassicMode !== "undefined") ClassicMode.setModernLinkColor(richTextLinkColor)
+
     // portraitMode is now provided by Config.Responsive.portrait
     // Hide the top bar icons in the splash/PreLoader – otherwise a click that is
     // too early can push a page above the PreLoader, which then messes up the
@@ -252,6 +258,7 @@ ApplicationWindow {
     }
 
     Component.onCompleted: {
+        if (typeof ClassicMode !== "undefined") ClassicMode.setModernLinkColor(richTextLinkColor)
         // An aspect preserving clamp to the available screen. 2316×1080
         // is the phone landscape test size (aspect 2.144); on notebooks with
         // 1920×1080 or 2560×1440 the window would otherwise either stick out

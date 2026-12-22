@@ -287,7 +287,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                     color: Config.ForumNews.errorText !== ""
-                           ? Config.Theme.colorDanger
+                           ? Config.Theme.colorDangerText
                            : Config.StaticData.palette.secondary.col300
                     font.pixelSize: Config.Theme.fontSizeBody
                 }
@@ -557,7 +557,7 @@ Rectangle {
                                           ? qsTr("The registrations could not be loaded.")
                                           : qsTr("Loading registrations…")
                                     color: gameDelegate.regs && gameDelegate.regs.error
-                                           ? Config.Theme.colorDanger
+                                           ? Config.Theme.colorDangerText
                                            : Config.StaticData.palette.secondary.col300
                                     font.pixelSize: Config.Theme.fontSizeCaption
                                 }
@@ -576,7 +576,7 @@ Rectangle {
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.WordWrap
                     color: Config.BbcGameDates.errorText !== ""
-                           ? Config.Theme.colorDanger
+                           ? Config.Theme.colorDangerText
                            : Config.StaticData.palette.secondary.col300
                     font.pixelSize: Config.Theme.fontSizeBody
                 }

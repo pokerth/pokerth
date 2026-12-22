@@ -104,7 +104,7 @@ ColumnLayout {
             Item { Layout.fillWidth: true }
             AppLabel {
                 text: card.pos > 0 ? ("#" + card.pos) : ""
-                color: Config.Theme.colorAccent
+                color: Config.Theme.colorAccentText
                 font.pixelSize: Config.Theme.fontSizeBody
                 font.bold: true
             }
