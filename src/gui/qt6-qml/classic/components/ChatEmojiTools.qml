@@ -24,7 +24,9 @@ Item {
 
     // the input line (TextField); the tools sit at its right end
     required property Item input
-    property int iconPx: 18
+    property real iconPx: 18
+    // the scale the input is laid out at (the classic table: see ChatLog)
+    property real renderScale: 1
     property bool enabled: true
     // nicknames for the Tab completion
     property var nickList: []
@@ -66,9 +68,9 @@ Item {
         historyIndex = 0
     }
 
-    anchors.right: parent.right; anchors.rightMargin: 4
+    anchors.right: parent.right; anchors.rightMargin: 4 * renderScale
     anchors.verticalCenter: parent.verticalCenter
-    width: iconPx + 4; height: iconPx + 4
+    width: iconPx + 4 * renderScale; height: iconPx + 4 * renderScale
 
     Connections {
         target: tools.input
@@ -156,7 +158,7 @@ Item {
     // ---- QCompleter popup (UnfilteredPopupCompletion, 8 visible rows)
     Popup {
         id: suggest
-        readonly property int rowH: 22
+        readonly property int rowH: Math.round(22 * tools.renderScale)
         visible: tools.input.activeFocus && tools.emote.active
         width: tools.input.width
         height: Math.min(tools.emote.matches.length, 8) * rowH + 2

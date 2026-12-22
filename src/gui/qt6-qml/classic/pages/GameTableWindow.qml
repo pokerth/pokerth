@@ -796,21 +796,27 @@ ApplicationWindow {
                     ChatLog {
                         width: parent.width; height: parent.height - 25
                         chatTranslator: table.netMode ? GameTable.chatTranslator : null
+                        renderScale: table.canvasScale
                         text: table.netMode ? C.colorNicks(GameTable.chatLog, C.nickColor(table.st.ChatLogBgColor || "#1D3B00")).join("<br>") : ""
                     }
                     TextField {
                         renderType: ClassicMode.tableTextRender
                         id: chatInput
-                        y: parent.height - 25; width: parent.width; height: 25
+                        // laid out at the table's scale and shown at 1/k (as
+                        // ChatLog): typed colour emojis stay sharp when maximised
+                        readonly property real k: table.canvasScale > 0 ? table.canvasScale : 1
+                        scale: 1 / k
+                        transformOrigin: Item.TopLeft
+                        y: parent.height - 25; width: parent.width * k; height: 25 * k
                         enabled: !table.guest
                         text: table.guest ? qsTranslate("gameTableImpl", "Chat is only available to registered players.") : ""
                         maximumLength: 120
-                        font.family: C.tf.font1; font.pixelSize: table.st.ChatLogTextSize || 11
+                        font.family: C.tf.font1; font.pixelSize: (table.st.ChatLogTextSize || 11) * k
                         color: table.st.ChatLogTextColor || "#F0F0F0"
-                        leftPadding: 2; rightPadding: 26; topPadding: 2; bottomPadding: 0
+                        leftPadding: 2 * k; rightPadding: 26 * k; topPadding: 2 * k; bottomPadding: 0
                         background: Rectangle {
                             color: table.st.ChatLogBgColor || "#1D3B00"
-                            Rectangle { width: parent.width; height: 2; color: table.st.TabWidgetBorderColor || "#286400" }
+                            Rectangle { width: parent.width; height: 2 * chatInput.k; color: table.st.TabWidgetBorderColor || "#286400" }
                         }
                         onAccepted: { if (text.trim() !== "") { GameTable.sendChat(text); tableChatTools.sent(text) } text = "" }
                         Keys.onPressed: (event) => tableChatTools.handleKey(event)
@@ -819,7 +825,8 @@ ApplicationWindow {
                         ChatEmojiTools {
                             id: tableChatTools
                             input: chatInput
-                            iconPx: 15
+                            iconPx: 15 * chatInput.k
+                            renderScale: chatInput.k
                             nickList: table.players.filter(function(p) { return p && p.name !== "" })
                                                    .map(function(p) { return p.name })
                             enabled: chatInput.enabled
@@ -984,7 +991,7 @@ ApplicationWindow {
                       ? [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away"), qsTranslate("gameTable", "Chance")]
                       : [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away")]
                 onTabsChanged: if (currentIndex >= tabs.length) currentIndex = 0
-                ChatLog { text: GameTable.gameLog ? GameTable.gameLog.html : "" }
+                ChatLog { text: GameTable.gameLog ? GameTable.gameLog.html : ""; renderScale: table.canvasScale }
                 Column {
                     topPadding: 9; leftPadding: 9; spacing: 6
                     Repeater {
