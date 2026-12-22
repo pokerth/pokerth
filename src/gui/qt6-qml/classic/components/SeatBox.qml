@@ -46,15 +46,17 @@ Item {
     width: 190
     height: 142
 
-    // geometry relative to the group box (dumped from the widget table)
+    // geometry relative to the group box (dumped from the widget table);
+    // the action picture over the middle of the cards, at their bottom only
+    // for decks with big indexes (checkActionLabelPosition())
     readonly property var g: isBottom ? {
         avatar: [13, 79], name: [70, 117], set: [70, 10], cash: [70, 104], cashH: seatId === 0 ? 12 : 14,
         button: [18, 16], cards: [86, 26], timeout: [12, seatId === 0 ? 64 : 57], stars: seatId === 0 ? 67 : 65,
-        tip: [70, 79], status: [67, 67]
+        tip: [70, 79], status: [67, ClassicStyle.bigIndexesActionBottom ? 67 : 43]
     } : {
         avatar: [13, 13], name: [70, 11], set: [70, 119], cash: [70, 25], cashH: 14,
         button: [18, 88], cards: [86, 39], timeout: [12, 75], stars: 62,
-        tip: [70, 50], status: [67, 80]
+        tip: [70, 50], status: [67, ClassicStyle.bigIndexesActionBottom ? 80 : 56]
     }
 
     Image {

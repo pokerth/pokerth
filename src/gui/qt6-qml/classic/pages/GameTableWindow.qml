@@ -288,6 +288,16 @@ ApplicationWindow {
                  sliderMin: 0, sliderMax: 0, isRaise: false, isBet: false, disabled: true }
         buttonsCheckable = false
         foldBtn.checked = callCheckBtn.checked = betRaiseBtn.checked = allInBtn.checked = false
+        resetBetControls()
+    }
+    // gameTableImpl::disableMyButtons() (after my action, next round): slider
+    // and spin box back to 0 - otherwise the next turn starts from the last
+    // amount (an earlier raise, up to the whole stack) instead of the minimum
+    function resetBetControls() {
+        betSlider.from = 0
+        betSlider.value = 0
+        betSpin.from = 0
+        betSpin.value = 0
     }
     // gameTableImpl::changeSpinBoxBetValue(): slider → spin box in steps
     function syncSpinFromSlider() {
@@ -476,7 +486,7 @@ ApplicationWindow {
         function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
         function onCanActChanged() { preActionTimer.restart() }
         function onShowdownActiveChanged() { if (GameTable.showdownActive) potBlinkTimer.begin(); else potBlinkTimer.end() }
-        function onHandNumberChanged() { potBlinkTimer.end() }
+        function onHandNumberChanged() { potBlinkTimer.end(); table.resetBetControls() }
         function onHoleCardsRevealed(seatId) { var s = seatBoxes.itemAt(seatId); if (s) s.reveal() }
         // the hand ended with Stop pressed (or PauseBetweenHands): Start blinks
         function onWaitingForNextHandChanged() {
