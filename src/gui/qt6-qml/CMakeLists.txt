@@ -123,6 +123,7 @@ set(QML_FILES
     components/EmoteCompleter.qml
     components/ChatTranslateHover.qml
     components/PlayerSeatActions.qml
+    components/CommunitySuggest.qml
     components/ExampleAvatarPicker.qml
     components/ForumBadge.qml
     components/GameActionBar.qml

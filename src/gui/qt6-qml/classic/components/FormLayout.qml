@@ -20,6 +20,9 @@ Item {
     property var window
     property var collectState: null
     property bool layingOut: false
+    // after every placement: for controls the .ui form does not know, which
+    // the window then fits into the form's rectangles
+    signal placed()
 
     function relayout(w, h) {
         if (!window) return
@@ -33,6 +36,7 @@ Item {
         window.width = r.dialog.w; window.height = r.dialog.h
         place(window.contentItem, r.items, 0, 0)
         layingOut = false
+        placed()
     }
     // later, for changes of content (texts, visibility) while shown
     function relayoutLater() { if (window && window.visible) timer.restart() }

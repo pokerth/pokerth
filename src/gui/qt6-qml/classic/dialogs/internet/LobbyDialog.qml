@@ -5,6 +5,7 @@ import QtQuick.Controls.Fusion
 import "../../widgets"
 import "../../components"
 import "../../components/classic.js" as C
+import "qrc:/components" as Shared
 
 // gamelobbydialog.ui / gameLobbyDialogImpl: players, games, lobby chat and the
 // info of the selected (or joined) game. A window of its own (Qt::Window,
@@ -38,6 +39,7 @@ ApplicationWindow {
         id: formLayout
         form: "gameLobbyDialog"
         window: lobby
+        onPlaced: lobby.placeSuggest()
         collectState: function(st) {
             var labels = ["label_connectedPlayersCounter", "label_runningGamesCounter", "label_openGamesCounter",
                           "label_rankings", "label_pokerthDotNet", "label_spectate", "label_typeText",
@@ -192,6 +194,18 @@ ApplicationWindow {
 
     // ---- game info (gameSelected / joinedGameDialogUpdate) ---------------
     property var info: ({})
+    Shared.CommunitySuggest {
+        id: communitySuggest
+        info: { Lobby.gameListRevision; return Lobby.currentGameId ? Lobby.currentGameInfo() : ({}) }
+        isGameAdmin: lobby.isGameAdmin
+    }
+    function placeSuggest() {
+        if (!pushButton_suggest.visible) return
+        var b = pushButton_suggest, d = textBrowser_ChatDisplay, row = b.implicitHeight + 6
+        b.width = b.implicitWidth; b.height = b.implicitHeight
+        b.x = d.x + d.width - b.width; b.y = d.y
+        d.y += row; d.height -= row
+    }
     function gameInfoOf(id) {
         if (!id) return null
         if (inGame && id === Lobby.currentGameId) {
@@ -364,6 +378,18 @@ ApplicationWindow {
         id: groupBox_lobbyChat; objectName: "groupBox_lobbyChat"
         x: 177; y: 311; width: 416; height: 230
         title: lobby.tr("Lobby-Chat")
+        // The community "suggest" for BBC/WEC invite games (logic shared with
+        // the modern waiting room), as in the widget client: compact at the
+        // top right above the chat history, which moves one row down
+        // (placeSuggest; the button is not part of the .ui form).
+        WPushButton {
+            id: pushButton_suggest; objectName: "pushButton_suggest"
+            visible: communitySuggest.canSuggest
+            enabled: !communitySuggest.busy
+            text: qsTranslate("GameWaitPage", "Suggest players")
+            onClicked: communitySuggest.run()
+            onVisibleChanged: formLayout.relayoutLater()
+        }
         WTextBrowser {
             id: textBrowser_ChatDisplay; objectName: "textBrowser_ChatDisplay"
             x: 10; y: 22; width: 396; height: 170
