@@ -72,6 +72,10 @@ RUN wget -q https://github.com/protocolbuffers/protobuf/releases/download/v21.12
 ARG APT_REFRESH=0
 RUN apt-get update && apt-get upgrade -y && rm -rf /var/lib/apt/lists/*
 
+# The client build and the AppImage compression run at the lowest CPU and
+# I/O priority (nice 19, idle I/O class): the build machine may serve
+# production services in parallel. Docker runs RUN steps in its daemon, so
+# nice/ionice around the docker build command would have no effect.
 WORKDIR /opt/pokerth
 
 # Build context: the committed project tree (build_appimage_*.sh: git archive HEAD)
@@ -85,7 +89,7 @@ RUN rm -f cmake/FindBoost.cmake \
         -DCMAKE_PREFIX_PATH="/usr/lib/x86_64-linux-gnu" \
         -DCMAKE_POLICY_DEFAULT_CMP0144=NEW \
         -S . -B ./build \
-    && cmake --build ./build \
+    && nice -n 19 ionice -c3 -t cmake --build ./build \
         --target pokerth_client pokerth_lib pokerth_db pokerth_protocol zlib_compress \
         -j$(nproc)
 
@@ -93,7 +97,7 @@ RUN rm -f cmake/FindBoost.cmake \
 RUN chmod +x docker/linux/create_appimage_deploy.sh \
     && GLIBC=$(ldd --version | awk 'NR==1{print $NF}') \
     && export APPIMAGE_NAME="PokerTH-Widget-glibc${GLIBC}-$(uname -m)-$(date +%Y%m%d_%H%M%S).AppImage" \
-    && docker/linux/create_appimage_deploy.sh
+    && nice -n 19 ionice -c3 -t docker/linux/create_appimage_deploy.sh
 
 RUN mkdir -p /output \
     && cp docker/linux/PokerTH-Widget-*.AppImage /output/
