@@ -31,15 +31,17 @@ else
 fi
 echo ""
 
-if [ ! -f "$BUILD_DIR/bin/pokerth_client" ]; then
-    echo "ERROR: pokerth_client Binary nicht gefunden in $BUILD_DIR/bin/"
+# Either client may be missing: the QML-only deploy (linux-zip-qml.yml) builds
+# just pokerth_qml-client. One of the two has to be there.
+if [ ! -f "$BUILD_DIR/bin/pokerth_client" ] && [ ! -f "$BUILD_DIR/bin/pokerth_qml-client" ]; then
+    echo "ERROR: weder pokerth_client noch pokerth_qml-client gefunden in $BUILD_DIR/bin/"
     exit 1
 fi
 
 mkdir -p "$DEPLOY_DIR"/{bin,lib,data,share,plugins}
 
 echo "=== Kopiere Binaries ==="
-cp -v "$BUILD_DIR/bin/pokerth_client" "$DEPLOY_DIR/bin/"
+[ -f "$BUILD_DIR/bin/pokerth_client" ] && cp -v "$BUILD_DIR/bin/pokerth_client" "$DEPLOY_DIR/bin/"
 [ -f "$BUILD_DIR/bin/pokerth_qml-client" ] && cp -v "$BUILD_DIR/bin/pokerth_qml-client" "$DEPLOY_DIR/bin/"
 [ -d "$BUILD_DIR/bin/botfiles" ] && cp -r "$BUILD_DIR/bin/botfiles" "$DEPLOY_DIR/bin/"
 
@@ -179,6 +181,7 @@ Libraries = ../lib
 QmlImports = ../qml
 EOF
 
+if [ -f "$DEPLOY_DIR/bin/pokerth_client" ]; then
 cat > "$DEPLOY_DIR/pokerth" << 'EOF'
 #!/bin/bash
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -241,6 +244,7 @@ cd "$SCRIPT_DIR"
 exec "$SCRIPT_DIR/bin/pokerth_client" "$@"
 EOF
 chmod +x "$DEPLOY_DIR/pokerth"
+fi
 
 if [ -f "$DEPLOY_DIR/bin/pokerth_qml-client" ]; then
     cat > "$DEPLOY_DIR/pokerth-qml" << 'EOF'
@@ -357,5 +361,5 @@ echo "=== Fertig ==="
 echo "Bibliotheken : $(ls -1 "$DEPLOY_DIR/lib" 2>/dev/null | wc -l)"
 echo "Gesamtgröße  : $(du -sh "$DEPLOY_DIR" | cut -f1)"
 echo ""
-echo "Testen: cd $DEPLOY_DIR && ./pokerth"
+if [ -f "$DEPLOY_DIR/pokerth" ]; then echo "Testen: cd $DEPLOY_DIR && ./pokerth"; else echo "Testen: cd $DEPLOY_DIR && ./pokerth-qml"; fi
 [ -f "${DEPLOY_NAME}.zip" ] && echo "Archiv: $(dirname "$DEPLOY_DIR")/${DEPLOY_NAME}.zip"

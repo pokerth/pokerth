@@ -6,11 +6,13 @@ certificate by [SignPath Foundation](https://signpath.org).
 ## What is signed
 
 Only binaries built from this repository by the project's GitHub Actions
-workflow ([.github/workflows/windows.yml](../.github/workflows/windows.yml)) are
-signed:
+workflows ([.github/workflows/windows.yml](../.github/workflows/windows.yml),
+both clients, and [.github/workflows/windows-qml.yml](../.github/workflows/windows-qml.yml),
+QML client only) are signed:
 
 - the Windows clients `pokerth_client.exe` and `pokerth_qml-client.exe`
-- the Windows installer `PokerTH-Combined-<version>-Setup.exe`
+- the Windows installers `PokerTH-Combined-<version>-Setup.exe` and
+  `PokerTH-<version>-Setup.exe`
 
 Third-party libraries shipped with the installer (Qt, the MinGW runtime,
 OpenSSL, Boost, Protobuf) are upstream open source binaries and are not signed

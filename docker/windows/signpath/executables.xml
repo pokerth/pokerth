@@ -2,7 +2,9 @@
 <!-- SignPath artifact configuration "executables": the two client exes that
      go into the installer. Only PokerTH's own binaries are signed; the Qt and
      MinGW DLLs next to them are third-party and stay as they are.
-     The GitHub artifact is a zip with both exes at its root.
+     The GitHub artifact is a zip with both exes at its root - or only
+     pokerth_qml-client.exe from windows-qml.yml, hence min-matches="0" for
+     the widget client (without it every include must match exactly once).
      The metadata restrictions check the version info from pokerth.rc.in;
      "version" is the release version, passed in by the workflow. -->
 <artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
@@ -12,7 +14,7 @@
   <zip-file>
     <pe-file-set product-name="PokerTH" product-version="${version}"
                  company-name="PokerTH Team" original-filename="${file.name}">
-      <include path="pokerth_client.exe" />
+      <include path="pokerth_client.exe" min-matches="0" />
       <include path="pokerth_qml-client.exe" />
       <for-each>
         <authenticode-sign />

@@ -1,0 +1,103 @@
+name: Build & Publish Snap (QML only)
+
+# The QML-only twin of snap.yml (both clients): builds
+# docker/linux/snap/snapcraft-qml.yaml into the same store snap. Keep the two
+# files in step.
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "Store snap to publish (pokerth-test = private test snap)"
+        type: choice
+        default: pokerth-test
+        options:
+          - pokerth-test
+          - pokerth
+      channel:
+        description: "Snap Store channel to release to"
+        type: choice
+        default: stable
+        options:
+          - stable
+          - edge
+
+jobs:
+  build-snap:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout stable
+        uses: actions/checkout@v4
+        with:
+          ref: stable
+
+      # snapcraft expects snap/snapcraft.yaml in the repo root
+      - name: Prepare snapcraft.yaml
+        run: |
+          mkdir -p snap
+          cp docker/linux/snap/snapcraft-qml.yaml snap/snapcraft.yaml
+          # Publish under the private test snap name if selected
+          sed -i "s|^name: pokerth$|name: ${{ inputs.target }}|" snap/snapcraft.yaml
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      # Required: the runner ships without package lists and snapcraft does
+      # not refresh them in destructive mode ("Cannot install all requested
+      # build packages"). As a separate step it also shows apt errors.
+      - name: Refresh package lists
+        shell: bash
+        run: |
+          grep -rh '^\(URIs\|deb \)' /etc/apt/sources.list /etc/apt/sources.list.d/ 2>/dev/null || true
+          sudo apt-get update
+
+      # Build directly on the runner instead of in an LXD container: since
+      # 2026-11-30 the container can no longer reach archive.ubuntu.com from
+      # GitHub's network (all IPv4 connects time out, the firewall was open),
+      # the runner itself uses the Azure mirror. Requires a noble runner
+      # matching base core24. Runs as root, otherwise snapcraft refuses to
+      # install the build-packages in destructive mode.
+      # Explicit bash enables pipefail: without it tee masked a failed
+      # snapcraft run and the job only failed later at the artifact download
+      - name: Build snap
+        shell: bash
+        run: sudo snapcraft pack --destructive-mode --verbose 2>&1 | tee snapcraft.log
+
+      - name: Show snapcraft execution log
+        if: failure()
+        run: sudo sh -c 'tail -n 150 /root/.local/state/snapcraft/log/snapcraft-*.log'
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: snapcraft-qml-log
+          path: snapcraft.log
+          retention-days: 7
+
+      - name: Upload snap artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: pokerth-qml-snap
+          path: "*.snap"
+          if-no-files-found: error
+          retention-days: 30
+
+  # Publish to Snap Store after successful build
+  publish-snap:
+    needs: build-snap
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download snap artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: pokerth-qml-snap
+
+      - name: Install snapcraft
+        run: sudo snap install snapcraft --classic
+
+      - name: Publish to Snap Store
+        run: |
+          snapcraft upload --release=${{ inputs.channel }} ${{ inputs.target }}_*.snap
+        env:
+          SNAPCRAFT_STORE_CREDENTIALS: ${{ secrets.SNAPCRAFT_STORE_CREDENTIALS }}

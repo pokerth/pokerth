@@ -1,16 +1,21 @@
 # Code signing with SignPath
 
-`.github/workflows/windows.yml` signs the Windows build through
+`.github/workflows/windows.yml` (both clients) and `windows-qml.yml` (QML
+client only) sign the Windows build through
 [SignPath](https://signpath.io). The certificate and private key never leave
 SignPath: the workflow uploads the unsigned files as a GitHub artifact, asks
 SignPath to sign them, and downloads the signed files again.
 
 Signing happens in two rounds:
 
-1. `pokerth_client.exe` and `pokerth_qml-client.exe`, before `makensis`
-   packs them (artifact configuration `executables`).
-2. The finished `PokerTH-Combined-*-Setup.exe` (artifact configuration
-   `installer`).
+1. `pokerth_client.exe` and `pokerth_qml-client.exe` (QML only: just the
+   latter), before `makensis` packs them (artifact configuration
+   `executables`).
+2. The finished `PokerTH-Combined-*-Setup.exe` / `PokerTH-*-Setup.exe`
+   (artifact configuration `installer`).
+
+Both workflows share the two configurations. When the XML here changes, paste
+it into the configurations in SignPath again.
 
 With `release-signing`, each round waits for a manual approval in SignPath,
 so a release build needs two approvals.

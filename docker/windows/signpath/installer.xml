@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SignPath artifact configuration "installer": the NSIS setup exe. Its file
      name carries version and build timestamp, hence the wildcard; without
-     min/max-matches it must match exactly one file.
+     min/max-matches it must match exactly one file. The wildcard covers both
+     PokerTH-Combined-<version>-<stamp>-Setup.exe (windows.yml) and
+     PokerTH-<version>-<stamp>-Setup.exe (windows-qml.yml, -DQML_ONLY).
      The GitHub artifact is a zip with the installer at its root.
      The metadata restrictions check the VI* version info from
      installer_combined.nsi; "version" is passed in by the workflow. -->
@@ -10,7 +12,7 @@
     <parameter name="version" required="true" />
   </parameters>
   <zip-file>
-    <pe-file path="PokerTH-Combined-*-Setup.exe"
+    <pe-file path="PokerTH-*-Setup.exe"
              product-name="PokerTH" product-version="${version}"
              company-name="PokerTH Team">
       <authenticode-sign />
