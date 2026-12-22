@@ -382,12 +382,8 @@ ApplicationWindow {
                 Lobby.sendChatMessage(text)
                 text = ""
             }
-            Text {
-                anchors.right: parent.right; anchors.rightMargin: 6
-                anchors.verticalCenter: parent.verticalCenter
-                text: "🙂"; font.pixelSize: 18
-                opacity: parent.enabled ? 1 : 0.4
-            }
+            Keys.onPressed: (event) => lobbyChatTools.emote.handleKey(event)
+            ChatEmojiTools { id: lobbyChatTools; input: lineEdit_ChatInput; enabled: parent.enabled }
         }
     }
     WGroupBox {

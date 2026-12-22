@@ -11,6 +11,7 @@
         <file>components/ChanceLabel.qml</file>
         <file>components/TimeoutBar.qml</file>
         <file>components/PaletteSync.qml</file>
+        <file>components/ChatEmojiTools.qml</file>
         <file>components/ClassicCard.qml</file>
         <file>components/GreenSlider.qml</file>
         <file>components/ChatLog.qml</file>

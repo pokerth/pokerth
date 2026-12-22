@@ -1,0 +1,162 @@
+import QtQuick
+import QtQuick.Controls.Fusion
+
+import "qrc:/components" as Shared
+import "qrc:/config" as Config
+import "../widgets"
+
+// ChatTools' emoji action and shortcode completer for a classic chat line:
+// the 🙂 button at the right end of the input, the emoji picker popup
+// (EmojiPicker: 10 columns of 46 px buttons, at most 5 rows) and the
+// QCompleter-like suggestion list for ":smi…" shortcodes. The logic and the
+// emoji list are the modern client's (EmoteCompleter, EmojiCatalog).
+//
+// Put it into the input field and let the field forward its keys:
+//   Keys.onPressed: (event) => tools.emote.handleKey(event)
+Item {
+    id: tools
+
+    // the input line (TextField); the tools sit at its right end
+    required property Item input
+    property int iconPx: 18
+    property bool enabled: true
+
+    readonly property var emote: Shared.EmoteCompleter { input: tools.input }
+
+    anchors.right: parent.right; anchors.rightMargin: 4
+    anchors.verticalCenter: parent.verticalCenter
+    width: iconPx + 4; height: iconPx + 4
+
+    Connections {
+        target: tools.input
+        function onTextChanged() { tools.emote.update() }
+        function onCursorPositionChanged() { tools.emote.update() }
+        function onTextEdited() { tools.emote.resume() }
+    }
+
+    // the emoji action (QLineEdit::TrailingPosition)
+    Text {
+        anchors.centerIn: parent
+        text: "🙂"
+        font.family: Config.StaticData.emojiFamily
+        font.pixelSize: tools.iconPx
+        opacity: tools.enabled ? 1 : 0.4
+    }
+    MouseArea {
+        anchors.fill: parent
+        enabled: tools.enabled
+        cursorShape: Qt.PointingHandCursor
+        onClicked: picker.opened ? picker.close() : picker.open()
+    }
+
+    // ---- EmojiPicker (Qt::Popup below the input, above if there is no room)
+    Popup {
+        id: picker
+        readonly property int cell: 48
+        readonly property int columns: 10
+        readonly property int rows: Math.ceil(Config.EmojiCatalog.chatEmojis.length / columns)
+        width: columns * cell + 24 + 8
+        height: Math.min(rows * cell + 12, 5 * cell + 12) + 8
+        // right-aligned to the input, above it
+        x: tools.width - width
+        y: -height - tools.y - 2
+        margins: 0
+        padding: 4
+        modal: false
+        focus: false
+        closePolicy: Popup.CloseOnEscape | Popup.CloseOnPressOutsideParent
+        background: Rectangle { color: palette.window; border.color: palette.mid }
+        contentItem: GridView {
+            id: grid
+            clip: true
+            cellWidth: picker.cell; cellHeight: picker.cell
+            model: Config.EmojiCatalog.chatEmojis
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: WScrollBar { policy: grid.contentHeight > grid.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+            delegate: Item {
+                required property var modelData
+                width: picker.cell; height: picker.cell
+                // QToolButton with autoRaise: a frame only under the mouse
+                Rectangle {
+                    anchors.centerIn: parent
+                    width: 46; height: 46; radius: 2
+                    visible: hover.hovered
+                    color: hover.pressed ? palette.mid : palette.button
+                    border.color: palette.mid
+                }
+                Text {
+                    anchors.centerIn: parent
+                    text: modelData
+                    font.family: Config.StaticData.emojiFamily
+                    font.pixelSize: 28
+                }
+                MouseArea {
+                    id: hover
+                    readonly property bool hovered: containsMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: {
+                        tools.input.insert(tools.input.cursorPosition, modelData)
+                        picker.close()
+                        tools.input.forceActiveFocus()
+                    }
+                }
+            }
+        }
+    }
+
+    // ---- QCompleter popup (UnfilteredPopupCompletion, 8 visible rows)
+    Popup {
+        id: suggest
+        readonly property int rowH: 22
+        visible: tools.input.activeFocus && tools.emote.active
+        width: tools.input.width
+        height: Math.min(tools.emote.matches.length, 8) * rowH + 2
+        x: -tools.x
+        y: -height - tools.y
+        margins: 0
+        padding: 1
+        modal: false
+        focus: false
+        closePolicy: Popup.NoAutoClose
+        background: Rectangle { color: palette.base; border.color: palette.dark }
+        contentItem: ListView {
+            id: list
+            clip: true
+            model: tools.emote.matches
+            currentIndex: tools.emote.index
+            onCurrentIndexChanged: positionViewAtIndex(currentIndex, ListView.Contain)
+            boundsBehavior: Flickable.StopAtBounds
+            ScrollBar.vertical: WScrollBar { policy: list.contentHeight > list.height ? ScrollBar.AlwaysOn : ScrollBar.AlwaysOff }
+            delegate: Rectangle {
+                required property var modelData
+                required property int index
+                width: list.width; height: suggest.rowH
+                readonly property bool current: index === tools.emote.index
+                color: current ? palette.highlight : "transparent"
+                Row {
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: 4; spacing: 6
+                    Text {
+                        text: modelData.emoji
+                        font.family: Config.StaticData.emojiFamily
+                        font.pixelSize: 15
+                    }
+                    Text {
+                        anchors.verticalCenter: parent.verticalCenter
+                        text: ":" + modelData.code + ":"
+                        color: current ? palette.highlightedText : palette.text
+                        font: tools.input.font
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    onEntered: tools.emote.index = index
+                    onClicked: { tools.emote.accept(index); tools.input.forceActiveFocus() }
+                }
+            }
+        }
+    }
+}

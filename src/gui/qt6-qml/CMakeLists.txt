@@ -120,6 +120,7 @@ set(QML_FILES
     components/CustomTabBar.qml
     components/CustomToggle.qml
     components/EmojiPicker.qml
+    components/EmoteCompleter.qml
     components/ExampleAvatarPicker.qml
     components/ForumBadge.qml
     components/GameActionBar.qml
@@ -204,6 +205,7 @@ set(QML_FILES
     config/ForumNews.qml
     config/Parameters.qml
     config/ReactionCatalog.qml
+    config/EmojiCatalog.qml
     config/Responsive.qml
     config/SeatStyle.qml
     config/StaticData.qml

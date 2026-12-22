@@ -32,6 +32,7 @@
         <file>components/SeatBox.qml</file>
         <file>components/GameReactionFx.qml</file>
         <file>components/EmojiPicker.qml</file>
+        <file>components/EmoteCompleter.qml</file>
         <file>components/ChatBox.qml</file>
         <file>components/ResizeHandle.qml</file>
         <file>components/PanelShadow.qml</file>
@@ -89,6 +90,7 @@
         <file>config/ForumNews.qml</file>
         <file>config/Parameters.qml</file>
         <file>config/ReactionCatalog.qml</file>
+        <file>config/EmojiCatalog.qml</file>
         <file>config/Responsive.qml</file>
         <file>config/SeatStyle.qml</file>
         <file>config/StaticData.qml</file>

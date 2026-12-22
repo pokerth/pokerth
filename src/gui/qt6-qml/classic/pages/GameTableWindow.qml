@@ -642,14 +642,19 @@ ApplicationWindow {
                             Rectangle { width: parent.width; height: 2; color: table.st.TabWidgetBorderColor || "#286400" }
                         }
                         onAccepted: { if (text.trim() !== "") GameTable.sendChat(text); text = "" }
+                        Keys.onPressed: (event) => tableChatTools.emote.handleKey(event)
                         // ChatTools: reaction and emoji actions
-                        Row {
-                            anchors.right: parent.right; anchors.rightMargin: 4
+                        ChatEmojiTools {
+                            id: tableChatTools
+                            input: chatInput
+                            iconPx: 15
+                            enabled: chatInput.enabled
+                        }
+                        Text {   // the reaction action (reactions: not yet in classic)
+                            anchors.right: tableChatTools.left; anchors.rightMargin: 2
                             anchors.verticalCenter: parent.verticalCenter
-                            spacing: 6
                             opacity: chatInput.enabled ? 1 : 0.4
-                            Text { renderType: ClassicMode.tableTextRender; text: "🎉"; font.pixelSize: 15 }
-                            Text { renderType: ClassicMode.tableTextRender; text: "🙂"; font.pixelSize: 15 }
+                            renderType: ClassicMode.tableTextRender; text: "🎉"; font.pixelSize: 15
                         }
                     }
                 }

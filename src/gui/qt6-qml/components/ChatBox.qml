@@ -206,64 +206,9 @@ Item {
         inputField.cursorPosition = pos
     }
 
-    // ── Shortcode auto-completion (":smi…" → 😄) ─────────────────────────
-    // The suggestions come from the same C++ map that replaces them when sending
-    // (chat_emote_shortcuts.h via Lobby.chatEmoteShortcodes) – so only what really
-    // works is offered. The trigger: ":" + at least
-    // 2 lower case letters before the cursor (as in Discord; that way ASCII
-    // shortcuts such as ":p"/":s" do not collide with the popup).
-    property var _emoteCodes: []
-    property var _emoteMatches: []
-    property int _emoteIndex: 0
-    property int _emoteTokenStart: -1
-    // Esc hides the popup until the next input.
-    property bool _emoteSuppressed: false
-
-    function _emoteList() {
-        if (_emoteCodes.length === 0 && typeof Lobby !== "undefined" && Lobby)
-            _emoteCodes = Lobby.chatEmoteShortcodes()
-        return _emoteCodes
-    }
-
-    function _updateEmoteSuggestions() {
-        var upto = inputField.text.slice(0, inputField.cursorPosition)
-        // The token = ":" (at the beginning or after a space) + 2+ code characters
-        // directly before the cursor. The closing ":" ends the token –
-        // so finished shortcodes make the popup disappear by themselves.
-        var m = upto.match(/(?:^|\s):([a-z0-9_+-]{2,})$/)
-        if (!m) {
-            if (_emoteMatches.length > 0)
-                _emoteMatches = []
-            return
-        }
-        var typed = m[1]
-        _emoteTokenStart = upto.length - typed.length - 1
-        var list = _emoteList()
-        var pre = [], sub = []
-        for (var i = 0; i < list.length; ++i) {
-            var idx = list[i].code.indexOf(typed)
-            if (idx === 0) pre.push(list[i])
-            else if (idx > 0) sub.push(list[i])
-        }
-        _emoteMatches = pre.concat(sub)
-        _emoteIndex = 0
-    }
-
-    // Replaces the typed token (":smi") by the emoji of the chosen
-    // suggestion – as an emoji instead of ":smile:", exactly like the emoji picker
-    // (WYSIWYG and fewer bytes in the 128 byte server limit).
-    function _acceptEmoteSuggestion() {
-        if (_emoteMatches.length === 0)
-            return
-        var e = _emoteMatches[Math.min(_emoteIndex, _emoteMatches.length - 1)]
-        var t = inputField.text
-        var newText = t.slice(0, _emoteTokenStart) + e.emoji
-                      + t.slice(inputField.cursorPosition)
-        var pos = _emoteTokenStart + e.emoji.length
-        inputField.text = newText
-        inputField.cursorPosition = Math.min(pos, inputField.text.length)
-        _emoteMatches = []
-    }
+    // ── Shortcode auto-completion (":smi…" → 😄) – shared with the classic
+    // layout (EmoteCompleter); the suggestion list is drawn below.
+    property EmoteCompleter emote: EmoteCompleter { input: inputField }
 
     function _send() {
         // Android keyboards keep the word being typed as uncommitted preedit text
@@ -601,16 +546,16 @@ Item {
                 // Afterwards update the shortcode suggestions.
                 onTextChanged: {
                     root._clampChatInput()
-                    root._updateEmoteSuggestions()
+                    root.emote.update()
                 }
                 // A cursor movement (arrow left/right, a click) can change the token
                 // under the cursor → recompute the suggestions.
-                onCursorPositionChanged: root._updateEmoteSuggestions()
+                onCursorPositionChanged: root.emote.update()
                 // If the user types: reset the history navigation + the Tab iteration.
                 onTextEdited: {
                     root._historyIndex = 0
                     root._nickState.counter = 0
-                    root._emoteSuppressed = false
+                    root.emote.resume()
                 }
                 // An open shortcode popup: up/down = the selection, Tab/Enter =
                 // accept, Esc = hide. Otherwise: Tab = nickname
@@ -628,28 +573,8 @@ Item {
                         msgText.copy()
                         return
                     }
-                    if (emoteSuggestBox.visible) {
-                        if (event.key === Qt.Key_Up) {
-                            event.accepted = true
-                            root._emoteIndex = (root._emoteIndex + root._emoteMatches.length - 1)
-                                               % root._emoteMatches.length
-                            return
-                        } else if (event.key === Qt.Key_Down) {
-                            event.accepted = true
-                            root._emoteIndex = (root._emoteIndex + 1) % root._emoteMatches.length
-                            return
-                        } else if (event.key === Qt.Key_Tab
-                                   || event.key === Qt.Key_Return
-                                   || event.key === Qt.Key_Enter) {
-                            event.accepted = true
-                            root._acceptEmoteSuggestion()
-                            return
-                        } else if (event.key === Qt.Key_Escape) {
-                            event.accepted = true
-                            root._emoteSuppressed = true
-                            return
-                        }
-                    }
+                    if (emoteSuggestBox.visible && root.emote.handleKey(event))
+                        return
                     if (event.key === Qt.Key_Tab) {
                         event.accepted = true
                         var t = Config.StaticData.nickComplete(root._nickState,
@@ -662,13 +587,13 @@ Item {
                         event.accepted = true
                         // A token at the end of the history entry that happens to match
                         // should not open the shortcode popup.
-                        root._emoteSuppressed = true
+                        root.emote.suppress()
                         if (root._historyIndex + 1 <= root.historyStore.length)
                             root._historyIndex++
                         root._showHistory(root._historyIndex)
                     } else if (event.key === Qt.Key_Down) {
                         event.accepted = true
-                        root._emoteSuppressed = true
+                        root.emote.suppress()
                         if (root._historyIndex - 1 >= 0)
                             root._historyIndex--
                         root._showHistory(root._historyIndex)
@@ -752,10 +677,9 @@ Item {
     // substring matches; the selection is made by mouse or up/down + Tab/Enter.
     Rectangle {
         id: emoteSuggestBox
-        visible: inputField.activeFocus && root._emoteMatches.length > 0
-                 && !root._emoteSuppressed
+        visible: inputField.activeFocus && root.emote.active
         width: root.width
-        height: Math.min(root._emoteMatches.length, 6) * 26 + 8
+        height: Math.min(root.emote.matches.length, 6) * 26 + 8
         y: root.height - root.inputHeight - height - 8
         z: 60
         radius: 8
@@ -768,8 +692,8 @@ Item {
             anchors.fill: parent
             anchors.margins: 4
             clip: true
-            model: root._emoteMatches
-            currentIndex: root._emoteIndex
+            model: root.emote.matches
+            currentIndex: root.emote.index
             // Keep the selection in the visible area during keyboard navigation.
             onCurrentIndexChanged: positionViewAtIndex(currentIndex, ListView.Contain)
             boundsBehavior: Flickable.StopAtBounds
@@ -778,7 +702,7 @@ Item {
                 width: emoteSuggestList.width
                 height: 26
                 radius: 5
-                color: index === root._emoteIndex ? root.colSurface : "transparent"
+                color: index === root.emote.index ? root.colSurface : "transparent"
 
                 RowLayout {
                     anchors.fill: parent
@@ -794,7 +718,7 @@ Item {
                         Layout.fillWidth: true
                         text: ":" + modelData.code + ":"
                         elide: Text.ElideRight
-                        color: index === root._emoteIndex
+                        color: index === root.emote.index
                                ? root.colText : root.colTextSecondary
                         font.family: Config.StaticData.loadedFont.font.family
                         font.pixelSize: 13
@@ -802,14 +726,14 @@ Item {
                 }
                 HoverHandler {
                     cursorShape: Qt.PointingHandCursor
-                    onHoveredChanged: if (hovered) root._emoteIndex = index
+                    onHoveredChanged: if (hovered) root.emote.index = index
                 }
                 // A TapHandler instead of a MouseArea: it does not take the
                 // focus away from the input field.
                 TapHandler {
                     onTapped: {
-                        root._emoteIndex = index
-                        root._acceptEmoteSuggestion()
+                        root.emote.index = index
+                        root.emote.accept()
                         inputField.forceActiveFocus()
                     }
                 }

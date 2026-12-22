@@ -100,11 +100,8 @@ WDialog {
                 Lobby.sendChatMessage(text)
                 text = ""
             }
-            Text {   // ChatTools' emoji action
-                anchors.right: parent.right; anchors.rightMargin: 6
-                anchors.verticalCenter: parent.verticalCenter
-                text: "🙂"; font.pixelSize: 18
-            }
+            Keys.onPressed: (event) => waitChatTools.emote.handleKey(event)
+            ChatEmojiTools { id: waitChatTools; input: lineEdit_ChatInput }
         }
     }
     WLine { id: line; objectName: "line" }
