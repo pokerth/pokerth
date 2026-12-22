@@ -34,6 +34,7 @@
         <file>components/EmojiPicker.qml</file>
         <file>components/EmoteCompleter.qml</file>
         <file>components/ChatTranslateHover.qml</file>
+        <file>components/BetWheel.qml</file>
         <file>components/PlayerSeatActions.qml</file>
         <file>components/CommunitySuggest.qml</file>
         <file>components/ChatBox.qml</file>

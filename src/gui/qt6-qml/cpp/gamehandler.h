@@ -143,6 +143,8 @@ class GameHandler : public QObject
 	Q_PROPERTY(bool awaitingMyAction READ awaitingMyAction NOTIFY awaitingMyActionChanged)
 	Q_PROPERTY(int callAmount READ callAmount NOTIFY callAmountChanged)
 	Q_PROPERTY(int minRaiseAmount READ minRaiseAmount NOTIFY minRaiseAmountChanged)
+	// the big blind of the running hand: one mouse wheel step of the bet amount
+	Q_PROPERTY(int bigBlind READ bigBlind NOTIFY bigBlindChanged)
 	Q_PROPERTY(int maxRaiseAmount READ maxRaiseAmount NOTIFY maxRaiseAmountChanged)
 	Q_PROPERTY(int totalPot READ totalPot NOTIFY totalPotChanged)
 	Q_PROPERTY(int boardCardCount READ boardCardCount NOTIFY boardCardCountChanged)
@@ -304,6 +306,10 @@ public:
 	int minRaiseAmount() const
 	{
 		return m_minRaiseAmount;
+	}
+	int bigBlind() const
+	{
+		return m_bigBlind;
 	}
 	int maxRaiseAmount() const
 	{
@@ -550,6 +556,7 @@ signals:
 	void awaitingMyActionChanged();
 	void callAmountChanged();
 	void minRaiseAmountChanged();
+	void bigBlindChanged();
 	void maxRaiseAmountChanged();
 	void totalPotChanged();
 	void boardCardCountChanged();
@@ -693,6 +700,7 @@ private:
 	bool m_roundClosed = false;
 	int m_callAmount = 0;
 	int m_minRaiseAmount = 0;
+	int m_bigBlind = 0;
 	int m_maxRaiseAmount = 0;
 	int m_totalPot = 0;
 	int m_boardCardCount = 0;

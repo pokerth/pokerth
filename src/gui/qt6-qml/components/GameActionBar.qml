@@ -720,6 +720,18 @@ Item {
                     color: actionBar.raiseAvailable ? "#1a2a1a" : "#171717"
                     border.color: actionBar.raiseAvailable ? "#4CAF50" : "#3a3a3a"
                     border.width: 1
+                    // the mouse wheel: one big blind per step (BetWheel)
+                    BetWheel {
+                        amount: actionBar.raiseAmount
+                        minimum: actionBar.raiseMinAmount
+                        maximum: actionBar.raiseMaxAmount
+                        bigBlind: GameTable ? GameTable.bigBlind : 0
+                        onStepped: (v) => {
+                            actionBar.raiseAmount = v
+                            raiseAmountInput.text = v.toString()
+                            if (raiseAmountInput.activeFocus) raiseAmountInput.selectAll()
+                        }
+                    }
                     TextInput {
                         id: raiseAmountInput
                         anchors { fill: parent; leftMargin: 6; rightMargin: 6 }
@@ -860,6 +872,7 @@ Item {
 
                 Slider {
                     id: raiseSlider
+                    objectName: "raiseSlider"
                     Layout.fillWidth: true
                     Layout.preferredHeight: actionBar.raiseRowHeight
                     Layout.alignment: Qt.AlignVCenter
@@ -870,6 +883,16 @@ Item {
                     stepSize: actionBar.raiseStepFor(actionBar.raiseMaxAmount)
                     value: actionBar.raiseAmount
                     onMoved: actionBar.raiseAmount = actionBar.clampRaiseAmount(actionBar.roundedRaiseAmount(value))
+                    BetWheel {
+                        amount: actionBar.raiseAmount
+                        minimum: actionBar.raiseMinAmount
+                        maximum: actionBar.raiseMaxAmount
+                        bigBlind: GameTable ? GameTable.bigBlind : 0
+                        onStepped: (v) => {
+                            actionBar.raiseAmount = v
+                            if (raiseAmountInput.activeFocus) raiseAmountInput.text = v.toString()
+                        }
+                    }
 
                     background: Rectangle {
                         x: raiseSlider.leftPadding

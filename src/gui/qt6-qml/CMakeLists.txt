@@ -122,6 +122,7 @@ set(QML_FILES
     components/EmojiPicker.qml
     components/EmoteCompleter.qml
     components/ChatTranslateHover.qml
+    components/BetWheel.qml
     components/PlayerSeatActions.qml
     components/CommunitySuggest.qml
     components/ExampleAvatarPicker.qml

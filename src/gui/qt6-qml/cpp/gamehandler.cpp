@@ -850,6 +850,7 @@ void GameHandler::computeCallAndRaiseAmounts()
 	int newCallAmount = 0;
 	int newMinRaise = 0;
 	int newMaxRaise = 0;
+	int newBigBlind = m_bigBlind;
 	bool newCanAct = false;
 	int dbgMyAction = -1;   // [ACTDBG] the engine action read last (for the log)
 	int dbgPrevId   = -99;  // [ACTDBG] getPreviousPlayerID() (for the log)
@@ -995,6 +996,7 @@ void GameHandler::computeCallAndRaiseAmounts()
 				// newCanAct is false in exactly these windows (roundClosed/
 				// the showdown/already acted) – then there are no valid
 				// raise amounts either.
+				newBigBlind = hand->getSmallBlind() * 2;
 				if (newCanAct && !buttonsDisabled && !bero->getFullBetRule()) {
 					int minimum = 0;
 					bool canBetRaise = false;
@@ -1065,6 +1067,10 @@ void GameHandler::computeCallAndRaiseAmounts()
 	if (newMaxRaise != m_maxRaiseAmount) {
 		m_maxRaiseAmount = newMaxRaise;
 		emit maxRaiseAmountChanged();
+	}
+	if (newBigBlind != m_bigBlind) {
+		m_bigBlind = newBigBlind;
+		emit bigBlindChanged();
 	}
 
 	// The central update point: computeCallAndRaiseAmounts() hangs off EVERY

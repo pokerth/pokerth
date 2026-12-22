@@ -6,6 +6,7 @@ import "../components"
 import "../widgets"
 import "../components/classic.js" as C
 import "../components/tablelogic.js" as L
+import "qrc:/components" as Shared
 
 // The game table of the widget client (gametable.ui, gameTableImpl) at its
 // native geometry (1024x621, positions dumped from the widget client).
@@ -353,6 +354,14 @@ ApplicationWindow {
         if (!acts.sliderEnabled || acts.betRaise === "") return
         var t = Math.round(GameTable.totalPot * f)
         betSpin.value = Math.max(betSlider.from, Math.min(t, betSlider.to))
+        syncButtonFromSpin()
+    }
+    // the mouse wheel on the bet controls (Shared.BetWheel, as the modern
+    // GameActionBar): the amount in big blind steps
+    function wheelBet(v) {
+        betSpin.value = v
+        betSlider.value = v
+        if (betSpin.activeFocus) { betSpin.contentItem.text = betSpin.displayText; betSpin.contentItem.selectAll() }
         syncButtonFromSpin()
     }
     readonly property int betValue: parseInt(acts.betRaise.replace(/[^0-9]/g, "")) || 0
@@ -901,6 +910,13 @@ ApplicationWindow {
             }
             onValueModified: { betSlider.value = value; table.syncButtonFromSpin() }
             onValueChanged: table.syncButtonFromSpin()
+            Shared.BetWheel {
+                amount: betSpin.value
+                minimum: betSlider.from
+                maximum: table.acts.sliderEnabled ? betSlider.to : 0
+                bigBlind: GameTable ? GameTable.bigBlind : 0
+                onStepped: (v) => table.wheelBet(v)
+            }
         }
         ActionButton {
             id: allInBtn
@@ -916,10 +932,18 @@ ApplicationWindow {
         }
         GreenSlider {
             id: betSlider
+            objectName: "horizontalSlider_bet"
             x: 428 + canvas.ox(0.5); y: 425 + canvas.dControls + canvas.ey; width: 168; height: 15
             enabled: table.acts.sliderEnabled
             stepSize: 10
             onMoved: table.syncSpinFromSlider()
+            Shared.BetWheel {
+                amount: betSpin.value
+                minimum: betSlider.from
+                maximum: table.acts.sliderEnabled ? betSlider.to : 0
+                bigBlind: GameTable ? GameTable.bigBlind : 0
+                onStepped: (v) => table.wheelBet(v)
+            }
         }
         Row {
             x: 430 + canvas.ox(0.5); y: 441 + canvas.dControls + canvas.ey
