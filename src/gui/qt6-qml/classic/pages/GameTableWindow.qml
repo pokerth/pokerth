@@ -1003,9 +1003,20 @@ ApplicationWindow {
             }
             GreenSlider {
                 id: speedSlider
+                objectName: "horizontalSlider_speed"
                 x: 76; y: 164; width: 94; height: 20
-                from: 1; to: 11; stepSize: 1; snapMode: Slider.SnapAlways
-                value: SettingsManager.readConfigInt("GameSpeed") || 4
+                // gameTableImpl::initGui(): in network games the minimum is the
+                // server's pace (ClientThread: 12 - delayBetweenHandsSec), so the
+                // animations never lag behind the game
+                readonly property int minSpeed: {
+                    GameTable.players; table.visible   // re-evaluated when a game starts
+                    if (table.netMode === 0 || typeof Lobby === "undefined" || !Lobby) return 1
+                    var d = Lobby.currentGameInfo().delayBetweenHandsSec
+                    return (d !== undefined && d < 11) ? 12 - d : 1
+                }
+                from: minSpeed; to: 11; stepSize: 1; snapMode: Slider.SnapAlways
+                value: Math.max(minSpeed, SettingsManager.readConfigInt("GameSpeed") || 4)
+                onMinSpeedChanged: value = Math.max(minSpeed, SettingsManager.readConfigInt("GameSpeed") || 4)
                 onMoved: SettingsManager.writeConfigInt("GameSpeed", value)
             }
             Button {
