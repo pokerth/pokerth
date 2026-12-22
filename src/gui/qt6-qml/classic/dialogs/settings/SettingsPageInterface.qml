@@ -33,6 +33,7 @@ SettingsPage {
         [checkBox_allowChatTranslation, "checked", "AllowChatTranslation", "int"],
         [checkBox_ShowCommunityContent, "checked", "ShowCommunityContent", "int"],
         [checkBox_softwareRendering, "checked", "QmlSoftwareRendering", "int"],
+        [checkBox_chatTimestamp, "checked", "ShowChatTimestamp", "int"],
     ]
     // One option set for both layouts: the QML client's options plus the
     // widget client's. The modern layout's own options are shown greyed out
@@ -65,7 +66,6 @@ SettingsPage {
         comboBox_darkMode.currentIndex = (dm === 2) ? 0 : (dm === 0) ? 1 : 2
         comboBox_layout.currentIndex = 1
         checkBox_reduceEffects.checked = SettingsManager.readConfigInt("QmlReduceEffects") !== 0
-        checkBox_chatTimestamp.checked = SettingsManager.readConfigInt("ShowChatTimestamp") !== 0
         checkBox_tooltips.checked = Config.Parameters.showTooltips
         checkBox_guide.checked = Config.Parameters.guideOn
         checkBox_keepSeats.checked = Config.Parameters.keepEmptySeats
@@ -288,25 +288,29 @@ SettingsPage {
                 x: 9; y: 9; width: 527; height: 20
                 text: qsTranslate("GuiSettings", "Software rendering – for old graphics hardware (after restart)")
             }
+            // a QML client option the classic chats use as well
+            WCheckBox {
+                id: checkBox_chatTimestamp; objectName: "checkBox_chatTimestamp"
+                x: 9; y: 35; width: 527; height: 20
+                text: qsTranslate("GuiSettings", "Show timestamp in chat")
+            }
             WGroupBox {
                 id: groupBox_modernOnly; objectName: "groupBox_modernOnly"
-                x: 9; y: 38; width: 527; height: 214
+                x: 9; y: 64; width: 527; height: 188
                 title: qsTranslate("GuiSettings", "Modern layout only:")
                 parentColor: tabPaneColor
                 enabled: false
                 WCheckBox { id: checkBox_reduceEffects; x: 12; y: 25; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Reduce graphics effects (shadows/glow) – for low-end systems") }
-                WCheckBox { id: checkBox_chatTimestamp; x: 12; y: 51; width: 503; height: 20
-                            text: qsTranslate("GuiSettings", "Show timestamp in chat") }
-                WCheckBox { id: checkBox_tooltips; x: 12; y: 77; width: 503; height: 20
+                WCheckBox { id: checkBox_tooltips; x: 12; y: 51; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Show tooltips") }
-                WCheckBox { id: checkBox_guide; x: 12; y: 103; width: 503; height: 20
+                WCheckBox { id: checkBox_guide; x: 12; y: 77; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Ace’s Help: explain each screen the first time") }
-                WCheckBox { id: checkBox_keepSeats; x: 12; y: 129; width: 503; height: 20
+                WCheckBox { id: checkBox_keepSeats; x: 12; y: 103; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Keep seats of players who left the table (remaining player boxes stay in place)") }
-                WCheckBox { id: checkBox_forumNews; x: 12; y: 155; width: 503; height: 20
+                WCheckBox { id: checkBox_forumNews; x: 12; y: 129; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Show forum news") }
-                WCheckBox { id: checkBox_communitySuggest; x: 12; y: 181; width: 503; height: 20
+                WCheckBox { id: checkBox_communitySuggest; x: 12; y: 155; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Suggest players in your own community games") }
             }
         }

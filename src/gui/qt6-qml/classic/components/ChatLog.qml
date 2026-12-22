@@ -83,6 +83,9 @@ ScrollView {
         wrapMode: TextEdit.Wrap
         padding: 4
         leftPadding: 0
+        // QTextBrowser: the scroll bar takes its width from the viewport, the
+        // text never runs under it
+        rightPadding: 4 + (view.ScrollBar.vertical.visible ? view.ScrollBar.vertical.width : 0)
         font.family: C.tf.font1
         font.pixelSize: view.st.ChatLogTextSize || 11
         color: view.st.ChatLogTextColor || "#F0F0F0"
