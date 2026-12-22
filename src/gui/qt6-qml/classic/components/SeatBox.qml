@@ -1,5 +1,7 @@
 import QtQuick
+import QtQuick.Controls.Fusion
 import "classic.js" as C
+import "qrc:/components" as Shared
 
 // A player seat of the widget table (groupBox0..9 in gametable.ui) with the
 // geometry of the widget client: seats 0-2, 8, 9 are bottom seats (name at
@@ -19,6 +21,17 @@ Item {
     property bool fadeAnimation: true    // ShowFadeOutCardsAnimation
     property bool antiPeek: false        // AntiPeekMode
     property bool peek: false
+    property bool netMode: false         // a network game (ping state light)
+
+    // MyAvatarLabel::contextMenuEvent(): the table opens the menu
+    signal avatarMenuRequested(var actions, real x, real y)
+
+    // what may be done with this player (shared with the modern layout)
+    readonly property var actions: Shared.PlayerSeatActions {
+        seatData: seat.present ? seat.player : null
+        seatIndex: seat.seatId
+    }
+    function cfg(k) { SettingsManager.configRevision; return SettingsManager.readConfigInt(k) }
 
     readonly property bool isBottom: seatId <= 2 || seatId >= 8
     readonly property var st: ClassicStyle.table
@@ -77,13 +90,85 @@ Item {
         }
     }
 
-    // avatar (MyAvatarLabel): own picture or the default avatar of the style
-    Image {
+    // avatar (MyAvatarLabel): own picture or the default avatar of the style;
+    // not drawn for ignored players unless DontHideAvatarsOfIgnored
+    Item {
+        id: avatarBox
         x: g.avatar[0]; y: g.avatar[1]; width: 50; height: 50
         visible: seat.present
-        opacity: seat.faded ? 0.4 : 1.0
-        fillMode: Image.PreserveAspectFit
-        source: seat.present ? (player.avatar && player.avatar !== "" ? player.avatar : (st.DefaultAvatar || "")) : ""
+        Image {
+            anchors.fill: parent
+            visible: !seat.actions.ignored || seat.cfg("DontHideAvatarsOfIgnored") !== 0
+            opacity: seat.faded ? 0.4 : 1.0
+            fillMode: Image.PreserveAspectFit
+            source: seat.present ? (player.avatar && player.avatar !== "" ? player.avatar : (st.DefaultAvatar || "")) : ""
+        }
+        // ShowPingStateInAvatar: the network status light at the own avatar
+        readonly property bool showPing: seat.seatId === 0 && seat.netMode
+                                         && seat.cfg("ShowPingStateInAvatar") !== 0
+        Rectangle {
+            x: 1; y: 39; width: 10; height: 10; radius: 5
+            visible: avatarBox.showPing && GameTable.pingState > 0
+            readonly property color c: GameTable.pingState === 1 ? "green"
+                                     : GameTable.pingState === 2 ? "yellow" : "red"
+            color: c
+            border.color: Qt.darker(c, 2.0)
+        }
+        // tooltip: the server response times (own seat) or the player note
+        readonly property string tip: showPing && GameTable.pingState > 0
+            ? "<b>" + qsTranslate("AvatarCardRow", "Server response times") + "</b><br>"
+              + qsTranslate("AvatarCardRow", "Average: %1 ms").arg(GameTable.pingAvg) + "<br>"
+              + qsTranslate("AvatarCardRow", "Minimum: %1 ms").arg(GameTable.pingMin) + "<br>"
+              + qsTranslate("AvatarCardRow", "Maximum: %1 ms").arg(GameTable.pingMax)
+            : seat.actions.note
+        HoverHandler { id: avatarHover }
+        ToolTip.visible: avatarHover.hovered && tip !== ""
+        ToolTip.text: tip
+        ToolTip.delay: 500
+        // only with an own active seat, for fellow players who still sit at
+        // the table
+        MouseArea {
+            anchors.fill: parent
+            acceptedButtons: Qt.RightButton
+            enabled: seat.seatId !== 0 && seat.actions.hasActions
+                     && !!GameTable.players[0] && !!GameTable.players[0].active
+            onClicked: (mouse) => seat.avatarMenuRequested(seat.actions, avatarBox.x + mouse.x, avatarBox.y + mouse.y)
+        }
+    }
+
+    // rating stars (MyAvatarLabel::refreshStars): five links, a click rates
+    Row {
+        x: 13; y: g.stars
+        visible: seat.seatId !== 0 && seat.actions.canEditNote
+        Repeater {
+            model: 5
+            Text {
+                width: 10; height: 12
+                renderType: ClassicMode.tableTextRender
+                font.family: C.tf.font1
+                font.pixelSize: Qt.platform.os === "windows" ? 10 : C.isMac ? 7 : 12
+                color: st.RatingStarsColor || "#FFD700"
+                text: index < seat.actions.rating ? "\u2605" : "\u2606"
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: seat.actions.setRating(index + 1)
+                }
+            }
+        }
+    }
+
+    // the "i" of a player with a note (refreshTooltips), the note as tooltip
+    Text {
+        x: g.tip[0]; y: g.tip[1]; width: 16; height: 16
+        visible: seat.seatId !== 0 && seat.actions.canEditNote && seat.actions.note !== ""
+        font.family: "serif"; font.pixelSize: 14; font.bold: true
+        color: st.PlayerInfoHintTextColor || "#FFFF00"
+        text: "i"
+        HoverHandler { id: tipHover }
+        ToolTip.visible: tipHover.hovered
+        ToolTip.text: seat.actions.note
+        ToolTip.delay: 300
     }
 
     // hole cards (MyCardsPixmapLabel): flip when revealed, fade in the

@@ -44,56 +44,29 @@ SeatBox {
     // or the lobby player list (PlayerListItem). The actions only apply in a
     // network game: only there does seatData carry a playerId (for local
     // games/CPU opponents 0 → no menu).
-    readonly property bool targetIsComputer:
-        seatData && seatData.isComputer !== undefined ? seatData.isComputer : false
-    readonly property int targetPlayerId:
-        seatData && seatData.playerId !== undefined ? seatData.playerId : 0
-    readonly property bool targetIsGuest:
-        seatData && seatData.isGuest !== undefined ? seatData.isGuest : false
-    readonly property bool targetIsSelf:
-        targetPlayerId !== 0 && typeof Lobby !== "undefined" && Lobby && targetPlayerId === Lobby.myPlayerId
-    readonly property bool playerIgnored: {
-        var _rev = (typeof Lobby !== "undefined" && Lobby) ? Lobby.playerIgnoreListRevision : 0
-        return (typeof Lobby !== "undefined" && Lobby && targetPlayerId !== 0)
-            ? Lobby.isPlayerIgnored(targetPlayerId) : false
+    // The logic is shared with the classic seat (PlayerSeatActions).
+    readonly property PlayerSeatActions seatActions: PlayerSeatActions {
+        seatData: root.seatData
+        seatIndex: root.seatIndex
     }
-    readonly property bool canIgnore: !targetIsGuest && !targetIsSelf && !playerIgnored
-    readonly property bool canUnignore: !targetIsGuest && !targetIsSelf && playerIgnored
-    readonly property bool canShowStats: !targetIsGuest
-    // Report an avatar: only in an internet game and only if the player has set an
-    // (existing) avatar – 1:1 as in the Qt widgets client
-    // (MyAvatarLabel). seatData.avatar is only set when a file is present.
-    // Guests are not allowed to report (the server rejects it as well).
-    readonly property bool canReportAvatar:
-        !targetIsSelf
-        && !(typeof Lobby !== "undefined" && Lobby && Lobby.isMyPlayerGuest)
-        && (typeof GameTable !== "undefined" && GameTable && GameTable.isInternetGameRunning())
-        && !!(seatData && seatData.avatar && seatData.avatar !== "")
-    readonly property bool hasContextActions:
-        targetPlayerId !== 0 && !targetIsComputer
-        && (canIgnore || canUnignore || canShowStats || canReportAvatar || canEditNote)
+    readonly property bool targetIsComputer: seatActions.isComputer
+    readonly property int targetPlayerId: seatActions.playerId
+    readonly property bool targetIsGuest: seatActions.isGuest
+    readonly property bool targetIsSelf: seatActions.isSelf
+    readonly property bool playerIgnored: seatActions.ignored
+    readonly property bool canIgnore: seatActions.canIgnore
+    readonly property bool canUnignore: seatActions.canUnignore
+    readonly property bool canShowStats: seatActions.canShowStats
+    readonly property bool canReportAvatar: seatActions.canReportAvatar
+    readonly property bool hasContextActions: seatActions.hasActions
 
     // ── Player note and rating ───────────────────────────────────────────────
     // Your own, purely local note (stars + text) about a fellow player, stored
     // in the same config entry as in the Qt widgets client (see
-    // SettingsManager::setPlayerNote). As there, only in an internet game: only there
-    // is there a permanently registered account behind the name that a
-    // name based note can stick to at all.
-    readonly property bool canEditNote:
-        !targetIsGuest && !targetIsSelf && !targetIsComputer
-        && (typeof GameTable !== "undefined" && GameTable && GameTable.isInternetGameRunning())
-    readonly property int playerRating: {
-        var _rev = (typeof SettingsManager !== "undefined" && SettingsManager)
-                   ? SettingsManager.playerNotesRevision : 0
-        return (canEditNote && typeof SettingsManager !== "undefined" && SettingsManager)
-            ? SettingsManager.playerRating(root.targetPlayerName) : 0
-    }
-    readonly property string playerNote: {
-        var _rev = (typeof SettingsManager !== "undefined" && SettingsManager)
-                   ? SettingsManager.playerNotesRevision : 0
-        return (canEditNote && typeof SettingsManager !== "undefined" && SettingsManager)
-            ? SettingsManager.playerNote(root.targetPlayerName) : ""
-    }
+    // SettingsManager::setPlayerNote); only in an internet game.
+    readonly property bool canEditNote: seatActions.canEditNote
+    readonly property int playerRating: seatActions.rating
+    readonly property string playerNote: seatActions.note
 
     // Wide screen layout: the box is large enough for 2 line info (name + flag/cash).
     // It uses height >= 76 as a proxy for tableZone.wide (oppBaseHeight = wide ? 84 : 71).
@@ -458,7 +431,7 @@ SeatBox {
         CtxItem {
             text: qsTr("Show player stats")
             visible: root.canShowStats
-            onTriggered: { if (typeof Lobby !== "undefined" && Lobby) Lobby.showPlayerStats(root.targetPlayerId) }
+            onTriggered: root.seatActions.showStats()
         }
         CtxItem {
             text: qsTr("Report inappropriate avatar")
@@ -503,16 +476,16 @@ SeatBox {
 
     ConfirmPopup {
         id: ignorePopup
-        onConfirmed: { if (typeof Lobby !== "undefined" && Lobby) Lobby.ignorePlayer(root.targetPlayerId) }
+        onConfirmed: root.seatActions.ignore()
     }
 
     ConfirmPopup {
         id: unignorePopup
-        onConfirmed: { if (typeof Lobby !== "undefined" && Lobby) Lobby.unignorePlayer(root.targetPlayerId) }
+        onConfirmed: root.seatActions.unignore()
     }
 
     ConfirmPopup {
         id: reportAvatarPopup
-        onConfirmed: { if (typeof GameTable !== "undefined" && GameTable) GameTable.reportAvatar(root.seatIndex) }
+        onConfirmed: root.seatActions.reportAvatar()
     }
 }

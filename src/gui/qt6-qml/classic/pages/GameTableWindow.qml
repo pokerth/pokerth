@@ -3,6 +3,7 @@ import QtQuick.Window
 import QtQuick.Controls.Fusion
 
 import "../components"
+import "../widgets"
 import "../components/classic.js" as C
 import "../components/tablelogic.js" as L
 
@@ -147,7 +148,94 @@ ApplicationWindow {
     property bool buttonsCheckable: false
     property int playingMode: 0      // 0 manual, 1 auto check/call, 2 auto check/fold
 
-    function provide(mode) {
+    // meInAction: called for the own turn (gameTableImpl::meInAction), else
+    // for the pre-actions while others act (provideMyActions)
+    // ---- seat context menu (MyAvatarLabel) --------------------------------
+    property string tipPlayer: ""
+    function openSeatMenu(actions, x, y) {
+        seatMenu.act = actions
+        seatMenu.popup(x, y)
+    }
+    // startChangePlayerTip(): the edit tab next to the chat
+    function editTip(name) {
+        tipPlayer = name
+        tipInput.text = SettingsManager.playerNote(name)
+        leftTabs.currentIndex = 2
+        tipInput.forceActiveFocus()
+    }
+    // setPlayerTip(): the rating stays, the tab goes
+    function saveTip() {
+        SettingsManager.setPlayerNote(tipPlayer, tipInput.text, SettingsManager.playerRating(tipPlayer))
+        tipPlayer = ""
+        leftTabs.currentIndex = 1
+    }
+    Menu {
+        id: seatMenu
+        property var act: null
+        // as wide as the widest entry (translations), and inside the window
+        margins: 0
+        // (a MenuItem's implicitWidth already follows the menu width, so
+        // measure the texts: + icon, spacing and paddings)
+        implicitWidth: {
+            var w = 150
+            for (var i = 0; i < count; ++i) {
+                var it = itemAt(i)
+                if (it && it.visible) w = Math.max(w, Math.ceil(seatMenuFm.advanceWidth(it.text)) + 60)
+            }
+            return w
+        }
+        FontMetrics { id: seatMenuFm; font: seatMenu.font }
+        MenuItem {
+            icon.source: "qrc:/gfx/user_properties.png"; icon.color: "transparent"
+            text: qsTranslate("GamePlayerBox", "Note about player ...")
+            enabled: !!seatMenu.act && seatMenu.act.canEditNote
+            onTriggered: table.editTip(seatMenu.act.playerName)
+        }
+        MenuItem {
+            icon.source: "qrc:/gfx/im-ban-user.png"; icon.color: "transparent"
+            text: qsTranslate("GamePlayerBox", "Ignore player")
+            enabled: !!seatMenu.act && seatMenu.act.canIgnore
+            onTriggered: seatQuestion.ask(seatMenu.act, "ignore")
+        }
+        MenuItem {
+            icon.source: "qrc:/gfx/dialog_ok_apply.png"; icon.color: "transparent"
+            text: qsTranslate("GamePlayerBox", "Unignore player")
+            enabled: !!seatMenu.act && seatMenu.act.canUnignore
+            onTriggered: seatQuestion.ask(seatMenu.act, "unignore")
+        }
+        MenuItem {
+            icon.source: "qrc:/gfx/emblem-important.png"; icon.color: "transparent"
+            text: qsTranslate("GamePlayerBox", "Report inappropriate avatar")
+            visible: !!seatMenu.act && seatMenu.act.canReportAvatar
+            height: visible ? implicitHeight : 0
+            onTriggered: seatQuestion.ask(seatMenu.act, "report")
+        }
+    }
+    WMessageBox {
+        id: seatQuestion
+        property var act: null
+        property string kind: ""
+        buttons: ["yes", "no"]
+        iconSource: "image://classicicon/question"
+        function ask(a, k) {
+            act = a; kind = k
+            var n = a.playerName
+            title = kind === "ignore" ? qsTranslate("GamePlayerBox", "Ignore player")
+                  : kind === "unignore" ? qsTranslate("GamePlayerBox", "Unignore player")
+                  : qsTranslate("GamePlayerBox", "Report inappropriate avatar")
+            text = kind === "ignore" ? qsTranslate("GamePlayerBox", "Are you sure you want to ignore \"%1\"?").arg(n)
+                 : kind === "unignore" ? qsTranslate("GamePlayerBox", "Are you sure you want to unignore \"%1\"?").arg(n)
+                 : qsTranslate("GamePlayerBox", "Are you sure you want to report the avatar of \"%1\" as inappropriate?").arg(n)
+            open()
+        }
+        onAccepted: {
+            if (kind === "ignore") act.ignore()
+            else if (kind === "unignore") act.unignore()
+            else if (kind === "report") act.reportAvatar()
+        }
+    }
+
+    function provide(mode, meInAction) {
         var s = ClassicTable.handState()
         if (s.round === undefined) return
         var r = L.provideMyActions(s, mode, str, { betRaise: betRaiseBtn.text, foldCheckable: foldBtn.checkable })
@@ -166,6 +254,22 @@ ApplicationWindow {
             betSpin.from = r.sliderMin
             betSpin.to = r.sliderMax
             syncSpinFromSlider()
+        }
+        focusBetField(!!meInAction)
+    }
+    // provideMyActions() / meInAction(): the bet field takes the focus in
+    // local games; in network games only with EnableBetInputFocusSwitch and
+    // never from someone typing in the chat - otherwise Enter for the chat
+    // line would bet ("gl" + Enter raised).
+    function focusBetField(meInAction) {
+        if (table.netMode) {
+            if (!table.cfg("EnableBetInputFocusSwitch"))
+                return
+            // (meInAction() of the widgets client only checks for an empty
+            // chat line: someone who just clicked into it would then type
+            // into the bet field, and Enter would bet)
+            if (chatInput.activeFocus || (meInAction && !table.guest && chatInput.text !== ""))
+                return
         }
         betSpin.forceActiveFocus()
         betSpin.contentItem.selectAll()
@@ -344,7 +448,7 @@ ApplicationWindow {
         function onMeInActionTriggered() {
             var lastFold = foldBtn.text
             table.buttonsCheckable = false
-            table.provide(-1)
+            table.provide(-1, true)
             // remembered pre-actions (meInAction)
             if (betRaiseBtn.checked) { betRaiseBtn.checked = false; table.doBetRaise() }
             else if (callCheckBtn.checked) { callCheckBtn.checked = false; table.doCallCheck() }
@@ -546,6 +650,11 @@ ApplicationWindow {
                 flipAnimation: table.cfg("ShowFlipCardsAnimation") !== 0
                 fadeAnimation: table.cfg("ShowFadeOutCardsAnimation") !== 0
                 antiPeek: table.cfg("AntiPeekMode") !== 0
+                netMode: table.netMode !== 0
+                onAvatarMenuRequested: (actions, mx, my) => {
+                    var p = mapToItem(table.contentItem, mx, my)
+                    table.openSeatMenu(actions, p.x, p.y)
+                }
             }
         }
 
@@ -625,7 +734,9 @@ ApplicationWindow {
             GreenTabWidget {
                 id: leftTabs
                 x: 4; y: 4; width: 252; height: 180
+                // + tab_editTip while a player note is edited, titled with the nick
                 tabs: table.netMode ? [qsTranslate("gameTable", "Hands"), qsTranslate("gameTable", "Chat")]
+                                      .concat(table.tipPlayer !== "" ? [table.tipPlayer] : [])
                                     : [qsTranslate("gameTable", "Hands")]
                 currentIndex: table.netMode ? 1 : 0
                 Item {
@@ -664,6 +775,24 @@ ApplicationWindow {
                             iconPx: 15
                             enabled: chatInput.enabled
                         }
+                    }
+                }
+                // tab_editTip (MyAvatarLabel::startChangePlayerTip): the note
+                // about a player, saved by pushButton_tipSave
+                Item {
+                    TextArea {
+                        id: tipInput
+                        x: 2; y: 2; width: parent.width - 4; height: parent.height - 33
+                        wrapMode: TextEdit.Wrap
+                        font.family: C.tf.font1; font.pixelSize: table.st.ChatLogTextSize || 11
+                        color: table.st.ChatLogTextColor || "#F0F0F0"
+                        background: Rectangle { color: table.st.ChatLogBgColor || "#1D3B00" }
+                    }
+                    Button {
+                        x: parent.width - width - 2; y: parent.height - height - 2
+                        height: 26
+                        text: qsTranslate("gameTable", "Save")
+                        onClicked: table.saveTip()
                     }
                 }
             }
