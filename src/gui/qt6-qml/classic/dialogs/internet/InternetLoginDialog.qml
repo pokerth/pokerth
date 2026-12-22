@@ -3,6 +3,7 @@ import QtQuick.Controls.Fusion
 
 import "../../widgets"
 import "../../components"
+import "qrc:/components/externallink.js" as ExtLink
 
 // internetgamelogindialog.ui / internetGameLoginDialogImpl: registered user
 // (name, password, remember) or guest; the login button needs both fields.
@@ -135,7 +136,7 @@ WDialog {
         x: 9; y: 161; width: 200; height: 20
         textFormat: Text.RichText
         text: "<a href='https://create-gaming-account.pokerth.net'>" + qsTranslate("internetGameLoginDialogImpl", "Create new user account") + "</a>"
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
     }
     WPushButton {
         id: pushButton_login; objectName: "pushButton_login"

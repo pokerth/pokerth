@@ -3,6 +3,7 @@ import QtQuick.Controls.Fusion
 
 import "../../widgets"
 import "../../components"
+import "qrc:/components/externallink.js" as ExtLink
 
 // joinnetworkgamedialog.ui / joinNetworkGameDialogImpl: address, port, IPv6,
 // SCTP and the server profiles (<UserDataDir>/serverprofiles.xml, kept by
@@ -120,14 +121,14 @@ WDialog {
             id: label_5; objectName: "label_5"
             textFormat: Text.RichText
             text: ClassicMode.forms.text("joinNetworkGameDialog", "label_5")
-            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            onLinkActivated: function(link) { ExtLink.open(link) }
         }
         WCheckBox { id: checkBox_sctp; objectName: "checkBox_sctp"; text: dlg.tr("Use SCTP") }
         WLabel {
             id: label_6; objectName: "label_6"
             textFormat: Text.RichText
             text: ClassicMode.forms.text("joinNetworkGameDialog", "label_6")
-            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            onLinkActivated: function(link) { ExtLink.open(link) }
         }
         WGroupBox {
             id: groupBox_2; objectName: "groupBox_2"

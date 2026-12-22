@@ -6,6 +6,7 @@ import "../../widgets"
 import "../../components"
 import "../../components/classic.js" as C
 import "qrc:/components" as Shared
+import "qrc:/components/externallink.js" as ExtLink
 
 // gamelobbydialog.ui / gameLobbyDialogImpl: players, games, lobby chat and the
 // info of the selected (or joined) game. A window of its own (Qt::Window,
@@ -357,7 +358,7 @@ ApplicationWindow {
         x: 177; y: 283; width: 61; height: 24
         textFormat: Text.RichText
         text: "<a href='https://www.pokerth.net/live'><b>" + lobby.trImpl("Spectate") + "</b></a>"
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
     }
     WPushButton {
         id: pushButton_CreateGame; objectName: "pushButton_CreateGame"
@@ -396,7 +397,7 @@ ApplicationWindow {
             // (Lobby.chatLog: the dependency on new lines)
             text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
             chatTranslator: Lobby.chatTranslator
-            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            onLinkActivated: function(link) { ExtLink.open(link) }
         }
         WLineEdit {
             id: lineEdit_ChatInput; objectName: "lineEdit_ChatInput"
@@ -533,13 +534,13 @@ ApplicationWindow {
         id: label_rankings; objectName: "label_rankings"
         textFormat: Text.RichText
         text: "<a href='http://online-ranking.pokerth.net'>" + lobby.trImpl("Click here to view the online rankings") + "</a>"
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
     }
     WLabel {
         id: label_pokerthDotNet; objectName: "label_pokerthDotNet"
         textFormat: Text.RichText
         text: "<a href='https://www.pokerth.net'>https://www.pokerth.net</a>"
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
     }
     // ---- private messages (classic addition: the inbox link) ------------
     readonly property int unreadPm: Lobby.unreadPrivateMessages
@@ -609,7 +610,7 @@ ApplicationWindow {
             icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
             enabled: !!nickMenu.player && !nickMenu.player.isGuest
             text: qsTranslate("PlayerListItem", "Show player stats")
-            onTriggered: Qt.openUrlExternally("https://www.pokerth.net/redirect_user_profile.php?nick="
+            onTriggered: ExtLink.open("https://www.pokerth.net/redirect_user_profile.php?nick="
                                               + encodeURIComponent(nickMenu.player.playerName))
         }
     }

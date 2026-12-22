@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls.Fusion
+import "qrc:/components/externallink.js" as ExtLink
 
 // MyMessageBox / QMessageBox: icon, text, one Close button.
 WDialog {
@@ -44,7 +45,7 @@ WDialog {
             textFormat: Text.AutoText
             wrapMode: Text.WordWrap
             width: Math.min(unwrapped.implicitWidth, 460)
-            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            onLinkActivated: function(link) { ExtLink.open(link) }
             HoverHandler { cursorShape: msgLabel.hoveredLink !== "" ? Qt.PointingHandCursor : Qt.ArrowCursor }
             WLabel { id: unwrapped; visible: false; text: mb.text; textFormat: Text.AutoText; font: msgLabel.font }
         }

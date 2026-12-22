@@ -11,6 +11,7 @@ import QtQuick.Window
 import "config" as Config
 import "pages"
 import "components"
+import "qrc:/components/externallink.js" as ExtLink
 
 ApplicationWindow {
     id: mainWindow
@@ -1135,7 +1136,7 @@ ApplicationWindow {
                 font.pixelSize: 13
                 wrapMode: Text.WordWrap
                 // The update notice links to the download page.
-                onLinkActivated: (link) => Qt.openUrlExternally(link)
+                onLinkActivated: (link) => ExtLink.open(link)
             }
             CustomButton {
                 id: networkMessageCloseButton

@@ -3,6 +3,7 @@ import QtQuick.Controls.Fusion
 
 import "classic.js" as C
 import "qrc:/components" as Shared
+import "qrc:/components/externallink.js" as ExtLink
 
 // QTextBrowser of the widget table with setChatLogStyle(): rich text,
 // ChatLogTextSize px, ChatLogBgColor, a green 15 px scroll bar.
@@ -93,7 +94,7 @@ ScrollView {
         selectByMouse: true
         onLinkActivated: function(link) {
             if (view.translateHover.handleLink(link)) { area.deselect(); return }
-            Qt.openUrlExternally(link)
+            ExtLink.open(link)
         }
         HoverHandler {
             cursorShape: area.hoveredLink ? Qt.PointingHandCursor : Qt.IBeamCursor

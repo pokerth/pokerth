@@ -3,6 +3,7 @@ import QtQuick.Controls.Fusion
 
 import "../../widgets"
 import "../../components"
+import "qrc:/components/externallink.js" as ExtLink
 
 // startnetworkgamedialog.ui / startNetworkGameDialogImpl: the waiting room of
 // a network (LAN) game: connected players, the game's maximum, kick, the
@@ -90,7 +91,7 @@ WDialog {
             id: textBrowser_ChatDisplay; objectName: "textBrowser_ChatDisplay"
             text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
             chatTranslator: Lobby.chatTranslator
-            onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+            onLinkActivated: function(link) { ExtLink.open(link) }
         }
         WLineEdit {
             id: lineEdit_ChatInput; objectName: "lineEdit_ChatInput"

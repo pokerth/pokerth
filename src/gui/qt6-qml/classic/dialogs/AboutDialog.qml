@@ -3,6 +3,7 @@ import QtQuick.Controls.Fusion
 
 import "../widgets"
 import "../components"
+import "qrc:/components/externallink.js" as ExtLink
 
 // aboutpokerth.ui / aboutPokerthImpl: version and logo, changelog, project,
 // translators, thanks, licence and third party libraries in tabs.
@@ -61,7 +62,7 @@ WDialog {
                 textFormat: Text.RichText
                 horizontalAlignment: Text.AlignRight
                 text: "<a href=\"https://www.pokerth.net\">https://www.pokerth.net</a>"
-                onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+                onLinkActivated: function(link) { ExtLink.open(link) }
             }
         }
         Item {
@@ -73,13 +74,13 @@ WDialog {
             id: tab_2; objectName: "tab_2"
             WTextBrowser { id: textBrowser_2; objectName: "textBrowser_2"
                            autoScroll: false; text: dlg.texts.project || ""
-                           onLinkActivated: function(link) { Qt.openUrlExternally(link) } }
+                           onLinkActivated: function(link) { ExtLink.open(link) } }
         }
         Item {
             id: tab_5; objectName: "tab_5"
             WTextBrowser { id: textBrowser_4; objectName: "textBrowser_4"
                            autoScroll: false; text: SettingsManager.translatorsHtml()
-                           onLinkActivated: function(link) { Qt.openUrlExternally(link) } }
+                           onLinkActivated: function(link) { ExtLink.open(link) } }
         }
         Item {
             id: tab_4; objectName: "tab_4"
@@ -90,7 +91,7 @@ WDialog {
             id: tab_3; objectName: "tab_3"
             WTextBrowser { id: textBrowser_licence; objectName: "textBrowser_licence"
                            autoScroll: false; text: dlg.texts.licence || ""
-                           onLinkActivated: function(link) { Qt.openUrlExternally(link) } }
+                           onLinkActivated: function(link) { ExtLink.open(link) } }
         }
         Item {
             id: tab_6; objectName: "tab_6"

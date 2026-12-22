@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "../../widgets"
+import "qrc:/components/externallink.js" as ExtLink
 
 // Generated from the widget client (settingsdialog.ui, page "page_7") by
 // uidriver/gen/settings_gen.py, then maintained by hand.
@@ -246,7 +247,7 @@ SettingsPage {
         x: 92; y: 331; width: 77; height: 20
         text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Ipv6\">What is this?</a>")
         textFormat: Text.RichText
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
         horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WCheckBox {
@@ -259,7 +260,7 @@ SettingsPage {
         x: 368; y: 331; width: 77; height: 20
         text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Transport_Layer_Security\">What is this?</a>")
         textFormat: Text.RichText
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
         horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WCheckBox {
@@ -274,7 +275,7 @@ SettingsPage {
         x: 0; y: 0; width: 100; height: 30
         text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol\">What is this?</a>")
         textFormat: Text.RichText
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
         horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
 }

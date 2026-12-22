@@ -5,6 +5,7 @@ import QtQuick.Controls.Fusion
 import "../../widgets"
 import "../../components"
 import "../../components/classic.js" as C
+import "qrc:/components/externallink.js" as ExtLink
 
 // The private message inbox in the widget look: the conversations on the
 // left (unread ones bold with the count), the history on the right, the
@@ -123,7 +124,7 @@ ApplicationWindow {
         x: 188; y: 31; width: mb.width - 197
         height: mb.height - y - 9 - input.height - 6 - (noticeLabel.visible ? noticeLabel.height + 4 : 0)
         text: mb.historyHtml
-        onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+        onLinkActivated: function(link) { ExtLink.open(link) }
     }
     WLabel {
         id: noticeLabel

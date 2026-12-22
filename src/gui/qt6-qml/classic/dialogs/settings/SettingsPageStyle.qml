@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "../../widgets"
+import "qrc:/components/externallink.js" as ExtLink
 
 // Generated from the widget client (settingsdialog.ui, page "page_8") by
 // uidriver/gen/settings_gen.py, then maintained by hand.
@@ -200,7 +201,7 @@ SettingsPage {
                 x: 9; y: 371; width: 527; height: 14
                 text: qsTranslate("settingsDialog", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><a href=\"https://gtstyles.pokerth.net/\"><span style=\" text-decoration: underline; color:#0000ff;\">Get new PokerTH game table styles ...</span></a></p></body></html>")
                 textFormat: Text.RichText
-                onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+                onLinkActivated: function(link) { ExtLink.open(link) }
                 horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WTreeWidget {
@@ -262,7 +263,7 @@ SettingsPage {
                 x: 9; y: 371; width: 527; height: 14
                 text: qsTranslate("settingsDialog", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><a href=\"https://cdstyles.pokerth.net/\"><span style=\" text-decoration: underline; color:#0000ff;\">Get new PokerTH card deck styles ...</span></a></p></body></html>")
                 textFormat: Text.RichText
-                onLinkActivated: function(link) { Qt.openUrlExternally(link) }
+                onLinkActivated: function(link) { ExtLink.open(link) }
                 horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WTreeWidget {
