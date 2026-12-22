@@ -31,6 +31,20 @@ ApplicationWindow {
     // shown/hidden by the View actions (null: follow ShowRightToolBox)
     property var rightShown: null
     // gameTableImpl::switchLogWindow/switchAwayWindow/switchChanceWindow
+    // gameTableImpl::switchChatWindow() / switchHelpWindow(): show the left
+    // tool box on that tab, hide it when that tab is already shown
+    function switchLeftTab(i) {
+        if (i >= leftTabs.tabs.length)
+            return
+        if (!leftToolBox.visible) {
+            leftTabs.currentIndex = i
+            leftToolBox.visible = true
+        } else if (leftTabs.currentIndex === i) {
+            leftToolBox.visible = false
+        } else {
+            leftTabs.currentIndex = i
+        }
+    }
     function switchRightTab(i) {
         if (i >= rightTabs.tabs.length)
             return
@@ -593,9 +607,9 @@ ApplicationWindow {
             Action { text: qsTranslate("gameTable", "Fullscreen"); icon.source: "qrc:/gfx/view-fullscreen.png"; shortcut: "Ctrl+F"
                      onTriggered: table.visibility === Window.FullScreen ? table.showNormal() : table.showFullScreen() }
             Action { text: qsTranslate("gameTable", "Show/Hide Chat Window"); shortcut: "Ctrl+T"
-                     onTriggered: if (table.netMode) leftTabs.currentIndex = 1 }
+                     onTriggered: table.switchLeftTab(1) }
             Action { text: qsTranslate("gameTable", "Show/Hide Hands Window"); shortcut: "Ctrl+H"
-                     onTriggered: leftToolBox.visible = !leftToolBox.visible }
+                     onTriggered: table.switchLeftTab(0) }
             Action { text: qsTranslate("gameTable", "Show/Hide Log Window"); shortcut: "Ctrl+L"
                      onTriggered: table.switchRightTab(0) }
             Action { text: qsTranslate("gameTable", "Show/Hide Away Window"); shortcut: "Ctrl+A"
