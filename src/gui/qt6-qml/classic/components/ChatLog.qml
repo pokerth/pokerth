@@ -36,7 +36,8 @@ ScrollView {
     // forwarded to the TextArea under the scroll guard (onTextChanged below):
     // replacing the document resets the scroll position, which must not count
     // as the reader's own scrolling
-    readonly property string text: box.scaled(box.text)
+    // (ChatBox: the document is built only while it is shown)
+    readonly property string text: box.visible ? box.scaled(box.text) : ""
     readonly property var chatTranslator: box.chatTranslator
     readonly property var translateHover: Shared.ChatTranslateHover {
         translator: view.chatTranslator
@@ -63,12 +64,22 @@ ScrollView {
         if (follow) { pin(); Qt.callLater(pin) }
         else flick.contentY = Math.min(readY, Math.max(0, flick.contentHeight - flick.height))
     }
-    function gestureStarted() { follow = false }
+    function gestureStarted() { follow = false; backTimer.stop() }
     function gestureEnded() {
         if (!flick) return
         readY = flick.contentY
         follow = flick.contentY >= flick.contentHeight - flick.height - 4 * box.k
         if (follow) pin()
+        else if (view.chatTranslator) backTimer.restart()
+    }
+    // ChatBox autoScrollTimer: scrolled back, a chat returns to the end
+    Timer { id: backTimer; interval: 15000; onTriggered: { view.follow = true; view.pin() } }
+    // ChatBox hoverRecheckTimer: the lines travel under the standing mouse
+    // cursor while scrolling, the translate symbol follows
+    Timer {
+        id: hoverRecheck
+        interval: 60
+        onTriggered: if (hover.hovered) view.translateHover.update(hover.point.position.x, hover.point.position.y)
     }
     Connections {
         target: view.flick
@@ -76,6 +87,7 @@ ScrollView {
         function onHeightChanged() { view.keep() }
         function onMovementStarted() { view.gestureStarted() }
         function onMovementEnded() { view.gestureEnded() }
+        function onContentYChanged() { if (view.chatTranslator) hoverRecheck.restart() }
     }
     Component.onCompleted: area.text = text
     onTextChanged: {
@@ -114,24 +126,39 @@ ScrollView {
         wrapMode: TextEdit.Wrap
         padding: 4 * box.k
         leftPadding: 0
-        // QTextBrowser: the scroll bar takes its width from the viewport, the
-        // text never runs under it
-        rightPadding: 4 * box.k + (view.ScrollBar.vertical.visible ? view.ScrollBar.vertical.width : 0)
+        // the scroll bar's width is always kept free (ChatBox scrollGutter):
+        // the text width must not hang off the text height, the translate
+        // symbol re-wraps lines while the mouse moves
+        rightPadding: 4 * box.k + view.ScrollBar.vertical.width
         font.family: C.tf.font1
         font.pixelSize: (view.st.ChatLogTextSize || 11) * box.k
         color: view.st.ChatLogTextColor || "#F0F0F0"
         background: null
         selectByMouse: true
-        onLinkActivated: function(link) {
-            if (view.translateHover.handleLink(link)) { area.deselect(); return }
-            ExtLink.open(link)
-        }
+        persistentSelection: true
         // QTextBrowser's context menu (copy / select all, link actions)
         WTextMenuArea { target: area }
         HoverHandler {
+            id: hover
             cursorShape: area.hoveredLink ? Qt.PointingHandCursor : Qt.IBeamCursor
             onPointChanged: view.translateHover.update(point.position.x, point.position.y)
             onHoveredChanged: if (!hovered && area.selectedText.length === 0) view.translateHover.clear()
+        }
+        // ChatBox linkTap: the link from the tap position (the Flickable
+        // filters the press, onLinkActivated is not reliable)
+        TapHandler {
+            id: linkTap
+            acceptedButtons: Qt.LeftButton
+            onTapped: {
+                var link = area.linkAt(linkTap.point.position.x, linkTap.point.position.y)
+                if (link === "") {
+                    // no hover on touch: a tap brings out the line's symbol
+                    view.translateHover.update(linkTap.point.position.x, linkTap.point.position.y)
+                    return
+                }
+                if (view.translateHover.handleLink(link)) { area.deselect(); Qt.callLater(area.deselect); return }
+                ExtLink.open(link)
+            }
         }
     }
 }
