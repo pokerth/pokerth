@@ -274,4 +274,15 @@ Item {
             return ClassicStyle.appDataDir + "gfx/gui/misc/actionpics/action_" + files[a] + ".png"
         }
     }
+
+    // pushButton_showMyCards (own seat, in front of the cards): after a hand
+    // won without showdown, showShowMyCardsButton() / sendShowMyCardsSignal()
+    ActionButton {
+        x: 72; y: 72; width: 100; height: 25
+        z: 10
+        kind: "ShowMyCards"
+        text: "Show!"
+        visible: seat.seatId === 0 && GameTable.canShowCards
+        onClicked: GameTable.showMyCards()
+    }
 }

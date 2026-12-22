@@ -633,9 +633,23 @@ ApplicationWindow {
     Shortcut { sequence: "F2"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(betRaiseBtn) : table.press(callCheckBtn) }
     Shortcut { sequence: "F3"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(callCheckBtn) : table.press(betRaiseBtn) }
     Shortcut { sequence: "F4"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(foldBtn) : table.press(allInBtn) }
+    // gameTableImpl::keyPressEvent(): F5 show my cards, F6-F8 playing mode
+    // (radioButton_manualAction / autoCheckFold / autoCheckCallAny)
+    Shortcut { sequence: "F5"; onActivated: if (GameTable.canShowCards) GameTable.showMyCards() }
+    Shortcut { sequence: "F6"; onActivated: table.playingMode = 0 }
+    Shortcut { sequence: "F7"; onActivated: table.playingMode = 2 }
+    Shortcut { sequence: "F8"; onActivated: table.playingMode = 1 }
 
     Item {
         id: canvas
+        // the window's key handling (gameTableImpl::keyPressEvent()): Shift
+        // pauses / resumes a local game (pushButton_break); keys the focused
+        // control does not take (bet field, chat line) arrive here as well
+        focus: true
+        Keys.onPressed: (event) => {
+            if (event.key === Qt.Key_Shift && table.netMode === 0 && breakBtn.enabled)
+                table.breakButtonClicked()
+        }
         // Responsive (resizable styles): the canvas is scaled uniformly and
         // the remaining space (ex/ey, in canvas pixels) is spread like the
         // spacers of the widget layout do it: seats to the edges, board and
@@ -798,14 +812,16 @@ ApplicationWindow {
                             color: table.st.ChatLogBgColor || "#1D3B00"
                             Rectangle { width: parent.width; height: 2; color: table.st.TabWidgetBorderColor || "#286400" }
                         }
-                        onAccepted: { if (text.trim() !== "") GameTable.sendChat(text); text = "" }
-                        Keys.onPressed: (event) => tableChatTools.emote.handleKey(event)
+                        onAccepted: { if (text.trim() !== "") { GameTable.sendChat(text); tableChatTools.sent(text) } text = "" }
+                        Keys.onPressed: (event) => tableChatTools.handleKey(event)
                         // ChatTools' emoji action (the reaction action follows
                         // once classic has reactions)
                         ChatEmojiTools {
                             id: tableChatTools
                             input: chatInput
                             iconPx: 15
+                            nickList: table.players.filter(function(p) { return p && p.name !== "" })
+                                                   .map(function(p) { return p.name })
                             enabled: chatInput.enabled
                         }
                     }

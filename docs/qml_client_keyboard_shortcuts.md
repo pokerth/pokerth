@@ -1,9 +1,21 @@
 # Keyboard Shortcuts (QML Client)
 
-This page lists the QML client's keyboard shortcuts. They are defined in the QML
-files, with source references in parentheses. The Qt Widgets client's shortcuts are listed in
-[widget_client_keyboard_shortcuts.md](widget_client_keyboard_shortcuts.md); the
-differences between the two clients appear at the end of this page.
+The QML client has two layouts, chosen under Settings → User Interface →
+Layout (desktop only):
+
+- **Modern** – the QML client's own layout. Its shortcuts are listed in the
+  first part of this page.
+- **Classic** – the look of the old Qt Widgets client. It keeps that client's
+  shortcuts (menu shortcuts with `Ctrl`), see [Classic layout](#classic-layout).
+
+The shortcuts are defined in the QML files, with source references in
+parentheses. The discontinued Qt Widgets client's shortcuts are listed in
+[widget_client_keyboard_shortcuts.md](widget_client_keyboard_shortcuts.md).
+The differences between the two layouts appear at the end of this page.
+
+On macOS, `Ctrl` is the `Cmd` key.
+
+# Modern layout
 
 ## Global (everywhere)
 
@@ -88,24 +100,98 @@ While the emote popup is open, these keys apply:
 | `Tab` / `Enter` / `Return` | Accept suggestion |
 | `Esc` | Close the suggestion list |
 
-## Differences from the Qt Widgets client
+# Classic layout
 
-Identical in both clients: `F1`–`F5` including the reversal through
-`AlternateFKeysUserActionMode`, `F6`/`F7`/`F8` for the playing mode, and the
-chat keys `Enter`, `Tab` and `↑`/`↓`.
+The Classic layout keeps the Qt Widgets client's keys.
 
-| Function | QML | Qt Widgets |
-|----------|-----|------------|
+## Start window
+
+Source: [classic/ClassicMain.qml](../src/gui/qt6-qml/classic/ClassicMain.qml)
+
+| Key | Action |
+|-----|--------|
+| `Ctrl+N` | Start local game ... |
+| `Ctrl+I` | Internet game ... |
+| `Ctrl+Q` | Quit |
+
+## Game table
+
+Source: [classic/pages/GameTableWindow.qml](../src/gui/qt6-qml/classic/pages/GameTableWindow.qml)
+
+### Menu shortcuts
+
+| Key | Action |
+|-----|--------|
+| `Ctrl+F` | Fullscreen |
+| `Ctrl+T` | Show/hide the chat window (left tool box on the chat tab) |
+| `Ctrl+H` | Show/hide the hands window (left tool box on the hands tab) |
+| `Ctrl+L` | Show/hide the log window |
+| `Ctrl+A` | Show/hide the away window |
+| `Ctrl+C` | Show/hide the chance window |
+| `Ctrl+X` | Close the game table |
+
+A show/hide shortcut shows the tool box on its tab, hides the tool box when that
+tab is already shown, and otherwise switches to the tab.
+
+### Game actions and playing mode
+
+| Key | Action |
+|-----|--------|
+| `F1` | Fold |
+| `F2` | Call / Check |
+| `F3` | Bet / Raise |
+| `F4` | All-In |
+| `F5` | Show your own cards |
+| `F6` | Playing mode: manual |
+| `F7` | Playing mode: auto check/fold |
+| `F8` | Playing mode: auto check/call |
+| `Enter` / `Return` | With the focus in the bet field: Bet / Raise |
+| `Shift` | Pause / resume the game (local game only) |
+
+`F1`–`F4` are reversed with the **"Reverse function keys"** setting
+(`AlternateFKeysUserActionMode`), as in the Modern layout.
+
+## Chat input
+
+At the table, in the lobby and in the waiting room
+(source: [classic/components/ChatEmojiTools.qml](../src/gui/qt6-qml/classic/components/ChatEmojiTools.qml)):
+
+| Key | Action |
+|-----|--------|
+| `Enter` / `Return` | Send message |
+| `Tab` | Nickname completion (repeated `Tab` cycles through the matches) |
+| `↑` / `↓` | Browse the input history |
+
+While the emote suggestion list is open (`:` + at least 2 letters): `↑` / `↓`
+select, `Tab` / `Enter` / `Return` accept, `Esc` closes it.
+
+## Dialogs
+
+| Key | Action |
+|-----|--------|
+| `Enter` / `Return` | "Create game" in the create-internet-game dialog, "Connect" in the join-network-game dialog, OK in the create-network-game dialog |
+| `Esc` | Close the dialog |
+| `Delete` | Delete the selected log file (log file dialog) |
+| `Alt` + underlined letter | Press the button (start window and dialog buttons) |
+
+# Differences between the layouts
+
+Identical in both layouts: `F1`–`F4` including the reversal through
+`AlternateFKeysUserActionMode`, `F5`, `F6`/`F7`/`F8` for the playing mode, and
+the chat keys `Enter`, `Tab` and `↑`/`↓`.
+
+| Function | Modern | Classic |
+|----------|--------|---------|
 | Fullscreen | `F11` | `Ctrl+F` |
 | Chat panel | `Alt+C` | `Ctrl+T` |
 | Log / history | `Alt+L` | `Ctrl+L` |
 | Odds / chance | `Alt+I` | `Ctrl+C` |
+| Hands window | – | `Ctrl+H` |
+| Away window | – | `Ctrl+A` |
+| Close the game table | – | `Ctrl+X` |
+| Start local game / internet game / quit | – | `Ctrl+N` / `Ctrl+I` / `Ctrl+Q` |
+| Pause the local game | – | `Shift` |
 | Playing mode by letter | `Alt+M` / `Alt+K` / `Alt+F` | – |
 | Settings | `Alt+S` | – |
 | Back / close the current section | `Esc` | – |
-| Close the emote list | `Esc` | – |
 | Copy the chat history selection | `Ctrl+C` | – |
-| Hands window | – | `Ctrl+H` |
-| Away window | – | `Ctrl+A` |
-| Menu entries (new/create/join/internet game, close, quit) | – | `Ctrl+N`/`O`/`J`/`I`/`X`/`Q` |
-| Pause the local game | – | `Shift` |

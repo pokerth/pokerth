@@ -11,8 +11,14 @@ import "../widgets"
 // QCompleter-like suggestion list for ":smi…" shortcodes. The logic and the
 // emoji list are the modern client's (EmoteCompleter, EmojiCatalog).
 //
-// Put it into the input field and let the field forward its keys:
-//   Keys.onPressed: (event) => tools.emote.handleKey(event)
+// Also the chat line keys of ChatTools / the chat dialogs: Tab = nickname
+// completion (repeated Tab iterates), Up/Down = the input history - as the
+// modern ChatBox, with the same completion (Config.StaticData.nickComplete).
+//
+// Put it into the input field, let the field forward its keys and report
+// what it sent:
+//   Keys.onPressed: (event) => tools.handleKey(event)
+//   onAccepted: { ...; tools.sent(text); text = "" }
 Item {
     id: tools
 
@@ -20,8 +26,45 @@ Item {
     required property Item input
     property int iconPx: 18
     property bool enabled: true
+    // nicknames for the Tab completion
+    property var nickList: []
+    // sent lines, newest last (shared with the modern lobby chat where given)
+    property var historyStore: []
+    property int historyIndex: 0
+    property var nickState: ({ counter: 0, base: "", matches: [] })
 
     readonly property var emote: Shared.EmoteCompleter { input: tools.input }
+
+    function handleKey(event) {
+        if (emote.handleKey(event))
+            return
+        if (event.key === Qt.Key_Tab) {
+            event.accepted = true
+            var t = Config.StaticData.nickComplete(nickState, input.text, nickList)
+            if (t !== null) {
+                input.text = t
+                input.cursorPosition = t.length
+            }
+        } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
+            event.accepted = true
+            // a token at the end of a history line must not open the shortcodes
+            emote.suppress()
+            if (event.key === Qt.Key_Up) {
+                if (historyIndex + 1 <= historyStore.length) historyIndex++
+            } else if (historyIndex - 1 >= 0) {
+                historyIndex--
+            }
+            input.text = (historyIndex > 0 && historyIndex <= historyStore.length)
+                       ? historyStore[historyStore.length - historyIndex] : ""
+            input.cursorPosition = input.text.length
+        }
+    }
+    function sent(text) {
+        if (String(text).trim() === "") return
+        historyStore.push(text)
+        if (historyStore.length > 50) historyStore.shift()
+        historyIndex = 0
+    }
 
     anchors.right: parent.right; anchors.rightMargin: 4
     anchors.verticalCenter: parent.verticalCenter
@@ -31,7 +74,11 @@ Item {
         target: tools.input
         function onTextChanged() { tools.emote.update() }
         function onCursorPositionChanged() { tools.emote.update() }
-        function onTextEdited() { tools.emote.resume() }
+        function onTextEdited() {
+            tools.historyIndex = 0
+            tools.nickState.counter = 0
+            tools.emote.resume()
+        }
     }
 
     // the emoji action (QLineEdit::TrailingPosition)

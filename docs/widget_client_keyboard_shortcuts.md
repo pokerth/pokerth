@@ -108,11 +108,15 @@ Source: [chattools/chattools.cpp](../src/gui/qt/chattools/chattools.cpp#L464-L50
 
 ## Differences from the QML client
 
+The QML client's **Classic layout** keeps this client's keys (see
+[qml_client_keyboard_shortcuts.md](qml_client_keyboard_shortcuts.md#classic-layout)).
+The table below compares this client with the QML client's **Modern layout**.
+
 Identical in both clients: `F1`–`F5` including the reversal through
 `AlternateFKeysUserActionMode`, `F6`/`F7`/`F8` for the playing mode, and the
 chat keys `Enter`, `Tab` and `↑`/`↓`.
 
-| Function | Qt Widgets | QML |
+| Function | Qt Widgets | QML (Modern) |
 |----------|------------|-----|
 | Fullscreen | `Ctrl+F` | `F11` |
 | Chat panel | `Ctrl+T` | `Alt+C` |

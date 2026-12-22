@@ -4,6 +4,7 @@ import QtQuick.Controls.Fusion
 import "../../widgets"
 import "../../components"
 import "qrc:/components/externallink.js" as ExtLink
+import "qrc:/config" as Config
 
 // startnetworkgamedialog.ui / startNetworkGameDialogImpl: the waiting room of
 // a network (LAN) game: connected players, the game's maximum, kick, the
@@ -100,10 +101,15 @@ WDialog {
             onAccepted: {
                 if (text.trim() === "") return
                 Lobby.sendChatMessage(text)
+                waitChatTools.sent(text)
                 text = ""
             }
-            Keys.onPressed: (event) => waitChatTools.emote.handleKey(event)
-            ChatEmojiTools { id: waitChatTools; input: lineEdit_ChatInput }
+            Keys.onPressed: (event) => waitChatTools.handleKey(event)
+            ChatEmojiTools {
+                id: waitChatTools; input: lineEdit_ChatInput
+                nickList: { var _r = Lobby.playerListRevision; return Lobby.playerNickList() }
+                historyStore: Config.StaticData.lobbyChatHistory
+            }
         }
     }
     WLine { id: line; objectName: "line" }

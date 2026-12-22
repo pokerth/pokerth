@@ -68,7 +68,7 @@ share the whole engine, networking and database layer below the GUI:
 
 | Target | GUI | Status |
 | --- | --- | --- |
-| `pokerth_qml-client` | Qt Quick / QML ([src/gui/qt6-qml](src/gui/qt6-qml)) | current client, all platforms, scales from phone to desktop; on the desktop its **Classic mode** (Settings → User Interface → Layout) shows the familiar Qt Widgets look |
+| `pokerth_qml-client` | Qt Quick / QML ([src/gui/qt6-qml](src/gui/qt6-qml)) | current client, all platforms, scales from phone to desktop; on the desktop its **Classic mode** (Settings → User Interface → Layout) shows the familiar Qt Widgets look, with that client's keyboard shortcuts ([Modern and Classic shortcuts](docs/qml_client_keyboard_shortcuts.md)) |
 | `pokerth_client` | Qt Widgets ([src/gui/qt](src/gui/qt)) | the old desktop client; discontinued and superseded by the QML client's Classic mode, 2.1.9 is its final version (bugfix builds only, currently 2.1.9.4) |
 
 On the server side, there are two server binaries: `pokerth_dedicated_server` for
@@ -128,7 +128,7 @@ Every one of these also exists as a manually triggered workflow in
 | [src/chatcleaner](src/chatcleaner) | chat filter service used by the official server |
 | [pokerth.proto](pokerth.proto) | the network protocol — the single source of truth for client and server |
 | [data](data) | graphics, sounds, fonts, themes, card decks |
-| [docs](docs) | server setup, styling howto, keyboard shortcuts, third-party services |
+| [docs](docs) | server setup, styling howto, keyboard shortcuts ([QML client, Modern and Classic layout](docs/qml_client_keyboard_shortcuts.md), [Qt Widgets client](docs/widget_client_keyboard_shortcuts.md)), third-party services |
 | [tools](tools), [preview](preview) | server log analysis, screenshot and theme preview automation |
 | [tests](tests) | protocol test suite (Java) driving a running server |
 

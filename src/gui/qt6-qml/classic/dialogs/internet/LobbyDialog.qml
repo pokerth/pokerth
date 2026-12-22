@@ -7,6 +7,7 @@ import "../../components"
 import "../../components/classic.js" as C
 import "qrc:/components" as Shared
 import "qrc:/components/externallink.js" as ExtLink
+import "qrc:/config" as Config
 
 // gamelobbydialog.ui / gameLobbyDialogImpl: players, games, lobby chat and the
 // info of the selected (or joined) game. A window of its own (Qt::Window,
@@ -408,10 +409,15 @@ ApplicationWindow {
             onAccepted: {
                 if (lobby.guestMode || text.trim() === "") return
                 Lobby.sendChatMessage(text)
+                lobbyChatTools.sent(text)
                 text = ""
             }
-            Keys.onPressed: (event) => lobbyChatTools.emote.handleKey(event)
-            ChatEmojiTools { id: lobbyChatTools; input: lineEdit_ChatInput; enabled: parent.enabled }
+            Keys.onPressed: (event) => lobbyChatTools.handleKey(event)
+            ChatEmojiTools {
+                id: lobbyChatTools; input: lineEdit_ChatInput; enabled: parent.enabled
+                nickList: { var _r = Lobby.playerListRevision; return Lobby.playerNickList() }
+                historyStore: Config.StaticData.lobbyChatHistory
+            }
         }
     }
     WGroupBox {
