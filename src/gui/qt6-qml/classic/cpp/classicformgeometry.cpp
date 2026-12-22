@@ -84,7 +84,36 @@ struct StartNetworkForm : UiForm<Ui::startNetworkGameDialog> {
 };
 
 // (settingsDialogImpl changes the layout only on Android)
-using SettingsForm = UiForm<Ui::settingsDialog>;
+// classic only: the layout choice (modern / classic) as the first row of the
+// "Common" tab, where the modern settings have it too
+struct SettingsForm : UiForm<Ui::settingsDialog> {
+	SettingsForm()
+	{
+		QGridLayout *g = ui.gridLayout_6;
+		struct Cell {
+			QLayoutItem *item;
+			int row, col, rowSpan, colSpan;
+		};
+		QList<Cell> cells;
+		while (g->count() > 0) {
+			Cell c;
+			g->getItemPosition(0, &c.row, &c.col, &c.rowSpan, &c.colSpan);
+			c.item = g->takeAt(0);
+			cells.append(c);
+		}
+		for (const Cell &c : cells)
+			g->addItem(c.item, c.row + 1, c.col, c.rowSpan, c.colSpan);
+		auto *label = new QLabel(this);
+		label->setObjectName(QStringLiteral("label_layout"));
+		auto *combo = new QComboBox(this);
+		combo->setObjectName(QStringLiteral("comboBox_layout"));
+		auto *row = new QHBoxLayout();
+		row->addWidget(label);
+		row->addWidget(combo);
+		row->addStretch();
+		g->addLayout(row, 0, 0);
+	}
+};
 
 // gameLobbyDialogImpl's constructor: a (hidden) "Suggest players" row above
 // the lobby chat

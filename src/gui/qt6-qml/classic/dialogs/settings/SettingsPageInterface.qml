@@ -40,7 +40,11 @@ SettingsPage {
     // settings (context GuiSettings), so that they are translated only once.
     property bool inGame: false
     // the language list is filled at run time
-    function formState(st) { st["comboBox_switchLanguage"] = { items: comboBox_switchLanguage.model } }
+    function formState(st) {
+        st["comboBox_switchLanguage"] = { items: comboBox_switchLanguage.model }
+        st["label_layout"] = { text: label_layout.text }
+        st["comboBox_layout"] = { items: comboBox_layout.model }
+    }
     // settingsDialogImpl's language list (codes of the config file), in a
     // fixed order (the widget client's QSet order is random)
     property var languages: []
@@ -117,6 +121,23 @@ SettingsPage {
         Item {
             id: tab_7; objectName: "tab_7"
             x: 2; y: 26; width: 545; height: 394
+            // classic only (not in settingsdialog.ui, added by ClassicFormGeometry):
+            // the layout choice as the first row, as in the modern settings
+            WLabel {
+                id: label_layout; objectName: "label_layout"
+                x: 9; y: 9; width: 64; height: 22
+                text: qsTranslate("GuiSettings", "Layout:")
+                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
+            }
+            WComboBox {
+                id: comboBox_layout; objectName: "comboBox_layout"
+                // switching replaces the whole window; a local game and an
+                // internet session are taken over by the other layout, a network
+                // (LAN) game is not
+                enabled: !(Lobby.isInGame && !GameTable.isInternetGameRunning())
+                x: 79; y: 9; width: 253; height: 22
+                model: [qsTranslate("GuiSettings", "Modern"), qsTranslate("GuiSettings", "Classic (widget client)")]
+            }
             WLabel {
                 id: label_14; objectName: "label_14"
                 x: 9; y: 9; width: 64; height: 22
@@ -262,28 +283,14 @@ SettingsPage {
             id: tab_layout; objectName: "tab_layout"
             // not part of settingsdialog.ui: the geometry of the other tab pages
             x: tab_7.x; y: tab_7.y; width: tab_7.width; height: tab_7.height
-            WLabel {
-                x: 9; y: 9; width: 64; height: 22
-                text: qsTranslate("GuiSettings", "Layout:")
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
-            }
-            WComboBox {
-                id: comboBox_layout; objectName: "comboBox_layout"
-                // switching replaces the whole window; a local game and an
-                // internet session are taken over by the other layout, a network
-                // (LAN) game is not
-                enabled: !(Lobby.isInGame && !GameTable.isInternetGameRunning())
-                x: 79; y: 9; width: 253; height: 22
-                model: [qsTranslate("GuiSettings", "Modern"), qsTranslate("GuiSettings", "Classic (widget client)")]
-            }
             WCheckBox {
                 id: checkBox_softwareRendering; objectName: "checkBox_softwareRendering"
-                x: 9; y: 37; width: 527; height: 20
+                x: 9; y: 9; width: 527; height: 20
                 text: qsTranslate("GuiSettings", "Software rendering – for old graphics hardware (after restart)")
             }
             WGroupBox {
                 id: groupBox_modernOnly; objectName: "groupBox_modernOnly"
-                x: 9; y: 66; width: 527; height: 214
+                x: 9; y: 38; width: 527; height: 214
                 title: qsTranslate("GuiSettings", "Modern layout only:")
                 parentColor: tabPaneColor
                 enabled: false
