@@ -636,25 +636,20 @@ ApplicationWindow {
                         maximumLength: 120
                         font.family: C.fontFamily; font.pixelSize: table.st.ChatLogTextSize || 11
                         color: table.st.ChatLogTextColor || "#F0F0F0"
-                        leftPadding: 2; rightPadding: 48; topPadding: 2; bottomPadding: 0
+                        leftPadding: 2; rightPadding: 26; topPadding: 2; bottomPadding: 0
                         background: Rectangle {
                             color: table.st.ChatLogBgColor || "#1D3B00"
                             Rectangle { width: parent.width; height: 2; color: table.st.TabWidgetBorderColor || "#286400" }
                         }
                         onAccepted: { if (text.trim() !== "") GameTable.sendChat(text); text = "" }
                         Keys.onPressed: (event) => tableChatTools.emote.handleKey(event)
-                        // ChatTools: reaction and emoji actions
+                        // ChatTools' emoji action (the reaction action follows
+                        // once classic has reactions)
                         ChatEmojiTools {
                             id: tableChatTools
                             input: chatInput
                             iconPx: 15
                             enabled: chatInput.enabled
-                        }
-                        Text {   // the reaction action (reactions: not yet in classic)
-                            anchors.right: tableChatTools.left; anchors.rightMargin: 2
-                            anchors.verticalCenter: parent.verticalCenter
-                            opacity: chatInput.enabled ? 1 : 0.4
-                            renderType: ClassicMode.tableTextRender; text: "🎉"; font.pixelSize: 15
                         }
                     }
                 }
