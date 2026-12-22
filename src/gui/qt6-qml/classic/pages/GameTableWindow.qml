@@ -101,7 +101,16 @@ ApplicationWindow {
         (fixedStyle ? (ClassicStyle.table.FixedWindowHeight || 621) : 621) - 19))
     // the scaled canvas of the 1024 x baseHeight layout
     readonly property real canvasScale: Math.min(contentItem.width / 1024, contentItem.height / baseHeight)
-    title: qsTranslate("gameTable", "PokerTH 0.6-beta - The Open-Source Texas Holdem Engine")
+    // gameTableImpl::initGui(): the game name in network and internet games,
+    // then the version (the .ui title "PokerTH 0.6-beta" is only a placeholder)
+    title: {
+        GameTable.players; table.visible   // re-evaluated when a game starts
+        var name = (!GameTable.isLocalGameRunning() && typeof Lobby !== "undefined" && Lobby)
+                   ? Lobby.currentGameName() : ""
+        return (name ? name + " - " : "")
+             + qsTranslate("gameTableImpl", "PokerTH %1 - The Open-Source Texas Holdem Engine")
+                   .arg(SettingsManager ? SettingsManager.appVersion() : "")
+    }
     font.family: C.fontFamily
     font.pixelSize: C.fontPx
 
