@@ -1,10 +1,10 @@
 import QtQuick
 
 // The mouse wheel on the bet amount (the slider and the amount field of the
-// modern GameActionBar and of the classic table): one wheel step = one big
-// blind up or down, as in other poker software. The amount snaps to whole
-// big blinds and stays within [minimum, maximum]; the maximum (all-in) is
-// reached exactly.
+// modern GameActionBar and of the classic table): one wheel step = half a
+// big blind (one small blind) up or down, as in other poker software. The
+// amount snaps to whole steps and stays within [minimum, maximum]; the
+// maximum (all-in) is reached exactly.
 //
 // Put it into the control and apply the result:
 //   BetWheel { amount: x; minimum: a; maximum: b; bigBlind: GameTable.bigBlind
@@ -26,13 +26,14 @@ WheelHandler {
     property real _acc: 0
 
     function next(value, steps) {
-        var bb = bigBlind > 0 ? bigBlind : 1
+        // half a big blind (a small blind; at least one chip)
+        var st = Math.max(1, Math.round(bigBlind / 2))
         var v = value
         if (steps > 0) {
             if (v >= maximum) return maximum
-            v = (Math.floor(v / bb) + steps) * bb
+            v = (Math.floor(v / st) + steps) * st
         } else if (steps < 0) {
-            v = (Math.ceil(v / bb) + steps) * bb
+            v = (Math.ceil(v / st) + steps) * st
         }
         return Math.max(minimum, Math.min(maximum, v))
     }

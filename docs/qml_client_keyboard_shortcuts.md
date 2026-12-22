@@ -71,7 +71,7 @@ Source: [pages/GamePage.qml](../src/gui/qt6-qml/pages/GamePage.qml#L216-L229)
 ### Bet amount – mouse wheel
 
 Over the bet slider or the amount field, one mouse wheel step raises or
-lowers the bet amount by one big blind (snapped to whole big blinds, within
+lowers the bet amount by half a big blind (snapped to whole steps, within
 the minimum raise and all-in). Source:
 [components/BetWheel.qml](../src/gui/qt6-qml/components/BetWheel.qml)
 
@@ -159,7 +159,7 @@ tab is already shown, and otherwise switches to the tab.
 (`AlternateFKeysUserActionMode`), as in the Modern layout.
 
 The mouse wheel over the bet slider or the bet field changes the amount by
-one big blind per step, as in the Modern layout.
+half a big blind per step, as in the Modern layout.
 
 ## Chat input
 
