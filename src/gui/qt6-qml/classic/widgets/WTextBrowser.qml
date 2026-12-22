@@ -91,6 +91,8 @@ Rectangle {
                 tb.linkActivated(link)
             }
             onTextChanged: tb.translateHover.reset()
+            // QTextBrowser's context menu (copy / select all, link actions)
+            WTextMenuArea { target: edit }
             HoverHandler {
                 cursorShape: edit.hoveredLink ? Qt.PointingHandCursor : Qt.IBeamCursor
                 onPointChanged: tb.translateHover.update(point.position.x, point.position.y)

@@ -11,4 +11,6 @@ TextField {
     verticalAlignment: TextInput.AlignVCenter
     selectByMouse: true
     color: enabled ? palette.text : palette.disabled.text
+    // QLineEdit's context menu (cut / copy / paste / select all)
+    WTextMenuArea { target: le }
 }

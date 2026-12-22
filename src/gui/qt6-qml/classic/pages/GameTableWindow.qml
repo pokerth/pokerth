@@ -45,6 +45,13 @@ ApplicationWindow {
             leftTabs.currentIndex = i
         }
     }
+    // the focus is in a text control (chat line, bet field, note): Ctrl+A /
+    // Ctrl+C / Ctrl+X are select all / copy / cut there, as QLineEdit's
+    // standard keys win over the table's menu shortcuts in the widget client
+    readonly property bool textFocus: {
+        var f = table.activeFocusItem
+        return !!f && f.cursorPosition !== undefined && f.selectedText !== undefined
+    }
     function switchRightTab(i) {
         if (i >= rightTabs.tabs.length)
             return
@@ -612,11 +619,11 @@ ApplicationWindow {
                      onTriggered: table.switchLeftTab(0) }
             Action { text: qsTranslate("gameTable", "Show/Hide Log Window"); shortcut: "Ctrl+L"
                      onTriggered: table.switchRightTab(0) }
-            Action { text: qsTranslate("gameTable", "Show/Hide Away Window"); shortcut: "Ctrl+A"
+            Action { text: qsTranslate("gameTable", "Show/Hide Away Window"); shortcut: table.textFocus ? "" : "Ctrl+A"
                      onTriggered: table.switchRightTab(1) }
-            Action { text: qsTranslate("gameTable", "Show/Hide Chance Window"); shortcut: "Ctrl+C"
+            Action { text: qsTranslate("gameTable", "Show/Hide Chance Window"); shortcut: table.textFocus ? "" : "Ctrl+C"
                      onTriggered: table.switchRightTab(2) }
-            Action { text: qsTranslate("gameTable", "Close"); icon.source: "qrc:/gfx/application_exit.png"; shortcut: "Ctrl+X"
+            Action { text: qsTranslate("gameTable", "Close"); icon.source: "qrc:/gfx/application_exit.png"; shortcut: table.textFocus ? "" : "Ctrl+X"
                      onTriggered: table.closeRequested() }
         }
         Menu {
@@ -819,6 +826,7 @@ ApplicationWindow {
                             Rectangle { width: parent.width; height: 2 * chatInput.k; color: table.st.TabWidgetBorderColor || "#286400" }
                         }
                         onAccepted: { if (text.trim() !== "") { GameTable.sendChat(text); tableChatTools.sent(text) } text = "" }
+                        WTextMenuArea { target: chatInput }
                         Keys.onPressed: (event) => tableChatTools.handleKey(event)
                         // ChatTools' emoji action (the reaction action follows
                         // once classic has reactions)
@@ -843,6 +851,7 @@ ApplicationWindow {
                         font.family: C.tf.font1; font.pixelSize: table.st.ChatLogTextSize || 11
                         color: table.st.ChatLogTextColor || "#F0F0F0"
                         background: Rectangle { color: table.st.ChatLogBgColor || "#1D3B00" }
+                        WTextMenuArea { target: tipInput }
                     }
                     Button {
                         x: parent.width - width - 2; y: parent.height - height - 2

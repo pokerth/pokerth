@@ -40,6 +40,7 @@
         <file>dialogs/settings/SettingsPageLog.qml</file>
         <file>dialogs/settings/SettingsPageFactory.qml</file>
         <file>widgets/WLineEdit.qml</file>
+        <file>widgets/WTextMenuArea.qml</file>
         <file>widgets/WComboBox.qml</file>
         <file>widgets/WSlider.qml</file>
         <file>widgets/WLine.qml</file>

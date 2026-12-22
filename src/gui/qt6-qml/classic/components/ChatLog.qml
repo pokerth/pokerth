@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "classic.js" as C
+import "../widgets"
 import "qrc:/components" as Shared
 import "qrc:/components/externallink.js" as ExtLink
 
@@ -125,6 +126,8 @@ ScrollView {
             if (view.translateHover.handleLink(link)) { area.deselect(); return }
             ExtLink.open(link)
         }
+        // QTextBrowser's context menu (copy / select all, link actions)
+        WTextMenuArea { target: area }
         HoverHandler {
             cursorShape: area.hoveredLink ? Qt.PointingHandCursor : Qt.IBeamCursor
             onPointChanged: view.translateHover.update(point.position.x, point.position.y)
