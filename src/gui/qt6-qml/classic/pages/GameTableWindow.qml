@@ -199,7 +199,11 @@ ApplicationWindow {
         if (!acts.sliderEnabled || acts.betRaise === "") return
         var head = acts.betRaise.split("\n")[0]
         var v = Math.max(betSlider.from, Math.min(value, betSlider.to))
-        var a = acts; a.betRaise = head + "\n" + L.amount(v); acts = a
+        // a NEW object: re-assigning the same one does not notify on newer Qt
+        // versions, the button then kept the amount offered with the turn
+        var a = Object.assign({}, acts)
+        a.betRaise = head + "\n" + L.amount(v)
+        acts = a
     }
     function potFraction(f) {
         if (!acts.sliderEnabled || acts.betRaise === "") return
@@ -695,9 +699,11 @@ ApplicationWindow {
                 inputMethodHints: Qt.ImhDigitsOnly
                 selectByMouse: true
                 // on the input itself: it would otherwise take Return as its
-                // own "accepted" and the spin box would never see it
-                Keys.onReturnPressed: betRaiseBtn.clicked()
-                Keys.onEnterPressed: betRaiseBtn.clicked()
+                // own "accepted" and the spin box would never see it.
+                // pushButton_BetRaise->click(): before my turn the button is a
+                // checkable pre-action, which Enter then ticks
+                Keys.onReturnPressed: table.press(betRaiseBtn)
+                Keys.onEnterPressed: table.press(betRaiseBtn)
             }
             onValueModified: { betSlider.value = value; table.syncButtonFromSpin() }
             onValueChanged: table.syncButtonFromSpin()
