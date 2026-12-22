@@ -602,6 +602,13 @@ ApplicationWindow {
     Menu {
         id: nickMenu
         property var player: null
+        // QMenu grows with its longest entry ("Send private message to <nick>")
+        width: { var w = 200
+                 for (var i = 0; i < count; ++i) { var it = itemAt(i); if (it) w = Math.max(w, it.implicitWidth) }
+                 return w + leftPadding + rightPadding }
+        readonly property bool canIgnore: !!player && !player.isGuest && player.playerName !== Lobby.myPlayerName
+        readonly property bool ignored: { var _r = Lobby.playerIgnoreListRevision
+                                          return !!player && Lobby.isPlayerIgnored(player.playerId) }
         MenuItem {
             icon.source: "qrc:/gfx/mail.png"; icon.color: "transparent"
             readonly property bool can: !!nickMenu.player && !lobby.guestMode && !nickMenu.player.isGuest
@@ -610,6 +617,33 @@ ApplicationWindow {
             text: can ? qsTranslate("gameLobbyDialogImpl", "Send private message to %1").arg(nickMenu.player.playerName)
                       : qsTranslate("gameLobbyDialogImpl", "Send private message ...")
             onTriggered: lobby.mailboxRequested(nickMenu.player.playerName)
+        }
+        // invite-only game: Lobby.canInviteFromCurrentGame as on the modern client
+        MenuItem {
+            icon.source: "qrc:/gfx/list_add_user.png"; icon.color: "transparent"
+            readonly property bool can: !!nickMenu.player && Lobby.canInviteFromCurrentGame
+                                        && !nickMenu.player.isGuest
+                                        && nickMenu.player.playerName !== Lobby.myPlayerName
+            enabled: can
+            text: can ? qsTranslate("gameLobbyDialogImpl", "Invite %1").arg(nickMenu.player.playerName)
+                      : qsTranslate("gameLobbyDialogImpl", "Invite player ...")
+            onTriggered: Lobby.invitePlayer(nickMenu.player.playerId)
+        }
+        MenuItem {
+            icon.source: "qrc:/gfx/im-ban-user.png"; icon.color: "transparent"
+            readonly property bool can: nickMenu.canIgnore && !nickMenu.ignored
+            enabled: can
+            text: can ? qsTranslate("gameLobbyDialogImpl", "Ignore %1").arg(nickMenu.player.playerName)
+                      : qsTranslate("gameLobbyDialogImpl", "Ignore player ...")
+            onTriggered: Lobby.ignorePlayer(nickMenu.player.playerId)
+        }
+        MenuItem {
+            icon.source: "qrc:/gfx/dialog_ok_apply.png"; icon.color: "transparent"
+            readonly property bool can: nickMenu.canIgnore && nickMenu.ignored
+            enabled: can
+            text: can ? qsTranslate("gameLobbyDialogImpl", "Unignore %1").arg(nickMenu.player.playerName)
+                      : qsTranslate("gameLobbyDialogImpl", "Unignore player ...")
+            onTriggered: Lobby.unignorePlayer(nickMenu.player.playerId)
         }
         // gameLobbyDialogImpl::openPlayerStats1(): the profile on pokerth.net
         MenuItem {
