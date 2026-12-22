@@ -147,7 +147,7 @@ ApplicationWindow {
             return asc ? r : -r
         })
         games = list.map(function(e) { return e.g })
-        var green = "#7fff7f"    // QColor(0, 255, 0, 127) on white
+        var green = "#7f00ff00"  // QColor(0, 255, 0, 127), as in the widget client
         treeView_GameList.rows = list.map(function(e) {
             var g = e.g
             return { cols: [g.gameName, g.playerCount + "/" + g.maxPlayers,
@@ -252,7 +252,7 @@ ApplicationWindow {
         }
         var pl = show ? Lobby.gamePlayersInGame(infoGameId) : []
         var sp = show ? Lobby.gameSpectatorsInGame(infoGameId) : []
-        var green = "#7fff7f"
+        var green = "#7f00ff00"
         treeWidget_connectedPlayers.rows = pl.map(function(p) {
             return { cols: [p.playerName], icons: [p.avatarUrl || ""], bg: p.isGameAdmin ? green : undefined, playerId: p.playerId }
         })

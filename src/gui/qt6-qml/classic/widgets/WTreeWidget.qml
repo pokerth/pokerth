@@ -126,6 +126,18 @@ Rectangle {
             width: view.contentWidth; height: tv.rowHeight
             readonly property bool sel: index === tv.currentRow
             color: sel ? (tv.enabled ? tv.palette.highlight : Qt.darker(tv.palette.window, 1.25)) : (modelData.bg || "transparent")
+            // A row colour without its own text colour gets dark or light text by
+            // the colour as it shows on the base (also translucent ones, e.g.
+            // the lobby's green): readable in light and dark mode.
+            readonly property color rowText: {
+                if (!modelData.bg) return tv.enabled ? tv.palette.text : tv.palette.disabled.text
+                var c = Qt.color(modelData.bg), b = tv.palette.base, a = c.a
+                var r = c.r * a + b.r * (1 - a), g = c.g * a + b.g * (1 - a), bl = c.b * a + b.b * (1 - a)
+                function lin(v) { return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4) }
+                var L = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(bl)
+                // the WCAG contrast of black (L+0.05)/0.05 against white 1.05/(L+0.05)
+                return (L + 0.05) * (L + 0.05) > 0.0525 ? "black" : "white"
+            }
             Repeater {
                 model: tv.headers.length
                 Item {
@@ -148,7 +160,7 @@ Rectangle {
                         font.bold: !!rowItem.modelData.bold
                         width: parent.width - x - 3; elide: Text.ElideRight
                         color: rowItem.sel ? tv.palette.highlightedText
-                             : (rowItem.modelData.fg || (tv.enabled ? tv.palette.text : tv.palette.disabled.text))
+                             : (rowItem.modelData.fg || rowItem.rowText)
                     }
                 }
             }
