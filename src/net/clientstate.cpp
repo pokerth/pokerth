@@ -2949,7 +2949,11 @@ ClientStateRunHand::ResetPlayerActions(Game &curGame)
 	while (i != end) {
 		// IMPORTANT: NEVER reset FOLD actions!
 		// Otherwise we no longer know at the showdown who folded.
-		if ((*i)->getMyAction() != PLAYER_ACTION_FOLD) {
+		// ALL-IN stays as well, as in the local engine (LocalBeRo::run resets
+		// only the running players): the all-in badge belongs to the whole hand,
+		// and ClientHand::switchRounds() needs it to drop the player from the
+		// running list. Game::initHand() clears every action for the next hand.
+		if ((*i)->getMyAction() != PLAYER_ACTION_FOLD && (*i)->getMyAction() != PLAYER_ACTION_ALLIN) {
 			(*i)->setMyAction(PLAYER_ACTION_NONE);
 		}
 		++i;
