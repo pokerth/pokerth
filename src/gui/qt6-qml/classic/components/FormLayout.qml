@@ -65,7 +65,10 @@ Item {
                 c.x = g.x - ox; c.y = g.y - oy; c.width = g.w; c.height = g.h
                 if (!isLeaf(c)) place(c, items, g.x, g.y)
             } else if (!isLeaf(c)) {
-                place(c, items, ox + c.x, oy + c.y)
+                // a Flickable's content item moves with the scroll position:
+                // its content is placed in content coordinates (WScrollArea)
+                var scrolled = item.contentItem === c && item.contentY !== undefined
+                place(c, items, ox + (scrolled ? 0 : c.x), oy + (scrolled ? 0 : c.y))
             }
         }
     }

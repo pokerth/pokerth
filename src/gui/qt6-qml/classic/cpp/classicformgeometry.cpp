@@ -42,6 +42,7 @@
 #include <QAbstractButton>
 #include <QCoreApplication>
 #include <QResizeEvent>
+#include <QScrollArea>
 #include <QStackedWidget>
 #include <QTabWidget>
 #include <QDialogButtonBox>
@@ -241,6 +242,17 @@ void ClassicFormGeometry::place(QWidget *w)
 	}
 	if (w->layout())
 		w->layout()->setGeometry(w->testAttribute(Qt::WA_LayoutOnEntireRect) ? w->rect() : w->contentsRect());
+	// A QScrollArea decides its scroll bars and sizes its content widget in its
+	// own resize handling, which the hidden form does not run on its own: one
+	// pass sets the ranges, the next shows a needed bar and narrows the content
+	// (widgetResizable), as the widget client shows it.
+	if (auto *sa = qobject_cast<QScrollArea *>(w)) {
+		for (int pass = 0; pass < 3; ++pass) {
+			QResizeEvent ev(sa->size(), sa->size());
+			QCoreApplication::sendEvent(sa, &ev);
+			QCoreApplication::sendPostedEvents(sa);
+		}
+	}
 	if (auto *sw = qobject_cast<QStackedWidget *>(w)) {
 		const int current = sw->currentIndex();
 		for (int i = 0; i < sw->count(); ++i) {
