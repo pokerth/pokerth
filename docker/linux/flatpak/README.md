@@ -10,7 +10,7 @@ This directory holds the Flatpak manifest for PokerTH (currently 2.1.12).
 - **Boost:** 1.88 (from source)
 - **Protobuf:** 3.21.12 (from source)
 - **WebSocket++:** 0.8.2 (from source)
-- **Nimbus Sans L font:** from the old gsfonts package (Ubuntu)
+- **Nimbus Sans L font:** bundled in `data/fonts` (n019003l.pfb, GPL-2, URW++)
 - **Target:** `pokerth_client` (Qt Widgets)
 
 ## Build via GitHub Actions

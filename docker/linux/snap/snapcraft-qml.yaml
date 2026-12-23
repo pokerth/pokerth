@@ -161,7 +161,6 @@ parts:
       - libfreetype-dev
       - libegl-dev
       - libpulse-dev
-      - gsfonts
       - adwaita-icon-theme
     stage-packages:
       - libx11-6
@@ -198,7 +197,6 @@ parts:
       - libpipewire-0.3-0
       - fontconfig
       - fonts-dejavu-core
-      - gsfonts
       - pulseaudio-utils
       - libsqlite3-0
     override-build: |
@@ -287,8 +285,5 @@ parts:
       for mod in QtCore QtQml QtQuick; do
         cp -r ${QT_DIR}/qml/${mod} ${CRAFT_PART_INSTALL}/qml/
       done
-      # Copy missing Nimbus Sans L font (referenced by PokerTH on Linux)
-      cp /usr/share/fonts/type1/gsfonts/n019003l.pfb \
-        ${CRAFT_PART_INSTALL}/share/pokerth/data/fonts/ 2>/dev/null || true
       # Install launcher script for PulseAudio socket fix in snap confinement
       install -m 755 ${CRAFT_PART_SRC}/docker/linux/snap/launcher.sh ${CRAFT_PART_INSTALL}/bin/launcher

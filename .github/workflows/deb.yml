@@ -23,7 +23,7 @@ jobs:
             libwebsocketpp-dev \
             libgl-dev libx11-dev libxkbcommon-dev \
             libglib2.0-dev libfontconfig-dev libfreetype-dev \
-            libegl-dev libpulse-dev gsfonts
+            libegl-dev libpulse-dev
 
       - name: Build Boost 1.88 from source
         run: |
@@ -150,11 +150,6 @@ jobs:
             echo 'exec /usr/bin/pokerth_qml-client "$@"'
           } > ${PKG_DIR}/usr/bin/pokerth-qml
           chmod +x ${PKG_DIR}/usr/bin/pokerth-qml
-
-          # Copy font
-          mkdir -p ${PKG_DIR}/usr/share/pokerth/data/fonts
-          cp /usr/share/fonts/type1/gsfonts/n019003l.pfb \
-            ${PKG_DIR}/usr/share/pokerth/data/fonts/ 2>/dev/null || true
 
           {
             echo "Package: pokerth"

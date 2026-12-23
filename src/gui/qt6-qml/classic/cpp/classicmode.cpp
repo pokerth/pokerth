@@ -37,13 +37,17 @@ ClassicMode::ClassicMode(QQmlApplicationEngine *engine, boost::shared_ptr<Config
 	// Remember the system palette before classic mode changes it, so that
 	// the modern layout gets it back after a switch.
 	DarkModeHelper::storeSystemPalette();
-	// The table's bold font (GameTableStyleReader's font2) as the widget client
-	// registers it in pokerth.cpp - Windows has no DejaVu Sans of its own.
+	// The fonts of the widget client, registered as in pokerth.cpp: Nimbus Sans L,
+	// the application font on Linux (classic.js fontFamily, the table's font1),
+	// and the table's bold font (GameTableStyleReader's font2) - Windows has no
+	// DejaVu Sans of its own.
 	if (m_config) {
-		const QString fontFile = QString::fromUtf8(m_config->readConfigString("AppDataDir").c_str())
-								 + QStringLiteral("fonts/DejaVuSans-Bold.ttf");
+		const QString fonts = QString::fromUtf8(m_config->readConfigString("AppDataDir").c_str())
+							  + QStringLiteral("fonts/");
+		if (QFontDatabase::families().indexOf(QStringLiteral("Nimbus Sans L")) < 0)
+			QFontDatabase::addApplicationFont(fonts + QStringLiteral("n019003l.pfb"));
 		if (QFontDatabase::families().indexOf(QStringLiteral("DejaVu Sans")) < 0)
-			QFontDatabase::addApplicationFont(fontFile);
+			QFontDatabase::addApplicationFont(fonts + QStringLiteral("DejaVuSans-Bold.ttf"));
 	}
 	m_active = available() && m_config && m_config->readConfigInt("QmlClassicMode") != 0;
 }
