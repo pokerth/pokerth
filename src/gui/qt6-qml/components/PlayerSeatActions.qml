@@ -41,9 +41,10 @@ QtObject {
         && !!(seatData && seatData.avatar && seatData.avatar !== "")
     // The own, purely local note (stars + text), stored like the widgets
     // client in "PlayerTooltips"; only in an internet game, where a permanent
-    // account is behind the name.
+    // account is behind the name. Only for a taken seat: a player who left
+    // the table takes the stars along (the seat data is then empty).
     readonly property bool canEditNote:
-        !isGuest && !isSelf && !isComputer && _game && GameTable.isInternetGameRunning()
+        playerName !== "" && !isGuest && !isSelf && !isComputer && _game && GameTable.isInternetGameRunning()
     readonly property bool hasActions:
         playerId !== 0 && !isComputer
         && (canIgnore || canUnignore || canShowStats || canReportAvatar || canEditNote)
