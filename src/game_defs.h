@@ -42,14 +42,14 @@
 #define HTML_LOG			0
 
 #define POKERTH_VERSION_MAJOR	2
-#define POKERTH_VERSION_MINOR	1
+#define POKERTH_VERSION_MINOR	2
 #define POKERTH_VERSION			((POKERTH_VERSION_MAJOR << 8) | POKERTH_VERSION_MINOR)
 
-#define POKERTH_BETA_REVISION	12
-#define POKERTH_BETA_RELEASE_STRING	 "2.1.12"
+#define POKERTH_BETA_REVISION	0
+#define POKERTH_BETA_RELEASE_STRING	 "2.2.0"
 
 // --- Client type identifiers (encoded in high byte of buildId) ---
-#define CLIENT_TYPE_QT_WIDGET	0x01	// Qt Widget client (final version: 2.1.9, bugfix builds 2.1.9.x)
+#define CLIENT_TYPE_QT_WIDGET	0x01	// Qt Widget client (final version: 2.1.9, bugfix builds 2.1.9.x; no official server login since 2.2.0)
 #define CLIENT_TYPE_QML			0x02	// QML client (starting at 2.1.0)
 #define CLIENT_TYPE_WEB			0x03	// Browser client (pokerth-web-client, WebSocket)
 
@@ -65,19 +65,27 @@
 // --- Qt Widget client version ---
 // The widget client is discontinued and stays on 2.1.9 towards the server.
 // Bugfix builds only count WIDGET_VERSION_PATCH up (2.1.9.1, 2.1.9.2, ...);
-// the patch level is not part of the build ID, so every 2.1.9.x logs in as 2.1.9.
+// the patch level is not part of the build ID, so every 2.1.9.x reports 2.1.9.
+// Its own major/minor, so that the release version (POKERTH_VERSION_*) can move on.
+#define WIDGET_VERSION_MAJOR	2
+#define WIDGET_VERSION_MINOR	1
 #define WIDGET_VERSION_REVISION	9
 #define WIDGET_VERSION_PATCH	4
 #define WIDGET_RELEASE_STRING	"2.1.9.4"
 
 // Build ID for the Qt Widget client (this binary)
-#define POKERTH_BUILD_ID	MAKE_BUILD_ID(CLIENT_TYPE_QT_WIDGET, POKERTH_VERSION_MAJOR, POKERTH_VERSION_MINOR, WIDGET_VERSION_REVISION)
+#define POKERTH_BUILD_ID	MAKE_BUILD_ID(CLIENT_TYPE_QT_WIDGET, WIDGET_VERSION_MAJOR, WIDGET_VERSION_MINOR, WIDGET_VERSION_REVISION)
 
 // --- QML client version ---
-// The QML client continues the version scheme as 2.1.x.
+// The QML client carries the release version (2.2.0 on).
 #define QML_VERSION_MAJOR		2
-#define QML_VERSION_MINOR		1
-#define QML_VERSION_REVISION	12
+#define QML_VERSION_MINOR		2
+#define QML_VERSION_REVISION	0
+
+// Build ID of the current QML release. The command line tools that log in to a
+// server (pokerth_bot, pokerth_globalnotice) report it, since the official
+// server accepts no widget client logins any more.
+#define QML_BUILD_ID	MAKE_BUILD_ID(CLIENT_TYPE_QML, QML_VERSION_MAJOR, QML_VERSION_MINOR, QML_VERSION_REVISION)
 
 // --- QML client production mode ---
 // Enabled since v2.1.1: the official server (pokerth.net, v2.1.0+) supports CLIENT_TYPE_QML,
@@ -87,11 +95,13 @@
 
 // --- Minimum supported build IDs (server rejects anything below) ---
 // Policy: current and previous release are allowed for each client type.
-// Qt Widget: min 2.1.9 for good - the client is discontinued and all of its
-// bugfix builds (2.1.9.x) report 2.1.9; do not raise this with new releases
+// Qt Widget: no login to the official server (POKERTH_OFFICIAL_SERVER) at all
+// since 2.2.0 - the client is discontinued, its users move to the QML client
+// (classic mode for the old look). Other dedicated servers and LAN games still
+// take it from 2.1.9 on for good (all of its bugfix builds report 2.1.9).
 #define MIN_BUILD_ID_QT_WIDGET	MAKE_BUILD_ID(CLIENT_TYPE_QT_WIDGET, 2, 1, 9)
-// QML: min 2.1.11, current 2.1.12 (both allowed); update min to previous release with each new release
-#define MIN_BUILD_ID_QML		MAKE_BUILD_ID(CLIENT_TYPE_QML, 2, 1, 11)
+// QML: min 2.1.12, current 2.2.0 (both allowed); update min to previous release with each new release
+#define MIN_BUILD_ID_QML		MAKE_BUILD_ID(CLIENT_TYPE_QML, 2, 1, 12)
 // Web: the browser client is developed and deployed independently of the
 // desktop releases, so no version floor is enforced (any 0.0.0+ build is
 // accepted). The exact version still ends up in the log and in the activity

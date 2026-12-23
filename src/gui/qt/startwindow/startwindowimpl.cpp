@@ -1536,7 +1536,7 @@ QString startWindowImpl::checkForFirstStartAfterUpdated()
 			mySettingsDialog->isAccepted();
 			myGuiInterface->getMyW()->applySettings(mySettingsDialog);
 		}
-		return QString("Update old config to version %1").arg(QString::number(POKERTH_VERSION_MAJOR)+"."+QString::number(POKERTH_VERSION_MINOR));
+		return QString("Update old config to version %1").arg(QString::number(WIDGET_VERSION_MAJOR)+"."+QString::number(WIDGET_VERSION_MINOR));
 	}
 
 	return QString();

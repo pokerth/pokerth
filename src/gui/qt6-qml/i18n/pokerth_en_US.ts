@@ -4125,8 +4125,8 @@ Please restart PokerTH so that the log files are stored there.</translation>
     <name>PreLoader</name>
     <message>
         <location filename="../pages/PreLoader.qml" line="+144"/>
-        <source>PokerTH - v2.1.12</source>
-        <translation>PokerTH - v2.1.12</translation>
+        <source>PokerTH - v2.2.0</source>
+        <translation>PokerTH - v2.2.0</translation>
     </message>
 </context>
 <context>
@@ -5085,8 +5085,8 @@ Please check your username and password.</translation>
     <name>SideMenu</name>
     <message>
         <location filename="../components/SideMenu.qml" line="+37"/>
-        <source>PokerTH - v2.1.12</source>
-        <translation>PokerTH - v2.1.12</translation>
+        <source>PokerTH - v2.2.0</source>
+        <translation>PokerTH - v2.2.0</translation>
     </message>
     <message>
         <location line="+102"/>
@@ -5519,8 +5519,8 @@ Preview</translation>
     <name>pokerth</name>
     <message>
         <location filename="../pokerth.qml" line="+205"/>
-        <source>PokerTH - v2.1.12</source>
-        <translation>PokerTH - v2.1.12</translation>
+        <source>PokerTH - v2.2.0</source>
+        <translation>PokerTH - v2.2.0</translation>
     </message>
     <message>
         <location line="+297"/>

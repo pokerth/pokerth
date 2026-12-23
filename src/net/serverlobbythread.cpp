@@ -1343,6 +1343,16 @@ ServerLobbyThread::HandleNetPacketInit(boost::shared_ptr<SessionData> session, c
 			SessionError(session, ERR_NET_VERSION_NOT_SUPPORTED);
 			return;
 		} else if (clientType == CLIENT_TYPE_QT_WIDGET) {
+#ifdef POKERTH_OFFICIAL_SERVER
+			// The widget client is discontinued: no login to the official server
+			// with any version since 2.2.0. Other dedicated servers and LAN games
+			// still take it.
+			LOG_MSG("Rejected Qt Widget client from " << session->GetClientAddr()
+					<< " - widget clients are no longer supported (buildId: 0x" << std::hex << clientBuildId
+					<< std::dec << ").");
+			SessionError(session, ERR_NET_VERSION_NOT_SUPPORTED);
+			return;
+#endif
 			if (clientBuildId < MIN_BUILD_ID_QT_WIDGET) {
 				LOG_MSG("Rejected Qt Widget client from " << session->GetClientAddr()
 						<< " - outdated version (buildId: 0x" << std::hex << clientBuildId

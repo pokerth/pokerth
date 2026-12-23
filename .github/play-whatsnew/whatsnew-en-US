@@ -1,5 +1,6 @@
-• A notice when a new release is available
-• Local games: the pause between hands works again, the result stays until "Next Hand"
-• Disconnected players stay dimmed at the table while the server still plays them
-• Fewer crashes and freezes on Android
-• Your own private messages are readable again in the light theme
+• Docked chat and info panel keep their size and tab for the next game
+• The game log keeps 2000 lines and stays smooth with long chats
+• Optional sound when new cards are dealt
+• Fixed: the all-in marker disappeared in the next betting round
+• Fixed: a new own avatar only showed after a restart
+• Fewer freezes when closing the app

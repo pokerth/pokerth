@@ -535,7 +535,7 @@ sendGlobalNotice(NoticeClient &client, const string &userName, const string &pas
 		InitMessage *netInit = init->GetMsg()->mutable_initmessage();
 		netInit->mutable_requestedversion()->set_majorversion(NET_VERSION_MAJOR);
 		netInit->mutable_requestedversion()->set_minorversion(NET_VERSION_MINOR);
-		netInit->set_buildid(POKERTH_BUILD_ID);
+		netInit->set_buildid(QML_BUILD_ID);
 		netInit->set_login(InitMessage::authenticatedLogin);
 		netInit->set_nickname(userName);
 		netInit->set_clientuserdata(password);

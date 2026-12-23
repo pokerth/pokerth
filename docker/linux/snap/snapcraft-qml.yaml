@@ -3,7 +3,7 @@
 # the QML client; "pokerth-qml" stays as a second command name for it. Keep
 # the two files in step.
 name: pokerth
-version: '2.1.12'
+version: '2.2.0'
 title: PokerTH
 summary: Multiplayer Texas Hold'em poker client and server
 description: |

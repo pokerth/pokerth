@@ -1,5 +1,6 @@
-• Hinweis, wenn eine neue Version verfügbar ist
-• Lokale Spiele: Die Pause zwischen den Händen wirkt wieder, das Ergebnis bleibt bis „Nächste Hand“
-• Getrennte Spieler bleiben abgedunkelt am Tisch, solange der Server sie weiterspielt
-• Weniger Abstürze und Hänger auf Android
-• Eigene private Nachrichten im hellen Design wieder gut lesbar
+• Angedockter Chat und Infobereich behalten Größe und Tab fürs nächste Spiel
+• Das Spiel-Log behält 2000 Zeilen und bleibt bei langen Chats flüssig
+• Optionaler Ton, wenn neue Karten ausgeteilt werden
+• Behoben: Die All-in-Anzeige verschwand in der nächsten Setzrunde
+• Behoben: Ein neuer eigener Avatar erschien erst nach einem Neustart
+• Weniger Hänger beim Schließen der App

@@ -217,11 +217,11 @@ mkdir -p "$ANDROID_BUILD_DIR/res/drawable"
 mkdir -p "$ANDROID_BUILD_DIR/res/values"
 
 # Package name, version and orientation per target.
-VERSION_CODE="32"
+VERSION_CODE="33"
 if [[ $TARGET == "pokerth_qml-client" ]]; then
   # Permanent Play/iOS/F-Droid app id — keep in sync with build_android_qml.sh.
   PACKAGE_NAME="net.pokerth.PokerTH_QML"
-  VERSION_NAME="2.1.12"
+  VERSION_NAME="2.2.0"
   SCREEN_ORIENTATION="fullUser"
 else
   # The widget client is discontinued and only gets 2.1.9.x bugfix builds

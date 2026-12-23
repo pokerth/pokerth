@@ -2,7 +2,7 @@
 How to run the PokerTH dedicated server
 ++++++++++++++++++++++++++++++++++++++++
 
-Applies to PokerTH 2.1.12 and later.
+Applies to PokerTH 2.2.0 and later.
 
 
 +++++++++++++++++++++++++++++++
@@ -505,9 +505,12 @@ The repository also contains
 which renders such a log as an SVG - sessions, games and errors over time.
 
 The minimum client version the server accepts is compiled in (see
-MIN_BUILD_ID_* in src/game_defs.h): the current and the previous release of each
-client type. Older clients are rejected with "version not supported", which is
-why a server should be updated together with a new release.
+MIN_BUILD_ID_* in src/game_defs.h): the current and the previous release of the
+QML client, and any version of the web client. Older clients are rejected with
+"version not supported", which is why a server should be updated together with
+a new release. The discontinued widget client (pokerth_client) is accepted
+from 2.1.9 on; only the official server (built with POKERTH_OFFICIAL_SERVER)
+rejects it in every version since 2.2.0.
 
 
 +++++++++++++++++++++++++++++
@@ -577,8 +580,9 @@ option list.
 	config.xml.
 
 Clients report "version not supported"
-	The client is older than MIN_BUILD_ID_* of this server build, or the network
-	protocol version differs. Both sides have to be from a supported release.
+	The client is older than MIN_BUILD_ID_* of this server build, it is the
+	widget client on the official server (not accepted there since 2.2.0), or the network protocol version
+	differs. Both sides have to be from a supported release.
 
 Clients cannot connect at all
 	Check the firewall and whether the server actually bound to the port
@@ -603,4 +607,4 @@ AppDataDir points somewhere else after an update
 	somewhere else.
 
 
-2007-2012 by Lothar May, updated 2026 for PokerTH 2.1.12
+2007-2012 by Lothar May, updated 2026 for PokerTH 2.2.0

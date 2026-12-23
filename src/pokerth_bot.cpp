@@ -770,7 +770,7 @@ private:
 				InitMessage *initMsg = init->GetMsg()->mutable_initmessage();
 				initMsg->mutable_requestedversion()->set_majorversion(NET_VERSION_MAJOR);
 				initMsg->mutable_requestedversion()->set_minorversion(NET_VERSION_MINOR);
-				initMsg->set_buildid(POKERTH_BUILD_ID);
+				initMsg->set_buildid(QML_BUILD_ID);
 				initMsg->set_login(InitMessage::authenticatedLogin);
 				initMsg->set_nickname(bot->name());
 				initMsg->set_clientuserdata(bot->name());  // Password = username (for test* accounts)

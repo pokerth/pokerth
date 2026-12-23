@@ -1,7 +1,7 @@
 # Snap package for PokerTH
 
 This directory holds the `snapcraft.yaml` for the PokerTH snap package (for the
-version see `version:` in the `snapcraft.yaml`, currently 2.1.12).
+version see `version:` in the `snapcraft.yaml`, currently 2.2.0).
 
 ## Overview
 
@@ -59,5 +59,5 @@ selected above.
 ### Manual upload
 
 ```bash
-snapcraft upload --release=stable pokerth_2.1.12_amd64.snap
+snapcraft upload --release=stable pokerth_2.2.0_amd64.snap
 ```
