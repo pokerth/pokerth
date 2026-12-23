@@ -390,6 +390,23 @@ int main(int argc, char *argv[])
 	engine.setNetworkAccessManagerFactory(&webNamFactory);
 
 	SettingsManager settingsMgr(myConfig);
+	// A new own avatar (modern settings: setMyAvatar, classic settings: the
+	// generic config write) has to reach the avatar manager of the session, as
+	// in the widgets client after the settings dialog (Session::addOwnAvatar) –
+	// otherwise the next server login offers an avatar the manager does not
+	// know, and it only appears after a restart (Session::init).
+	if (session) {
+		auto registeredAvatar = std::make_shared<std::string>(myConfig->readConfigString("MyAvatar"));
+		auto registerOwnAvatar = [session, cfg = myConfig.get(), registeredAvatar]() {
+			const std::string avatar = cfg->readConfigString("MyAvatar");
+			if (avatar == *registeredAvatar)
+				return;
+			*registeredAvatar = avatar;
+			session->addOwnAvatar(QString::fromUtf8(avatar.c_str()).toLocal8Bit().constData());
+		};
+		QObject::connect(&settingsMgr, &SettingsManager::myAvatarChanged, &app, registerOwnAvatar);
+		QObject::connect(&settingsMgr, &SettingsManager::configRevisionChanged, &app, registerOwnAvatar);
+	}
 	StyleProvider styleProvider(myConfig);
 	LanguageManager langMgr(&engine);
 	ScreenHelper screenHelper;
