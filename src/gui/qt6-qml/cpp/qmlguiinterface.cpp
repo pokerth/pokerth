@@ -366,6 +366,10 @@ void QmlGuiInterface::SignalNetClientSelfJoined(unsigned playerId, const std::st
 			// Strictly separate from the server admin (kickban / close the game).
 			m_lobbyHandler->setCurrentGameAdmin(isGameAdmin);
 			m_lobbyHandler->onSelfJoinedGame();
+			// The own seat counts as a joined player too (gameLobbyDialogImpl::
+			// joinedNetworkGame → addConnectedPlayer): creating or joining a
+			// game plays "playerconnected" like every later join.
+			m_lobbyHandler->onGamePlayerJoined();
 		}, Qt::QueuedConnection);
 	}
 }
