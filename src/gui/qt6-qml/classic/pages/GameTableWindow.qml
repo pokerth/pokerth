@@ -652,6 +652,45 @@ ApplicationWindow {
     // gameTableImpl::keyPressEvent(): F5 show my cards, F6-F8 playing mode
     // (radioButton_manualAction / autoCheckFold / autoCheckCallAny)
     Shortcut { sequence: "F5"; onActivated: if (GameTable.canShowCards) GameTable.showMyCards() }
+    // ---- emoji reactions (GamePage of the modern client; gameTableImpl::
+    // sendEmojiReaction / showEmojiReaction / playReactionAnimation): sent as
+    // "/emoji 🎉" through the game chat, received ones come as
+    // GameTable.reactionReceived; the own one plays at once, its server echo
+    // is dropped. Only in network games, unless DisableEmojiReactions.
+    property string lastOwnReactionEmoji: ""
+    property double lastOwnReactionTime: 0
+    readonly property bool reactionsEnabled: cfg("DisableEmojiReactions") === 0 && netMode !== 0
+    function sendReaction(emoji) {
+        lastOwnReactionEmoji = emoji
+        lastOwnReactionTime = Date.now()
+        playReactionAtSeat(0, emoji)
+        GameTable.sendChat("/emoji " + emoji)
+    }
+    // the anchor: the top centre of the seat box, 6 px above; at least 200 px
+    // down, the animation rises ~200 px
+    function playReactionAtSeat(seatIdx, emoji) {
+        var s = seatBoxes.itemAt(seatIdx)
+        if (!s) return
+        reactionFx.play(emoji, s.x + s.width / 2, Math.max(s.y - 6, 200))
+    }
+    Connections {
+        target: GameTable
+        function onReactionReceived(playerName, emoji) {
+            if (!table.reactionsEnabled) return
+            var idx = -1
+            for (var i = 0; i < table.players.length; i++)
+                if (table.players[i] && table.players[i].name !== "" && table.players[i].name === playerName) { idx = i; break }
+            if (idx <= 0 && emoji === table.lastOwnReactionEmoji && Date.now() - table.lastOwnReactionTime < 3000)
+                return
+            if (idx < 0) {
+                // the sender is not seated (a spectator): above the board
+                reactionFx.play(emoji, canvas.width / 2, 154 + canvas.dBoard + canvas.oy(0.5) - 40)
+                return
+            }
+            table.playReactionAtSeat(idx, emoji)
+        }
+    }
+
     Shortcut { sequence: "F6"; onActivated: table.playingMode = 0 }
     Shortcut { sequence: "F7"; onActivated: table.playingMode = 2 }
     Shortcut { sequence: "F8"; onActivated: table.playingMode = 1 }
@@ -719,6 +758,13 @@ ApplicationWindow {
                     table.openSeatMenu(actions, p.x, p.y)
                 }
             }
+        }
+
+        // the reaction animations (ReactionFxOverlay) above everything on the table
+        Shared.GameReactionFx {
+            id: reactionFx
+            anchors.fill: parent
+            z: 100
         }
 
         // ---- board (groupBox_Board) -----------------------------------------
@@ -835,7 +881,7 @@ ApplicationWindow {
                         maximumLength: 120
                         font.family: C.tf.font1; font.pixelSize: (table.st.ChatLogTextSize || 11) * k
                         color: table.st.ChatLogTextColor || "#F0F0F0"
-                        leftPadding: 2 * k; rightPadding: 26 * k; topPadding: 2 * k; bottomPadding: 0
+                        leftPadding: 2 * k; rightPadding: (tableChatTools.reactions ? 45 : 26) * k; topPadding: 2 * k; bottomPadding: 0
                         background: Rectangle {
                             color: table.st.ChatLogBgColor || "#1D3B00"
                             Rectangle { width: parent.width; height: 2 * chatInput.k; color: table.st.TabWidgetBorderColor || "#286400" }
@@ -843,10 +889,11 @@ ApplicationWindow {
                         onAccepted: { if (text.trim() !== "") { GameTable.sendChat(text); tableChatTools.sent(text) } text = "" }
                         WTextMenuArea { target: chatInput }
                         Keys.onPressed: (event) => tableChatTools.handleKey(event)
-                        // ChatTools' emoji action (the reaction action follows
-                        // once classic has reactions)
+                        // ChatTools' emoji action and the table's reaction action
                         ChatEmojiTools {
                             id: tableChatTools
+                            reactions: table.reactionsEnabled
+                            onReactionPicked: (emoji) => table.sendReaction(emoji)
                             input: chatInput
                             iconPx: 15 * chatInput.k
                             renderScale: chatInput.k
