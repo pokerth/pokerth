@@ -862,6 +862,7 @@ ApplicationWindow {
                 // tab_Chat: textBrowser_Chat, lineEdit_ChatInput (setChatInputStyle)
                 Item {
                     ChatLog {
+                        id: tableChatLog
                         width: parent.width; height: parent.height - 25
                         chatTranslator: table.netMode ? GameTable.chatTranslator : null
                         renderScale: table.canvasScale
@@ -895,6 +896,7 @@ ApplicationWindow {
                         // ChatTools' emoji action and the table's reaction action
                         ChatEmojiTools {
                             id: tableChatTools
+                            historyEdit: tableChatLog.textEdit
                             reactions: table.reactionsEnabled
                             onReactionPicked: (emoji) => table.sendReaction(emoji)
                             input: chatInput

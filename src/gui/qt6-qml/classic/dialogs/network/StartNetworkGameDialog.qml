@@ -108,6 +108,7 @@ WDialog {
             Keys.onPressed: (event) => waitChatTools.handleKey(event)
             ChatEmojiTools {
                 id: waitChatTools; input: lineEdit_ChatInput
+                historyEdit: textBrowser_ChatDisplay.textEdit
                 nickList: { var _r = Lobby.playerListRevision; return Lobby.playerNickList() }
                 historyStore: Config.StaticData.lobbyChatHistory
             }

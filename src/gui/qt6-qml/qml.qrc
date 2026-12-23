@@ -38,6 +38,7 @@
         <file>components/PlayerSeatActions.qml</file>
         <file>components/CommunitySuggest.qml</file>
         <file>components/ChatBox.qml</file>
+        <file>components/ChatHistory.qml</file>
         <file>components/ResizeHandle.qml</file>
         <file>components/PanelShadow.qml</file>
         <file>components/SectionDivider.qml</file>

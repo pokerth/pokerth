@@ -43,8 +43,18 @@ Item {
     property var nickState: ({ counter: 0, base: "", matches: [] })
 
     readonly property var emote: Shared.EmoteCompleter { input: tools.input }
+    // the chat's history display (its TextEdit): it never takes the focus
+    // (ChatHistory), so Ctrl+C in the input copies its selection (ChatBox)
+    property Item historyEdit: null
 
     function handleKey(event) {
+        if (event.key === Qt.Key_C && (event.modifiers & Qt.ControlModifier)
+                && input.selectedText.length === 0
+                && historyEdit && historyEdit.selectedText.length > 0) {
+            event.accepted = true
+            historyEdit.copy()
+            return
+        }
         if (emote.handleKey(event))
             return
         if (event.key === Qt.Key_Tab) {

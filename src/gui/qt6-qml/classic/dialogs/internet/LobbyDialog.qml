@@ -415,6 +415,7 @@ ApplicationWindow {
             Keys.onPressed: (event) => lobbyChatTools.handleKey(event)
             ChatEmojiTools {
                 id: lobbyChatTools; input: lineEdit_ChatInput; enabled: parent.enabled
+                historyEdit: textBrowser_ChatDisplay.textEdit
                 nickList: { var _r = Lobby.playerListRevision; return Lobby.playerNickList() }
                 historyStore: Config.StaticData.lobbyChatHistory
             }

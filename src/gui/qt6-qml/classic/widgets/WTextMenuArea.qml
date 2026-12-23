@@ -21,15 +21,25 @@ MouseArea {
     readonly property bool editable: !!target && !target.readOnly
     property string link: ""
 
-    anchors.fill: parent
-    acceptedButtons: Qt.RightButton
-    cursorShape: Qt.IBeamCursor
-    onPressed: (mouse) => {
-        target.forceActiveFocus()
-        var l = target.linkAt ? target.linkAt(mouse.x, mouse.y) : ""
+    // false: a display with its own right-click handling (ChatHistory:
+    // contextMenuRequested) calls popupFor(link); the area then covers
+    // nothing, so it neither takes presses nor hides the link cursor of the
+    // display's HoverHandler
+    property bool takesPress: true
+    function popupFor(l) {
         // the chat's translate symbol is a pseudo link, no real one
         link = (l && l.indexOf("pokerthtranslate:") !== 0) ? l : ""
         menu.popup()
+    }
+
+    anchors.fill: takesPress ? parent : undefined
+    enabled: takesPress
+    acceptedButtons: Qt.RightButton
+    cursorShape: Qt.IBeamCursor
+    onPressed: (mouse) => {
+        // a read-only display must not take the focus from a chat input
+        if (editable) target.forceActiveFocus()
+        popupFor(target.linkAt ? target.linkAt(mouse.x, mouse.y) : "")
     }
 
     // QML has no clipboard API: an invisible TextEdit copies the link
