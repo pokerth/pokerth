@@ -134,27 +134,44 @@ if [ -d "$VCPKG_BIN_DIR" ]; then
     cp ${VCPKG_BIN_DIR}/*.dll $DEPLOY_DIR/ 2>/dev/null || true
 fi
 
-# Fallback: look for the DLLs in the system MinGW
-if [ ! -f "$DEPLOY_DIR/libgcc_s_seh-1.dll" ]; then
-    echo "  Searching for MinGW runtime DLLs in system paths..."
-    find /usr/lib/gcc/x86_64-w64-mingw32 -name "libgcc_s_seh-1.dll" -exec cp {} $DEPLOY_DIR/ \; 2>/dev/null || true
-    find /usr/lib/gcc/x86_64-w64-mingw32 -name "libstdc++-6.dll" -exec cp {} $DEPLOY_DIR/ \; 2>/dev/null || true
-    find /usr/x86_64-w64-mingw32 -name "libwinpthread-1.dll" -exec cp {} $DEPLOY_DIR/ \; 2>/dev/null || true
-    
-    # Alternative Pfade
-    find /usr/lib/gcc-cross -name "libgcc_s_seh-1.dll" -exec cp {} $DEPLOY_DIR/ \; 2>/dev/null || true
-    find /usr/lib/gcc-cross -name "libstdc++-6.dll" -exec cp {} $DEPLOY_DIR/ \; 2>/dev/null || true
-fi
+# The runtime DLLs of the compiler that built the binaries. Debian/Ubuntu
+# ship two variants side by side (gcc/x86_64-w64-mingw32/<ver>-posix and
+# <ver>-win32); a plain find copied both and the last one found won. The
+# win32 libstdc++ lacks the std::thread symbols the posix-built Qt and
+# PokerTH binaries import, so the exe did not start at all (2.2.0 test
+# builds). Ask the compiler itself for its own files instead.
+CXX_MINGW=${CXX_MINGW:-x86_64-w64-mingw32-g++}
+for dll in libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll; do
+    [ -f "$DEPLOY_DIR/$dll" ] && continue
+    src=$($CXX_MINGW -print-file-name=$dll)
+    if [ "$src" = "$dll" ] || [ ! -f "$src" ]; then
+        # libwinpthread lives in the sysroot, not in the gcc directory
+        src=$(find /usr/x86_64-w64-mingw32 -name "$dll" 2>/dev/null | head -1)
+    fi
+    if [ -n "$src" ] && [ -f "$src" ]; then
+        echo "  $dll <- $src"
+        cp -f "$src" "$DEPLOY_DIR/"
+    fi
+done
 
-# Check whether all DLLs were found
+# Check whether all DLLs were found, and that libstdc++ is the posix
+# threads build (it imports libwinpthread-1.dll; the win32 one does not)
 echo "  Verifying MinGW runtime DLLs..."
 for dll in libgcc_s_seh-1.dll libstdc++-6.dll libwinpthread-1.dll; do
     if [ -f "$DEPLOY_DIR/$dll" ]; then
         echo "    ✓ $dll"
     else
         echo "    ✗ $dll (MISSING!)"
+        exit 1
     fi
 done
+if command -v x86_64-w64-mingw32-objdump >/dev/null 2>&1; then
+    if ! x86_64-w64-mingw32-objdump -p "$DEPLOY_DIR/libstdc++-6.dll" | grep -q "libwinpthread-1.dll"; then
+        echo "    ✗ libstdc++-6.dll is not the posix threads build (win32 variant?)"
+        exit 1
+    fi
+    echo "    ✓ libstdc++-6.dll: posix threads build"
+fi
 
 # Copy data directory
 echo "Copying data directory..."
