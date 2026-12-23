@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Window
 
 import "../config" as Config
+import "gamelogview.js" as LogView
 
 // Content of the right info panel in the game: the tab bar "history" / "odds".
 //   • History: the game history (log).
@@ -197,14 +198,36 @@ ColumnLayout {
             onMovementStarted: userScrollStarted()
             onMovementEnded: userScrollEnded()
 
+            // The document grows line by line (gamelogview.js): a new line is
+            // appended, the lines beyond the model's limit are removed at the
+            // top. Scrolled back, the reading position moves up by the height
+            // of the removed lines, so the text stays where the reader is.
+            readonly property var logModel: (typeof GameTable !== "undefined" && GameTable)
+                                            ? GameTable.gameLog : null
+            function reloadLog() { logText.text = logModel ? logModel.html : "" }
+            onLogModelChanged: reloadLog()
+            Connections {
+                target: logFlick.logModel
+                function onHtmlChanged() { logFlick.reloadLog() }
+                function onLineAppended(html) { LogView.appendLine(logText, html) }
+                function onLinesRemoved(count) {
+                    var h0 = logText.contentHeight
+                    LogView.removeLines(logText, count)
+                    if (logFlick.autoScroll)
+                        return
+                    logFlick.savedContentY = Math.max(0, logFlick.savedContentY - (h0 - logText.contentHeight))
+                    if (!logFlick.moving && !logScrollBar.pressed)
+                        logFlick.restoreScroll()
+                }
+            }
+
             // A read-only TextEdit holds the whole history as ONE HTML document
-            // (GameLogModel.html – the lines concatenated with <br>). The lines are
+            // (GameLogModel.html – a paragraph per line). The lines are
             // already coloured brightly on the server side (GameHandler::formatLogLine).
             TextEdit {
                 id: logText
                 width: logFlick.width - root.scrollGutter
-                text: (typeof GameTable !== "undefined" && GameTable)
-                      ? GameTable.gameLog.html : ""
+                Component.onCompleted: logFlick.reloadLog()
                 textFormat: TextEdit.RichText
                 wrapMode: TextEdit.Wrap
                 readOnly: true

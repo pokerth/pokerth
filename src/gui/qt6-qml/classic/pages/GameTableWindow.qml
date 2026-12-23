@@ -1030,7 +1030,7 @@ ApplicationWindow {
                       ? [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away"), qsTranslate("gameTable", "Chance")]
                       : [qsTranslate("gameTable", "Log"), qsTranslate("gameTable", "Away")]
                 onTabsChanged: if (currentIndex >= tabs.length) currentIndex = 0
-                ChatLog { text: GameTable.gameLog ? GameTable.gameLog.html : ""; renderScale: table.canvasScale; holdWhileReading: true }
+                ChatLog { logModel: GameTable.gameLog; renderScale: table.canvasScale }
                 Column {
                     topPadding: 9; leftPadding: 9; spacing: 6
                     Repeater {

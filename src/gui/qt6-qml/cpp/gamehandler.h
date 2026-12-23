@@ -40,9 +40,13 @@ class GameLogModel : public QAbstractListModel
 {
 	Q_OBJECT
 
-	// The whole history as ONE rich text document (the lines concatenated with <br>) –
-	// for the TextEdit based display (continuous selection + copying,
-	// analogous to the ChatBox). It changes on every append()/clear().
+	// The whole history as ONE rich text document – for the TextEdit based
+	// display (continuous selection + copying, analogous to the ChatBox).
+	// Every line is a paragraph of its own (<div>), so that the views can
+	// append a new line and drop the oldest ones without laying out the whole
+	// document again (components/gamelogview.js): lineAppended / linesRemoved
+	// report those steps. htmlChanged only means "load the document anew"
+	// (cleared, the colours of a new table theme).
 	Q_PROPERTY(QString html READ html NOTIFY htmlChanged)
 
 public:
@@ -57,7 +61,11 @@ public:
 	// ground.
 	QString html() const
 	{
-		return TableChatColors::expand(m_lines.join(QStringLiteral("<br>")), m_palette);
+		if (m_lines.isEmpty())
+			return QString();
+		return TableChatColors::expand(QStringLiteral("<div>")
+									   + m_lines.join(QStringLiteral("</div><div>"))
+									   + QStringLiteral("</div>"), m_palette);
 	}
 
 	// Set the colour palette of the table theme; if it changes, the whole
@@ -94,13 +102,14 @@ public:
 		beginInsertRows(QModelIndex(), m_lines.size(), m_lines.size());
 		m_lines.append(line);
 		endInsertRows();
+		emit lineAppended(TableChatColors::expand(line, m_palette));
 		if (m_lines.size() > maxLines) {
 			const int n = m_lines.size() - maxLines;
 			beginRemoveRows(QModelIndex(), 0, n - 1);
 			m_lines.erase(m_lines.begin(), m_lines.begin() + n);
 			endRemoveRows();
+			emit linesRemoved(n);
 		}
-		emit htmlChanged();
 	}
 	void clear()
 	{
@@ -114,6 +123,10 @@ public:
 
 signals:
 	void htmlChanged();
+	// a line was added at the end (its rich text, colours filled in)
+	void lineAppended(const QString &html);
+	// the oldest count lines were dropped (the line limit)
+	void linesRemoved(int count);
 
 private:
 	QStringList m_lines;                 // raw, with colour role placeholders

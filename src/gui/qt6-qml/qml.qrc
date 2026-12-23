@@ -77,6 +77,7 @@
         <file>components/GuideOverlay.qml</file>
         <file>components/guidecore.js</file>
         <file>components/externallink.js</file>
+        <file>components/gamelogview.js</file>
         <file>components/PrivateMessageDialog.qml</file>
         <file>components/ExampleAvatarPicker.qml</file>
         <file>components/CommunityCards.qml</file>

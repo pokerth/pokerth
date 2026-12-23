@@ -5,6 +5,7 @@ import "classic.js" as C
 import "../widgets"
 import "qrc:/components" as Shared
 import "qrc:/components/externallink.js" as ExtLink
+import "qrc:/components/gamelogview.js" as LogView
 
 // QTextBrowser of the widget table with setChatLogStyle(): rich text,
 // ChatLogTextSize px, ChatLogBgColor, a green 15 px scroll bar.
@@ -19,11 +20,11 @@ Item {
     // the chat tab: GameTable.chatTranslator (globe symbol on the hovered line)
     property var chatTranslator: null
     property real renderScale: 1
-    // the game log: while the reader is scrolled back the shown document
-    // stays as it is (new lines, and the lines the model drops at the top
-    // beyond its limit, would move the text under the reader); it catches up
-    // once the reader is back at the end
-    property bool holdWhileReading: false
+    // the game log (GameTable.gameLog) instead of text: the document grows
+    // line by line (gamelogview.js), the lines beyond the model's limit are
+    // removed at the top; scrolled back, the reading position moves up by
+    // their height, so the text stays where the reader is
+    property var logModel: null
     readonly property real k: renderScale > 0 ? renderScale : 1
     // the fixed sizes of the chat HTML (emoji spans) at the render scale
     function scaled(html) {
@@ -74,7 +75,6 @@ ScrollView {
         if (!flick) return
         readY = flick.contentY
         follow = flick.contentY >= flick.contentHeight - flick.height - 4 * box.k
-        if (follow && held) { held = false; translateHover.reset(); area.text = text }
         if (follow) pin()
         else if (view.chatTranslator) backTimer.restart()
     }
@@ -95,11 +95,34 @@ ScrollView {
         function onMovementEnded() { view.gestureEnded() }
         function onContentYChanged() { if (view.chatTranslator) hoverRecheck.restart() }
     }
-    property bool held: false
-    Component.onCompleted: area.text = text
+    // the game log: built only while shown (ChatBox), at the render scale
+    function reloadLog() {
+        translateHover.reset()
+        area.text = box.visible ? box.scaled(box.logModel.html) : ""
+        Qt.callLater(function() { if (view) view.keep() })
+    }
+    Connections {
+        target: box.logModel
+        function onHtmlChanged() { view.reloadLog() }
+        function onLineAppended(html) { if (box.visible) LogView.appendLine(area, box.scaled(html)) }
+        function onLinesRemoved(count) {
+            if (!box.visible) return
+            var h0 = area.contentHeight
+            LogView.removeLines(area, count)
+            if (view.follow) return
+            view.readY = Math.max(0, view.readY - (h0 - area.contentHeight))
+            view.keep()
+        }
+    }
+    Connections {
+        target: box
+        enabled: !!box.logModel
+        function onVisibleChanged() { view.reloadLog() }
+        function onKChanged() { view.reloadLog() }
+    }
+    Component.onCompleted: if (box.logModel) reloadLog(); else area.text = text
     onTextChanged: {
-        if (box.holdWhileReading && !follow && text !== "" && area.text !== "") { held = true; return }
-        held = false
+        if (box.logModel) return
         translateHover.reset()
         area.text = text
         // deferred (layout first); the view may be gone by then (layout switch)
