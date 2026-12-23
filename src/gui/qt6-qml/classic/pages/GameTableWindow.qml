@@ -778,10 +778,16 @@ ApplicationWindow {
                     flipside: ClassicStyle.flipside
                     speed: speedSlider.value
                     faded: table.cfg("ShowFadeOutCardsAnimation") !== 0 && !!GameTable.boardCardFade[index]
-                    property int lastCard: card
+                    // dealFlopCards1..6 / dealTurnCards1..2 / dealRiverCards1..2: the
+                    // flop cards are laid face down one by one, then turned over one by
+                    // one (dealCardsSpeed apart); turn and river likewise on their own
+                    property int lastCard: -1
                     onCardChanged: {
-                        if (lastCard < 0 && card >= 0 && table.cfg("ShowFlipCardsAnimation"))
-                            startFlip()
+                        if (lastCard < 0 && card >= 0) {
+                            var d = (11 - speedSlider.value) * 50
+                            var k = index < 3 ? index : 0
+                            deal(k * d, (index < 3 ? 3 + k : 1) * d, table.cfg("ShowFlipCardsAnimation") !== 0)
+                        }
                         lastCard = card
                     }
                 }
