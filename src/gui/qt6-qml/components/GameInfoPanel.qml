@@ -4,7 +4,6 @@ import QtQuick.Layouts
 import QtQuick.Window
 
 import "../config" as Config
-import "linedocument.js" as LogView
 
 // Content of the right info panel in the game: the tab bar "history" / "odds".
 //   • History: the game history (log).
@@ -112,139 +111,19 @@ ColumnLayout {
         currentIndex: tabs.currentIndex
 
         // ── Tab "history" (game history / log) ────────────────────────────────
-        // ONE contiguous rich text document (like the ChatBox), NOT a
-        // ListView: with variably tall rich text delegates its contentHeight is
-        // only estimated and fluctuates while scrolling (delegate
-        // recycling) – that made the auto-scroll fire again and again and jam
-        // at the bottom. With a Flickable over a deterministic contentHeight
-        // (= TextEdit.implicitHeight) this is stable; in addition it gives
-        // continuous mouse selection + copy/select all.
-        Flickable {
-            id: logFlick
-            clip: true
-            contentWidth: width
-            contentHeight: logText.implicitHeight
-            boundsBehavior: Flickable.StopAtBounds
-            flickableDirection: Flickable.VerticalFlick
-            ScrollBar.vertical: ScrollBar {
-                id: logScrollBar
-                policy: logFlick.contentHeight > logFlick.height + 4
-                        ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
-                // Dragging the handle sets contentY directly and produces NO
-                // movementStarted/Ended signals – attach them by hand.
-                onPressedChanged: pressed ? logFlick.userScrollStarted()
-                                          : logFlick.userScrollEnded()
-            }
-            // Auto-scroll: it pauses when scrolling up, the position is kept on new
-            // lines, and after 15 s of inactivity it goes back to the end.
-            property bool autoScroll: true
-            property real savedContentY: 0
-            Timer {
-                id: logAutoScrollTimer
-                interval: 15000
-                onTriggered: { logFlick.autoScroll = true; logFlick.scrollToBottom() }
-            }
-            // Stick to the end. pinBottom() checks autoScroll itself, so that a
-            // deferred (Qt.callLater) call does nothing if the user has
-            // scrolled away meanwhile.
-            function pinBottom() {
-                if (autoScroll) contentY = Math.max(0, contentHeight - height)
-            }
-            function scrollToBottom() { autoScroll = true; pinBottom() }
-            function restoreScroll() {
-                contentY = Math.min(savedContentY, Math.max(0, contentHeight - height))
-            }
-            // With auto-scroll, pull to the end TWICE: immediately (contentHeight is
-            // already the new value in the change handler) AND once via Qt.callLater.
-            // QQuickTextEdit only updates its implicitHeight in the polish
-            // phase and QQuickFlickable its internal scroll limit there as well;
-            // depending on the order the still old limit clamps the immediate setting
-            // downwards – then the callLater after the polish takes effect. One of the
-            // two always lands correctly, setting it twice has no consequence.
-            function followBottom() {
-                // Do not touch anything at all during a running user gesture.
-                if (moving || logScrollBar.pressed)
-                    return
-                if (autoScroll) { pinBottom(); Qt.callLater(pinBottom) }
-                // Paused: keep the remembered position while the text is replaced
-                // completely.
-                else restoreScroll()
-            }
-            // Hang off contentHeight: it fires on EVERY height change – a new line,
-            // rich text lines wrapping asynchronously and a complete replacement of the text.
-            onContentHeightChanged: followBottom()
-            // A resize (e.g. a changed number of players) – treat it the same way.
-            onHeightChanged: followBottom()
-
-            // Derive the auto-scroll state ONLY from real user gestures (see the
-            // detailed reasoning in ChatBox.qml): `moving` also applies to
-            // the position correction that the Flickable performs itself on every
-            // height change – its intermediate values must not switch off the
-            // auto-scroll, otherwise the last line stays cut off.
-            // angeschnitten stehen.
-            function userScrollStarted() {
-                autoScroll = false
-                logAutoScrollTimer.stop()
-            }
-            function userScrollEnded() {
-                savedContentY = contentY
-                // Check with a tolerance instead of an exact atYEnd: close to the end is enough
-                // (subpixels/rich text lines growing asynchronously), so that the
-                // auto-scroll reliably kicks in again at the lower edge.
-                autoScroll = contentY >= contentHeight - height - 4
-                if (autoScroll) { logAutoScrollTimer.stop(); pinBottom() }
-                else logAutoScrollTimer.restart()
-            }
-            onMovementStarted: userScrollStarted()
-            onMovementEnded: userScrollEnded()
-
-            // The document grows line by line (linedocument.js): a new line is
-            // appended, the lines beyond the model's limit are removed at the
-            // top. Scrolled back, the reading position moves up by the height
-            // of the removed lines, so the text stays where the reader is.
-            readonly property var logModel: (typeof GameTable !== "undefined" && GameTable)
-                                            ? GameTable.gameLog : null
-            function reloadLog() { logText.text = logModel ? logModel.html : "" }
-            onLogModelChanged: reloadLog()
-            Connections {
-                target: logFlick.logModel
-                function onHtmlChanged() { logFlick.reloadLog() }
-                function onLineAppended(html) { LogView.appendLine(logText, html) }
-                function onLinesRemoved(count) {
-                    var h0 = logText.contentHeight
-                    LogView.removeLines(logText, count)
-                    if (logFlick.autoScroll)
-                        return
-                    logFlick.savedContentY = Math.max(0, logFlick.savedContentY - (h0 - logText.contentHeight))
-                    if (!logFlick.moving && !logScrollBar.pressed)
-                        logFlick.restoreScroll()
-                }
-            }
-
-            // A read-only TextEdit holds the whole history as ONE HTML document
-            // (GameLogModel.html – a paragraph per line). The lines are
-            // already coloured brightly on the server side (GameHandler::formatLogLine).
-            TextEdit {
-                id: logText
-                width: logFlick.width - root.scrollGutter
-                Component.onCompleted: logFlick.reloadLog()
-                textFormat: TextEdit.RichText
-                wrapMode: TextEdit.Wrap
-                readOnly: true
-                selectByMouse: true
-                persistentSelection: true
-                color: root.colText
-                selectionColor: root.colAccent
-                selectedTextColor: root.colAccentText
-                font.family: Config.StaticData.loadedFont.font.family
-                font.pixelSize: root.logFontSize
-                // Mouse only: Qt ignores acceptedButtons for finger touches.
-                TapHandler {
-                    acceptedButtons: Qt.RightButton
-                    acceptedDevices: PointerDevice.Mouse | PointerDevice.TouchPad
-                    onTapped: logCtxMenu.popup()
-                }
-            }
+        // ONE contiguous rich text document, the shared message history
+        // (components/ChatHistory.qml: auto-scroll, line by line, reading
+        // position kept) - the classic layout's game log uses the same.
+        ChatHistory {
+            id: logView
+            logModel: (typeof GameTable !== "undefined" && GameTable) ? GameTable.gameLog : null
+            scrollGutter: root.scrollGutter
+            textEdit.color: root.colText
+            textEdit.selectionColor: root.colAccent
+            textEdit.selectedTextColor: root.colAccentText
+            textEdit.font.family: Config.StaticData.loadedFont.font.family
+            textEdit.font.pixelSize: root.logFontSize
+            onContextMenuRequested: (link) => logCtxMenu.popup()
         }
 
         // ── Tab „Chancen" ─────────────────────────────────────────────────────
@@ -376,12 +255,12 @@ ColumnLayout {
 
         CtxItem {
             text: qsTr("Copy")
-            enabled: logText.selectedText.length > 0
-            onTriggered: logText.copy()
+            enabled: logView.textEdit.selectedText.length > 0
+            onTriggered: logView.textEdit.copy()
         }
         CtxItem {
             text: qsTr("Select all")
-            onTriggered: logText.selectAll()
+            onTriggered: logView.textEdit.selectAll()
         }
     }
 }

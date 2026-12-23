@@ -61,8 +61,6 @@ Item {
             lineFor: function(i) { return box.lineFilter(box.chatSource.chatLine(i)) }
             documentLines: function() { return box.chatSource.chatLog.map(function(l) { return box.lineFilter(l) }) }
             htmlFilter: function(html) { return box.scaled(html) }
-            // the game log stays where it was scrolled to, a chat returns
-            returnToEnd: !!box.chatTranslator
             endTolerance: 4 * box.k
             scrollGutter: bar.width
             contextMenuTap: false
