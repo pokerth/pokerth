@@ -19,6 +19,11 @@ Item {
     // the chat tab: GameTable.chatTranslator (globe symbol on the hovered line)
     property var chatTranslator: null
     property real renderScale: 1
+    // the game log: while the reader is scrolled back the shown document
+    // stays as it is (new lines, and the lines the model drops at the top
+    // beyond its limit, would move the text under the reader); it catches up
+    // once the reader is back at the end
+    property bool holdWhileReading: false
     readonly property real k: renderScale > 0 ? renderScale : 1
     // the fixed sizes of the chat HTML (emoji spans) at the render scale
     function scaled(html) {
@@ -69,6 +74,7 @@ ScrollView {
         if (!flick) return
         readY = flick.contentY
         follow = flick.contentY >= flick.contentHeight - flick.height - 4 * box.k
+        if (follow && held) { held = false; translateHover.reset(); area.text = text }
         if (follow) pin()
         else if (view.chatTranslator) backTimer.restart()
     }
@@ -89,8 +95,11 @@ ScrollView {
         function onMovementEnded() { view.gestureEnded() }
         function onContentYChanged() { if (view.chatTranslator) hoverRecheck.restart() }
     }
+    property bool held: false
     Component.onCompleted: area.text = text
     onTextChanged: {
+        if (box.holdWhileReading && !follow && text !== "" && area.text !== "") { held = true; return }
+        held = false
         translateHover.reset()
         area.text = text
         // deferred (layout first); the view may be gone by then (layout switch)
