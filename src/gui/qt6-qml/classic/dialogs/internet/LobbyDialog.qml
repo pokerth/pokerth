@@ -645,6 +645,21 @@ ApplicationWindow {
                       : qsTranslate("gameLobbyDialogImpl", "Unignore player ...")
             onTriggered: Lobby.unignorePlayer(nickMenu.player.playerId)
         }
+        // nickListPlayerInfoSubMenu: where the player sits right now
+        Menu {
+            id: nickInfoMenu
+            title: qsTranslate("gameLobbyDialogImpl", "Player infos ...")
+            icon.source: "qrc:/gfx/dialog-information.png"; icon.color: "transparent"
+            width: Math.max(150, nickInfoItem.implicitWidth) + leftPadding + rightPadding
+            MenuItem {
+                id: nickInfoItem
+                text: { var _r = Lobby.gameListRevision
+                        if (!nickMenu.player) return ""
+                        var g = Lobby.playerInGameName(nickMenu.player.playerId)
+                        return g !== "" ? qsTranslate("gameLobbyDialogImpl", "%1 is playing in \"%2\".").arg(nickMenu.player.playerName).arg(g)
+                                        : qsTranslate("gameLobbyDialogImpl", "%1 is not playing at the moment.").arg(nickMenu.player.playerName) }
+            }
+        }
         // gameLobbyDialogImpl::openPlayerStats1(): the profile on pokerth.net
         MenuItem {
             icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
@@ -653,13 +668,86 @@ ApplicationWindow {
             onTriggered: ExtLink.open("https://www.pokerth.net/redirect_user_profile.php?nick="
                                               + encodeURIComponent(nickMenu.player.playerName))
         }
+        // nickListAdminSubMenu: server admins only, never on oneself
+        Menu {
+            id: nickAdminMenu
+            title: qsTranslate("gameLobbyDialogImpl", "Admin action ...")
+            MenuItem {
+                text: qsTranslate("gameLobbyDialogImpl", "Total kickban")
+                enabled: !!nickMenu.player && nickMenu.player.playerName !== Lobby.myPlayerName
+                onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to total kickban the player: \"%1\"?")
+                                                .arg(nickMenu.player.playerName),
+                                            function(id) { Lobby.adminBanPlayer(id) }, nickMenu.player.playerId)
+            }
+        }
+    }
+    // gameLobbyDialogImpl::showGameListContextMenu()
+    Menu {
+        id: gameMenu
+        property var game: null
+        width: { var w = 200
+                 for (var i = 0; i < count; ++i) { var it = itemAt(i); if (it) w = Math.max(w, it.implicitWidth) }
+                 return w + leftPadding + rightPadding }
+        MenuItem {
+            id: reportGameItem
+            icon.source: "qrc:/gfx/emblem-important.png"; icon.color: "transparent"
+            text: qsTranslate("gameLobbyDialogImpl", "Report inappropriate game name")
+            onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to report the game name:\n\"%1\" as inappropriate?")
+                                            .arg(gameMenu.game.gameName),
+                                        function(id) { Lobby.reportGameName(id) }, gameMenu.game.gameId)
+        }
+        Menu {
+            id: gameAdminMenu
+            title: qsTranslate("gameLobbyDialogImpl", "Admin action ...")
+            MenuItem {
+                text: qsTranslate("gameLobbyDialogImpl", "Close game")
+                enabled: !!gameMenu.game && gameMenu.game.gameId !== Lobby.currentGameId
+                onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to close the game:\n\"%1\"?")
+                                                .arg(gameMenu.game.gameName),
+                                            function(id) { Lobby.adminCloseGame(id) }, gameMenu.game.gameId)
+            }
+        }
+    }
+    // MyMessageBox::question(): Yes runs the action
+    WMessageBox {
+        id: confirmBox
+        title: qsTranslate("gameLobbyDialogImpl", "PokerTH - Question")
+        iconSource: "image://classicicon/question"
+        buttons: ["yes", "no"]
+        property var action: null
+        property var arg: null
+        function ask(t, fn, a) { text = t; action = fn; arg = a; open() }
+        onAccepted: if (action) action(arg)
+    }
+    // the admin sub menus only for server admins (menuAction()->setVisible)
+    function showAdminMenu(menu, sub, show) {
+        var at = -1
+        for (var i = 0; i < menu.count; ++i) if (menu.menuAt(i) === sub) at = i
+        if (show && at < 0) menu.addMenu(sub)
+        else if (!show && at >= 0) menu.takeMenu(at)
     }
     Connections {
         target: treeView_NickList
         function onContextMenuRequested(row, x, y) {
             nickMenu.player = lobby.players[row] || null
+            if (!nickMenu.player) return
+            lobby.showAdminMenu(nickMenu, nickAdminMenu, Lobby.isCurrentPlayerAdmin)
             var p = treeView_NickList.mapToItem(lobby.contentItem, x, y)
             nickMenu.popup(p.x, p.y)
+        }
+    }
+    Connections {
+        target: treeView_GameList
+        function onContextMenuRequested(row, x, y) {
+            gameMenu.game = lobby.games[row] || null
+            // guests may not report; a guest without admin rights gets no menu
+            if (!gameMenu.game || (lobby.guestMode && !Lobby.isCurrentPlayerAdmin)) return
+            reportGameItem.enabled = !lobby.guestMode
+            reportGameItem.visible = !lobby.guestMode
+            reportGameItem.height = lobby.guestMode ? 0 : reportGameItem.implicitHeight
+            lobby.showAdminMenu(gameMenu, gameAdminMenu, Lobby.isCurrentPlayerAdmin)
+            var p = treeView_GameList.mapToItem(lobby.contentItem, x, y)
+            gameMenu.popup(p.x, p.y)
         }
     }
 
