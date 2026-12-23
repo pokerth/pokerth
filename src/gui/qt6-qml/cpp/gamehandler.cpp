@@ -422,7 +422,10 @@ void GameHandler::appendGameLog(const QString &message, int type)
 {
 	if (message.isEmpty()) return;
 	// Incremental appending + the limiting in the model (no full reset of the view).
-	const int kMaxLines = 400;
+	// 2000 lines (~130 hands) so that earlier hands can still be studied; the
+	// widget client keeps the whole log. The views rebuild the document on
+	// every line (measured: ~22 µs per line, 2000 lines ~44 ms).
+	const int kMaxLines = 2000;
 	m_gameLogModel.append(formatLogLine(message, type), kMaxLines);
 }
 
