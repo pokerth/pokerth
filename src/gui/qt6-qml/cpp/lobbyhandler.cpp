@@ -639,15 +639,23 @@ LobbyHandler::LobbyHandler(QObject *parent)
 	// The chat translator operates directly on m_chatLog; every line it changes
 	// triggers (in a bundle) chatLogChanged(), so that the QML binding renders anew.
 	m_chatTranslator = new ChatTranslator(&m_chatLog, this);
-	connect(m_chatTranslator, &ChatTranslator::chatLogMutated,
-			this, &LobbyHandler::notifyChatLogChanged);
+	connect(m_chatTranslator, &ChatTranslator::chatLogMutated, this, [this]() {
+		emit chatReset();
+		notifyChatLogChanged();
+	});
+	connect(m_chatTranslator, &ChatTranslator::lineMutated, this, [this](int index) {
+		emit chatLineChanged(index);
+		notifyChatLogChanged();
+	});
 
 	// With DarkMode = "automatic" the chat colours hang off the system theme:
 	// if it changes during operation, the history has to be delivered
 	// anew (the colour placeholders are only resolved in chatLog()).
 	if (QStyleHints *hints = QGuiApplication::styleHints()) {
-		connect(hints, &QStyleHints::colorSchemeChanged,
-				this, &LobbyHandler::notifyChatLogChanged);
+		connect(hints, &QStyleHints::colorSchemeChanged, this, [this]() {
+			emit chatReset();
+			notifyChatLogChanged();
+		});
 	}
 
 #ifdef Q_OS_ANDROID
@@ -691,6 +699,7 @@ void LobbyHandler::setSession(boost::shared_ptr<Session> session)
 		m_chatTranslator->reset();
 	if (!m_chatLog.isEmpty()) {
 		m_chatLog.clear();
+		emit chatReset();
 		notifyChatLogChanged();
 	}
 	// The PM history outlives sessions (privatemessages.sqlite), but belongs
@@ -2491,12 +2500,27 @@ QStringList LobbyHandler::chatLogFor(bool dark) const
 	return out;
 }
 
+QString LobbyHandler::chatLine(int index) const
+{
+	return chatLineFor(index, chatDarkMode());
+}
+
+QString LobbyHandler::chatLineFor(int index, bool dark) const
+{
+	return (index >= 0 && index < m_chatLog.size())
+		   ? ChatColors::expand(m_chatLog.at(index), dark) : QString();
+}
+
 void LobbyHandler::pushChatLine(const QString &line)
 {
 	m_chatLog.append(line);
+	emit chatLineAppended(m_chatLog.size() - 1);
 	const int kMaxLines = 400;
-	if (m_chatLog.size() > kMaxLines)
-		m_chatLog.erase(m_chatLog.begin(), m_chatLog.begin() + (m_chatLog.size() - kMaxLines));
+	if (m_chatLog.size() > kMaxLines) {
+		const int n = m_chatLog.size() - kMaxLines;
+		m_chatLog.erase(m_chatLog.begin(), m_chatLog.begin() + n);
+		emit chatLinesRemoved(n);
+	}
 	notifyChatLogChanged();
 	// The live consumers get the line fully coloured (not with placeholders).
 	emit chatLineReady(ChatColors::expand(line, chatDarkMode()));

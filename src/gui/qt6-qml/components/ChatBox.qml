@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 import "../config" as Config
+import "linedocument.js" as Doc
 
 // A common chat box for ALL chats (lobby compact/wide, game wait,
 // the game chat overlay, the docked in-game chat):
@@ -19,8 +20,12 @@ Item {
     id: root
 
     // ── API ──────────────────────────────────────────────────────────────
-    // Liste formatierter (RichText-)Zeilen, z. B. GameTable.chatLog / Lobby.chatLog.
-    property var chatModel: []
+    // The handler whose chat history is shown: GameTable or Lobby (chatLog,
+    // chatLine(i) and the line signals chatLineAppended / chatLinesRemoved /
+    // chatLineChanged / chatReset). The document is kept line by line
+    // (linedocument.js): a new message is appended, the oldest ones are
+    // removed, a changed line (globe symbol, translation) is replaced.
+    property var chatSource: null
     // The nicknames for the Tab completion.
     property var nickList: []
     // The chat translator of the corresponding handler (Lobby.chatTranslator or
@@ -87,12 +92,44 @@ Item {
 
     // A new message (or a symbol being shown/hidden) shifts all
     // positions behind it → discard the cached line range.
-    onChatModelChanged: translateHover.reset()
+    // Load the whole history - only while the box really is visible (see msgText).
+    function _reloadChat() {
+        translateHover.reset()
+        msgText.text = (root.visible && root.chatSource) ? Doc.documentFor(root.chatSource.chatLog) : ""
+    }
+    onChatSourceChanged: _reloadChat()
+    Connections {
+        target: root.chatSource
+        function onChatReset() { root._reloadChat() }
+        function onChatLineAppended(index) {
+            if (!root.visible) return
+            root.translateHover.reset()
+            Doc.appendLine(msgText, root.chatSource.chatLine(index))
+        }
+        function onChatLinesRemoved(count) {
+            if (!root.visible) return
+            root.translateHover.reset()
+            var h0 = msgText.contentHeight
+            Doc.removeLines(msgText, count)
+            // scrolled back: the text stays where the reader is
+            if (!msgFlick.autoScroll) {
+                msgFlick.savedContentY = Math.max(0, msgFlick.savedContentY - (h0 - msgText.contentHeight))
+                if (!msgFlick.moving && !msgScrollBar.pressed)
+                    msgFlick.restoreScroll()
+            }
+        }
+        function onChatLineChanged(index) {
+            if (!root.visible) return
+            root.translateHover.reset()
+            if (!Doc.replaceLine(msgText, index, root.chatSource.chatLine(index)))
+                root._reloadChat()
+        }
+    }
 
     // If the box disappears (a page change lobby/waiting room – both hang off the
     // same translator), a symbol would otherwise stay on the line the mouse
     // passed over last.
-    onVisibleChanged: if (!visible) _clearHoverLine()
+    onVisibleChanged: { if (!visible) _clearHoverLine(); _reloadChat() }
     Component.onDestruction: _clearHoverLine()
 
     implicitWidth: 200
@@ -312,8 +349,8 @@ Item {
             onContentYChanged: hoverRecheckTimer.restart()
 
             // A read-only TextEdit holds the whole history as ONE HTML document.
-            // The individual chatModel entries are already finished rich text and
-            // are strung together with <br>.
+            // The individual chat lines are already finished rich text, each a
+            // paragraph of its own (linedocument.js).
             TextEdit {
                 id: msgText
                 // A fixed free space for the scrollbar – NOT depending on whether
@@ -338,8 +375,8 @@ Item {
                 // whose cost grows with the length of the history.
                 // `visible` is the EFFECTIVE visibility (an invisible
                 // parent ⇒ false); when it is shown again the history is caught up
-                // in one go.
-                text: root.visible ? root.chatModel.join("<br>") : ""
+                // in one go (_reloadChat), afterwards it follows line by line.
+                Component.onCompleted: root._reloadChat()
                 textFormat: TextEdit.RichText
                 wrapMode: TextEdit.Wrap
                 readOnly: true

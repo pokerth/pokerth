@@ -908,7 +908,7 @@ Rectangle {
                             historyStore: Config.StaticData.lobbyChatHistory
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            chatModel: (typeof Lobby !== "undefined" && Lobby) ? Lobby.chatLog : []
+                            chatSource: (typeof Lobby !== "undefined" && Lobby) ? Lobby : null
                             chatTranslator: (typeof Lobby !== "undefined" && Lobby) ? Lobby.chatTranslator : null
                             // This chat is the lobby chat → complete against the full
                             // (unfiltered) lobby player list,

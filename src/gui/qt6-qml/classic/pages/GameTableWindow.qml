@@ -819,7 +819,10 @@ ApplicationWindow {
                         width: parent.width; height: parent.height - 25
                         chatTranslator: table.netMode ? GameTable.chatTranslator : null
                         renderScale: table.canvasScale
-                        text: table.netMode ? C.colorNicks(GameTable.chatLog, C.nickColor(table.st.ChatLogBgColor || "#1D3B00")).join("<br>") : ""
+                        readonly property string nickColor: C.nickColor(table.st.ChatLogBgColor || "#1D3B00")
+                        chatSource: table.netMode ? GameTable : null
+                        lineFilter: function(html) { return C.colorNicks([html], nickColor)[0] }
+                        reloadKey: nickColor
                     }
                     TextField {
                         renderType: ClassicMode.tableTextRender

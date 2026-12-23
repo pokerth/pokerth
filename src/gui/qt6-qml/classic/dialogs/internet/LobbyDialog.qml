@@ -395,8 +395,8 @@ ApplicationWindow {
         WTextBrowser {
             id: textBrowser_ChatDisplay; objectName: "textBrowser_ChatDisplay"
             x: 10; y: 22; width: 396; height: 170
-            // (Lobby.chatLog: the dependency on new lines)
-            text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
+            chatSource: Lobby
+            chatDark: palette.base.hslLightness < 0.5
             chatTranslator: Lobby.chatTranslator
             onLinkActivated: function(link) { ExtLink.open(link) }
         }

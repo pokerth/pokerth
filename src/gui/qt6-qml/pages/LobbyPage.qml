@@ -1094,7 +1094,7 @@ Rectangle {
                             historyStore: Config.StaticData.lobbyChatHistory
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            chatModel: (typeof Lobby !== "undefined" && Lobby) ? Lobby.chatLog : []
+                            chatSource: (typeof Lobby !== "undefined" && Lobby) ? Lobby : null
                             chatTranslator: (typeof Lobby !== "undefined" && Lobby) ? Lobby.chatTranslator : null
                             // The complete (unfiltered) player list for the
                             // Tab completion – so that players in
@@ -1382,7 +1382,7 @@ Rectangle {
                             historyStore: Config.StaticData.lobbyChatHistory
                             Layout.fillWidth: true
                             Layout.fillHeight: true
-                            chatModel: (typeof Lobby !== "undefined" && Lobby) ? Lobby.chatLog : []
+                            chatSource: (typeof Lobby !== "undefined" && Lobby) ? Lobby : null
                             chatTranslator: (typeof Lobby !== "undefined" && Lobby) ? Lobby.chatTranslator : null
                             // The complete (unfiltered) player list for the
                             // Tab completion – so that players in

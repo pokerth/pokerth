@@ -135,7 +135,7 @@ void ChatTranslator::updateGlobe(int id)
 		return;
 	line.replace(pos, it->currentAnchor.size(), newAnchor);
 	it->currentAnchor = newAnchor;
-	emit chatLogMutated();
+	emit lineMutated(idx);
 }
 
 void ChatTranslator::setHoveredLine(int lineIndex)
@@ -185,7 +185,7 @@ void ChatTranslator::setBodyShown(int id, bool shown)
 		return;
 	line.replace(pos, from.size(), to);
 	it->shown = shown;
-	emit chatLogMutated();
+	emit lineMutated(idx);
 	// The symbol depends on the "shown" state (a shown translation keeps the
 	// globe as the way back, even when the mouse moves on).
 	updateGlobe(id);

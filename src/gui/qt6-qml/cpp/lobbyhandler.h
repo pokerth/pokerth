@@ -505,6 +505,9 @@ public slots:
 	// The chat history coloured for a light or dark background (classic: the
 	// background is the widget palette, not the QML theme). Depends on chatLog.
 	Q_INVOKABLE QStringList chatLogFor(bool dark) const;
+	// One line of chatLog / chatLogFor (the colours filled in).
+	Q_INVOKABLE QString chatLine(int index) const;
+	Q_INVOKABLE QString chatLineFor(int index, bool dark) const;
 	Q_INVOKABLE QVariantList allPlayers() const;
 	Q_INVOKABLE bool canJoinGame(unsigned gameId) const;
 	Q_INVOKABLE bool canSpectateGame(unsigned gameId) const;
@@ -533,11 +536,20 @@ public slots:
 	// translations and globe anchors in the new colours.
 	Q_INVOKABLE void refreshChatColors()
 	{
+		emit chatReset();
 		notifyChatLogChanged();
 	}
 
 signals:
 	void chatLineReady(const QString &formattedLine);
+	// The chat history line by line, so that the chat displays append a new
+	// line, drop the oldest ones and replace a changed one instead of building
+	// the whole document anew (components/linedocument.js). chatReset: load
+	// the whole history anew (cleared, other colours, several lines changed).
+	void chatLineAppended(int index);
+	void chatLinesRemoved(int count);
+	void chatLineChanged(int index);
+	void chatReset();
 	void chatLogChanged();
 	void lobbyChatMentionDetected();
 	void unreadPrivateMessagesChanged();

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "qrc:/components" as Shared
+import "qrc:/components/linedocument.js" as Doc
 
 // QTextBrowser (Fusion): sunken frame on the base colour, rich text with the
 // document margin of 4 px, a vertical scroll bar while the text overflows.
@@ -19,13 +20,55 @@ Rectangle {
     // globe symbol then follows the mouse and translates the line on a click
     property var chatTranslator: null
     readonly property bool chatMode: !!chatTranslator
+    // the lobby chat instead of text: Lobby (chatLogFor / chatLineFor in the
+    // colours of chatDark) - the document is kept line by line as in the
+    // ChatBox (linedocument.js): appended, the oldest removed, a changed line
+    // (globe symbol, translation) replaced
+    property var chatSource: null
+    property bool chatDark: false
     signal linkActivated(string link)
+
+    function _applyText() {
+        if (chatSource) { _reloadChat(); return }
+        edit.text = !chatMode || visible ? text : ""
+    }
+    function _reloadChat() {
+        translateHover.reset()
+        edit.text = visible ? Doc.documentFor(chatSource.chatLogFor(chatDark)) : ""
+        Qt.callLater(_keep)
+    }
+    onTextChanged: _applyText()
+    onChatSourceChanged: _applyText()
+    onChatDarkChanged: if (chatSource) _reloadChat()
+    Component.onCompleted: _applyText()
+    Connections {
+        target: tb.chatSource
+        function onChatReset() { tb._reloadChat() }
+        function onChatLineAppended(index) {
+            if (tb.visible) Doc.appendLine(edit, tb.chatSource.chatLineFor(index, tb.chatDark))
+        }
+        function onChatLinesRemoved(count) {
+            if (!tb.visible) return
+            var h0 = edit.contentHeight
+            Doc.removeLines(edit, count)
+            // scrolled back: the text stays where the reader is
+            if (!tb._follow) {
+                tb._savedY = Math.max(0, tb._savedY - (h0 - edit.contentHeight))
+                tb._keep()
+            }
+        }
+        function onChatLineChanged(index) {
+            if (!tb.visible) return
+            if (!Doc.replaceLine(edit, index, tb.chatSource.chatLineFor(index, tb.chatDark)))
+                tb._reloadChat()
+        }
+    }
 
     readonly property var translateHover: Shared.ChatTranslateHover {
         translator: tb.chatTranslator
         textEdit: edit
     }
-    onVisibleChanged: if (!visible) translateHover.clear()
+    onVisibleChanged: { if (!visible) translateHover.clear(); if (chatSource || chatMode) _applyText() }
     Component.onDestruction: translateHover.clear()
 
     color: enabled ? palette.base : palette.window
@@ -103,9 +146,9 @@ Rectangle {
             persistentSelection: tb.chatMode
             wrapMode: TextEdit.Wrap
             textFormat: tb.textFormat
-            // a chat builds its document only while it is shown (the lobby
-            // chat hangs in the lobby and in the waiting room at once)
-            text: !tb.chatMode || tb.visible ? tb.text : ""
+            // the text is set by _applyText(): a chat builds its document only
+            // while it is shown (the lobby chat hangs in the lobby and in the
+            // waiting room at once)
             font: tb.Window.window ? tb.Window.window.font : Qt.application.font
             color: tb.enabled ? tb.palette.text : tb.palette.disabled.text
             onTextChanged: { tb.translateHover.reset(); Qt.callLater(tb._keep) }

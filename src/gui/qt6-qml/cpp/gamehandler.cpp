@@ -150,8 +150,14 @@ GameHandler::GameHandler(QObject *parent)
 	// The chat translator operates directly on m_chatLog; every line it changes
 	// triggers (in a bundle) chatLogChanged(), so that the QML binding renders anew.
 	m_chatTranslator = new ChatTranslator(&m_chatLog, this);
-	connect(m_chatTranslator, &ChatTranslator::chatLogMutated,
-			this, &GameHandler::notifyChatLogChanged);
+	connect(m_chatTranslator, &ChatTranslator::chatLogMutated, this, [this]() {
+		emit chatReset();
+		notifyChatLogChanged();
+	});
+	connect(m_chatTranslator, &ChatTranslator::lineMutated, this, [this](int index) {
+		emit chatLineChanged(index);
+		notifyChatLogChanged();
+	});
 
 	// The AFK reset: real user activity (mouse/keyboard) holds the server side
 	// inactivity timeout back. IMPORTANT: game actions (fold/call/raise) do NOT
@@ -269,6 +275,7 @@ void GameHandler::refreshTableChatPalette()
 	m_gameLogModel.setPalette(palette);
 	// chatLog() delivers the new colours from now on – the boxes rebuild their
 	// rich text document.
+	emit chatReset();
 	emit chatLogChanged();
 }
 
@@ -329,6 +336,7 @@ void GameHandler::setGame(boost::shared_ptr<Game> game)
 	setShowdownActive(false);
 	m_gameLogModel.clear();
 	m_chatLog.clear();
+	emit chatReset();
 	notifyChatLogChanged();
 	for (int i = 0; i < 10; ++i) {
 		m_lastSeenAction[i] = 0;
@@ -512,9 +520,13 @@ void GameHandler::appendChat(const QString &playerName, const QString &message)
 		line = m_chatTranslator->decorate(line, rawDisplay, styledMsg);
 
 	m_chatLog.append(line);
+	emit chatLineAppended(m_chatLog.size() - 1);
 	const int kMaxLines = 400;
-	if (m_chatLog.size() > kMaxLines)
-		m_chatLog.erase(m_chatLog.begin(), m_chatLog.begin() + (m_chatLog.size() - kMaxLines));
+	if (m_chatLog.size() > kMaxLines) {
+		const int n = m_chatLog.size() - kMaxLines;
+		m_chatLog.erase(m_chatLog.begin(), m_chatLog.begin() + n);
+		emit chatLinesRemoved(n);
+	}
 	notifyChatLogChanged();
 }
 

@@ -1665,7 +1665,7 @@ Rectangle {
                     colAccent: gamePage.tblChatAccent
                     colAccentText: gamePage.tblChatAccentText
                     colSend: gamePage.tblChatSend
-                    chatModel: (typeof GameTable !== "undefined" && GameTable) ? GameTable.chatLog : []
+                    chatSource: (typeof GameTable !== "undefined" && GameTable) ? GameTable : null
                     chatTranslator: (typeof GameTable !== "undefined" && GameTable) ? GameTable.chatTranslator : null
                     nickList: gamePage.gameNickList()
                     onSendRequested: (text) => {
@@ -1850,7 +1850,7 @@ Rectangle {
             colAccent: gamePage.tblChatAccent
             colAccentText: gamePage.tblChatAccentText
             colSend: gamePage.tblChatSend
-            chatModel: (typeof GameTable !== "undefined" && GameTable) ? GameTable.chatLog : []
+            chatSource: (typeof GameTable !== "undefined" && GameTable) ? GameTable : null
             chatTranslator: (typeof GameTable !== "undefined" && GameTable) ? GameTable.chatTranslator : null
             nickList: gamePage.gameNickList()
             messageFontSize: 13

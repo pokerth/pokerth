@@ -68,9 +68,12 @@ public:
 
 signals:
 	void enabledChanged();
-	// A line in chatLog has changed – the handler connects this to
-	// its own chatLogChanged(), so that the QML binding renders anew.
+	// Several lines of chatLog have changed (or one was appended) – the
+	// handler lets the views load the whole history anew.
 	void chatLogMutated();
+	// Exactly the line at index has changed (the globe symbol, a translation
+	// shown or hidden) – the views replace only that line.
+	void lineMutated(int index);
 
 private slots:
 	void onCoreTranslated(int requestId, const QString &text, bool ok);

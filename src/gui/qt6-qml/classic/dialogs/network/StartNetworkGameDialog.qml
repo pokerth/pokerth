@@ -90,7 +90,8 @@ WDialog {
         title: dlg.tr("Chat")
         WTextBrowser {
             id: textBrowser_ChatDisplay; objectName: "textBrowser_ChatDisplay"
-            text: { Lobby.chatLog; return Lobby.chatLogFor(palette.base.hslLightness < 0.5).join("<br>") }
+            chatSource: Lobby
+            chatDark: palette.base.hslLightness < 0.5
             chatTranslator: Lobby.chatTranslator
             onLinkActivated: function(link) { ExtLink.open(link) }
         }

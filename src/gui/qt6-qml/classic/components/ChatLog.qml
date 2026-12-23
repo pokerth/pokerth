@@ -5,7 +5,7 @@ import "classic.js" as C
 import "../widgets"
 import "qrc:/components" as Shared
 import "qrc:/components/externallink.js" as ExtLink
-import "qrc:/components/gamelogview.js" as LogView
+import "qrc:/components/linedocument.js" as LogView
 
 // QTextBrowser of the widget table with setChatLogStyle(): rich text,
 // ChatLogTextSize px, ChatLogBgColor, a green 15 px scroll bar.
@@ -21,10 +21,17 @@ Item {
     property var chatTranslator: null
     property real renderScale: 1
     // the game log (GameTable.gameLog) instead of text: the document grows
-    // line by line (gamelogview.js), the lines beyond the model's limit are
+    // line by line (linedocument.js), the lines beyond the model's limit are
     // removed at the top; scrolled back, the reading position moves up by
     // their height, so the text stays where the reader is
     property var logModel: null
+    // the table chat (GameTable) instead of text, kept line by line the same
+    // way (a changed line - globe symbol, translation - is replaced);
+    // lineFilter turns a line into what is shown (the nick colour), a change
+    // of reloadKey loads the history anew
+    property var chatSource: null
+    property var lineFilter: function(html) { return html }
+    property var reloadKey
     readonly property real k: renderScale > 0 ? renderScale : 1
     // the fixed sizes of the chat HTML (emoji spans) at the render scale
     function scaled(html) {
@@ -114,15 +121,49 @@ ScrollView {
             view.keep()
         }
     }
+    // the table chat: the same, line by line through lineFilter
+    function chatLine(i) { return box.scaled(box.lineFilter(box.chatSource.chatLine(i))) }
+    function reloadChat() {
+        translateHover.reset()
+        area.text = box.visible && box.chatSource
+                  ? box.scaled(LogView.documentFor(box.chatSource.chatLog.map(function(l) { return box.lineFilter(l) }))) : ""
+        Qt.callLater(function() { if (view) view.keep() })
+    }
+    Connections {
+        target: box.chatSource
+        function onChatReset() { view.reloadChat() }
+        function onChatLineAppended(index) {
+            if (!box.visible) return
+            view.translateHover.reset()
+            LogView.appendLine(area, view.chatLine(index))
+        }
+        function onChatLinesRemoved(count) {
+            if (!box.visible) return
+            view.translateHover.reset()
+            var h0 = area.contentHeight
+            LogView.removeLines(area, count)
+            if (view.follow) return
+            view.readY = Math.max(0, view.readY - (h0 - area.contentHeight))
+            view.keep()
+        }
+        function onChatLineChanged(index) {
+            if (!box.visible) return
+            view.translateHover.reset()
+            if (!LogView.replaceLine(area, index, view.chatLine(index)))
+                view.reloadChat()
+        }
+    }
+    function reloadAll() { if (box.logModel) reloadLog(); else if (box.chatSource) reloadChat(); else area.text = text }
     Connections {
         target: box
-        enabled: !!box.logModel
-        function onVisibleChanged() { view.reloadLog() }
-        function onKChanged() { view.reloadLog() }
+        function onVisibleChanged() { view.reloadAll() }
+        function onKChanged() { view.reloadAll() }
+        function onChatSourceChanged() { view.reloadAll() }
+        function onReloadKeyChanged() { view.reloadAll() }
     }
-    Component.onCompleted: if (box.logModel) reloadLog(); else area.text = text
+    Component.onCompleted: reloadAll()
     onTextChanged: {
-        if (box.logModel) return
+        if (box.logModel || box.chatSource) return
         translateHover.reset()
         area.text = text
         // deferred (layout first); the view may be gone by then (layout switch)

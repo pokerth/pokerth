@@ -4,7 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Window
 
 import "../config" as Config
-import "gamelogview.js" as LogView
+import "linedocument.js" as LogView
 
 // Content of the right info panel in the game: the tab bar "history" / "odds".
 //   • History: the game history (log).
@@ -198,7 +198,7 @@ ColumnLayout {
             onMovementStarted: userScrollStarted()
             onMovementEnded: userScrollEnded()
 
-            // The document grows line by line (gamelogview.js): a new line is
+            // The document grows line by line (linedocument.js): a new line is
             // appended, the lines beyond the model's limit are removed at the
             // top. Scrolled back, the reading position moves up by the height
             // of the removed lines, so the text stays where the reader is.

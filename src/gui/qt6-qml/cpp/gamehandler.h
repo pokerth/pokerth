@@ -44,7 +44,7 @@ class GameLogModel : public QAbstractListModel
 	// display (continuous selection + copying, analogous to the ChatBox).
 	// Every line is a paragraph of its own (<div>), so that the views can
 	// append a new line and drop the oldest ones without laying out the whole
-	// document again (components/gamelogview.js): lineAppended / linesRemoved
+	// document again (components/linedocument.js): lineAppended / linesRemoved
 	// report those steps. htmlChanged only means "load the document anew"
 	// (cleared, the colours of a new table theme).
 	Q_PROPERTY(QString html READ html NOTIFY htmlChanged)
@@ -379,6 +379,12 @@ public:
 			out.append(TableChatColors::expand(line, m_tableChatPalette));
 		return out;
 	}
+	// One line of chatLog (the colours of the table theme filled in).
+	Q_INVOKABLE QString chatLine(int index) const
+	{
+		return (index >= 0 && index < m_chatLog.size())
+			   ? TableChatColors::expand(m_chatLog.at(index), m_tableChatPalette) : QString();
+	}
 	QObject* chatTranslator() const;
 	bool hasHumanOpponents() const
 	{
@@ -579,6 +585,14 @@ signals:
 	void boardCardFadeChanged();
 	void timeoutChanged();
 	void chatLogChanged();
+	// The chat history line by line, so that the chat displays append a new
+	// line, drop the oldest ones and replace a changed one instead of building
+	// the whole document anew (components/linedocument.js). chatReset: load
+	// the whole history anew (cleared, other colours, several lines changed).
+	void chatLineAppended(int index);
+	void chatLinesRemoved(int count);
+	void chatLineChanged(int index);
+	void chatReset();
 	void hasHumanOpponentsChanged();
 	void canShowCardsChanged();
 	void showdownActiveChanged();
