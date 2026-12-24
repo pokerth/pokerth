@@ -44,8 +44,11 @@ public:
 	// items: [strings] (combo box), text: string,
 	// currentIndex: int (tab/stacked widget) } }. size: requested dialog
 	// size (0x0: the form's size, at least its minimum size).
+	// fontPx: font size of the form (0: the application's); zoom: factor for
+	// the fixed minimum/maximum sizes of its widgets.
 	// Returns { dialog: {w, h, minW, minH}, items: { "<objectName>": {x, y, w, h} } }.
-	Q_INVOKABLE QVariantMap layout(const QString &form, const QVariantMap &state, int width = 0, int height = 0);
+	Q_INVOKABLE QVariantMap layout(const QString &form, const QVariantMap &state, int width = 0, int height = 0,
+								   int fontPx = 0, qreal zoom = 1.0);
 	// The translated text of a label/button of the form, for texts whose
 	// translation key is the whole rich text of the .ui (retranslateUi)
 	Q_INVOKABLE QString text(const QString &form, const QString &objectName);

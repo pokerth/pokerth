@@ -20,8 +20,15 @@ ApplicationWindow {
     width: 875; height: 570
     visible: false
     font.family: C.fontFamily
-    font.pixelSize: C.fontPx
+    font.pixelSize: formLayout.fontPx
     color: palette.window
+
+    // The font (and with it rows, icons, side columns) grows with the window:
+    // one pixel above the widget client's at the initial size, up to 20 px.
+    readonly property int baseFontPx: C.fontPx + 1
+    readonly property real zoom: formLayout.fontPx / baseFontPx
+    readonly property int rowPx: Math.round(20 * zoom)
+    readonly property int iconPx: Math.round(16 * zoom)
 
     signal createGameRequested()
     signal closed()
@@ -41,6 +48,10 @@ ApplicationWindow {
         id: formLayout
         form: "gameLobbyDialog"
         window: lobby
+        minFontPx: lobby.baseFontPx
+        fontFor: function(w, h) {
+            return Math.min(20, Math.round(lobby.baseFontPx * Math.sqrt(Math.min(w / 875, h / 570))))
+        }
         onPlaced: lobby.placeSuggest()
         collectState: function(st) {
             var labels = ["label_connectedPlayersCounter", "label_runningGamesCounter", "label_openGamesCounter",
@@ -185,8 +196,10 @@ ApplicationWindow {
         })
         players = list
         treeView_NickList.rows = list.map(function(p) {
+            // the vector flags of the modern client: sharp at every size
+            // (undefined.png is blank and only keeps the names aligned)
             var flag = (p.isGuest || !p.countryCode) ? "qrc:/cflags/cflags/undefined.png"
-                                                     : "qrc:/cflags/cflags/" + p.countryCode + ".png"
+                                                     : "qrc:/resources/cflags/" + p.countryCode + ".svg"
             return { cols: [p.playerName], icons: [flag] }
         })
         connectedPlayers = all.length
@@ -319,8 +332,11 @@ ApplicationWindow {
         id: treeView_NickList; objectName: "treeView_NickList"
         x: 5; y: 31; width: 165; height: 484
         headers: [lobby.tr("Available Players")]
-        columnWidths: [163]
+        columnWidths: [100]     // (stretched to the width)
         sortIndicator: false
+        rowHeight: lobby.rowPx; headerRowHeight: lobby.rowPx
+        // flags in 3:2
+        iconHeight: Math.round(14 * lobby.zoom); iconWidth: Math.round(iconHeight * 1.5)
     }
     WComboBox {
         id: comboBox_nickListFilter; objectName: "comboBox_nickListFilter"
@@ -337,7 +353,15 @@ ApplicationWindow {
         x: 177; y: 31; width: 416; height: 248
         headers: [lobby.trImpl("Game"), lobby.trImpl("Players"), lobby.trImpl("State"),
                   lobby.trImpl("T"), lobby.trImpl("P"), lobby.trImpl("Time")]
-        columnWidths: [190, 55, 65, 25, 25, Math.max(30, width - 2 - 360)]
+        rowHeight: lobby.rowPx; headerRowHeight: lobby.rowPx
+        iconWidth: lobby.iconPx; iconHeight: lobby.iconPx
+        // the name gets the room the other columns (and a scroll bar) leave
+        columnWidths: {
+            var z = lobby.zoom, w = [58, 68, 27, 27, 56].map(function(c) { return Math.round(c * z) })
+            var others = w.reduce(function(a, b) { return a + b }, 0)
+            var bar = rows.length * rowHeight > height - 2 - headerHeight ? 14 : 0
+            return [Math.max(Math.round(130 * z), width - 2 - bar - others)].concat(w)
+        }
         sortOnHeaderClick: true
         onHeaderClicked: function(col) {
             if (col === sortColumn) sortAscending = !sortAscending
@@ -403,7 +427,7 @@ ApplicationWindow {
         WLineEdit {
             id: lineEdit_ChatInput; objectName: "lineEdit_ChatInput"
             x: 10; y: 192; width: 396; height: 28
-            rightPadding: 30
+            rightPadding: Math.round(30 * lobby.zoom)
             enabled: !lobby.guestMode
             text: lobby.guestMode ? lobby.trImpl("Chat is only available to registered players.") : ""
             onAccepted: {
@@ -415,6 +439,7 @@ ApplicationWindow {
             Keys.onPressed: (event) => lobbyChatTools.handleKey(event)
             ChatEmojiTools {
                 id: lobbyChatTools; input: lineEdit_ChatInput; enabled: parent.enabled
+                iconPx: Math.round(18 * lobby.zoom); renderScale: lobby.zoom
                 historyEdit: textBrowser_ChatDisplay.textEdit
                 nickList: { var _r = Lobby.playerListRevision; return Lobby.playerNickList() }
                 historyStore: Config.StaticData.lobbyChatHistory
@@ -436,10 +461,11 @@ ApplicationWindow {
                 visible: tabWidget_playerSpectators.currentIndex === 0
                 WTreeWidget {
                     id: treeWidget_connectedPlayers; objectName: "treeWidget_connectedPlayers"
-                    rowHeight: 14; indent: 15
+                    rowHeight: lobby.rowPx; indent: 6
+                    iconWidth: lobby.iconPx; iconHeight: lobby.iconPx
                     x: 0; y: 0; width: 248; height: 194
                     headers: [""]; headerVisible: false; sortIndicator: false
-                    columnWidths: [246]
+                    columnWidths: [100]     // (stretched to the width)
                     onActivated: function(row) { pushButton_Kick.enabled = lobby.isGameAdmin }
                 }
             }
@@ -449,10 +475,11 @@ ApplicationWindow {
                 visible: tabWidget_playerSpectators.currentIndex === 1
                 WTreeWidget {
                     id: treeWidget_connectedSpectators; objectName: "treeWidget_connectedSpectators"
-                    rowHeight: 14; indent: 15
+                    rowHeight: lobby.rowPx; indent: 6
+                    iconWidth: lobby.iconPx; iconHeight: lobby.iconPx
                     x: 0; y: 0; width: 248; height: 194
                     headers: [""]; headerVisible: false; sortIndicator: false
-                    columnWidths: [246]
+                    columnWidths: [100]     // (stretched to the width)
                 }
             }
         }

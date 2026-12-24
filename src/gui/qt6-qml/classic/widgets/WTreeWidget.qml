@@ -27,7 +27,7 @@ Rectangle {
     clip: true
 
     // QTreeWidget::resizeColumnToContents() for every column when the rows
-    // change: the widest of header section and cells (icon 16 + 4, margins 3)
+    // change: the widest of header section and cells (icon + 4, margins 3)
     property bool resizeToContents: false
     FontMetrics { id: tfm; font: tv.Window.window ? tv.Window.window.font : Qt.application.font }
     function fitColumns() {
@@ -40,7 +40,7 @@ Rectangle {
             for (var r = 0; r < rows.length; ++r) {
                 var cell = ((rows[r].cols || [])[c] || "")
                 var ic = iconOf(rows[r], c)
-                m = Math.max(m, Math.ceil(tfm.advanceWidth(cell)) + 6 + (ic ? 20 : 0))
+                m = Math.max(m, Math.ceil(tfm.advanceWidth(cell)) + 6 + (ic ? iconWidth + 4 : 0))
             }
             w.push(m)
         }
@@ -65,7 +65,12 @@ Rectangle {
         if (row.icons) return row.icons[c] || ""
         return c === 0 ? (row.icon0 || "") : c === 2 ? (row.icon2 || "") : ""
     }
-    readonly property int headerHeight: headerVisible ? 18 : 0
+    property int headerRowHeight: 18
+    readonly property int headerHeight: headerVisible ? headerRowHeight : 0
+    // the room of a row's icon; a picture keeps its aspect ratio in it
+    property int iconWidth: 16
+    property int iconHeight: 16
+    property int iconFillMode: Image.PreserveAspectFit
     // 18 with icons; QTreeWidget rows without a decoration are 14 px high
     property int rowHeight: 18
     // QTreeView root decoration (rootIsDecorated): the rows start further in
@@ -172,11 +177,12 @@ Rectangle {
                                                             : (tv.columnWidths[index] || 100)) - (index === 0 ? tv.indent : 0)
                     height: rowItem.height
                     readonly property url ic: tv.iconOf(rowItem.modelData, index)
-                    Image { id: icon; x: 3; anchors.verticalCenter: parent.verticalCenter; width: 16; height: 16
-                            sourceSize.width: 16; sourceSize.height: 16
+                    Image { id: icon; x: 3; anchors.verticalCenter: parent.verticalCenter; width: tv.iconWidth; height: tv.iconHeight
+                            sourceSize.width: tv.iconWidth; sourceSize.height: tv.iconHeight
+                            fillMode: tv.iconFillMode
                             source: parent.ic; visible: parent.ic != ""; opacity: tv.enabled ? 1 : 0.4 }
                     Text {
-                        x: icon.visible ? 23 : 3
+                        x: icon.visible ? tv.iconWidth + 7 : 3
                         anchors.verticalCenter: parent.verticalCenter
                         text: (rowItem.modelData.cols || [])[index] || ""
                         font.family: (tv.Window.window ? tv.Window.window.font : Qt.application.font).family

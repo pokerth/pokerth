@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Controls.Fusion
 
+import "../components/classic.js" as C
+
 // QTabWidget (Fusion, tabs on top), measured on the widget client:
 // tabs overlap by 1 px, the text starts 13 px into the tab; the selected tab
 // is 2 px higher, white → pane colour and open towards the pane; unselected
@@ -14,12 +16,15 @@ Item {
 
     readonly property color outline: Qt.darker(palette.window, 1.4)          // 171
     readonly property color paneColor: Qt.lighter(palette.window, 1.05)      // 251
-    readonly property int barHeight: 24
+    // 24 with the application font; grows with a larger window font
+    readonly property int barHeight: 24 + Math.max(0, Math.round(fm.height - baseFm.height))
+    FontMetrics { id: baseFm; font.family: C.fontFamily; font.pixelSize: C.fontPx }
 
     FontMetrics { id: fm; font: tw.Window.window ? tw.Window.window.font : Qt.application.font }
     // QCommonStyle CT_TabBarTab: QFontMetrics::size() (the bounding width,
     // not the advance) + 25
-    function tabWidth(i) { return Math.round(fm.boundingRect(tabs[i]).width) + 25 }
+    // (fm.height: the method calls alone do not follow a change of the font)
+    function tabWidth(i) { return fm.height > 0 ? Math.round(fm.boundingRect(tabs[i]).width) + 25 : 25 }
     // QColor::darker() with exact rounding per channel (Qt.darker truncates)
     function shade(c, f) { return Qt.rgba(Math.round(c.r * 255 / f) / 255, Math.round(c.g * 255 / f) / 255, Math.round(c.b * 255 / f) / 255, 1) }
     function tabX(i) { var x = 0; for (var k = 0; k < i; ++k) x += tabWidth(k) - 1; return x }

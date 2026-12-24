@@ -268,7 +268,8 @@ void ClassicFormGeometry::place(QWidget *w)
 			place(c);
 }
 
-QVariantMap ClassicFormGeometry::layout(const QString &formName, const QVariantMap &state, int width, int height)
+QVariantMap ClassicFormGeometry::layout(const QString &formName, const QVariantMap &state, int width, int height,
+		int fontPx, qreal zoom)
 {
 	QVariantMap result;
 	const std::unique_ptr<QDialog> form_(form(formName));
@@ -276,8 +277,23 @@ QVariantMap ClassicFormGeometry::layout(const QString &formName, const QVariantM
 	if (!d)
 		return result;
 
+	if (fontPx > 0)
+		d->setStyleSheet(d->styleSheet() + QStringLiteral(" QApplication, QWidget, QDialog { font-size: %1px; }").arg(fontPx));
 
 	const QList<QWidget *> widgets = d->findChildren<QWidget *>();
+	if (zoom > 1.0) {
+		const auto scaled = [zoom](int v) {
+			return v >= QWIDGETSIZE_MAX ? v : qRound(v * zoom);
+		};
+		for (QWidget *w : widgets) {
+			// (the own widgets of Qt's controls keep their sizes)
+			if (w->objectName().isEmpty() || w->objectName().startsWith(QLatin1String("qt_")))
+				continue;
+			const QSize min = w->minimumSize(), max = w->maximumSize();
+			w->setMaximumSize(scaled(max.width()), scaled(max.height()));
+			w->setMinimumSize(scaled(min.width()), scaled(min.height()));
+		}
+	}
 	for (QWidget *w : widgets) {
 		const QVariantMap st = state.value(w->objectName()).toMap();
 		if (st.isEmpty())

@@ -23,14 +23,35 @@ Item {
     // after every placement: for controls the .ui form does not know, which
     // the window then fits into the form's rectangles
     signal placed()
+    // A window whose font grows with its size: fontFor(w, h) names the wanted
+    // pixel size, minFontPx the one at the minimum window size. fontPx is the
+    // size of the last layout (the window binds its font to it). Fixed sizes
+    // of the form grow in proportion.
+    property var fontFor: null
+    property int minFontPx: 0
+    property int fontPx: minFontPx
 
     function relayout(w, h) {
         if (!window) return
         var st = {}
         if (collectState) collectState(st)
         collectTabs(window.contentItem, st)
-        var r = ClassicMode.forms.layout(form, st, w || 0, h || 0)
+        function lay(px) {
+            return ClassicMode.forms.layout(form, st, w || 0, h || 0, px, px > 0 ? px / minFontPx : 1)
+        }
+        var px = fontFor && w && h ? Math.max(minFontPx, fontFor(w, h)) : minFontPx
+        var r = lay(px)
         if (!r.items) return
+        // the minimum window size is the one of the smallest font, else a
+        // large window could not be made small again; and the larger font
+        // must not enlarge the window
+        if (px > minFontPx) {
+            var smallest = lay(minFontPx)
+            while (px > minFontPx && (r.dialog.w > w || r.dialog.h > h))
+                r = --px > minFontPx ? lay(px) : smallest
+            r.dialog.minW = smallest.dialog.minW; r.dialog.minH = smallest.dialog.minH
+        }
+        fontPx = px
         layingOut = true
         window.minimumWidth = r.dialog.minW; window.minimumHeight = r.dialog.minH
         window.width = r.dialog.w; window.height = r.dialog.h
