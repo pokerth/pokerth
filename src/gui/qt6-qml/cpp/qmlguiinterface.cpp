@@ -379,6 +379,10 @@ void QmlGuiInterface::SignalNetClientRemovedFromGame(int notificationId)
 	if (m_lobbyHandler) {
 		QMetaObject::invokeMethod(m_lobbyHandler, [this, notificationId]() {
 			m_lobbyHandler->onRemovedFromGame(notificationId);
+			// The reason as a message, as in startWindowImpl (networkNotification()
+			// is connected to the removal as well): the server answers a join of
+			// a running or full game this way, and a kick or an AFK timeout.
+			m_lobbyHandler->onNetworkNotification(notificationId);
 		}, Qt::QueuedConnection);
 	}
 	// Reset the GameHandler state (m_myTurn/m_game), so that no late
