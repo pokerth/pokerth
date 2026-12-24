@@ -33,8 +33,10 @@ Item {
     property var chatTranslator: null
     // keep the end in view when text is added (false: never scroll by itself)
     property bool autoScroll: true
-    // scrolled back: return to the end after 15 s without a gesture
-    property bool returnToEnd: true
+    // scrolled back: return to the end after 15 s without a gesture. Not in the
+    // game log (both layouts): reading an earlier hand takes longer, scrolling
+    // to the end follows along again.
+    property bool returnToEnd: !logModel
     // "at the end" with this tolerance (subpixels, lines wrapping later)
     property real endTolerance: 4
     // A fixed free space for the vertical scroll bar (see msgText.width).
