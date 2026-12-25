@@ -59,16 +59,11 @@ public:
 			m_lastFilterStateAlpha = false;
 		}
 
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
-		beginFilterChange();
-#endif
 		m_filterState = state;
-#if QT_VERSION >= QT_VERSION_CHECK(6, 10, 0)
-		endFilterChange(QSortFilterProxyModel::Direction::Rows);
-#else
-		invalidateFilter();
-#endif
-		sort(0, Qt::AscendingOrder);
+		// The state changes the filter AND the order (lessThan). sort() alone
+		// does not re-sort: with a dynamic sort filter it returns at once when
+		// column and direction stay the same.
+		invalidate();
 	}
 
 	QHash<int, QByteArray> roleNames() const override
