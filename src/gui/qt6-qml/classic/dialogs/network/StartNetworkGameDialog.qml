@@ -98,7 +98,7 @@ WDialog {
         WLineEdit {
             id: lineEdit_ChatInput; objectName: "lineEdit_ChatInput"
             maximumLength: 120
-            rightPadding: 30
+            rightPadding: waitChatTools.actionsWidth
             onAccepted: {
                 if (text.trim() === "") return
                 Lobby.sendChatMessage(text)

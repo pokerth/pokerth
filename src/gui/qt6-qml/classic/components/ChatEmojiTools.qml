@@ -25,9 +25,13 @@ Item {
 
     // the input line (TextField); the tools sit at its right end
     required property Item input
-    property real iconPx: 18
     // the scale the input is laid out at (the classic table: see ChatLog)
     property real renderScale: 1
+    // ChatTools::setupEmojiPickerAction: 22 px icons, 33 px apart in QLineEdit
+    readonly property real iconPx: 22 * renderScale
+    // EmojiPicker::emojiPixmap scales the drawn glyph itself to the target
+    // size; the glyphs of the bundled font fill about 0.92 of the font size
+    function glyphFontPx(px) { return Math.round(px / 0.92) }
     property bool enabled: true
     // nicknames for the Tab completion
     property var nickList: []
@@ -36,7 +40,7 @@ Item {
     property bool reactions: false
     signal reactionPicked(string emoji)
     // room the actions take at the right end of the input (its rightPadding)
-    readonly property real actionsWidth: (reactions ? 2 : 1) * width + 4 * renderScale
+    readonly property real actionsWidth: (reactions ? 2 : 1) * width + 3 * renderScale
     // sent lines, newest last (shared with the modern lobby chat where given)
     property var historyStore: []
     property int historyIndex: 0
@@ -85,9 +89,9 @@ Item {
         historyIndex = 0
     }
 
-    anchors.right: parent.right; anchors.rightMargin: 4 * renderScale
+    anchors.right: parent.right; anchors.rightMargin: 3 * renderScale
     anchors.verticalCenter: parent.verticalCenter
-    width: iconPx + 4 * renderScale; height: iconPx + 4 * renderScale
+    width: 33 * renderScale; height: iconPx + 4 * renderScale
 
     Connections {
         target: tools.input
@@ -105,7 +109,7 @@ Item {
         anchors.centerIn: parent
         text: "🙂"
         font.family: Config.StaticData.emojiFamily
-        font.pixelSize: tools.iconPx
+        font.pixelSize: tools.glyphFontPx(tools.iconPx)
         opacity: tools.enabled ? 1 : 0.4
     }
     MouseArea {
@@ -123,7 +127,7 @@ Item {
             anchors.centerIn: parent
             text: "🎉"
             font.family: Config.StaticData.emojiFamily
-            font.pixelSize: tools.iconPx
+            font.pixelSize: tools.glyphFontPx(tools.iconPx)
             opacity: tools.enabled ? 1 : 0.4
         }
         MouseArea {
@@ -177,7 +181,7 @@ Item {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Config.ReactionCatalog.pageIcons[reactionPicker.page] || ""
                     font.family: Config.StaticData.emojiFamily
-                    font.pixelSize: 14
+                    font.pixelSize: tools.glyphFontPx(16)
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
@@ -206,7 +210,7 @@ Item {
                             anchors.centerIn: parent
                             text: modelData
                             font.family: Config.StaticData.emojiFamily
-                            font.pixelSize: 28
+                            font.pixelSize: tools.glyphFontPx(32)
                         }
                         MouseArea {
                             id: rma
@@ -260,7 +264,7 @@ Item {
                     anchors.centerIn: parent
                     text: modelData
                     font.family: Config.StaticData.emojiFamily
-                    font.pixelSize: 28
+                    font.pixelSize: tools.glyphFontPx(32)
                 }
                 MouseArea {
                     id: hover
@@ -313,7 +317,7 @@ Item {
                     Text {
                         text: modelData.emoji
                         font.family: Config.StaticData.emojiFamily
-                        font.pixelSize: 15
+                        font.pixelSize: Math.round(tools.glyphFontPx(16) * tools.renderScale)
                     }
                     Text {
                         anchors.verticalCenter: parent.verticalCenter

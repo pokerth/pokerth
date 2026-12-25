@@ -343,10 +343,13 @@ ApplicationWindow {
         x: 5; y: 519; width: 165; height: 22
         model: [lobby.tr("Sort alphabetically"), lobby.tr("Sort by country"), lobby.tr("Display idle players")]
         onActivated: {
-            if (currentIndex !== 2) lobby.lastNickSortCountry = currentIndex === 1
             lobby.cs.writeInt("DlgGameLobbyNickListSortFilterIndex", currentIndex); SettingsManager.saveConfig()
         }
-        onCurrentIndexChanged: lobby.rebuildPlayers()
+        // "idle" keeps the order chosen before, also the one restored at the start
+        onCurrentIndexChanged: {
+            if (currentIndex !== 2) lobby.lastNickSortCountry = currentIndex === 1
+            lobby.rebuildPlayers()
+        }
     }
     WTreeWidget {
         id: treeView_GameList; objectName: "treeView_GameList"
@@ -427,7 +430,7 @@ ApplicationWindow {
         WLineEdit {
             id: lineEdit_ChatInput; objectName: "lineEdit_ChatInput"
             x: 10; y: 192; width: 396; height: 28
-            rightPadding: Math.round(30 * lobby.zoom)
+            rightPadding: lobbyChatTools.actionsWidth
             enabled: !lobby.guestMode
             text: lobby.guestMode ? lobby.trImpl("Chat is only available to registered players.") : ""
             onAccepted: {
@@ -439,7 +442,7 @@ ApplicationWindow {
             Keys.onPressed: (event) => lobbyChatTools.handleKey(event)
             ChatEmojiTools {
                 id: lobbyChatTools; input: lineEdit_ChatInput; enabled: parent.enabled
-                iconPx: Math.round(18 * lobby.zoom); renderScale: lobby.zoom
+                renderScale: lobby.zoom
                 historyEdit: textBrowser_ChatDisplay.textEdit
                 nickList: { var _r = Lobby.playerListRevision; return Lobby.playerNickList() }
                 historyStore: Config.StaticData.lobbyChatHistory

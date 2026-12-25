@@ -985,7 +985,7 @@ ApplicationWindow {
                         maximumLength: 120
                         font.family: C.tf.font1; font.pixelSize: (table.st.ChatLogTextSize || 11) * k
                         color: table.st.ChatLogTextColor || "#F0F0F0"
-                        leftPadding: 2 * k; rightPadding: (tableChatTools.reactions ? 45 : 26) * k; topPadding: 2 * k; bottomPadding: 0
+                        leftPadding: 2 * k; rightPadding: tableChatTools.actionsWidth; topPadding: 2 * k; bottomPadding: 0
                         background: Rectangle {
                             color: table.st.ChatLogBgColor || "#1D3B00"
                             Rectangle { width: parent.width; height: 2 * chatInput.k; color: table.st.TabWidgetBorderColor || "#286400" }
@@ -1000,7 +1000,6 @@ ApplicationWindow {
                             reactions: table.reactionsEnabled
                             onReactionPicked: (emoji) => table.sendReaction(emoji)
                             input: chatInput
-                            iconPx: 15 * chatInput.k
                             renderScale: chatInput.k
                             nickList: table.players.filter(function(p) { return p && p.name !== "" })
                                                    .map(function(p) { return p.name })
