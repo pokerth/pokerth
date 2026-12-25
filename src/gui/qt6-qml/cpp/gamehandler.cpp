@@ -937,8 +937,15 @@ void GameHandler::computeCallAndRaiseAmounts()
 				// but they exclude the false alarm at the start of a round (all sets ==
 				// highestSet BEFORE anybody has acted). The OR leaves the local
 				// behaviour unchanged: there !firstRound becomes true even earlier.
+				// The local engine clears firstRound as soon as the LAST player of
+				// the first pass comes to act, not after the action. If that is
+				// me and everybody has checked, the round looked finished right
+				// before my turn: the prepared amount and the preselection were
+				// thrown away. While I am still to act it is never over.
+				const bool stillToAct = myAction == PLAYER_ACTION_NONE
+					&& bero->getCurrentPlayersTurnId() == humanPlayer->getMyUniqueID();
 				bool roundClosed = false;
-				if (!m_myTurn) {
+				if (!m_myTurn && !stillToAct) {
 					auto running = hand->getRunningPlayerList();
 					if (running && !running->empty()) {
 						bool allRunningActed = true;

@@ -25,6 +25,7 @@ Item {
     // --- flip --------------------------------------------------------------
     property int phase: 0            // 0 none, 1 shrinking flip side, 2 growing front,
                                      // -1 not dealt yet, 3 dealt face down
+    readonly property bool dealing: card >= 0 && phase !== 0
     property real size1: 1.0
     property real size2: 0.0
     property real flipStep: 0.1

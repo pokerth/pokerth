@@ -275,6 +275,11 @@ ApplicationWindow {
             callCheckBtn.eatEvents = true
             callBlockTimer.restart()
         }
+        // the amount prepared so far (GameActionBar.syncRaiseAmount()), and
+        // what is being typed at the moment
+        var keep = preparedBet
+        var field = betSpin.contentItem
+        var typed = betSpin.activeFocus && field.text !== betSpin.displayText ? field.text : ""
         acts = r
         // provideMyActions(): really disabled → myButtonsCheckable(false)
         if (r.disabled || !r.checkable)
@@ -284,7 +289,13 @@ ApplicationWindow {
             betSlider.to = r.sliderMax
             betSpin.from = r.sliderMin
             betSpin.to = r.sliderMax
-            syncSpinFromSlider()
+            // as the modern layout: a chosen amount stays, it is only limited
+            // to the new range (not taken from the slider and its steps again)
+            setBet(Math.max(r.sliderMin, Math.min(keep, r.sliderMax)))
+            if (typed !== "") {
+                showBetText(typed)
+                syncButtonFromText(typed)
+            }
         }
         focusBetField(!!meInAction)
     }
@@ -305,11 +316,28 @@ ApplicationWindow {
         betSpin.forceActiveFocus()
         betSpin.contentItem.selectAll()
     }
+    // the amount for bet/raise, 0 = none chosen yet (GameActionBar.raiseAmount)
+    property int preparedBet: 0
+    function setBet(v) {
+        betSlider.value = v
+        betSpin.value = v
+        showBetText(betSpin.displayText)
+        syncButtonFromValue(v)
+    }
+    // the text of the bet field, also over something typed that the spin box
+    // does not know yet. remove()/insert(): an assignment would cut the
+    // binding to displayText, the field then keeps showing an old amount.
+    function showBetText(t) {
+        var field = betSpin.contentItem
+        if (field.text === t) return
+        field.remove(0, field.length)
+        field.insert(0, t)
+    }
     function clearButtons() {
         acts = { fold: "", betRaise: "", callCheck: "", allIn: "", sliderEnabled: false,
                  sliderMin: 0, sliderMax: 0, isRaise: false, isBet: false, disabled: true }
         buttonsCheckable = false
-        foldBtn.checked = callCheckBtn.checked = betRaiseBtn.checked = allInBtn.checked = false
+        uncheckButtons()
         resetBetControls()
     }
     // gameTableImpl::disableMyButtons() (after my action, next round): slider
@@ -320,6 +348,8 @@ ApplicationWindow {
         betSlider.value = 0
         betSpin.from = 0
         betSpin.value = 0
+        showBetText(betSpin.displayText)
+        preparedBet = 0
     }
     // gameTableImpl::changeSpinBoxBetValue(): slider → spin box in steps
     function syncSpinFromSlider() {
@@ -349,20 +379,18 @@ ApplicationWindow {
         var a = Object.assign({}, acts)
         a.betRaise = head + "\n" + L.amount(v)
         acts = a
+        preparedBet = v
     }
     function potFraction(f) {
         if (!acts.sliderEnabled || acts.betRaise === "") return
         var t = Math.round(GameTable.totalPot * f)
-        betSpin.value = Math.max(betSlider.from, Math.min(t, betSlider.to))
-        syncButtonFromSpin()
+        wheelBet(Math.max(betSlider.from, Math.min(t, betSlider.to)))
     }
     // the mouse wheel on the bet controls (Shared.BetWheel, as the modern
     // GameActionBar): the amount in big blind steps
     function wheelBet(v) {
-        betSpin.value = v
-        betSlider.value = v
-        if (betSpin.activeFocus) { betSpin.contentItem.text = betSpin.displayText; betSpin.contentItem.selectAll() }
-        syncButtonFromSpin()
+        setBet(v)
+        if (betSpin.activeFocus) betSpin.contentItem.selectAll()
     }
     readonly property int betValue: parseInt(acts.betRaise.replace(/[^0-9]/g, "")) || 0
 
@@ -466,16 +494,47 @@ ApplicationWindow {
     // buttons are checkable pre-actions (GameTable.canAct mirrors
     // getPreviousPlayerID() != 0)
     property int lastPreRound: -1
+    // The lock of the pre-actions, the same rules as in the modern layout
+    // (GameActionBar.preSelectEnabled / roundEnded / boardDealing): closed
+    // after the own action and from the end of a betting round until the new
+    // board cards are turned over. A click that comes too late must not be
+    // remembered for the next round.
+    property bool preSelectEnabled: true
+    property bool roundEnded: false
+    readonly property bool boardDealing: {
+        for (var i = 0; i < boardSlots.count; ++i) {
+            var slot = boardSlots.itemAt(i)
+            if (slot && slot.dealing) return true
+        }
+        return false
+    }
+    onBoardDealingChanged: {
+        if (!boardDealing) preSelectEnabled = true
+        preActionTimer.restart()
+    }
+    onPreSelectEnabledChanged: preActionTimer.restart()
+    onRoundEndedChanged: preActionTimer.restart()
+    function uncheckButtons() {
+        foldBtn.checked = callCheckBtn.checked = betRaiseBtn.checked = allInBtn.checked = false
+    }
     function updatePreActions() {
         if (GameTable.myTurn || GameTable.awaitingMyAction)
             return
         var s = ClassicTable.handState()
         if (s.round === undefined)
             return
-        if (!GameTable.canAct) {
+        // canAct also drops for a moment right before the own turn (no previous
+        // player): the pre-action and the amount must survive that, they only
+        // lapse when I cannot act in this hand any more
+        // (GameActionBar.onCanActChanged)
+        var out = s.myAction === L.ACTION_FOLD || s.myAction === L.ACTION_ALLIN || s.myCash === 0
+        if (!preSelectEnabled || roundEnded || boardDealing || GameTable.showdownActive
+                || (!GameTable.canAct && out)) {
             if (buttonsCheckable || acts.fold !== "") clearButtons()
             return
         }
+        if (!GameTable.canAct)
+            return
         if (s.myAction === L.ACTION_ALLIN)
             return
         // mode 0 only from dealFlop/Turn/RiverCards, preflop uses the default
@@ -484,11 +543,12 @@ ApplicationWindow {
         var lastCall = callCheckBtn.text, lastBet = parseInt(betRaiseBtn.text.replace(/[^0-9]/g, "")) || 0
         buttonsCheckable = true
         provide(mode)
+        if (acts.disabled) uncheckButtons()
         // provideMyActions(): a changed call text or a bet below the new
         // minimum drops the remembered pre-action
         if ((callCheckBtn.checked && callCheckBtn.text !== lastCall)
                 || (betRaiseBtn.checked && lastBet < acts.sliderMin))
-            foldBtn.checked = callCheckBtn.checked = betRaiseBtn.checked = allInBtn.checked = false
+            uncheckButtons()
     }
     Timer { id: preActionTimer; interval: 0; onTriggered: table.updatePreActions() }
 
@@ -512,11 +572,47 @@ ApplicationWindow {
             else if (table.playingMode === 2) {
                 if (table.acts.callCheck === table.str.check) table.doCallCheck(); else GameTable.fold()
             }
+            // no pre-action after the own turn until an opponent raises or the
+            // next round starts
+            table.roundEnded = false
+            table.preSelectEnabled = false
+        }
+        function onBettingRoundEnded() {
+            table.preSelectEnabled = false
+            table.roundEnded = true
+            table.clearButtons()
+        }
+        function onRoundValuesReady() {
+            table.roundEnded = false
+            if (GameTable.phaseText === "Preflop") table.preSelectEnabled = true
+        }
+        function onPhaseTextChanged() {
+            table.uncheckButtons()
+            if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.resetBetControls()
+            // flop/turn/river: free when the new cards are turned over
+            // (onBoardDealingChanged), at once if they already are
+            var cards = ({ "Flop": 3, "Turn": 4, "River": 5 })[GameTable.phaseText] || 0
+            table.preSelectEnabled = !table.boardDealing
+                && GameTable.boardCards.filter(function(c) { return c >= 0 }).length >= cards
+            preActionTimer.restart()
+        }
+        function onRefreshActionTriggered() {
+            // an opponent has bet or raised: I have to decide again
+            if (GameTable.callAmount > 0 && !GameTable.myTurn && GameTable.canAct) {
+                table.preSelectEnabled = true
+                table.roundEnded = false
+            }
         }
         function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
         function onCanActChanged() { preActionTimer.restart() }
         function onShowdownActiveChanged() { if (GameTable.showdownActive) potBlinkTimer.begin(); else potBlinkTimer.end() }
-        function onHandNumberChanged() { potBlinkTimer.end(); table.resetBetControls() }
+        function onHandNumberChanged() {
+            potBlinkTimer.end()
+            table.uncheckButtons()
+            table.resetBetControls()
+            table.roundEnded = false
+            table.preSelectEnabled = true
+        }
         function onHoleCardsRevealed(seatId) { var s = seatBoxes.itemAt(seatId); if (s) s.reveal() }
         // the hand ended with Stop pressed (or PauseBetweenHands): Start blinks
         function onWaitingForNextHandChanged() {
@@ -811,14 +907,17 @@ ApplicationWindow {
         BoardText { x: 743 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 69; height: table.sdLayout ? 10 : 16; text: GameTable.handNumber }
 
         Repeater {
+            id: boardSlots
             model: 5
             Item {
+                readonly property bool dealing: boardCard.dealing
                 x: 389 + index * 55 + canvas.ox(0.5); y: 154 + canvas.dBoard + canvas.oy(0.5); width: 54; height: 82
                 Image {
                     source: index < 3 ? (table.st.CardHolderFlop || "") : index === 3 ? (table.st.CardHolderTurn || "") : (table.st.CardHolderRiver || "")
                 }
                 // boardCardsArray: turned over when dealt, faded in the showdown
                 ClassicCard {
+                    id: boardCard
                     x: 3; y: 3
                     card: GameTable.boardCards[index] !== undefined ? GameTable.boardCards[index] : -1
                     visible: card >= 0
