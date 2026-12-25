@@ -25,6 +25,8 @@ Item {
 
     // MyAvatarLabel::contextMenuEvent(): the table opens the menu
     signal avatarMenuRequested(var actions, real x, real y)
+    // MyAvatarLabel::startChangePlayerTip(): click on the "i"
+    signal noteEditRequested(string playerName)
 
     // what may be done with this player (shared with the modern layout)
     readonly property var actions: Shared.PlayerSeatActions {
@@ -160,7 +162,8 @@ Item {
         }
     }
 
-    // the "i" of a player with a note (refreshTooltips), the note as tooltip
+    // the "i" of a player with a note (refreshTooltips), the note as tooltip,
+    // a click edits it (linkActivated in the widget client)
     Text {
         x: g.tip[0]; y: g.tip[1]; width: 16; height: 16
         visible: seat.seatId !== 0 && seat.actions.canEditNote && seat.actions.note !== ""
@@ -171,6 +174,11 @@ Item {
         ToolTip.visible: tipHover.hovered
         ToolTip.text: seat.actions.note
         ToolTip.delay: 300
+        MouseArea {
+            anchors.fill: parent
+            cursorShape: Qt.PointingHandCursor
+            onClicked: seat.noteEditRequested(seat.actions.playerName)
+        }
     }
 
     // hole cards (MyCardsPixmapLabel): flip when revealed, fade in the

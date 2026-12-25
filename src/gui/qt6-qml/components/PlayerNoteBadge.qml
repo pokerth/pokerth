@@ -17,6 +17,10 @@ RowLayout {
     property int glyphSize: 12
 
     readonly property bool hasNote: note !== ""
+
+    // Click on the "i": edit the note (the link of the Qt widgets client)
+    signal noteClicked()
+
     visible: rating > 0 || hasNote
     spacing: 3
 
@@ -51,6 +55,13 @@ RowLayout {
         }
 
         HoverHandler { id: badgeHover }
+
+        MouseArea {
+            anchors.fill: parent
+            anchors.margins: -3     // the mark is tiny, be a bit more generous
+            cursorShape: Qt.PointingHandCursor
+            onClicked: root.noteClicked()
+        }
 
         // Show the note text when hovering the mark (desktop). On touch a long press
         // on the box opens the dialog, which shows the note anyway.

@@ -163,6 +163,7 @@ SeatBox {
                 rating: root.playerRating
                 note: root.playerNote
                 glyphSize: 10
+                onNoteClicked: notePopup.openFor(root.targetPlayerName)
             }
 
             AppText {
@@ -213,6 +214,7 @@ SeatBox {
                 rating: root.playerRating
                 note: root.playerNote
                 glyphSize: 13
+                onNoteClicked: notePopup.openFor(root.targetPlayerName)
             }
 
             Image {
@@ -363,10 +365,17 @@ SeatBox {
         enabled: root.hasContextActions
         acceptedButtons: Qt.RightButton
         onClicked: (mouse) => contextMenu.popup(mouse.x, mouse.y)
+    }
 
-        // Touch has no right mouse button: there a long press opens
-        // the same menu. Deliberately limited to touch devices, so that a
-        // held left click with the mouse still triggers nothing.
+    // Touch has no right mouse button: there a long press opens
+    // the same menu. Deliberately limited to touch devices, so that a
+    // held left click with the mouse still triggers nothing.
+    // Not inside the MouseArea: a pointer handler makes its parent accept all
+    // mouse buttons, a left click would open the menu as well.
+    Item {
+        anchors.fill: playerBox
+        z: 30
+
         TapHandler {
             acceptedDevices: PointerDevice.TouchScreen
             enabled: root.hasContextActions

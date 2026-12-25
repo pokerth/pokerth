@@ -757,6 +757,7 @@ ApplicationWindow {
                     var p = mapToItem(table.contentItem, mx, my)
                     table.openSeatMenu(actions, p.x, p.y)
                 }
+                onNoteEditRequested: (playerName) => table.editTip(playerName)
             }
         }
 
