@@ -166,12 +166,23 @@ ApplicationWindow {
         function onConnectionFailed(message) {
             connectDialog.close(); loginDialog.close()
             if (serverListLoader.item) serverListLoader.item.dismiss()
+            // whatever belongs to the lost session goes with it (pokerth.qml,
+            // onConnectionFailed), the table included
+            timeoutBox.close()
+            inviteBox.answered = true
+            inviteBox.close()
+            if (startWindow.lanGame || startWindow.lobbyUp) {
+                if (startWindow.leaveNetworkTable()) startWindow.show()
+            }
             if (startWindow.lanGame) {
                 startWindow.leaveLanGame()
                 if (startNetworkLoader.item) startNetworkLoader.item.close()
-                if (gameTableLoader.active) { gameTableLoader.active = false; startWindow.show() }
             }
-            if (startWindow.lobbyUp) { lobbyDialog.hide(); startWindow.lobbyUp = false; startWindow.show() }
+            if (startWindow.lobbyUp) {
+                startWindow.dropRejoinOffer()
+                lobbyDialog.hide()
+                startWindow.leaveLobby()
+            }
             netError.warning(qsTranslate("MyMessageDialog", "Error"), message)
         }
     }
