@@ -47,6 +47,17 @@ WDialog {
     minimumWidth: boxWidth; maximumWidth: boxWidth
     minimumHeight: boxHeight; maximumHeight: boxHeight
 
+    // QMessageBox: Return presses the default button (the first one), unless
+    // No has the focus
+    Shortcut {
+        sequences: ["Return", "Enter"]
+        enabled: mb.active && mb.buttons.length > 0
+        onActivated: {
+            if (mb.question ? noButton.activeFocus : !mb.okButton) mb.reject()
+            else if (mb.buttonsEnabled) mb.accept()
+        }
+    }
+
     // QMessageBox::warning / information: the icon of the application style
     function warning(title, text) { mb.title = title; mb.text = text; iconSource = "image://classicicon/warning"; open() }
     function information(title, text) { mb.title = title; mb.text = text; iconSource = "image://classicicon/information"; open() }
@@ -94,7 +105,8 @@ WDialog {
         spacing: 6
         WPushButton { width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&Yes").replace("&", "")
                       enabled: mb.buttonsEnabled; onClicked: mb.accept() }
-        WPushButton { width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&No").replace("&", "")
+        WPushButton { id: noButton
+                      width: 80; height: 24; text: qsTranslate("QDialogButtonBox", "&No").replace("&", "")
                       onClicked: mb.reject() }
     }
     WPushButton {
