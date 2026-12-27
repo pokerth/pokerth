@@ -19,6 +19,20 @@ Rectangle {
         (typeof Lobby !== "undefined" && Lobby && Lobby.currentGameId > 0)
             ? Lobby.currentGameName() : ""
 
+    // The free space between the columns at the edges.
+    readonly property real freeLeft: columns.x + freeSpace.x + 6
+    readonly property real freeRight: columns.x + freeSpace.x + freeSpace.width - 6
+
+    // As a spectator: with "Spectating" written out the right side would reach
+    // into the middle (a phone in portrait) - then the eye turns yellow instead.
+    readonly property bool shortSpectating: {
+        const middle = Math.max(Math.min(tableNameLabel.implicitWidth, width * 0.5),
+                                blindsBadge.visible ? blindsBadge.fullWidth : 0)
+        const right = columns.anchors.rightMargin + phaseColumn.implicitWidth
+                    + spectatorRow.implicitWidth + 12 + spectatingBadge.implicitWidth + 10
+        return width / 2 - right < middle / 2 + 6
+    }
+
     // URL of the table statistics overview of the running network table, built from
     // the live seats of the GameHandler (1:1 like the widgets client). Bound to
     // GameTable.players so that it is re-evaluated reactively on join/leave/knockout.
@@ -56,15 +70,17 @@ Rectangle {
 
     AppText {
         id: tableNameLabel
+        objectName: "tableNameLabel"
         z: 1
         // Together with the blinds: above them, in the low bar to the left of them.
         readonly property bool besideBlinds: blindsBadge.inBar && Config.Responsive.landscapeCompact
-        anchors.horizontalCenter: parent.horizontalCenter
-        anchors.horizontalCenterOffset: besideBlinds ? -(blindsBadge.width + 8) / 2 : 0
+        readonly property real blindsSpace: besideBlinds ? blindsBadge.width + 8 : 0
+        // In the middle of the bar, but never over the columns at the edges.
+        x: Math.max(freeLeft, Math.min((parent.width - width - blindsSpace) / 2,
+                                       freeRight - width - blindsSpace))
         anchors.verticalCenter: parent.verticalCenter
         anchors.verticalCenterOffset: blindsBadge.inBar && !besideBlinds ? -10 : 0
-        // Do not stick into the pot/phase columns at the edges.
-        width: Math.min(implicitWidth, parent.width * 0.5 - (besideBlinds ? blindsBadge.width + 8 : 0))
+        width: Math.max(0, Math.min(implicitWidth, Math.min(parent.width * 0.5, freeRight - freeLeft) - blindsSpace))
         elide: Text.ElideRight
         horizontalAlignment: Text.AlignHCenter
         visible: text !== ""
@@ -83,15 +99,13 @@ Rectangle {
         id: blindsBadge
         objectName: "blindsBadge"
         z: 3
-        readonly property real leftEdge: columns.x + freeSpace.x + 6
-        readonly property real rightEdge: columns.x + freeSpace.x + freeSpace.width - 6
-        readonly property bool belowBar: rightEdge - leftEdge < fullWidth * 0.75
+        readonly property bool belowBar: freeRight - freeLeft < fullWidth * 0.75
         readonly property bool inBar: visible && !belowBar
         readonly property real centered: tableNameLabel.besideBlinds && tableNameLabel.visible
                                          ? tableNameLabel.x + tableNameLabel.width + 8
                                          : (parent.width - width) / 2
-        maximumWidth: belowBar ? parent.width : rightEdge - leftEdge
-        x: belowBar ? centered : Math.max(leftEdge, Math.min(centered, rightEdge - width))
+        maximumWidth: belowBar ? parent.width : freeRight - freeLeft
+        x: belowBar ? centered : Math.max(freeLeft, Math.min(centered, freeRight - width))
         y: belowBar ? parent.height + 2
                     : (parent.height - height) / 2
                       + (tableNameLabel.visible && !tableNameLabel.besideBlinds ? 9 : 0)
@@ -181,9 +195,11 @@ Rectangle {
         // A clear hint that we are only spectating: otherwise the table looks
         // (apart from the missing action bar) like a normal game.
         Rectangle {
+            id: spectatingBadge
+            objectName: "spectatingBadge"
             Layout.alignment: Qt.AlignVCenter
             Layout.rightMargin: 10
-            visible: GameTable ? GameTable.spectating : false
+            visible: GameTable ? GameTable.spectating && !shortSpectating : false
             implicitWidth: spectatingLabel.implicitWidth + 14
             implicitHeight: spectatingLabel.implicitHeight + 6
             radius: height / 2
@@ -204,11 +220,16 @@ Rectangle {
         // Spectator display (eye + count) to the left of the right-aligned
         // phase/game info. Only visible if the running game has at least
         // one spectator – analogous to the Qt widgets client. Names in the tooltip.
+        // Yellow: we are spectating ourselves and there is no room for the text.
         Row {
+            id: spectatorRow
+            objectName: "spectatorRow"
+            readonly property bool ownHint: GameTable ? GameTable.spectating && shortSpectating : false
+            readonly property color hintColor: ownHint ? Config.Theme.colorAccent : "#FFFFFF"
             Layout.alignment: Qt.AlignVCenter
             Layout.rightMargin: 12
             spacing: 4
-            visible: GameTable ? GameTable.spectatorCount > 0 : false
+            visible: GameTable ? GameTable.spectatorCount > 0 || ownHint : false
 
             SvgIcon {
                 anchors.verticalCenter: parent.verticalCenter
@@ -218,13 +239,14 @@ Rectangle {
                 layer.enabled: true
                 layer.effect: MultiEffect {
                     colorization: 1.0
-                    colorizationColor: "#FFFFFF"
+                    colorizationColor: spectatorRow.hintColor
                 }
             }
             AppText {
                 anchors.verticalCenter: parent.verticalCenter
+                visible: GameTable ? GameTable.spectatorCount > 0 : false
                 text: GameTable ? GameTable.spectatorCount : 0
-                color: "#FFFFFF"
+                color: spectatorRow.hintColor
                 font.pixelSize: Config.Responsive.landscapeCompact ? 11 : 13
                 font.bold: true
             }
@@ -239,6 +261,7 @@ Rectangle {
 
         // Right: phase + game ID + hand number (1:1 like the widget client to the right of the community cards)
         Column {
+            id: phaseColumn
             Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
             spacing: 0
             AppText {
