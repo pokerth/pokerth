@@ -36,6 +36,16 @@
         <file>components/ChatTranslateHover.qml</file>
         <file>components/BetWheel.qml</file>
         <file>components/PlayerSeatActions.qml</file>
+        <file>components/blindslist.js</file>
+        <file>components/textutils.js</file>
+        <file>components/ChatInput.qml</file>
+        <file>components/EmojiReactions.qml</file>
+        <file>components/GameInvitation.qml</file>
+        <file>components/PlayerActions.qml</file>
+        <file>components/PreActionLock.qml</file>
+        <file>components/PrivateMessages.qml</file>
+        <file>components/RejoinOffer.qml</file>
+        <file>components/TimeoutCountdown.qml</file>
         <file>components/CommunitySuggest.qml</file>
         <file>components/ChatBox.qml</file>
         <file>components/ChatHistory.qml</file>

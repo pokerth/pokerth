@@ -61,15 +61,6 @@ Rectangle {
         return count < maxPlayers ? Config.Theme.colorStatusOpen : Config.Theme.colorStatusFull
     }
 
-    function escapeHtml(value) {
-        return String(value === undefined || value === null ? "" : value)
-            .replace(/&/g, "&amp;")
-            .replace(/</g, "&lt;")
-            .replace(/>/g, "&gt;")
-            .replace(/"/g, "&quot;")
-            .replace(/'/g, "&#39;")
-    }
-
     // Context actions for the selected game (confirmation as in the widget client)
     function requestReportGame() {
         if (!selectedGame || (Lobby && Lobby.isMyPlayerGuest)) return
@@ -1620,10 +1611,16 @@ Rectangle {
         padding: 20
         closePolicy: Popup.CloseOnEscape
 
-        property int inviteGameId: 0
-        property string inviteGameName: ""
-        property string inviteFromName: ""
-        property bool answered: false
+        // The question and its answer, shared with the classic layout.
+        readonly property GameInvitation invitation: GameInvitation {
+            onReceived: {
+                // Fold in the slide-in panels, so that the popup is not covered
+                // in compact mode and can be operated correctly.
+                lobbyPage.showingPlayerList = false
+                lobbyPage.showingGameInfo = false
+                inviteGamePopup.open()
+            }
+        }
 
         background: Rectangle {
             color: Config.Theme.colorBox
@@ -1638,16 +1635,14 @@ Rectangle {
 
             AppLabel {
                 Layout.fillWidth: true
-                text: qsTr("Game invitation")
+                text: inviteGamePopup.invitation.title
                 color: Config.StaticData.palette.secondary.col100
                 font.pixelSize: 15
                 font.bold: true
             }
             AppLabel {
                 Layout.fillWidth: true
-                text: qsTr("You have been invited to the game <b>%1</b> by <b>%2</b>.<br>Would you like to join this game?")
-                      .arg(lobbyPage.escapeHtml(inviteGamePopup.inviteGameName))
-                      .arg(lobbyPage.escapeHtml(inviteGamePopup.inviteFromName))
+                text: inviteGamePopup.invitation.text
                 textFormat: Text.RichText
                 color: Config.StaticData.palette.secondary.col200
                 font.pixelSize: 13
@@ -1672,41 +1667,12 @@ Rectangle {
         }
 
         function respond(accepted) {
-            // console.log("[INVITE QML] respond: accepted=" + accepted + " gameId=" + inviteGameId)
-            answered = true
-            if (accepted)
-                Lobby.acceptGameInvitation(inviteGameId)
-            else
-                Lobby.rejectGameInvitation(inviteGameId, 0)   // 0 = DENY_GAME_INVITATION_NO
+            invitation.answer(accepted)
             close()
         }
-        onOpened: {
-            // console.log("[INVITE QML] popup opened: gameId=" + inviteGameId + " game=" + inviteGameName + " from=" + inviteFromName)
-            inviteDeclineButton.forceActiveFocus()
-        }
-        onClosed: {
-            // console.log("[INVITE QML] popup closed: answered=" + answered + " gameId=" + inviteGameId)
-            // Closed without a choice (Escape) → decline, so that the server and
-            // pending state are reset cleanly.
-            if (!answered)
-                Lobby.rejectGameInvitation(inviteGameId, 0)
-        }
-    }
-
-    Connections {
-        target: Lobby
-        function onGameInvitationReceived(gameId, gameName, fromName) {
-            // console.log("[INVITE QML] onGameInvitationReceived: gameId=" + gameId + " game=" + gameName + " from=" + fromName)
-            // Fold in the slide-in panels, so that the popup is not covered
-            // in compact mode and can be operated correctly.
-            lobbyPage.showingPlayerList = false
-            lobbyPage.showingGameInfo = false
-            inviteGamePopup.inviteGameId = gameId
-            inviteGamePopup.inviteGameName = gameName
-            inviteGamePopup.inviteFromName = fromName
-            inviteGamePopup.answered = false
-            inviteGamePopup.open()
-        }
+        onOpened: inviteDeclineButton.forceActiveFocus()
+        // Closed without a choice (Escape) → decline.
+        onClosed: invitation.answer(false)
     }
 
     // ── Rejoin after a connection loss ──────────────────────────────────────
@@ -1724,7 +1690,12 @@ Rectangle {
         padding: 20
         closePolicy: Popup.CloseOnEscape
 
-        property bool answered: false
+        // The question and its answer, shared with the classic layout.
+        readonly property RejoinOffer offer: RejoinOffer {}
+        function ask() {
+            offer.ask()
+            open()
+        }
 
         background: Rectangle {
             color: Config.Theme.colorBox
@@ -1739,14 +1710,14 @@ Rectangle {
 
             AppLabel {
                 Layout.fillWidth: true
-                text: qsTr("Rejoin possible")
+                text: rejoinGamePopup.offer.title
                 color: Config.StaticData.palette.secondary.col100
                 font.pixelSize: 15
                 font.bold: true
             }
             AppLabel {
                 Layout.fillWidth: true
-                text: qsTr("There is an existing session with a previous game.<br>Do you want to rejoin this game?")
+                text: rejoinGamePopup.offer.text
                 textFormat: Text.RichText
                 color: Config.StaticData.palette.secondary.col200
                 font.pixelSize: 13
@@ -1771,29 +1742,21 @@ Rectangle {
         }
 
         function respond(accepted) {
-            answered = true
-            if (accepted)
-                Lobby.acceptRejoin()
-            else
-                Lobby.declineRejoin()
+            offer.answer(accepted)
             close()
         }
-        onClosed: {
-            // Closed without a choice (Escape) → discard the offer, so that it
-            // does not pop up again every time the page is opened.
-            if (!answered)
-                Lobby.declineRejoin()
-        }
+        // Closed without a choice (Escape) → discard the offer, so that it
+        // does not pop up again every time the page is opened.
+        onClosed: offer.answer(false)
     }
 
     Connections {
         target: Lobby
         function onRejoinOfferChanged() {
-            if (Lobby.rejoinOfferGameId !== 0) {
+            if (rejoinGamePopup.offer.available()) {
                 lobbyPage.showingPlayerList = false
                 lobbyPage.showingGameInfo = false
-                rejoinGamePopup.answered = false
-                rejoinGamePopup.open()
+                rejoinGamePopup.ask()
             }
         }
         // A network (LAN) game takes the player back without waiting for the
@@ -1806,9 +1769,8 @@ Rectangle {
     Component.onCompleted: {
         // The rejoin offer arrives with the InitAck, before this page is
         // instantiated (the StackView loads asynchronously) → catch up on loading.
-        if (Lobby.rejoinOfferGameId !== 0) {
-            rejoinGamePopup.answered = false
-            Qt.callLater(function() { rejoinGamePopup.open() })
+        if (rejoinGamePopup.offer.available()) {
+            Qt.callLater(rejoinGamePopup.ask)
         } else {
             // Only without a rejoin offer: two modal popups on top of each other could not
             // be operated. The warning stays until the lobby is entered the next
@@ -1824,15 +1786,5 @@ Rectangle {
         // Refresh the counter of the forum news when entering the lobby
         // (as in the web client); the TTL in the singleton slows the fetches down.
         Config.ForumNews.refresh(false)
-    }
-
-    // A destroyed popup emits no closed() - decline an unanswered invitation
-    // here, otherwise the pending state in the LobbyHandler stays set and all
-    // further invitations are auto-rejected with "busy".
-    Component.onDestruction: {
-        if (inviteGamePopup.inviteGameId !== 0 && inviteGamePopup.opened && !inviteGamePopup.answered) {
-            inviteGamePopup.answered = true
-            Lobby.rejectGameInvitation(inviteGamePopup.inviteGameId, 0)
-        }
     }
 }

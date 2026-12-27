@@ -46,10 +46,13 @@ ItemDelegate {
     bottomPadding: 0
 
     property bool expanded: false
-    readonly property bool playerIgnored: {
-        var _rev = Lobby ? Lobby.playerIgnoreListRevision : 0
-        return Lobby ? Lobby.isPlayerIgnored(targetPlayerId) : false
+    // What may be done with the player, shared with the classic lobby.
+    readonly property PlayerActions actions: PlayerActions {
+        playerId: playerItem.targetPlayerId
+        playerName: playerItem.displayName
+        isGuest: playerItem.guestPlayer
     }
+    readonly property bool playerIgnored: actions.ignored
     readonly property int rowHeight: 30
     readonly property int actionButtonHeight: 24
     readonly property int actionSpacing: 3
@@ -79,29 +82,17 @@ ItemDelegate {
                                                                   : hasActions)
     readonly property bool expandable: wideLayout ? Config.Responsive.isMobile : hasActions
 
-    readonly property bool isSelf: Lobby && targetPlayerId === Lobby.myPlayerId
-    // gameListRevision as a reactive dependency: forces a re-evaluation
-    // when players join or leave a game.
-    readonly property bool canInvite: Lobby && Lobby.canInviteFromCurrentGame && !isSelf && !guestPlayer
-        && (Lobby.gameListRevision >= 0 && !Lobby.isPlayerInAnyGame(targetPlayerId))
-    readonly property bool canAdminModerate: Lobby && Lobby.isCurrentPlayerAdmin && !isSelf
-    // Private message: guests are not allowed to chat at all on the server side – neither
-    // as a sender nor as a RECIPIENT. Hide both here, otherwise only a "chat
-    // rejected" would come back instead of the message. Players at a RUNNING
-    // table get their PMs once the game is over (the server holds them back).
-    readonly property bool canSendPm: Lobby && !isSelf && !Lobby.isMyPlayerGuest && !guestPlayer
-    readonly property bool canShowPlayerStats: !guestPlayer
+    // only a player who sits in no game yet
+    readonly property bool canInvite: actions.canInvite && !actions.inAnyGame
+    readonly property bool canAdminModerate: actions.canBan
+    readonly property bool canSendPm: actions.canSendPm
+    readonly property bool canShowPlayerStats: actions.canShowStats
     // "Currently playing in ..." info. Only query it if somebody sees it:
     // on the desktop when hovering over the name, on touch in the expanded area
-    // (there is no hover there). gameListRevision as a reactive dependency,
-    // in case the player joins or leaves a game meanwhile.
-    readonly property string inGameName: {
-        var _rev = Lobby ? Lobby.gameListRevision : 0
-        return (Lobby && (nameHover.hovered || expanded))
-            ? Lobby.playerInGameName(targetPlayerId) : ""
-    }
-    readonly property bool canIgnore: !isSelf && !guestPlayer && !playerIgnored
-    readonly property bool canUnignore: !isSelf && !guestPlayer && playerIgnored
+    // (there is no hover there).
+    readonly property string inGameName: nameHover.hovered || expanded ? actions.inGameName() : ""
+    readonly property bool canIgnore: actions.canIgnore
+    readonly property bool canUnignore: actions.canUnignore
     readonly property bool hasActions: canSendPm || canInvite || canAdminModerate || canIgnore || canUnignore || canShowPlayerStats
 
     // ── Fixed icon columns (wide layout) ─────────────────────────────────────
@@ -289,7 +280,7 @@ ItemDelegate {
                     source: "qrc:/resources/barChart.svg"
                     baseColor: playerItem.statsColor
                     tooltipText: qsTr("Show player stats")
-                    onTriggered: { if (Lobby) Lobby.showPlayerStats(playerItem.targetPlayerId) }
+                    onTriggered: playerItem.actions.showStats()
                 }
                 PlayerActionIcon {
                     visible: playerItem.slotAdmin
@@ -541,7 +532,7 @@ ItemDelegate {
                 }
 
                 onClicked: {
-                    if (Lobby) Lobby.showPlayerStats(targetPlayerId)
+                    playerItem.actions.showStats()
                     playerItem.expanded = false
                 }
             }
@@ -594,21 +585,21 @@ ItemDelegate {
 
     ConfirmPopup {
         id: invitePopup
-        onConfirmed: { if (Lobby) Lobby.invitePlayer(playerItem.targetPlayerId) }
+        onConfirmed: playerItem.actions.invite()
     }
 
     ConfirmPopup {
         id: ignorePopup
-        onConfirmed: { if (Lobby) Lobby.ignorePlayer(playerItem.targetPlayerId) }
+        onConfirmed: playerItem.actions.ignore()
     }
 
     ConfirmPopup {
         id: unignorePopup
-        onConfirmed: { if (Lobby) Lobby.unignorePlayer(playerItem.targetPlayerId) }
+        onConfirmed: playerItem.actions.unignore()
     }
 
     ConfirmPopup {
         id: banPopup
-        onConfirmed: { if (Lobby) Lobby.adminBanPlayer(playerItem.targetPlayerId) }
+        onConfirmed: playerItem.actions.ban()
     }
 }

@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 import "../config" as Config
+import "externallink.js" as ExtLink
 
 // Shared status bar (at the very bottom): number of connected players plus
 // running/open games on the left, server time (Berlin) and the PokerTH.net
@@ -100,19 +101,7 @@ RowLayout {
             anchors.fill: parent
             hoverEnabled: true
             cursorShape: Qt.PointingHandCursor
-            onClicked: {
-                var url = "https://www.pokerth.net"
-                var opened = false
-                if (Lobby) {
-                    opened = Lobby.openExternalUrl(url)
-                } else {
-                    opened = Qt.openUrlExternally(url)
-                }
-
-                if (!opened) {
-                    console.warn("Failed to open footer URL:", url)
-                }
-            }
+            onClicked: ExtLink.open("https://www.pokerth.net")
         }
 
         HoverHandler {

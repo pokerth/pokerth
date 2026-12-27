@@ -4,6 +4,8 @@ import QtQuick.Controls.Universal
 import QtQuick.Layouts
 
 import "../config" as Config
+import "../components/externallink.js" as ExtLink
+import "../components/textutils.js" as TextUtils
 import "../components"
 
 // About page – ported from the Qt widgets about dialog (aboutpokerthimpl).
@@ -20,22 +22,6 @@ Rectangle {
     // scrollable without a mouse click (Qt.callLater: during the stack animation
     // the focus does not take).
     StackView.onActivated: Qt.callLater(panelScroll.forceActiveFocus)
-
-    // Opens a link in the external browser. NOT Qt.openUrlExternally directly:
-    // in the AppImage/bundle QDesktopServices inherits the bundled LD_LIBRARY_PATH →
-    // xdg-open crashes. Lobby.openExternalUrl starts the host tools with a
-    // cleaned environment (same reasoning as ChatBox/LobbyStatsBar).
-    function openLink(link) {
-        if (!link || link === "")
-            return
-        var opened = false
-        if (typeof Lobby !== "undefined" && Lobby)
-            opened = Lobby.openExternalUrl(link)
-        if (!opened)
-            opened = Qt.openUrlExternally(link)
-        if (!opened)
-            console.warn("AboutPage: konnte URL nicht öffnen:", link)
-    }
 
     // ChangeLog (plain text from <AppDataDir>misc/ChangeLog) as rich text:
     // the version lines ("2026-08-13 version 2.1.7:") are set in bold,
@@ -56,9 +42,7 @@ Rectangle {
                 html += "<br>"
                 continue
             }
-            const escaped = line.replace(/&/g, "&amp;")
-                                .replace(/</g, "&lt;")
-                                .replace(/>/g, "&gt;")
+            const escaped = TextUtils.escapeHtml(line)
             if (/^\d{4}-\d{2}-\d{2}\s+version\s/.test(line))
                 html += "<b>" + escaped + "</b><br>"
             else
@@ -147,7 +131,7 @@ Rectangle {
                         const link = panelText.linkAt(panelLinkTap.point.position.x,
                                                       panelLinkTap.point.position.y)
                         if (link !== "")
-                            aboutPage.openLink(link)
+                            ExtLink.open(link)
                     }
                 }
             }
@@ -248,7 +232,7 @@ Rectangle {
                                          ? Qt.PointingHandCursor : Qt.ArrowCursor
                         }
                         TapHandler {
-                            onTapped: aboutPage.openLink("https://www.pokerth.net")
+                            onTapped: ExtLink.open("https://www.pokerth.net")
                         }
                     }
                 }

@@ -244,6 +244,36 @@ QtObject {
         return state.base === "" ? nick + ": " : state.base + " " + nick + " "
     }
 
+    // The values of a ranking game, given by the server (RANKING_GAME_* in game_defs.h).
+    readonly property var rankingGame: ({ players: 10, startCash: 10000, firstSmallBlind: 50, raiseEveryHands: 11 })
+
+    // The choice of the light/dark mode in the settings of both layouts:
+    // 0 = automatic, 1 = light, 2 = dark (config "DarkMode": 0 = light, 1 = dark, 2 = auto).
+    function darkModeChoice() {
+        var cfg = SettingsManager.readConfigInt("DarkMode")
+        return cfg === 2 ? 0 : cfg === 0 ? 1 : 2
+    }
+    // Takes effect at once. Returns whether it is a change.
+    function chooseDarkMode(choice) {
+        if (choice === darkModeChoice()) return false
+        var cfg = choice === 0 ? 2 : choice === 1 ? 0 : 1
+        SettingsManager.writeConfigInt("DarkMode", cfg)
+        darkMode = cfg
+        Theme.darkMode = cfg
+        // The lobby chat history carries its colours as placeholders; without
+        // this it would stay in the colours of the old mode.
+        Lobby.refreshChatColors()
+        return true
+    }
+    // The language of the interface, at once. The config file keeps the short
+    // code, so that the widgets client finds its .qm (configCode: also one
+    // without a translation of its own here); the chat translation reads it live.
+    function chooseLanguage(locale, configCode) {
+        Parameters.language = locale
+        LanguageManager.switchLanguage(locale)
+        SettingsManager.language = configCode || localeToConfigLanguage(locale)
+    }
+
     // Returns a chart colour with proper contrast (light in dark mode, dark in light mode)
     function chartColor(index, highlighted) {
         var c = Qt.color(chartColors[index % chartColors.length])

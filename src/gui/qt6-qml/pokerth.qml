@@ -1029,27 +1029,12 @@ ApplicationWindow {
         width: Math.min(mainWindow.width * 0.85, 380)
         closePolicy: Popup.CloseOnEscape
 
-        property int reason: 0          // NetTimeoutReason
-        property int remainingSec: 0
-        property bool expired: false
+        // The countdown and its texts, shared with the classic layout.
+        readonly property TimeoutCountdown countdown: TimeoutCountdown { shown: timeoutWarningPopup.opened }
 
         function show(theReason, sec) {
-            reason = theReason
-            remainingSec = sec
-            expired = false
+            countdown.start(theReason, sec)
             open()
-        }
-
-        Timer {
-            interval: 1000
-            running: timeoutWarningPopup.opened && !timeoutWarningPopup.expired
-            repeat: true
-            onTriggered: {
-                if (timeoutWarningPopup.remainingSec > 0)
-                    timeoutWarningPopup.remainingSec--
-                if (timeoutWarningPopup.remainingSec <= 0)
-                    timeoutWarningPopup.expired = true
-            }
         }
 
         background: Rectangle {
@@ -1065,36 +1050,22 @@ ApplicationWindow {
 
             AppLabel {
                 Layout.fillWidth: true
-                text: qsTr("Timeout Warning")
+                text: timeoutWarningPopup.countdown.title
                 color: Config.StaticData.palette.secondary.col100
                 font.pixelSize: 15
                 font.bold: true
             }
             AppLabel {
                 Layout.fillWidth: true
-                // The texts 1:1 as in timeoutMsgBoxImpl::timerRefresh.
-                text: {
-                    if (timeoutWarningPopup.expired)
-                        return timeoutWarningPopup.reason === 2
-                               ? qsTr("Timeout expired. You are being removed from the game.")
-                               : qsTr("Timeout expired. You will be disconnected.")
-                    if (timeoutWarningPopup.reason === 1)
-                        return qsTr("You are game-admin of an open game which will time out in %1 seconds.")
-                               .arg(timeoutWarningPopup.remainingSec)
-                    if (timeoutWarningPopup.reason === 2)
-                        return qsTr("You did not act in the game recently. You will be removed from the game in %1 seconds.")
-                               .arg(timeoutWarningPopup.remainingSec)
-                    return qsTr("Your connection is about to time out due to inactivity in %1 seconds.")
-                           .arg(timeoutWarningPopup.remainingSec)
-                }
+                text: timeoutWarningPopup.countdown.text
                 color: Config.StaticData.palette.secondary.col200
                 font.pixelSize: 13
                 wrapMode: Text.WordWrap
             }
             AppLabel {
                 Layout.fillWidth: true
-                visible: !timeoutWarningPopup.expired
-                text: qsTr("Please click \"OK\" to stop the countdown!")
+                visible: !timeoutWarningPopup.countdown.expired
+                text: timeoutWarningPopup.countdown.hint
                 color: Config.StaticData.palette.secondary.col300
                 font.pixelSize: 12
                 wrapMode: Text.WordWrap
@@ -1103,9 +1074,9 @@ ApplicationWindow {
                 id: timeoutOkButton
                 Layout.fillWidth: true
                 text: qsTr("OK")
-                enabled: !timeoutWarningPopup.expired
+                enabled: !timeoutWarningPopup.countdown.expired
                 onClicked: {
-                    Lobby.resetNetworkTimeout()
+                    timeoutWarningPopup.countdown.stop()
                     timeoutWarningPopup.close()
                 }
             }

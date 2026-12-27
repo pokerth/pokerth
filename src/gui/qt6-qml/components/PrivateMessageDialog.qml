@@ -28,55 +28,33 @@ Popup {
     width: Math.min((parent ? parent.width : 600) * 0.92, 600)
     height: Math.min((parent ? parent.height : 520) * 0.85, 520)
 
-    // Current conversation partner (player name).
-    property string activePartner: ""
+    // The conversations, shared with the classic inbox (PrivateMessages).
+    PrivateMessages {
+        id: inbox
+        shown: root.visible
+        // displayText includes the uncommitted preedit word of Android keyboards
+        draft: messageInput.displayText
+        onMessagesChanged: conversationView.positionViewAtEnd()
+        onActivePartnerChanged: conversationView.positionViewAtEnd()
+        // If a hand begins while the inbox is open, it closes:
+        // at the table nobody should write privately in the first place.
+        onAtTableChanged: if (atTable) root.close()
+    }
+    property alias activePartner: inbox.activePartner
+    readonly property alias partners: inbox.partners
+    readonly property alias messages: inbox.messages
+    readonly property alias activePartnerId: inbox.activePartnerId
+    readonly property alias guestMode: inbox.guestMode
+    readonly property alias partnerIsGuest: inbox.partnerIsGuest
+    readonly property alias atTable: inbox.atTable
+    readonly property alias partnerNotice: inbox.partnerNotice
+    readonly property alias maxBytes: inbox.maxBytes
+    readonly property alias usedBytes: inbox.usedBytes
+    readonly property alias canSend: inbox.canSend
     // PM accent (gold) at low opacity – tints the own bubbles in light mode.
     readonly property color pmTint: {
         var c = Qt.color(Config.StaticData.chartColors[3])
         return Qt.rgba(c.r, c.g, c.b, 0.28)
-    }
-
-    readonly property int pmRevision: (typeof Lobby !== "undefined" && Lobby)
-                                      ? Lobby.privateMessagesRevision : 0
-    readonly property int playerRevision: (typeof Lobby !== "undefined" && Lobby)
-                                          ? Lobby.playerListRevision : 0
-    readonly property int gameRevision: (typeof Lobby !== "undefined" && Lobby)
-                                        ? Lobby.gameListRevision : 0
-
-    readonly property var partners: {
-        var _pm = pmRevision, _pl = playerRevision
-        return (typeof Lobby !== "undefined" && Lobby) ? Lobby.privateConversationPartners() : []
-    }
-    readonly property var messages: {
-        var _pm = pmRevision
-        return (typeof Lobby !== "undefined" && Lobby && activePartner !== "")
-                ? Lobby.privateConversation(activePartner) : []
-    }
-    // 0 = the partner is currently not in the lobby (then nothing can be sent).
-    readonly property int activePartnerId: {
-        var _pm = pmRevision, _pl = playerRevision
-        return (typeof Lobby !== "undefined" && Lobby && activePartner !== "")
-                ? Lobby.playerIdByName(activePartner) : 0
-    }
-    readonly property bool guestMode: (typeof Lobby !== "undefined" && Lobby)
-                                      ? Lobby.isMyPlayerGuest : false
-    // Guests cannot chat at all on the server side and therefore receive no
-    // private messages either – an existing conversation stays readable, but dead.
-    readonly property bool partnerIsGuest: {
-        var _pm = pmRevision, _pl = playerRevision
-        return (typeof Lobby !== "undefined" && Lobby && activePartnerId !== 0)
-                ? Lobby.isPlayerGuest(activePartnerId) : false
-    }
-    // At a running table PMs are deliberately blocked (collusion); the server
-    // does not deliver them there anyway.
-    readonly property bool atTable: (typeof Lobby !== "undefined" && Lobby)
-                                    ? Lobby.atRunningTable : false
-    // The partner sits at a running table or is offline: the server holds the
-    // messages back until the game is over or the next login. Empty otherwise.
-    readonly property string partnerNotice: {
-        var _pm = pmRevision, _pl = playerRevision, _g = gameRevision
-        return (typeof Lobby !== "undefined" && Lobby && activePartner !== "")
-                ? Lobby.privateMessageNotice(activePartner) : ""
     }
 
     // ── Translation of incoming messages ─────────────────────────────────────
@@ -88,59 +66,13 @@ Popup {
     readonly property bool canTranslate: (typeof Translator !== "undefined" && Translator)
                                          ? Translator.enabled : false
 
-    readonly property int maxBytes: 128
-    // UTF-8 length (not characters), because the server limits in bytes.
-    readonly property int usedBytes: {
-        var s = messageInput.text
-        var b = 0
-        for (var i = 0; i < s.length; ++i) {
-            var c = s.charCodeAt(i)
-            if (c < 0x80) b += 1
-            else if (c < 0x800) b += 2
-            else if (c >= 0xd800 && c <= 0xdbff) { b += 4; ++i }  // Surrogat-Paar
-            else b += 3
-        }
-        return b
-    }
-    // An offline partner (activePartnerId 0) gets the message at the next login.
-    readonly property bool canSend: activePartner !== "" && !guestMode && !atTable
-                                    && !partnerIsGuest
-                                    && messageInput.displayText.trim() !== ""
-                                    && usedBytes <= maxBytes
-
     // Narrow windows (portrait/phone): the partner list gives way to a selection box.
     readonly property bool wideLayout: width > 430
 
     // An empty playerName => open the conversation that was active last.
     function openWith(playerName) {
-        if (playerName && playerName !== "") {
-            if (Lobby) Lobby.ensurePrivateConversation(playerName)
-            activePartner = playerName
-        } else if (activePartner === "" || !hasPartner(activePartner)) {
-            activePartner = partners.length > 0 ? partners[0].name : ""
-        }
-        markActiveRead()
+        inbox.select(playerName)
         open()
-    }
-
-    function hasPartner(name) {
-        for (var i = 0; i < partners.length; ++i)
-            if (partners[i].name === name)
-                return true
-        return false
-    }
-
-    function markActiveRead() {
-        if (Lobby && activePartner !== "")
-            Lobby.markPrivateConversationRead(activePartner)
-    }
-
-    // The inbox belongs to the account you are logged in with: if you log in with a
-    // different user, the conversations of the previous one disappear – one that is
-    // still selected must not stay then.
-    onPartnersChanged: {
-        if (activePartner !== "" && !hasPartner(activePartner))
-            activePartner = partners.length > 0 ? partners[0].name : ""
     }
 
     function sendMessage() {
@@ -149,34 +81,14 @@ Popup {
         Qt.inputMethod.commit()
         if (!canSend)
             return
-        Lobby.sendPrivateMessageToName(activePartner, messageInput.text.trim())
+        inbox.send(messageInput.text)
         messageInput.clear()
     }
 
     onOpened: {
-        markActiveRead()
         messageInput.forceActiveFocus()
         conversationView.positionViewAtEnd()
     }
-    onActivePartnerChanged: {
-        markActiveRead()
-        conversationView.positionViewAtEnd()
-    }
-
-    // If a new message of the open conversation arrives, it counts as read
-    // immediately (the counter at the top should only count what you do NOT see).
-    Connections {
-        target: (typeof Lobby !== "undefined") ? Lobby : null
-        enabled: root.visible
-        function onPrivateMessagesChanged() {
-            root.markActiveRead()
-            conversationView.positionViewAtEnd()
-        }
-    }
-
-    // If a hand begins while the inbox is open, it closes:
-    // at the table nobody should write privately in the first place.
-    onAtTableChanged: if (atTable) close()
 
     background: Rectangle {
         color: Config.Theme.colorBox
@@ -221,20 +133,8 @@ Popup {
                 Layout.preferredWidth: 150
                 font.family: Config.StaticData.loadedFont.font.family
                 font.pixelSize: 12
-                model: {
-                    var l = []
-                    for (var i = 0; i < root.partners.length; ++i) {
-                        var p = root.partners[i]
-                        l.push(p.unread > 0 ? (p.name + " (" + p.unread + ")") : p.name)
-                    }
-                    return l
-                }
-                currentIndex: {
-                    for (var i = 0; i < root.partners.length; ++i)
-                        if (root.partners[i].name === root.activePartner)
-                            return i
-                    return -1
-                }
+                model: root.partners.map(inbox.label)
+                currentIndex: inbox.partnerIndex
                 onActivated: (index) => {
                     if (index >= 0 && index < root.partners.length)
                         root.activePartner = root.partners[index].name
@@ -669,12 +569,6 @@ Popup {
 
     ConfirmPopup {
         id: deleteConversationPopup
-        onConfirmed: {
-            if (Lobby && root.activePartner !== "") {
-                var gone = root.activePartner
-                Lobby.deletePrivateConversation(gone)
-                root.activePartner = root.partners.length > 0 ? root.partners[0].name : ""
-            }
-        }
+        onConfirmed: inbox.deleteConversation()
     }
 }

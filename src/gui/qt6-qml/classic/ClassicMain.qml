@@ -10,6 +10,7 @@ import "dialogs/network"
 import "widgets"
 import "components/classic.js" as C
 import "../config" as Config
+import "qrc:/components" as Shared
 
 // Classic mode: the start window of the widget client (startwindow.ui,
 // startWindowImpl). Further windows (game table, lobby, dialogs) are
@@ -169,7 +170,7 @@ ApplicationWindow {
             // whatever belongs to the lost session goes with it (pokerth.qml,
             // onConnectionFailed), the table included
             timeoutBox.close()
-            inviteBox.answered = true
+            invitation.drop()
             inviteBox.close()
             if (startWindow.lanGame || startWindow.lobbyUp) {
                 if (startWindow.leaveNetworkTable()) startWindow.show()
@@ -193,7 +194,7 @@ ApplicationWindow {
         startWindow.hide()
         lobbyDialog.start()
         // The rejoin offer comes with the login, before the lobby is up.
-        if (Lobby.rejoinOfferGameId !== 0) Qt.callLater(startWindow.showRejoinBox)
+        if (rejoinOffer.available()) Qt.callLater(startWindow.showRejoinBox)
     }
     function leaveLobby() {
         if (!lobbyUp) return
@@ -219,113 +220,77 @@ ApplicationWindow {
     }
     WMessageBox { id: netNotice }
 
-    // ---- Popups of the internet session. Widget look, texts of the modern
-    // client (complete in every language; the widget catalogs have gaps).
+    // ---- Popups of the internet session: the widget look, the questions and
+    // their texts are shared with the modern layout.
 
-    // gameLobbyDialogImpl::showInvitationDialog(): yes/no with the 64 px picture.
-    // The LobbyHandler already answers "busy" while one is open and for
-    // ignored players. Closing without a choice declines.
+    // gameLobbyDialogImpl::showInvitationDialog(): yes/no with the 64 px picture
+    Shared.GameInvitation { id: invitation; onReceived: inviteBox.open() }
     WMessageBox {
         id: inviteBox
-        property int gameId: 0
-        property bool answered: false
-        title: qsTranslate("LobbyPage", "Game invitation")
+        title: invitation.title
+        text: invitation.text
         iconSource: "qrc:/gfx/list_add_user_64.png"
         iconSize: 64
         buttons: ["yes", "no"]
-        onAccepted: { answered = true; Lobby.acceptGameInvitation(gameId) }
-        onRejected: { answered = true; Lobby.rejectGameInvitation(gameId, 0) }
+        onAccepted: invitation.answer(true)
+        onRejected: invitation.answer(false)
         // closed by the window's X: accept()/reject() close the window before
         // they emit, so look after they have run
-        onVisibleChanged: if (!visible) Qt.callLater(function() {
-            if (!inviteBox.answered) { inviteBox.answered = true; Lobby.rejectGameInvitation(inviteBox.gameId, 0) } })
+        onVisibleChanged: if (!visible) Qt.callLater(invitation.answer, false)
     }
     // startWindowImpl::callRejoinPossibleDialog()
+    Shared.RejoinOffer { id: rejoinOffer }
     WMessageBox {
         id: rejoinBox
-        property bool answered: false
-        title: qsTranslate("LobbyPage", "Rejoin possible")
-        text: qsTranslate("LobbyPage", "There is an existing session with a previous game.<br>Do you want to rejoin this game?")
+        title: rejoinOffer.title
+        text: rejoinOffer.text
         iconSource: "image://classicicon/question"
         buttons: ["yes", "no"]
-        onAccepted: { answered = true; Lobby.acceptRejoin() }
-        onRejected: { answered = true; Lobby.declineRejoin() }
-        onVisibleChanged: if (!visible) Qt.callLater(function() {
-            if (!rejoinBox.answered) { rejoinBox.answered = true; Lobby.declineRejoin() } })
+        onAccepted: rejoinOffer.answer(true)
+        onRejected: rejoinOffer.answer(false)
+        onVisibleChanged: if (!visible) Qt.callLater(rejoinOffer.answer, false)
     }
     function showRejoinBox() {
-        if (Lobby.rejoinOfferGameId === 0 || rejoinBox.visible) return
-        rejoinBox.answered = false
+        if (!rejoinOffer.available() || rejoinBox.visible) return
+        rejoinOffer.ask()
         rejoinBox.open()
     }
     // The question is void: a network game takes the player back without waiting
     // for the answer, and the box must not stay above the table.
     function dropRejoinOffer() {
-        rejoinBox.answered = true
+        rejoinOffer.answered = true
         rejoinBox.close()
         Lobby.declineRejoin()
     }
-    // timeoutMsgBoxImpl: countdown, OK resets the server's inactivity timer.
-    // The backend plays the "yourturn" sound with the warning.
+    // timeoutMsgBoxImpl
+    Shared.TimeoutCountdown { id: countdown; shown: timeoutBox.visible }
     WMessageBox {
         id: timeoutBox
-        property int reason: 0          // NetTimeoutReason
-        property int remainingSec: 0
-        property bool expired: false
-        function tr(s) { return qsTranslate("pokerth", s) }
-        title: tr("Timeout Warning")
+        title: countdown.title
+        text: countdown.text
+        informativeText: countdown.expired ? "" : countdown.hint
         iconSource: "image://classicicon/warning"
         buttons: ["ok"]
-        buttonsEnabled: !expired
-        text: {
-            if (expired)
-                return reason === 2 ? tr("Timeout expired. You are being removed from the game.")
-                                    : tr("Timeout expired. You will be disconnected.")
-            if (reason === 1)
-                return tr("You are game-admin of an open game which will time out in %1 seconds.").arg(remainingSec)
-            if (reason === 2)
-                return tr("You did not act in the game recently. You will be removed from the game in %1 seconds.").arg(remainingSec)
-            return tr("Your connection is about to time out due to inactivity in %1 seconds.").arg(remainingSec)
-        }
-        informativeText: expired ? "" : tr("Please click \"OK\" to stop the countdown!")
-        function start(theReason, sec) {
-            reason = theReason; remainingSec = sec; expired = false
-            open()
-        }
+        buttonsEnabled: !countdown.expired
         // QMessageBox with a single OK: Escape counts as OK
-        onAccepted: if (!expired) Lobby.resetNetworkTimeout()
-        onRejected: if (!expired) Lobby.resetNetworkTimeout()
-        Timer {
-            interval: 1000; repeat: true
-            running: timeoutBox.visible && !timeoutBox.expired
-            onTriggered: {
-                if (timeoutBox.remainingSec > 0) timeoutBox.remainingSec--
-                if (timeoutBox.remainingSec <= 0) timeoutBox.expired = true
-            }
-        }
+        onAccepted: countdown.stop()
+        onRejected: countdown.stop()
     }
     Connections {
         target: Lobby
-        function onGameInvitationReceived(gameId, gameName, fromName) {
-            inviteBox.gameId = gameId
-            inviteBox.answered = false
-            inviteBox.text = qsTranslate("LobbyPage", "You have been invited to the game <b>%1</b> by <b>%2</b>.<br>Would you like to join this game?")
-                             .arg(startWindow.escapeHtml(gameName)).arg(startWindow.escapeHtml(fromName))
-            inviteBox.open()
-        }
         function onRejoinOfferChanged() {
-            if (Lobby.rejoinOfferGameId !== 0) {
+            if (rejoinOffer.available()) {
                 if (startWindow.lobbyUp || (startNetworkLoader.item && startNetworkLoader.item.visible))
                     startWindow.showRejoinBox()
             } else if (rejoinBox.visible) {
-                rejoinBox.answered = true
+                rejoinOffer.answered = true
                 rejoinBox.close()
             }
         }
-        function onTimeoutWarningReceived(reason, remainingSec) { timeoutBox.start(reason, remainingSec) }
-    }
-    function escapeHtml(t) {
-        return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+        function onTimeoutWarningReceived(reason, remainingSec) {
+            countdown.start(reason, remainingSec)
+            timeoutBox.open()
+        }
     }
     // LAN: checks before the connection starts (no session, empty address);
     // connection errors arrive as ServerConnection.connectionFailed.
@@ -401,7 +366,7 @@ ApplicationWindow {
         var d = dialog(startNetworkLoader)
         if (!d.visible) d.start()
         // as in showLobby(): the offer may have come before the window
-        if (Lobby.rejoinOfferGameId !== 0) Qt.callLater(startWindow.showRejoinBox)
+        if (rejoinOffer.available()) Qt.callLater(startWindow.showRejoinBox)
     }
     Loader {
         id: createNetworkLoader

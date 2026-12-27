@@ -5,6 +5,7 @@ import QtQuick.Effects
 import QtQuick.Layouts
 
 import "../config" as Config
+import "../components/externallink.js" as ExtLink
 import "../components"
 
 // Forum news – the latest posts from www.pokerth.net, as in the
@@ -68,21 +69,6 @@ Rectangle {
     function openPost(post) {
         if (post)
             mainStackView.push("ForumPostPage.qml", { post: post })
-    }
-
-    // Opens a link in the external browser. NOT Qt.openUrlExternally directly:
-    // in the AppImage/bundle QDesktopServices inherits the bundled LD_LIBRARY_PATH →
-    // xdg-open crashes (same reasoning as ChatBox/AboutPage).
-    function openExternal(link) {
-        if (!link || link === "")
-            return
-        var opened = false
-        if (typeof Lobby !== "undefined" && Lobby)
-            opened = Lobby.openExternalUrl(link)
-        if (!opened)
-            opened = Qt.openUrlExternally(link)
-        if (!opened)
-            console.warn("ForumNewsPage: konnte URL nicht öffnen:", link)
     }
 
     ColumnLayout {
@@ -606,7 +592,7 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.preferredHeight: Config.Theme.buttonHeight
                 text: qsTr("Open the forum")
-                onClicked: forumPage.openExternal(Config.ForumNews.forumUrl)
+                onClicked: ExtLink.open(Config.ForumNews.forumUrl)
             }
         }
 
@@ -617,7 +603,7 @@ Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: Config.Theme.buttonHeight
             text: qsTr("Register")
-            onClicked: forumPage.openExternal(Config.BbcGameDates.registrationUrl)
+            onClicked: ExtLink.open(Config.BbcGameDates.registrationUrl)
         }
     }
 }

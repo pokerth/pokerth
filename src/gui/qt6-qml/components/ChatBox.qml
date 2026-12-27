@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 import "../config" as Config
+import "externallink.js" as ExtLink
 
 // A common chat box for ALL chats (lobby compact/wide, game wait,
 // the game chat overlay, the docked in-game chat):
@@ -63,23 +64,6 @@ Item {
     function closeEmojiPicker() { showEmojiPicker = false }
     function scrollToEnd() { history.scrollToEnd() }
 
-    // Opens a link in the external browser. NOT Qt.openUrlExternally directly:
-    // in the AppImage/bundle QDesktopServices inherits the bundled LD_LIBRARY_PATH/
-    // LD_PRELOAD → xdg-open crashes and nothing opens. LobbyHandler.openExternalUrl
-    // starts the host tools (xdg-open/gio/kde-open) with a cleaned environment –
-    // exactly like the footer (LobbyStatsBar). Qt.openUrlExternally only as a fallback.
-    function _openLink(link) {
-        if (!link || link === "")
-            return
-        var opened = false
-        if (typeof Lobby !== "undefined" && Lobby)
-            opened = Lobby.openExternalUrl(link)
-        if (!opened)
-            opened = Qt.openUrlExternally(link)
-        if (!opened)
-            console.warn("ChatBox: konnte URL nicht öffnen:", link)
-    }
-
     // The message history (scrolling, translate hover, links) is the shared
     // ChatHistory below; the translate hover is reachable as translateHover.
     readonly property var translateHover: history.translateHover
@@ -100,83 +84,25 @@ Item {
             Qt.callLater(history.scrollToEnd)
     }
 
-    // ── History + Tab completion ─────────────────────────────────────────
-    // The history storage (sent messages, at most 50). The default: an array of
-    // its own per instance. Several ChatBoxes of the same chat channel (e.g.
-    // the lobby compact/wide + GameWait) can bind THE SAME array here and
-    // thereby share the history – the navigation index stays local.
-    property var historyStore: []
-    property int _historyIndex: 0
-    property var _nickState: ({ counter: 0, base: "", matches: [] })
+    // The keys, the history of sent lines, the shortcodes and the length limit
+    // are shared with the classic layout (ChatInput). Several ChatBoxes of the
+    // same chat channel (e.g. the lobby compact/wide + GameWait) can bind THE
+    // SAME array to historyStore and thereby share the history.
+    property alias historyStore: chatInput.historyStore
+    readonly property alias emote: chatInput.emote
+    property ChatInput _chatInput: ChatInput {
+        id: chatInput
+        input: inputField
+        nickList: root.nickList
+        historyEdit: root.msgText
+    }
     // The link under the point that was right-clicked last (for the context menu).
     property string _menuLink: ""
 
-    function _showHistory(idx) {
-        if (idx > 0 && idx <= historyStore.length)
-            inputField.text = historyStore[historyStore.length - idx]
-        else
-            inputField.text = ""
-        inputField.cursorPosition = inputField.text.length
-    }
-
-    // The server checks VALIDATE_STRING_SIZE(chattext, 1, MAX_CHAT_TEXT_SIZE=128)
-    // and cuts the connection if it is too long. Like the widgets client
-    // (ChatTools::checkInputLength) we therefore limit the input to 128
-    // UTF-8 bytes – NOT to a fixed number of characters, since umlauts (2 bytes) and
-    // emojis (4 bytes) occupy more than one byte. That way only as much can be
-    // entered as may really be sent.
-    readonly property int maxChatBytes: 128
-
-    // The UTF-8 byte length of a string (JS strings are UTF-16). Surrogate pairs
-    // (emojis) count as 4 bytes and are skipped as a unit via i++.
-    function _utf8ByteLen(str) {
-        var n = 0
-        for (var i = 0; i < str.length; ++i) {
-            var c = str.charCodeAt(i)
-            if (c < 0x80) n += 1
-            else if (c < 0x800) n += 2
-            else if (c >= 0xD800 && c <= 0xDBFF) { n += 4; ++i }
-            else n += 3
-        }
-        return n
-    }
-
-    // Truncates the input character by character until it fits into the server byte limit.
-    // It runs on EVERY text change (on pasting/an emoji as well), so that oversized
-    // text does not even stay there. Surrogate pairs are removed as a whole,
-    // so that no half emoji is left behind.
-    function _clampChatInput() {
-        var s = inputField.text
-        if (_utf8ByteLen(s) <= maxChatBytes)
-            return
-        while (s.length > 0 && _utf8ByteLen(s) > maxChatBytes) {
-            var last = s.charCodeAt(s.length - 1)
-            var drop = (last >= 0xDC00 && last <= 0xDFFF) ? 2 : 1
-            s = s.slice(0, s.length - drop)
-        }
-        var pos = s.length
-        inputField.text = s
-        inputField.cursorPosition = pos
-    }
-
-    // ── Shortcode auto-completion (":smi…" → 😄) – shared with the classic
-    // layout (EmoteCompleter); the suggestion list is drawn below.
-    property EmoteCompleter emote: EmoteCompleter { input: inputField }
-
     function _send() {
-        // Android keyboards keep the word being typed as uncommitted preedit text
-        // that is not part of inputField.text yet. The send button takes no
-        // focus, so nothing commits it – without this the last word was lost.
-        Qt.inputMethod.commit()
-        var t = inputField.text.trim()
-        if (t === "")
-            return
-        historyStore.push(inputField.text)
-        if (historyStore.length > 50)
-            historyStore.shift()
-        _historyIndex = 0
-        root.sendRequested(t)
-        inputField.text = ""
+        var line = chatInput.take()
+        if (line !== "")
+            root.sendRequested(line)
     }
 
     ColumnLayout {
@@ -198,7 +124,7 @@ Item {
             textEdit.selectedTextColor: root.colAccentText
             textEdit.font.family: Config.StaticData.loadedFont.font.family
             textEdit.font.pixelSize: root.messageFontSize
-            onLinkActivated: (link) => root._openLink(link)
+            onLinkActivated: (link) => ExtLink.open(link)
             onContextMenuRequested: (link) => { root._menuLink = link; ctxMenu.popup() }
         }
 
@@ -208,8 +134,7 @@ Item {
             Layout.preferredHeight: root.pickerInlineHeight
             visible: root.showEmojiPicker && !root.emojiPickerAsPopup
             onPicked: (emoji) => {
-                inputField.insert(inputField.cursorPosition, emoji)
-                inputField.forceActiveFocus()
+                chatInput.insert(emoji)
                 root.showEmojiPicker = false
             }
         }
@@ -271,64 +196,7 @@ Item {
                     border.width: 1
                 }
                 onAccepted: root._send()
-                // The limitation to the server byte limit – it fires on
-                // pasting and an emoji insert as well (not only on keyboard input).
-                // Afterwards update the shortcode suggestions.
-                onTextChanged: {
-                    root._clampChatInput()
-                    root.emote.update()
-                }
-                // A cursor movement (arrow left/right, a click) can change the token
-                // under the cursor → recompute the suggestions.
-                onCursorPositionChanged: root.emote.update()
-                // If the user types: reset the history navigation + the Tab iteration.
-                onTextEdited: {
-                    root._historyIndex = 0
-                    root._nickState.counter = 0
-                    root.emote.resume()
-                }
-                // An open shortcode popup: up/down = the selection, Tab/Enter =
-                // accept, Esc = hide. Otherwise: Tab = nickname
-                // completion (it iterates on a repeated Tab), up/down = the history.
-                Keys.onPressed: (event) => {
-                    // The history never has the focus (activeFocusOnPress: false),
-                    // so it would not get a Ctrl+C. If nothing is selected in the input field
-                    // itself but something is in the history, Ctrl+C copies the
-                    // history selection (otherwise it would do nothing here anyway).
-                    if (event.key === Qt.Key_C
-                            && (event.modifiers & Qt.ControlModifier)
-                            && inputField.selectedText.length === 0
-                            && msgText.selectedText.length > 0) {
-                        event.accepted = true
-                        msgText.copy()
-                        return
-                    }
-                    if (emoteSuggestBox.visible && root.emote.handleKey(event))
-                        return
-                    if (event.key === Qt.Key_Tab) {
-                        event.accepted = true
-                        var t = Config.StaticData.nickComplete(root._nickState,
-                                                               inputField.text, root.nickList)
-                        if (t !== null) {
-                            inputField.text = t
-                            inputField.cursorPosition = t.length
-                        }
-                    } else if (event.key === Qt.Key_Up) {
-                        event.accepted = true
-                        // A token at the end of the history entry that happens to match
-                        // should not open the shortcode popup.
-                        root.emote.suppress()
-                        if (root._historyIndex + 1 <= root.historyStore.length)
-                            root._historyIndex++
-                        root._showHistory(root._historyIndex)
-                    } else if (event.key === Qt.Key_Down) {
-                        event.accepted = true
-                        root.emote.suppress()
-                        if (root._historyIndex - 1 >= 0)
-                            root._historyIndex--
-                        root._showHistory(root._historyIndex)
-                    }
-                }
+                Keys.onPressed: (event) => chatInput.handleKey(event)
                 // A right click → the edit menu (cut/copy/paste/
                 // select all). Qt Quick Controls TextFields have no
                 // context menu of their own; a passive TapHandler does not disturb the input.
@@ -395,8 +263,7 @@ Item {
             color: "transparent"
             border.width: 0
             onPicked: (emoji) => {
-                inputField.insert(inputField.cursorPosition, emoji)
-                inputField.forceActiveFocus()
+                chatInput.insert(emoji)
                 root.showEmojiPicker = false
             }
         }
@@ -504,7 +371,7 @@ Item {
         CtxItem {
             text: qsTr("Open link")
             visible: root._menuLink !== ""
-            onTriggered: root._openLink(root._menuLink)
+            onTriggered: ExtLink.open(root._menuLink)
         }
         CtxItem {
             text: qsTr("Copy link")

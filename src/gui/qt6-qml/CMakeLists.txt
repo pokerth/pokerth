@@ -125,6 +125,16 @@ set(QML_FILES
     components/ChatTranslateHover.qml
     components/BetWheel.qml
     components/PlayerSeatActions.qml
+    components/blindslist.js
+    components/textutils.js
+    components/ChatInput.qml
+    components/EmojiReactions.qml
+    components/GameInvitation.qml
+    components/PlayerActions.qml
+    components/PreActionLock.qml
+    components/PrivateMessages.qml
+    components/RejoinOffer.qml
+    components/TimeoutCountdown.qml
     components/CommunitySuggest.qml
     components/ExampleAvatarPicker.qml
     components/ForumBadge.qml

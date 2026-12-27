@@ -1,4 +1,5 @@
 .pragma library
+.import "qrc:/components/textutils.js" as TextUtils
 // Helpers of the classic mode (the layout of the widget client).
 
 // The application font of the widget client (pokerth.cpp, QApplication style
@@ -30,9 +31,9 @@ function mnemonic(text) {
         var c = text.charAt(i)
         if (c === "&" && i + 1 < text.length) {
             var n = text.charAt(++i)
-            out += n === "&" ? "&amp;" : "<u>" + esc(n) + "</u>"
+            out += n === "&" ? "&amp;" : "<u>" + TextUtils.escapeHtml(n) + "</u>"
         } else {
-            out += esc(c)
+            out += TextUtils.escapeHtml(c)
         }
     }
     return out
@@ -46,10 +47,6 @@ function mnemonicKey(text) {
 
 function plain(text) {
     return text.replace(/&(.)/g, "$1")
-}
-
-function esc(s) {
-    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
 }
 
 // "$1,234" as the widget client formats money (thousands separator ",").

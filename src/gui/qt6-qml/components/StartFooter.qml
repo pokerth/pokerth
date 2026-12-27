@@ -3,6 +3,7 @@ import QtQuick.Controls
 import QtQuick.Effects
 
 import "../config" as Config
+import "externallink.js" as ExtLink
 
 // Footer of the start page – modelled on the connect screen of the
 // pokerth-web-client: a row of small icon buttons (Discord, PokerTH.net,
@@ -44,22 +45,6 @@ Item {
     // footer. The content sits at the lower edge, the rest is the distance to the box.
     implicitHeight: Math.max(Config.Theme.startFooterReserve,
                              footerColumn.implicitHeight + bottomPadding)
-
-    // Opens a link in the external browser. NOT Qt.openUrlExternally directly:
-    // in the AppImage/bundle QDesktopServices inherits the bundled LD_LIBRARY_PATH →
-    // xdg-open crashes. Lobby.openExternalUrl starts the host tools with a
-    // cleaned environment (same reasoning as AboutPage/ChatBox).
-    function openLink(link) {
-        if (!link || link === "")
-            return
-        var opened = false
-        if (typeof Lobby !== "undefined" && Lobby)
-            opened = Lobby.openExternalUrl(link)
-        if (!opened)
-            opened = Qt.openUrlExternally(link)
-        if (!opened)
-            console.warn("StartFooter: konnte URL nicht öffnen:", link)
-    }
 
     // ── Small square icon button (web client: .btn-sm.btn-icon) ────────────
     // The area stays the same on hover; as in the web client only the border
@@ -137,7 +122,7 @@ Item {
                 const link = footerLine.linkAt(footerLineTap.point.position.x,
                                                footerLineTap.point.position.y)
                 if (link !== "")
-                    root.openLink(link)
+                    ExtLink.open(link)
             }
         }
     }
@@ -175,20 +160,20 @@ Item {
                 iconSource: "../resources/discord.svg"
                 iconColor: "#5865F2"          // Discord-Blurple
                 tooltipText: "Discord"
-                onClicked: root.openLink(root.discordUrl)
+                onClicked: ExtLink.open(root.discordUrl)
             }
 
             FooterIconButton {
                 iconSource: "../resources/pokerth.svg"
                 tooltipText: "PokerTH.net"
-                onClicked: root.openLink(root.websiteUrl)
+                onClicked: ExtLink.open(root.websiteUrl)
             }
 
             FooterIconButton {
                 iconSource: "../resources/github.svg"
                 iconColor: "#e6e8ee"
                 tooltipText: "GitHub"
-                onClicked: root.openLink(root.sourceUrl)
+                onClicked: ExtLink.open(root.sourceUrl)
             }
         }
 

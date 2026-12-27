@@ -8,6 +8,7 @@ import "../../components/classic.js" as C
 import "../../components/countries.js" as Countries
 import "qrc:/components" as Shared
 import "qrc:/components/externallink.js" as ExtLink
+import "qrc:/components/textutils.js" as TextUtils
 import "qrc:/config" as Config
 
 // gamelobbydialog.ui / gameLobbyDialogImpl: players, games, lobby chat and the
@@ -527,10 +528,8 @@ ApplicationWindow {
             enabled: !lobby.guestMode
             text: lobby.guestMode ? lobby.trImpl("Chat is only available to registered players.") : ""
             onAccepted: {
-                if (lobby.guestMode || text.trim() === "") return
-                Lobby.sendChatMessage(text)
-                lobbyChatTools.sent(text)
-                text = ""
+                var line = lobby.guestMode ? "" : lobbyChatTools.take()
+                if (line !== "") Lobby.sendChatMessage(line)
             }
             Keys.onPressed: (event) => lobbyChatTools.handleKey(event)
             ChatEmojiTools {
@@ -753,75 +752,69 @@ ApplicationWindow {
         }
     }
     // gameLobbyDialogImpl::showNickListContextMenu()
-    Menu {
+    WMenu {
         id: nickMenu
         property var player: null
-        // QMenu grows with its longest entry ("Send private message to <nick>")
-        width: { var w = 200
-                 for (var i = 0; i < count; ++i) { var it = itemAt(i); if (it) w = Math.max(w, it.implicitWidth) }
-                 return w + leftPadding + rightPadding }
-        readonly property bool canIgnore: !!player && !player.isGuest && player.playerName !== Lobby.myPlayerName
-        readonly property bool ignored: { var _r = Lobby.playerIgnoreListRevision
-                                          return !!player && Lobby.isPlayerIgnored(player.playerId) }
-        MenuItem {
-            icon.source: "qrc:/gfx/mail.png"; icon.color: "transparent"
-            readonly property bool can: !!nickMenu.player && !lobby.guestMode && !nickMenu.player.isGuest
-                                        && nickMenu.player.playerName !== Lobby.myPlayerName
-            enabled: can
-            text: can ? qsTranslate("gameLobbyDialogImpl", "Send private message to %1").arg(nickMenu.player.playerName)
-                      : qsTranslate("gameLobbyDialogImpl", "Send private message ...")
-            onTriggered: lobby.mailboxRequested(nickMenu.player.playerName)
+        // what may be done with the player, shared with the modern player list
+        Shared.PlayerActions {
+            id: nick
+            playerId: nickMenu.player ? nickMenu.player.playerId : 0
+            playerName: nickMenu.player ? nickMenu.player.playerName : ""
+            isGuest: !!nickMenu.player && !!nickMenu.player.isGuest
         }
-        // invite-only game: Lobby.canInviteFromCurrentGame as on the modern client
-        MenuItem {
-            icon.source: "qrc:/gfx/list_add_user.png"; icon.color: "transparent"
-            readonly property bool can: !!nickMenu.player && Lobby.canInviteFromCurrentGame
-                                        && !nickMenu.player.isGuest
-                                        && nickMenu.player.playerName !== Lobby.myPlayerName
-            enabled: can
-            text: can ? qsTranslate("gameLobbyDialogImpl", "Invite %1").arg(nickMenu.player.playerName)
-                      : qsTranslate("gameLobbyDialogImpl", "Invite player ...")
-            onTriggered: Lobby.invitePlayer(nickMenu.player.playerId)
+        // "Invite Alice", or greyed out "Invite player ..."
+        component NickEntry: WMenu.Entry {
+            property string named
+            property string unnamed
+            text: enabled ? named : unnamed
         }
-        MenuItem {
-            icon.source: "qrc:/gfx/im-ban-user.png"; icon.color: "transparent"
-            readonly property bool can: nickMenu.canIgnore && !nickMenu.ignored
-            enabled: can
-            text: can ? qsTranslate("gameLobbyDialogImpl", "Ignore %1").arg(nickMenu.player.playerName)
-                      : qsTranslate("gameLobbyDialogImpl", "Ignore player ...")
-            onTriggered: confirmBox.ask(qsTranslate("PlayerListItem", "Are you sure you want to ignore \"%1\"?").arg(nickMenu.player.playerName),
-                                        function(id) { Lobby.ignorePlayer(id) }, nickMenu.player.playerId)
+        NickEntry {
+            icon.source: "qrc:/gfx/mail.png"
+            enabled: nick.canSendPm
+            named: qsTranslate("gameLobbyDialogImpl", "Send private message to %1").arg(nick.playerName)
+            unnamed: qsTranslate("gameLobbyDialogImpl", "Send private message ...")
+            onTriggered: lobby.mailboxRequested(nick.playerName)
         }
-        MenuItem {
-            icon.source: "qrc:/gfx/dialog_ok_apply.png"; icon.color: "transparent"
-            readonly property bool can: nickMenu.canIgnore && nickMenu.ignored
-            enabled: can
-            text: can ? qsTranslate("gameLobbyDialogImpl", "Unignore %1").arg(nickMenu.player.playerName)
-                      : qsTranslate("gameLobbyDialogImpl", "Unignore player ...")
-            onTriggered: confirmBox.ask(qsTranslate("PlayerListItem", "Are you sure you want to unignore \"%1\"?").arg(nickMenu.player.playerName),
-                                        function(id) { Lobby.unignorePlayer(id) }, nickMenu.player.playerId)
+        NickEntry {
+            icon.source: "qrc:/gfx/list_add_user.png"
+            enabled: nick.canInvite
+            named: qsTranslate("gameLobbyDialogImpl", "Invite %1").arg(nick.playerName)
+            unnamed: qsTranslate("gameLobbyDialogImpl", "Invite player ...")
+            onTriggered: nick.invite()
+        }
+        NickEntry {
+            icon.source: "qrc:/gfx/im-ban-user.png"
+            enabled: nick.canIgnore
+            named: qsTranslate("gameLobbyDialogImpl", "Ignore %1").arg(nick.playerName)
+            unnamed: qsTranslate("gameLobbyDialogImpl", "Ignore player ...")
+            onTriggered: confirmBox.ask(qsTranslate("PlayerListItem", "Are you sure you want to ignore \"%1\"?").arg(nick.playerName),
+                                        nick.ignore)
+        }
+        NickEntry {
+            icon.source: "qrc:/gfx/dialog_ok_apply.png"
+            enabled: nick.canUnignore
+            named: qsTranslate("gameLobbyDialogImpl", "Unignore %1").arg(nick.playerName)
+            unnamed: qsTranslate("gameLobbyDialogImpl", "Unignore player ...")
+            onTriggered: confirmBox.ask(qsTranslate("PlayerListItem", "Are you sure you want to unignore \"%1\"?").arg(nick.playerName),
+                                        nick.unignore)
         }
         // nickListPlayerInfoSubMenu: where the player sits right now
-        Menu {
-            id: nickInfoMenu
+        WMenu {
             title: qsTranslate("gameLobbyDialogImpl", "Player infos ...")
             icon.source: "qrc:/gfx/dialog-information.png"; icon.color: "transparent"
-            width: Math.max(150, nickInfoItem.implicitWidth) + leftPadding + rightPadding
+            minimumWidth: 150
             MenuItem {
-                id: nickInfoItem
-                text: { var _r = Lobby.gameListRevision
-                        if (!nickMenu.player) return ""
-                        var g = Lobby.playerInGameName(nickMenu.player.playerId)
-                        return g !== "" ? qsTranslate("gameLobbyDialogImpl", "%1 is playing in \"%2\".").arg(nickMenu.player.playerName).arg(g)
-                                        : qsTranslate("gameLobbyDialogImpl", "%1 is not playing at the moment.").arg(nickMenu.player.playerName) }
+                readonly property string game: nick.inGameName()
+                text: game !== "" ? qsTranslate("gameLobbyDialogImpl", "%1 is playing in \"%2\".").arg(nick.playerName).arg(game)
+                                  : qsTranslate("gameLobbyDialogImpl", "%1 is not playing at the moment.").arg(nick.playerName)
             }
         }
         // gameLobbyDialogImpl::openPlayerStats1(): the profile on pokerth.net
-        MenuItem {
-            icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
-            enabled: !!nickMenu.player && !nickMenu.player.isGuest
+        WMenu.Entry {
+            icon.source: "qrc:/gfx/view-statistics.png"
+            enabled: nick.canShowStats
             text: qsTranslate("PlayerListItem", "Show player stats")
-            onTriggered: lobby.openPlayerStats(nickMenu.player.playerName)
+            onTriggered: ExtLink.open(TextUtils.profileUrl(nick.playerName))
         }
         // nickListAdminSubMenu: server admins only, never on oneself
         Menu {
@@ -829,23 +822,22 @@ ApplicationWindow {
             title: qsTranslate("gameLobbyDialogImpl", "Admin action ...")
             MenuItem {
                 text: qsTranslate("gameLobbyDialogImpl", "Total kickban")
-                enabled: !!nickMenu.player && nickMenu.player.playerName !== Lobby.myPlayerName
-                onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to total kickban the player: \"%1\"?")
-                                                .arg(nickMenu.player.playerName),
-                                            function(id) { Lobby.adminBanPlayer(id) }, nickMenu.player.playerId)
+                enabled: nick.canBan
+                onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to total kickban the player: \"%1\"?").arg(nick.playerName),
+                                            nick.ban)
             }
         }
     }
     // gameLobbyDialogImpl::showConnectedPlayersContextMenu(): not for guests
-    Menu {
+    WMenu {
         id: connectedMenu
         property string playerName: ""
-        width: connectedStatsItem.implicitWidth + leftPadding + rightPadding
-        MenuItem {
-            id: connectedStatsItem; objectName: "connectedStatsItem"
-            icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
+        minimumWidth: 0
+        WMenu.Entry {
+            objectName: "connectedStatsItem"
+            icon.source: "qrc:/gfx/view-statistics.png"
             text: qsTranslate("PlayerListItem", "Show player stats")
-            onTriggered: lobby.openPlayerStats(connectedMenu.playerName)
+            onTriggered: ExtLink.open(TextUtils.profileUrl(connectedMenu.playerName))
         }
     }
     Connections {
@@ -858,23 +850,17 @@ ApplicationWindow {
             connectedMenu.popup(p.x, p.y)
         }
     }
-    function openPlayerStats(nick) {
-        ExtLink.open("https://www.pokerth.net/redirect_user_profile.php?nick=" + encodeURIComponent(nick))
-    }
     // gameLobbyDialogImpl::showGameListContextMenu()
-    Menu {
+    WMenu {
         id: gameMenu
         property var game: null
-        width: { var w = 200
-                 for (var i = 0; i < count; ++i) { var it = itemAt(i); if (it) w = Math.max(w, it.implicitWidth) }
-                 return w + leftPadding + rightPadding }
-        MenuItem {
+        WMenu.Entry {
             id: reportGameItem
-            icon.source: "qrc:/gfx/emblem-important.png"; icon.color: "transparent"
+            icon.source: "qrc:/gfx/emblem-important.png"
             text: qsTranslate("gameLobbyDialogImpl", "Report inappropriate game name")
             onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to report the game name:\n\"%1\" as inappropriate?")
                                             .arg(gameMenu.game.gameName),
-                                        function(id) { Lobby.reportGameName(id) }, gameMenu.game.gameId)
+                                        () => Lobby.reportGameName(gameMenu.game.gameId))
         }
         Menu {
             id: gameAdminMenu
@@ -884,7 +870,7 @@ ApplicationWindow {
                 enabled: !!gameMenu.game && gameMenu.game.gameId !== Lobby.currentGameId
                 onTriggered: confirmBox.ask(qsTranslate("gameLobbyDialogImpl", "Are you sure you want to close the game:\n\"%1\"?")
                                                 .arg(gameMenu.game.gameName),
-                                            function(id) { Lobby.adminCloseGame(id) }, gameMenu.game.gameId)
+                                            () => Lobby.adminCloseGame(gameMenu.game.gameId))
             }
         }
     }
@@ -895,23 +881,15 @@ ApplicationWindow {
         iconSource: "image://classicicon/question"
         buttons: ["yes", "no"]
         property var action: null
-        property var arg: null
-        function ask(t, fn, a) { text = t; action = fn; arg = a; open() }
-        onAccepted: if (action) action(arg)
-    }
-    // the admin sub menus only for server admins (menuAction()->setVisible)
-    function showAdminMenu(menu, sub, show) {
-        var at = -1
-        for (var i = 0; i < menu.count; ++i) if (menu.menuAt(i) === sub) at = i
-        if (show && at < 0) menu.addMenu(sub)
-        else if (!show && at >= 0) menu.takeMenu(at)
+        function ask(question, onYes) { text = question; action = onYes; open() }
+        onAccepted: action()
     }
     Connections {
         target: treeView_NickList
         function onContextMenuRequested(row, x, y) {
             nickMenu.player = lobby.players[row] || null
             if (!nickMenu.player) return
-            lobby.showAdminMenu(nickMenu, nickAdminMenu, Lobby.isCurrentPlayerAdmin)
+            nickMenu.showSubMenu(nickAdminMenu, Lobby.isCurrentPlayerAdmin)
             var p = treeView_NickList.mapToItem(lobby.contentItem, x, y)
             nickMenu.popup(p.x, p.y)
         }
@@ -925,7 +903,7 @@ ApplicationWindow {
             reportGameItem.enabled = !lobby.guestMode
             reportGameItem.visible = !lobby.guestMode
             reportGameItem.height = lobby.guestMode ? 0 : reportGameItem.implicitHeight
-            lobby.showAdminMenu(gameMenu, gameAdminMenu, Lobby.isCurrentPlayerAdmin)
+            gameMenu.showSubMenu(gameAdminMenu, Lobby.isCurrentPlayerAdmin)
             var p = treeView_GameList.mapToItem(lobby.contentItem, x, y)
             gameMenu.popup(p.x, p.y)
         }

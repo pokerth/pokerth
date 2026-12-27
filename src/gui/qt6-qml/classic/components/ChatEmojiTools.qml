@@ -12,14 +12,13 @@ import "classic.js" as C
 // QCompleter-like suggestion list for ":smi…" shortcodes. The logic and the
 // emoji list are the modern client's (EmoteCompleter, EmojiCatalog).
 //
-// Also the chat line keys of ChatTools / the chat dialogs: Tab = nickname
-// completion (repeated Tab iterates), Up/Down = the input history - as the
-// modern ChatBox, with the same completion (Config.StaticData.nickComplete).
+// Also the keys and limits of a chat line (Shared.ChatInput, as in the modern
+// ChatBox): nickname completion, history, shortcodes, 128 bytes.
 //
-// Put it into the input field, let the field forward its keys and report
-// what it sent:
+// Put it into the input field, let the field forward its keys and send what
+// take() returns:
 //   Keys.onPressed: (event) => tools.handleKey(event)
-//   onAccepted: { ...; tools.sent(text); text = "" }
+//   onAccepted: { var line = tools.take(); if (line !== "") send(line) }
 Item {
     id: tools
 
@@ -33,76 +32,24 @@ Item {
     // size; the glyphs of the bundled font fill about 0.92 of the font size
     function glyphFontPx(px) { return Math.round(px / 0.92) }
     property bool enabled: true
-    // nicknames for the Tab completion
-    property var nickList: []
+    property alias nickList: chat.nickList
+    property alias historyStore: chat.historyStore
+    property alias historyEdit: chat.historyEdit
     // the game table: the 🎉 reaction action left of the emoji action
     // (gameTableImpl: myReactionAction, EmojiPicker::createReactionPicker)
     property bool reactions: false
     signal reactionPicked(string emoji)
     // room the actions take at the right end of the input (its rightPadding)
     readonly property real actionsWidth: (reactions ? 2 : 1) * width + 3 * renderScale
-    // sent lines, newest last (shared with the modern lobby chat where given)
-    property var historyStore: []
-    property int historyIndex: 0
-    property var nickState: ({ counter: 0, base: "", matches: [] })
+    readonly property alias emote: chat.emote
+    function handleKey(event) { chat.handleKey(event) }
+    function take() { return chat.take() }
 
-    readonly property var emote: Shared.EmoteCompleter { input: tools.input }
-    // the chat's history display (its TextEdit): it never takes the focus
-    // (ChatHistory), so Ctrl+C in the input copies its selection (ChatBox)
-    property Item historyEdit: null
-
-    function handleKey(event) {
-        if (event.key === Qt.Key_C && (event.modifiers & Qt.ControlModifier)
-                && input.selectedText.length === 0
-                && historyEdit && historyEdit.selectedText.length > 0) {
-            event.accepted = true
-            historyEdit.copy()
-            return
-        }
-        if (emote.handleKey(event))
-            return
-        if (event.key === Qt.Key_Tab) {
-            event.accepted = true
-            var t = Config.StaticData.nickComplete(nickState, input.text, nickList)
-            if (t !== null) {
-                input.text = t
-                input.cursorPosition = t.length
-            }
-        } else if (event.key === Qt.Key_Up || event.key === Qt.Key_Down) {
-            event.accepted = true
-            // a token at the end of a history line must not open the shortcodes
-            emote.suppress()
-            if (event.key === Qt.Key_Up) {
-                if (historyIndex + 1 <= historyStore.length) historyIndex++
-            } else if (historyIndex - 1 >= 0) {
-                historyIndex--
-            }
-            input.text = (historyIndex > 0 && historyIndex <= historyStore.length)
-                       ? historyStore[historyStore.length - historyIndex] : ""
-            input.cursorPosition = input.text.length
-        }
-    }
-    function sent(text) {
-        if (String(text).trim() === "") return
-        historyStore.push(text)
-        if (historyStore.length > 50) historyStore.shift()
-        historyIndex = 0
-    }
+    Shared.ChatInput { id: chat; input: tools.input }
 
     anchors.right: parent.right; anchors.rightMargin: 3 * renderScale
     anchors.verticalCenter: parent.verticalCenter
     width: 33 * renderScale; height: iconPx + 4 * renderScale
-
-    Connections {
-        target: tools.input
-        function onTextChanged() { tools.emote.update() }
-        function onCursorPositionChanged() { tools.emote.update() }
-        function onTextEdited() {
-            tools.historyIndex = 0
-            tools.nickState.counter = 0
-            tools.emote.resume()
-        }
-    }
 
     // the emoji action (QLineEdit::TrailingPosition)
     Text {
@@ -273,9 +220,8 @@ Item {
                     hoverEnabled: true
                     cursorShape: Qt.PointingHandCursor
                     onClicked: {
-                        tools.input.insert(tools.input.cursorPosition, modelData)
                         picker.close()
-                        tools.input.forceActiveFocus()
+                        chat.insert(modelData)
                     }
                 }
             }

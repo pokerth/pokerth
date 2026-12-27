@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Effects
 
 import "../config" as Config
+import "../components/externallink.js" as ExtLink
 import "../components"
 
 // A single forum post – in the web client the link opens the browser, here the
@@ -90,19 +91,6 @@ Rectangle {
         // Viewed = read (in the web client opening it in the browser counts).
         if (post)
             Config.ForumNews.markRead(post)
-    }
-
-    // Opens a link in the external browser (for the reasoning see ForumNewsPage).
-    function openExternal(link) {
-        if (!link || link === "")
-            return
-        var opened = false
-        if (typeof Lobby !== "undefined" && Lobby)
-            opened = Lobby.openExternalUrl(link)
-        if (!opened)
-            opened = Qt.openUrlExternally(link)
-        if (!opened)
-            console.warn("ForumPostPage: konnte URL nicht öffnen:", link)
     }
 
     ColumnLayout {
@@ -290,7 +278,7 @@ Rectangle {
                                         var link = blockText.linkAt(blockLinkTap.point.position.x,
                                                                     blockLinkTap.point.position.y)
                                         if (link !== "")
-                                            postPage.openExternal(link)
+                                            ExtLink.open(link)
                                     }
                                 }
                             }
@@ -343,7 +331,7 @@ Rectangle {
                 Layout.preferredWidth: Config.Responsive.compact ? 150 : 190
                 Layout.preferredHeight: Config.Theme.buttonHeight
                 text: qsTr("Open in the forum")
-                onClicked: postPage.openExternal(postPage.post ? postPage.post.link : "")
+                onClicked: ExtLink.open(postPage.post ? postPage.post.link : "")
             }
 
             // Message if the translation did not work.

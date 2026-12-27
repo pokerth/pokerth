@@ -134,40 +134,27 @@ Rectangle {
             tableZone.showInfo = false
     }
 
-    // ── Emoji reactions (a port from the web client) ─────────────────────────
-    // Sending goes through the game chat with the web client convention
-    // "/emoji 🎉"; received reactions are intercepted by GameHandler::appendChat and
-    // reported via reactionReceived. Our own reactions are played locally right away
-    // – the server echo is deduplicated by a time window.
-    property string _lastOwnReactionEmoji: ""
-    property double _lastOwnReactionTime: 0
-
-    // Emoji reactions can be disabled in the settings
-    // (the config key "DisableEmojiReactions"). Since readConfigInt() is not
-    // reactive, the value is read again when the page appears – the
-    // settings lie above it as a StackView page of their own, and on returning
-    // activated() is triggered.
-    // In addition, reactions only make sense in network games in which
-    // human opponents play along – in a local game (computer opponents only)
-    // the toggle is therefore hidden.
-    property bool emojiReactionsEnabled: true
-    function refreshEmojiReactionsEnabled() {
-        var enabledInSettings = SettingsManager
-            ? SettingsManager.readConfigInt("DisableEmojiReactions") === 0 : true
-        var isLocalGame = (typeof GameTable !== "undefined" && GameTable
-            && GameTable.isLocalGameRunning())
-        emojiReactionsEnabled = enabledInSettings && !isLocalGame
+    // ── Emoji reactions, shared with the classic table (EmojiReactions) ──────
+    // Whether a local game runs has no signal, so look again when the page
+    // appears.
+    EmojiReactions {
+        id: emojiReactions
+        onPlay: (seatIndex, emoji) => {
+            // The sender was not found at the table (e.g. a spectator):
+            // play it above the centre of the table.
+            if (seatIndex < 0)
+                reactionFx.play(emoji, tableZone.width / 2, tableZone.communityCenterY - 40)
+            else
+                gamePage.playReactionAtSeat(seatIndex, emoji)
+        }
     }
-    Component.onCompleted: refreshEmojiReactionsEnabled()
-    StackView.onActivated: refreshEmojiReactionsEnabled()
+    function refreshNetworkGame() { emojiReactions.networkGame = !GameTable.isLocalGameRunning() }
+    Component.onCompleted: refreshNetworkGame()
+    StackView.onActivated: refreshNetworkGame()
 
     function sendReaction(emoji) {
         tableZone.showReactions = false
-        _lastOwnReactionEmoji = emoji
-        _lastOwnReactionTime = Date.now()
-        playReactionAtSeat(0, emoji)
-        if (GameTable)
-            GameTable.sendChat("/emoji " + emoji)
+        emojiReactions.send(emoji)
     }
 
     function playReactionAtSeat(seatIdx, emoji) {
@@ -199,31 +186,6 @@ Rectangle {
                 if (GameTable.players[i].name !== "")
                     nicks.push(GameTable.players[i].name)
         return nicks
-    }
-
-    Connections {
-        target: GameTable
-        function onReactionReceived(playerName, emoji) {
-            if (!gamePage.emojiReactionsEnabled)
-                return
-            // console.log("[REACT] received from", playerName, "->", emoji)
-            var players = GameTable.players
-            var idx = -1
-            for (var i = 0; i < players.length; i++)
-                if (players[i].name !== "" && players[i].name === playerName) { idx = i; break }
-            // Suppress the echo of our own reaction, which has already been played locally.
-            if (idx <= 0
-                && emoji === gamePage._lastOwnReactionEmoji
-                && Date.now() - gamePage._lastOwnReactionTime < 3000)
-                return
-            if (idx < 0) {
-                // The sender was not found at the table (e.g. a spectator):
-                // play it above the centre of the table.
-                reactionFx.play(emoji, tableZone.width / 2, tableZone.communityCenterY - 40)
-                return
-            }
-            gamePage.playReactionAtSeat(idx, emoji)
-        }
     }
 
     // ── The F key assignment of the game table actions (1:1 from the Qt widgets client) ──
@@ -1699,7 +1661,7 @@ Rectangle {
                 z: 200
                 // Spectators have no seat above which a reaction of their own
                 // could rise. Reactions of OTHERS stay visible.
-                visible: gamePage.emojiReactionsEnabled && !tableZone.spectating
+                visible: emojiReactions.enabled && !tableZone.spectating
                 anchors.top: parent.top
                 anchors.left: chatToggle.visible ? chatToggle.right : parent.left
                 anchors.leftMargin: chatToggle.visible ? 6 : 8
@@ -1713,7 +1675,7 @@ Rectangle {
             // The panel with the reaction emojis (three pages of 30, 6 columns –
             // like the reaction picker of the web client).
             ReactionPicker {
-                visible: tableZone.showReactions && gamePage.emojiReactionsEnabled
+                visible: tableZone.showReactions && emojiReactions.enabled
                 z: 210
                 anchors.top: reactionToggle.bottom
                 anchors.topMargin: 6

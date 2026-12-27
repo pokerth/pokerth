@@ -7,6 +7,7 @@ import "../widgets"
 import "../components/classic.js" as C
 import "../components/tablelogic.js" as L
 import "qrc:/components" as Shared
+import "qrc:/components/textutils.js" as TextUtils
 
 // The game table of the widget client (gametable.ui, gameTableImpl) at its
 // native geometry (1024x621, positions dumped from the widget client).
@@ -212,8 +213,9 @@ ApplicationWindow {
     }) }
 
     // ---- the action buttons (provideMyActions / myButtonsCheckable) -------
-    property var acts: ({ fold: "", betRaise: "", callCheck: "", allIn: "", sliderEnabled: false,
-                          sliderMin: 0, sliderMax: 0, isRaise: false, isBet: false, disabled: true })
+    readonly property var noActs: ({ fold: "", betRaise: "", callCheck: "", allIn: "", sliderEnabled: false,
+                                     sliderMin: 0, sliderMax: 0, isRaise: false, isBet: false, disabled: true })
+    property var acts: noActs
     property bool buttonsCheckable: false
     property int playingMode: 0      // 0 manual, 1 auto check/call, 2 auto check/fold
 
@@ -385,8 +387,7 @@ ApplicationWindow {
         field.insert(0, t)
     }
     function clearButtons() {
-        acts = { fold: "", betRaise: "", callCheck: "", allIn: "", sliderEnabled: false,
-                 sliderMin: 0, sliderMax: 0, isRaise: false, isBet: false, disabled: true }
+        acts = noActs
         buttonsCheckable = false
         uncheckButtons()
         resetBetControls()
@@ -437,28 +438,39 @@ ApplicationWindow {
         var t = Math.round(GameTable.totalPot * f)
         wheelBet(Math.max(betSlider.from, Math.min(t, betSlider.to)))
     }
-    // the mouse wheel on the bet controls (Shared.BetWheel, as the modern
-    // GameActionBar): the amount in big blind steps
     function wheelBet(v) {
         setBet(v)
         if (betSpin.activeFocus) betSpin.contentItem.selectAll()
     }
+    // the mouse wheel on the bet controls: the amount in big blind steps
+    component TableBetWheel: Shared.BetWheel {
+        amount: betSpin.value
+        minimum: betSlider.from
+        maximum: table.acts.sliderEnabled ? betSlider.to : 0
+        bigBlind: GameTable.bigBlind
+        onStepped: (v) => table.wheelBet(v)
+    }
     readonly property int betValue: parseInt(acts.betRaise.replace(/[^0-9]/g, "")) || 0
 
     function doFold() {
-        if (acts.fold === str.fold) { GameTable.fold(); clearButtons() }
+        if (acts.fold === str.fold) { GameTable.fold(); acted() }
         else if (acts.fold === str.check + " /\n" + str.fold && acts.callCheck === str.check) doCallCheck()
     }
     function doCallCheck() {
         if (acts.callCheck === "") return
-        if (GameTable.call(-1)) clearButtons()
+        if (GameTable.call(-1)) acted()
     }
     function doBetRaise() {
         if (acts.betRaise === "") return
-        GameTable.raise(betValue); clearButtons()
+        GameTable.raise(betValue); acted()
     }
     function doAllIn() {
-        if (acts.allIn === str.allIn) { GameTable.allIn(); clearButtons() }
+        if (acts.allIn === str.allIn) { GameTable.allIn(); acted() }
+    }
+    // my action has been sent
+    function acted() {
+        preLock.close()
+        clearButtons()
     }
 
     Timer { id: callBlockTimer; interval: 1000; onTriggered: callCheckBtn.eatEvents = false }
@@ -545,26 +557,18 @@ ApplicationWindow {
     // buttons are checkable pre-actions (GameTable.canAct mirrors
     // getPreviousPlayerID() != 0)
     property int lastPreRound: -1
-    // The lock of the pre-actions, the same rules as in the modern layout
-    // (GameActionBar.preSelectEnabled / roundEnded / boardDealing): closed
-    // after the own action and from the end of a betting round until the new
-    // board cards are turned over. A click that comes too late must not be
-    // remembered for the next round.
-    property bool preSelectEnabled: true
-    property bool roundEnded: false
-    readonly property bool boardDealing: {
-        for (var i = 0; i < boardSlots.count; ++i) {
-            var slot = boardSlots.itemAt(i)
-            if (slot && slot.dealing) return true
+    // when an action may be noted (shared with the modern GameActionBar)
+    Shared.PreActionLock {
+        id: preLock
+        boardDealing: {
+            for (var i = 0; i < boardSlots.count; ++i) {
+                var slot = boardSlots.itemAt(i)
+                if (slot && slot.dealing) return true
+            }
+            return false
         }
-        return false
+        onOpenChanged: preActionTimer.restart()
     }
-    onBoardDealingChanged: {
-        if (!boardDealing) preSelectEnabled = true
-        preActionTimer.restart()
-    }
-    onPreSelectEnabledChanged: preActionTimer.restart()
-    onRoundEndedChanged: preActionTimer.restart()
     function uncheckButtons() {
         foldBtn.checked = callCheckBtn.checked = betRaiseBtn.checked = allInBtn.checked = false
     }
@@ -579,8 +583,7 @@ ApplicationWindow {
         // lapse when I cannot act in this hand any more
         // (GameActionBar.onCanActChanged)
         var out = s.myAction === L.ACTION_FOLD || s.myAction === L.ACTION_ALLIN || s.myCash === 0
-        if (!preSelectEnabled || roundEnded || boardDealing || GameTable.showdownActive
-                || (!GameTable.canAct && out)) {
+        if (!preLock.open || (!GameTable.canAct && out)) {
             if (buttonsCheckable || acts.fold !== "") clearButtons()
             return
         }
@@ -604,7 +607,7 @@ ApplicationWindow {
     Timer { id: preActionTimer; interval: 0; onTriggered: table.updatePreActions() }
 
     Connections {
-        target: GameTable
+        target: preLock       // GameTable, after the lock has followed
         function onMeInActionTriggered() {
             var lastFold = foldBtn.text
             table.buttonsCheckable = false
@@ -616,53 +619,30 @@ ApplicationWindow {
                 foldBtn.checked = false
                 if (lastFold === table.str.check + " /\n" + table.str.fold && table.acts.callCheck === table.str.check)
                     table.doCallCheck()
-                else { GameTable.fold(); table.clearButtons() }
+                else { GameTable.fold(); table.acted() }
             }
             else if (allInBtn.checked) { allInBtn.checked = false; table.doAllIn() }
             else if (table.playingMode === 1) table.doCallCheck()
             else if (table.playingMode === 2) {
                 if (table.acts.callCheck === table.str.check) table.doCallCheck(); else GameTable.fold()
             }
-            // no pre-action after the own turn until an opponent raises or the
-            // next round starts
-            table.roundEnded = false
-            table.preSelectEnabled = false
         }
-        function onBettingRoundEnded() {
-            table.preSelectEnabled = false
-            table.roundEnded = true
-            table.clearButtons()
-        }
-        function onRoundValuesReady() {
-            table.roundEnded = false
-            if (GameTable.phaseText === "Preflop") table.preSelectEnabled = true
-        }
+        function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
+    }
+    Connections {
+        target: GameTable
+        function onBettingRoundEnded() { table.clearButtons() }
         function onPhaseTextChanged() {
             table.uncheckButtons()
             if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.resetBetControls()
-            // flop/turn/river: free when the new cards are turned over
-            // (onBoardDealingChanged), at once if they already are
-            var cards = ({ "Flop": 3, "Turn": 4, "River": 5 })[GameTable.phaseText] || 0
-            table.preSelectEnabled = !table.boardDealing
-                && GameTable.boardCards.filter(function(c) { return c >= 0 }).length >= cards
             preActionTimer.restart()
         }
-        function onRefreshActionTriggered() {
-            // an opponent has bet or raised: I have to decide again
-            if (GameTable.callAmount > 0 && !GameTable.myTurn && GameTable.canAct) {
-                table.preSelectEnabled = true
-                table.roundEnded = false
-            }
-        }
-        function onMyTurnChanged() { if (!GameTable.myTurn && !GameTable.awaitingMyAction) table.clearButtons(); preActionTimer.restart() }
         function onCanActChanged() { preActionTimer.restart() }
         function onShowdownActiveChanged() { if (GameTable.showdownActive) potBlinkTimer.begin(); else potBlinkTimer.end() }
         function onHandNumberChanged() {
             potBlinkTimer.end()
             table.uncheckButtons()
             table.resetBetControls()
-            table.roundEnded = false
-            table.preSelectEnabled = true
         }
         function onHoleCardsRevealed(seatId) { var s = seatBoxes.itemAt(seatId); if (s) s.reveal() }
         // the hand ended with Stop pressed (or PauseBetweenHands): Start blinks
@@ -739,7 +719,7 @@ ApplicationWindow {
         HoverHandler { id: spectatorHover }
         ToolTip.visible: spectatorHover.hovered
         ToolTip.text: "<b>" + qsTranslate("gameTableImpl", "Spectators") + ":</b><br>"
-                      + GameTable.spectatorNames.map(function(n) { return n.replace(/&/g, "&amp;").replace(/</g, "&lt;") }).join("<br>")
+                      + GameTable.spectatorNames.map(function(n) { return TextUtils.escapeHtml(n) }).join("<br>")
     }
 
     menuBar: MenuBar {
@@ -793,49 +773,26 @@ ApplicationWindow {
     ConnectionStalledBanner { }
 
     // F-keys (keyPressEvent, AlternateFKeysUserActionMode 0)
-    Shortcut { sequence: "F1"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(allInBtn) : table.press(foldBtn) }
-    Shortcut { sequence: "F2"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(betRaiseBtn) : table.press(callCheckBtn) }
-    Shortcut { sequence: "F3"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(callCheckBtn) : table.press(betRaiseBtn) }
-    Shortcut { sequence: "F4"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(foldBtn) : table.press(allInBtn) }
+    readonly property bool fKeysReversed: cfg("AlternateFKeysUserActionMode") !== 0
+    function pressFKey(n) { press([foldBtn, callCheckBtn, betRaiseBtn, allInBtn][fKeysReversed ? 4 - n : n - 1]) }
+    Shortcut { sequence: "F1"; onActivated: table.pressFKey(1) }
+    Shortcut { sequence: "F2"; onActivated: table.pressFKey(2) }
+    Shortcut { sequence: "F3"; onActivated: table.pressFKey(3) }
+    Shortcut { sequence: "F4"; onActivated: table.pressFKey(4) }
     // gameTableImpl::keyPressEvent(): F5 show my cards, F6-F8 playing mode
     // (radioButton_manualAction / autoCheckFold / autoCheckCallAny)
     Shortcut { sequence: "F5"; onActivated: if (GameTable.canShowCards) GameTable.showMyCards() }
-    // ---- emoji reactions (GamePage of the modern client; gameTableImpl::
-    // sendEmojiReaction / showEmojiReaction / playReactionAnimation): sent as
-    // "/emoji 🎉" through the game chat, received ones come as
-    // GameTable.reactionReceived; the own one plays at once, its server echo
-    // is dropped. Only in network games, unless DisableEmojiReactions.
-    property string lastOwnReactionEmoji: ""
-    property double lastOwnReactionTime: 0
-    readonly property bool reactionsEnabled: cfg("DisableEmojiReactions") === 0 && netMode !== 0
-    function sendReaction(emoji) {
-        lastOwnReactionEmoji = emoji
-        lastOwnReactionTime = Date.now()
-        playReactionAtSeat(0, emoji)
-        GameTable.sendChat("/emoji " + emoji)
-    }
-    // the anchor: the top centre of the seat box, 6 px above; at least 200 px
-    // down, the animation rises ~200 px
-    function playReactionAtSeat(seatIdx, emoji) {
-        var s = seatBoxes.itemAt(seatIdx)
-        if (!s) return
-        reactionFx.play(emoji, s.x + s.width / 2, Math.max(s.y - 6, 200))
-    }
-    Connections {
-        target: GameTable
-        function onReactionReceived(playerName, emoji) {
-            if (!table.reactionsEnabled) return
-            var idx = -1
-            for (var i = 0; i < table.players.length; i++)
-                if (table.players[i] && table.players[i].name !== "" && table.players[i].name === playerName) { idx = i; break }
-            if (idx <= 0 && emoji === table.lastOwnReactionEmoji && Date.now() - table.lastOwnReactionTime < 3000)
-                return
-            if (idx < 0) {
-                // the sender is not seated (a spectator): above the board
-                reactionFx.play(emoji, canvas.width / 2, 154 + canvas.dBoard + canvas.oy(0.5) - 40)
-                return
-            }
-            table.playReactionAtSeat(idx, emoji)
+    // ---- emoji reactions (gameTableImpl::playReactionAnimation), shared with
+    // the modern layout. The anchor: the top centre of the seat box, 6 px
+    // above; at least 200 px down, the animation rises ~200 px. A sender who is
+    // not seated (a spectator): above the board.
+    Shared.EmojiReactions {
+        id: emojiReactions
+        networkGame: table.netMode !== 0
+        onPlay: (seatIndex, emoji) => {
+            var s = seatBoxes.itemAt(seatIndex)
+            if (s) reactionFx.play(emoji, s.x + s.width / 2, Math.max(s.y - 6, 200))
+            else if (seatIndex < 0) reactionFx.play(emoji, canvas.width / 2, 154 + canvas.dBoard + canvas.oy(0.5) - 40)
         }
     }
 
@@ -948,20 +905,33 @@ ApplicationWindow {
                                          + "/" + s + "/" + encodeURIComponent(GameTable.winningHandText) : ""
             }
         }
-        BoardText { x: 212 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 144; height: table.sdLayout ? 20 : 32; font.pixelSize: C.tf.bigBoard; color: table.st.BoardBigTextColor || "#669900"
-                    horizontalAlignment: Text.AlignHCenter; text: table.potBlinkHidden ? "" : table.str.pot }
-        BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.total + ":" }
-        BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 11 : 16; text: L.amount(GameTable.pot) }
-        BoardText { x: 212 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 74; height: table.sdLayout ? 10 : 16; horizontalAlignment: Text.AlignRight; text: table.str.bets + ":" }
-        BoardText { x: 289 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 90; height: table.sdLayout ? 10 : 16; text: L.amount(GameTable.totalPot - GameTable.pot) }
-
-        BoardText { x: 670 + canvas.ox(0.5); y: 155 + canvas.dBoard + canvas.oy(0.5); width: 142; height: table.sdLayout ? 20 : 32; font.pixelSize: C.tf.bigBoard; color: table.st.BoardBigTextColor || "#669900"
-                    horizontalAlignment: Text.AlignHCenter
-                    text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
-        BoardText { x: 670 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 70; height: table.sdLayout ? 11 : 16; horizontalAlignment: Text.AlignRight; text: table.str.game + ":" }
-        BoardText { x: 743 + canvas.ox(0.5); y: (table.sdLayout ? 175 : 187) + canvas.dBoard + canvas.oy(0.5); width: 69; height: table.sdLayout ? 11 : 16; text: GameTable.gameId }
-        BoardText { x: 670 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 70; height: table.sdLayout ? 10 : 16; horizontalAlignment: Text.AlignRight; text: table.str.hand + ":" }
-        BoardText { x: 743 + canvas.ox(0.5); y: (table.sdLayout ? 188 : 205) + canvas.dBoard + canvas.oy(0.5); width: 69; height: table.sdLayout ? 10 : 16; text: GameTable.handNumber }
+        component BoardTitle: BoardText {
+            y: 155; height: table.sdLayout ? 20 : 32
+            font.pixelSize: C.tf.bigBoard; color: table.st.BoardBigTextColor || "#669900"
+            horizontalAlignment: Text.AlignHCenter
+        }
+        // "Total: $100" / "Game: 3": row 0 or 1 below the title
+        component BoardLine: Item {
+            property int row: 0
+            property string label
+            property string value
+            property int labelWidth
+            property int valueWidth
+            y: (table.sdLayout ? [175, 188] : [187, 205])[row]
+            height: table.sdLayout ? [11, 10][row] : 16
+            BoardText { width: parent.labelWidth; height: parent.height; horizontalAlignment: Text.AlignRight; text: parent.label + ":" }
+            BoardText { x: parent.labelWidth + 3; width: parent.valueWidth; height: parent.height; text: parent.value }
+        }
+        Item {
+            x: canvas.ox(0.5); y: canvas.dBoard + canvas.oy(0.5)
+            BoardTitle { x: 212; width: 144; text: table.potBlinkHidden ? "" : table.str.pot }
+            BoardLine { x: 212; labelWidth: 74; valueWidth: 90; label: table.str.total; value: L.amount(GameTable.pot) }
+            BoardLine { x: 212; labelWidth: 74; valueWidth: 90; row: 1; label: table.str.bets; value: L.amount(GameTable.totalPot - GameTable.pot) }
+            BoardTitle { x: 670; width: 142
+                         text: ({ "Preflop": table.str.preflop, "Flop": table.str.flop, "Turn": table.str.turn, "River": table.str.river })[GameTable.phaseText] || "" }
+            BoardLine { x: 670; labelWidth: 70; valueWidth: 69; label: table.str.game; value: GameTable.gameId }
+            BoardLine { x: 670; labelWidth: 70; valueWidth: 69; row: 1; label: table.str.hand; value: GameTable.handNumber }
+        }
 
         Repeater {
             id: boardSlots
@@ -1048,15 +1018,15 @@ ApplicationWindow {
                             color: table.st.ChatLogBgColor || "#1D3B00"
                             Rectangle { width: parent.width; height: 2 * chatInput.k; color: table.st.TabWidgetBorderColor || "#286400" }
                         }
-                        onAccepted: { if (text.trim() !== "") { GameTable.sendChat(text); tableChatTools.sent(text) } text = "" }
+                        onAccepted: { var line = tableChatTools.take(); if (line !== "") GameTable.sendChat(line) }
                         WTextMenuArea { target: chatInput }
                         Keys.onPressed: (event) => tableChatTools.handleKey(event)
                         // ChatTools' emoji action and the table's reaction action
                         ChatEmojiTools {
                             id: tableChatTools
                             historyEdit: tableChatLog.textEdit
-                            reactions: table.reactionsEnabled
-                            onReactionPicked: (emoji) => table.sendReaction(emoji)
+                            reactions: emojiReactions.enabled
+                            onReactionPicked: (emoji) => emojiReactions.send(emoji)
                             input: chatInput
                             renderScale: chatInput.k
                             nickList: table.players.filter(function(p) { return p && p.name !== "" })
@@ -1125,25 +1095,26 @@ ApplicationWindow {
             }
             onValueModified: { betSlider.value = value; table.syncButtonFromSpin() }
             onValueChanged: table.syncButtonFromSpin()
-            Shared.BetWheel {
-                amount: betSpin.value
-                minimum: betSlider.from
-                maximum: table.acts.sliderEnabled ? betSlider.to : 0
-                bigBlind: GameTable ? GameTable.bigBlind : 0
-                onStepped: (v) => table.wheelBet(v)
-            }
+            TableBetWheel { }
         }
-        ActionButton {
+        // fold, check/call, bet/raise, all-in: executed on the own turn, a
+        // checkable pre-action while others act
+        component TableActionButton: ActionButton {
+            property int fKey: 0        // 1-4, or the other way round
+            x: 428 + canvas.ox(0.5); width: 168; height: 43
+            fKeyText: text !== "" ? "F" + (table.fKeysReversed ? 5 - fKey : fKey) : ""
+            checkable: table.buttonsCheckable
+            styleMode: table.buttonsCheckable ? 2 : (table.acts.allIn === table.str.allIn ? 0 : 1)
+            onCheckedChanged: if (checked) table.preChecked(this)
+        }
+        TableActionButton {
             id: allInBtn
             objectName: "pushButton_AllIn"
             x: 501 + canvas.ox(0.5); y: 399 + canvas.dControls + canvas.ey; width: 95; height: 25
             kind: "AllIn"
             text: table.acts.allIn
-            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F1" : "F4") : ""
-            checkable: table.buttonsCheckable
-            styleMode: table.buttonsCheckable ? 2 : (text === table.str.allIn ? 0 : 1)
+            fKey: 4
             onClicked: if (!checkable) table.doAllIn()
-            onCheckedChanged: if (checked) table.preChecked(this)
         }
         GreenSlider {
             id: betSlider
@@ -1152,13 +1123,7 @@ ApplicationWindow {
             enabled: table.acts.sliderEnabled
             stepSize: 10
             onMoved: table.syncSpinFromSlider()
-            Shared.BetWheel {
-                amount: betSpin.value
-                minimum: betSlider.from
-                maximum: table.acts.sliderEnabled ? betSlider.to : 0
-                bigBlind: GameTable ? GameTable.bigBlind : 0
-                onStepped: (v) => table.wheelBet(v)
-            }
+            TableBetWheel { }
         }
         Row {
             x: 430 + canvas.ox(0.5); y: 441 + canvas.dControls + canvas.ey
@@ -1188,41 +1153,33 @@ ApplicationWindow {
                 }
             }
         }
-        ActionButton {
+        TableActionButton {
             id: betRaiseBtn
             objectName: "pushButton_BetRaise"
-            x: 428 + canvas.ox(0.5); y: 464 + canvas.dControls + canvas.ey; width: 168; height: 43
+            y: 464 + canvas.dControls + canvas.ey
             kind: "BetRaise"
             text: table.acts.betRaise
-            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F2" : "F3") : ""
+            fKey: 3
             checkable: table.buttonsCheckable && !(ClassicTable.handState().fullBetRule)
-            styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
             onClicked: if (!checkable) table.doBetRaise()
-            onCheckedChanged: if (checked) table.preChecked(this)
         }
-        ActionButton {
+        TableActionButton {
             id: callCheckBtn
             objectName: "pushButton_CallCheck"
-            x: 428 + canvas.ox(0.5); y: 508 + canvas.dControls + canvas.ey; width: 168; height: 43
+            y: 508 + canvas.dControls + canvas.ey
             kind: "CheckCall"
             text: table.acts.callCheck
-            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F3" : "F2") : ""
-            checkable: table.buttonsCheckable
-            styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
+            fKey: 2
             onClicked: if (!checkable) table.doCallCheck()
-            onCheckedChanged: if (checked) table.preChecked(this)
         }
-        ActionButton {
+        TableActionButton {
             id: foldBtn
             objectName: "pushButton_Fold"
-            x: 428 + canvas.ox(0.5); y: 552 + canvas.dControls + canvas.ey; width: 168; height: 43
+            y: 552 + canvas.dControls + canvas.ey
             kind: "Fold"
             text: table.acts.fold
-            fKeyText: text !== "" ? (table.cfg("AlternateFKeysUserActionMode") ? "F4" : "F1") : ""
-            checkable: table.buttonsCheckable
-            styleMode: table.buttonsCheckable ? 2 : (allInBtn.text === table.str.allIn ? 0 : 1)
+            fKey: 1
             onClicked: if (!checkable) table.doFold()
-            onCheckedChanged: if (checked) table.preChecked(this)
         }
 
         // ---- right tool box (Log / Away / Chance, speed, break) --------------

@@ -196,85 +196,32 @@ Item {
 
     // ── The preselection: note an action before your own turn ──
     property string preAction: ""        // "", "fold", "call", "raise", "allin"
-    // The preselection release: false after your own turn / at the end of a round (postflop:
-    // locked until the reveal animation is through, see onBoardDealingChanged),
-    // true at the start of a round, on your own turn or on an opponent action.
-    property bool preSelectEnabled: true
-    // The round transition lock: true from the last action of a betting round on
-    // (the signal bettingRoundEnded from the GameHandler) until the next round starts with
-    // fresh values (roundValuesReady), it is my turn again or
-    // a new hand begins. While it is true the action buttons are inactive and
-    // no longer carry stale call/raise amounts (see actionsArmed). Exactly
-    // the behaviour that was asked for: the last player acts → the buttons are reset
-    // + deactivated immediately → the next round → active again with new values.
-    property bool roundEnded: false
-    // Are new community cards currently being revealed? It is fed from GamePage by
-    // CommunityCards.dealing. While it is true, NO action is possible
-    // (actionsArmed gates on it) – exactly the requirement: during reveal
-    // animations the buttons are locked. As soon as the animation is through,
-    // onBoardDealingChanged releases the preselection (= the start of a round).
-    property bool boardDealing: false
-    onBoardDealingChanged: {
-        if (!actionBar.boardDealing)
-            actionBar.preSelectEnabled = true   // The revealing is finished → the round is running → the preselection is free
-    }
+    // When an action may be noted, shared with the classic table. boardDealing:
+    // new community cards are being revealed, fed from GamePage by
+    // CommunityCards.dealing.
+    property alias boardDealing: lock.boardDealing
+    PreActionLock { id: lock }
     // A reset on a hand change or the showdown
     property int lastHandNumber: -1
+    function resetPreparedAction() {
+        preAction = ""
+        raiseAmount = 0
+    }
     Connections {
         target: GameTable
         function onHandNumberChanged() {
-            if (GameTable && GameTable.handNumber !== actionBar.lastHandNumber) {
-                actionBar.preAction = ""
-                actionBar.preSelectEnabled = true   // a new hand → release the preselection
-                actionBar.roundEnded = false        // a new hand → release the round lock
-                actionBar.raiseAmount = 0
+            if (GameTable.handNumber !== actionBar.lastHandNumber) {
+                actionBar.resetPreparedAction()
                 actionBar.lastHandNumber = GameTable.handNumber
-                // console.log("[ACTDBG] Reset: Neue Hand " + actionBar.lastHandNumber)
             }
         }
-        function onBettingRoundEnded() {
-            // The last action of the betting round has happened → reset the buttons IMMEDIATELY
-            // and lock them: discard the preselection, clear the prepared raise and set the
-            // transition lock. Only the next round (roundValuesReady),
-            // the next turn of your own or a new hand lifts it again.
-            actionBar.preAction = ""
-            actionBar.preSelectEnabled = false
-            actionBar.raiseAmount = 0
-            actionBar.roundEnded = true
-            // console.log("[ACTDBG] reset (end of round): buttons locked until the next round")
-        }
-        function onPhaseTextChanged() {
-            if (!GameTable) return
-            // phaseText is always preflop/flop/turn/river (never "showdown" – that is
-            // signalled by showdownActive, see onShowdownActiveChanged). Every
-            // phase change = a round boundary: reset the preselection/values.
-            actionBar.preAction = ""
-            actionBar.raiseAmount = 0
-            if (GameTable.phaseText === "Preflop") {
-                // Preflop has no board reveal animation → the preselection is free immediately.
-                actionBar.preSelectEnabled = true
-            } else {
-                // Flop/turn/river: locked until the card reveal animation is
-                // through; onBoardDealingChanged releases it afterwards.
-                actionBar.preSelectEnabled = false
-            }
-            // console.log("[ACTDBG] Rundenwechsel →", GameTable.phaseText)
-        }
-        function onShowdownActiveChanged() {
-            // The showdown begins → reset everything, so that no stale
-            // values/marks stick into the result display:
-            //  • discard the noted action,
-            //  • lock the preselection (that way the buttons stay inactive even if
-            //    inShowdown wobbles briefly – armed = … && preSelectEnabled),
-            //  • clear the prepared raise amount. At the start of a round
-            //    syncRaiseAmount() fills it anew from the new min/max values.
-            if (GameTable && GameTable.showdownActive) {
-                actionBar.preAction = ""
-                actionBar.preSelectEnabled = false
-                actionBar.raiseAmount = 0
-                // console.log("[ACTDBG] Reset (preAction/preSelect/raiseAmount): Showdown")
-            }
-        }
+        // The last action of the betting round has happened, every phase change
+        // is a round boundary, and no stale values may stick into the result
+        // display. At the start of a round syncRaiseAmount() fills the amount
+        // anew from the new min/max values.
+        function onBettingRoundEnded() { actionBar.resetPreparedAction() }
+        function onPhaseTextChanged() { actionBar.resetPreparedAction() }
+        function onShowdownActiveChanged() { if (GameTable.showdownActive) actionBar.resetPreparedAction() }
     }
     property int preCallAmount: -1        // the callAmount at the time of the preselection
     // The game mode: 0 = manual, 1 = auto check/call, 2 = auto check/fold.
@@ -291,12 +238,6 @@ Item {
     // inside your own turn window → a server timeout with the default action).
     readonly property bool awaitingMyAction: GameTable !== null && GameTable.awaitingMyAction
 
-    // The showdown/result display (post-river until the next hand): the
-    // action buttons have to be deactivated ALWAYS, otherwise you click prematurely
-    // for the next round. A gate of its own, because `armed` could become active via myTurnNow
-    // past canAct as well (a stale m_myTurn).
-    readonly property bool inShowdown: GameTable !== null && GameTable.showdownActive
-
     // Local game with "pause between hands": the result stays on the table, and
     // instead of fold/call/raise a single button starts the next hand.
     readonly property bool waitingForNextHand: GameTable !== null && GameTable.waitingForNextHand
@@ -306,10 +247,10 @@ Item {
     // showdown or while new community cards are being revealed
     // (boardDealing). The button captions hang off it: only while it is active
     // are amounts shown, otherwise neutral labels (reset values).
-    readonly property bool actionsArmed: !inShowdown && !boardDealing && !roundEnded
+    readonly property bool actionsArmed: lock.roundOpen
         && ((GameTable !== null && GameTable.myTurn)
             || awaitingMyAction
-            || (canAct && preSelectEnabled))
+            || (canAct && lock.preSelectEnabled))
 
     // A compact action bar only on real mobile devices with little
     // vertical room (phone landscape). On the desktop the buttons stay
@@ -343,7 +284,7 @@ Item {
         // again via onRefreshActionTriggered (callAmount > 0). If a
         // check/call is discarded, onActionRejected lifts the lock immediately
         // again – it is still my turn after all.
-        actionBar.preSelectEnabled = false
+        lock.close()
         if (which === "fold")       { GameTable.fold();  return true }
         if (which === "call")       return GameTable.call(expectedCall === undefined
                                                           ? GameTable.callAmount : expectedCall)
@@ -470,16 +411,14 @@ Item {
 
     // Prepare the raise value, execute the preselection or discard it on changes
     Connections {
-        target: GameTable
+        target: lock          // GameTable, after the lock has followed
         function onAwaitingMyActionChanged() {
             // The authoritative turn window edge from the engine. It unlocks exactly
             // like onMyTurnChanged – but also when myTurn was not set in the
             // first place or was cleared again right away. That way no
-            // leftover roundEnded/preSelectEnabled=false can block a running
+            // leftover of the round lock (PreActionLock) can block a running
             // turn window any more.
             if (!GameTable.awaitingMyAction) return
-            actionBar.preSelectEnabled = true
-            actionBar.roundEnded = false
             actionBar.syncRaiseAmount()
             // A safety net: execute a preselection set before the turn in case
             // onMeInActionTriggered fails to appear. A double execution is harmless –
@@ -492,12 +431,7 @@ Item {
             }
         }
         function onMyTurnChanged() {
-            // Your own turn begins → always release the preselection.
             // The execution of the noted/automatic action is in onMeInActionTriggered.
-            if (GameTable.myTurn) {
-                actionBar.preSelectEnabled = true
-                actionBar.roundEnded = false   // my turn → release the round lock
-            }
             actionBar.syncRaiseAmount()
             // The setting "focus into the bet field on your own turn" (the config key
             // EnableBetInputFocusSwitch): focus the input field, provided a
@@ -512,8 +446,6 @@ Item {
                 raiseAmountInput.focusAndSelectAll()
         }
         function onMeInActionTriggered() {
-            // My turn is settled → lift a round lock that may still be active.
-            actionBar.roundEnded = false
             // As meInAction() in the widgets client: execute the remembered
             // or automatic action EXACTLY HERE. This callback arrives reliably on
             // every turn of your own (even if m_myTurn was already true)
@@ -547,43 +479,11 @@ Item {
                 actionBar.preAction = ""
                 actionBar.runPreAction(a)
             }
-            // After your own turn: lock the preselection until an opponent action or a round change
-            actionBar.preSelectEnabled = false
         }
-        function onRoundValuesReady() {
-            // The values after a round change are correct now (after computeCallAndRaiseAmounts()).
-            // Preflop has no board reveal animation → the preselection is free immediately.
-            // Postflop it stays locked until the reveal animation is through
-            // (onBoardDealingChanged), so that no action is possible during
-            // the revealing.
-            // Fresh values of the new round are available → release the round lock.
-            actionBar.roundEnded = false
-            if (GameTable && GameTable.phaseText === "Preflop")
-                actionBar.preSelectEnabled = true
-        }
+    }
+    Connections {
+        target: GameTable
         function onRefreshActionTriggered() {
-            // Only release the preselection again if I REALLY am still allowed to
-            // act (GameTable.canAct). Otherwise an opponent action would reactivate
-            // the buttons with stale values although I am out:
-            //   • after my own all-in (canAct=false: no cash/action=ALLIN),
-            //   • in the round end window (canAct=false: roundClosed, see the C++ fix),
-            //   • after a fold.
-            // With a real (re-)raise that I should be able to react to, canAct is
-            // true by contrast (prevPlayerId != 0, the round is open) → the preselection is free.
-            if (GameTable.callAmount > 0 && !GameTable.myTurn && GameTable.canAct) {
-                // An opponent has bet/raised → release the preselection.
-                // callAmountChanged alone is not suitable: it fires after
-                // your own action as well (onRefreshSet/Pot/Cash) with stale values.
-                // Another raise beyond the amount I have already matched
-                // (callAmount > 0) ⇒ I have to decide again → release the
-                // preselection again, even if I have already acted in this round
-                // (and preSelectEnabled was set to false in fireAction).
-                // Pure calls/checks of the opponents leave callAmount at 0 and do NOT
-                // lift the lock – so the buttons stay locked after my turn
-                // until there really is a (re-)raise or the round starts.
-                actionBar.preSelectEnabled = true
-                actionBar.roundEnded = false
-            }
             // Safety: a noted call only lapses on a REAL
             // opponent action (FOLD/CHECK/CALL/BET/RAISE/ALLIN) that has changed the call
             // amount. refreshActionTriggered fires
@@ -597,9 +497,6 @@ Item {
                 actionBar.preAction = ""
         }
         function onCallAmountChanged() {
-            // NO preSelectEnabled=true here: callAmountChanged fires on
-            // every computeCallAndRaiseAmounts() call (onRefreshSet/Pot/Cash)
-            // with stale values as well → only release it in onRefreshActionTriggered.
             // We deliberately do NOT run the pre-action safety check
             // here any more but in onRefreshActionTriggered (see above) —
             // otherwise blind posts (callAmount 0→SB→BB) deleted every
@@ -642,14 +539,13 @@ Item {
             // demands more than stood on the button (an opponent has bet/raised/gone
             // all-in). NOTHING was sent – it is still my turn:
             //  • discard the preselection (it meant a different amount),
-            //  • release the buttons again (fireAction had locked them),
+            //  • the buttons are released again (PreActionLock),
             //  • lock the call button briefly (AccidentallyCallBlocker), so that
             //    a second click that is already on its way does not call the
             //    new, higher amount after all.
             // Auto check/fold folds on its own after the rejection (runAutoAction),
             // auto check/call deliberately calls any amount (−1) and is never rejected.
             actionBar.preAction = ""
-            actionBar.preSelectEnabled = true
             if (actionBar.accidentalCallBlockerEnabled) {
                 actionBar.callBlocked = true
                 callBlockTimer.restart()
