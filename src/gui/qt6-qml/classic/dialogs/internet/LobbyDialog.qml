@@ -938,4 +938,5 @@ ApplicationWindow {
     }
 
     WMessageBox { id: msg }
+    ConnectionStalledBanner { }
 }

@@ -790,6 +790,7 @@ ApplicationWindow {
     }
 
     onClosing: function(close) { close.accepted = false; table.askClose(false) }
+    ConnectionStalledBanner { }
 
     // F-keys (keyPressEvent, AlternateFKeysUserActionMode 0)
     Shortcut { sequence: "F1"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(allInBtn) : table.press(foldBtn) }

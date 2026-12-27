@@ -127,4 +127,5 @@ WDialog {
         onClicked: dlg.reject()
     }
     WMessageBox { id: msg }
+    ConnectionStalledBanner { }
 }
