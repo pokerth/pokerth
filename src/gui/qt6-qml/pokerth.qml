@@ -1538,8 +1538,15 @@ ApplicationWindow {
             // login page directly, so that another login costs only one tap.
             // After a failed reconnect the login page already lies
             // on top – then do not rebuild it again.
-            if (!afterReconnect) {
+            // A network (LAN) game has no login: stay on the StartPage and end the
+            // session (and the own server), as in the classic layout.
+            const networkGame = Lobby.isNetworkSession()
+            if (!afterReconnect)
                 mainStackView.pop(null)
+            if (networkGame) {
+                Lobby.leaveServer()
+                NetworkGame.stopHosting()
+            } else if (!afterReconnect) {
                 mainStackView.push("pages/ServerConnectionDialog.qml")
             }
             connectionLostPopup.open()

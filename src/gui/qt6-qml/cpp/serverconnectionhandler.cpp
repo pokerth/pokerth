@@ -413,7 +413,10 @@ void ServerConnectionHandler::onNetClientError(int errorID, int osErrorID)
 	// ERR_SOCK_CONNECT_FAILED is often a TLS handshake issue that succeeds on retry.
 	// Only while establishing the connection: after the login the automatic
 	// reconnect below takes over, otherwise both mechanisms would run against each other.
-	if (errorID == ERR_SOCK_CONNECT_FAILED && !m_loggedIn && m_retryCount < 1 && !m_pendingUsername.isEmpty()) {
+	// Only for the internet client: the credentials outlive their session, so they
+	// may still be set when a network (LAN) game cannot be reached.
+	if (errorID == ERR_SOCK_CONNECT_FAILED && !m_loggedIn && m_retryCount < 1 && !m_pendingUsername.isEmpty()
+			&& m_session && m_session->getGameType() == Session::GAME_TYPE_INTERNET) {
 		m_retryCount++;
 		const int scheduledRetryCount = m_retryCount;
 		updateProgress(15, tr("Connection failed, retrying..."));
@@ -556,8 +559,9 @@ bool ServerConnectionHandler::scheduleAutoReconnect(int errorID)
 	// are credentials for the silent re-login available, and only there is
 	// startInternetClient() the right way back. A LAN join or
 	// a self-hosted game runs via the NetworkGameHandler and would
-	// otherwise wrongly be reconnected against the internet server.
-	if (m_pendingUsername.isEmpty())
+	// otherwise wrongly be reconnected against the internet server. The
+	// credentials alone do not tell: they outlive the internet session.
+	if (m_pendingUsername.isEmpty() || m_session->getGameType() != Session::GAME_TYPE_INTERNET)
 		return false;
 	if (!isRecoverableTransportError(errorID))
 		return false;

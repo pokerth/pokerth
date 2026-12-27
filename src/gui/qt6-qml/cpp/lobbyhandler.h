@@ -342,6 +342,8 @@ public:
 	Q_INVOKABLE QString currentGameName() const;
 	// Connected to the internet server (pokerth.net), not to a LAN server.
 	Q_INVOKABLE bool isInternetSession() const;
+	// A network (LAN) game, joined or hosted.
+	Q_INVOKABLE bool isNetworkSession() const;
 	int playerListFilterMode() const
 	{
 		return m_playerListFilterMode;

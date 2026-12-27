@@ -2799,6 +2799,11 @@ bool LobbyHandler::isInternetSession() const
 	return m_session && m_session->getGameType() == Session::GAME_TYPE_INTERNET;
 }
 
+bool LobbyHandler::isNetworkSession() const
+{
+	return m_session && m_session->getGameType() == Session::GAME_TYPE_NETWORK;
+}
+
 void LobbyHandler::startGame(bool fillWithCpu)
 {
 	if (!m_session)
