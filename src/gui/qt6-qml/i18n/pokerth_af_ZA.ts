@@ -9919,4 +9919,15 @@ and go back to the lobby?</source>
         <translation>Moenie hierdie boodskap weer wys nie.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Kies &apos;n bediener</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Kanselleer</translation>
+    </message>
+</context>
 </TS>

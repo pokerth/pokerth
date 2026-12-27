@@ -7436,4 +7436,15 @@ ve lobiye dönmek istiyor musunuz?</translation>
         <translation>MesajYazısı</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Bir sunucu seçin</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>İptal</translation>
+    </message>
+</context>
 </TS>

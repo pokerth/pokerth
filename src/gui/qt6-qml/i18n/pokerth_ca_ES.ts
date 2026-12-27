@@ -9415,4 +9415,15 @@ i tornar a la sala?</translation>
         <translation>No mostris més aquest missatge.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Tria un servidor</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancel·la</translation>
+    </message>
+</context>
 </TS>

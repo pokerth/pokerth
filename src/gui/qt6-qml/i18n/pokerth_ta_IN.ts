@@ -7847,4 +7847,15 @@ and go back to the lobby?</source>
         <translation>செய்தியுரை</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>ஒரு சேவையகத்தைத் தேர்ந்தெடுக்கவும்</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
 </TS>

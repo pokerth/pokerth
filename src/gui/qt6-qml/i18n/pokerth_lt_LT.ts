@@ -8285,4 +8285,15 @@ ir grįžti į fojė?</translation>
         <translation>Daugiau neberodyti šio pranešimo.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Pasirinkite serverį</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Atšaukti</translation>
+    </message>
+</context>
 </TS>

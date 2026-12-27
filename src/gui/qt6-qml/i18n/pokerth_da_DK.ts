@@ -7750,4 +7750,15 @@ og gå tilbage til lobby&apos;en?</translation>
         <translation>BeskedTekst</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Vælg en server</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuller</translation>
+    </message>
+</context>
 </TS>

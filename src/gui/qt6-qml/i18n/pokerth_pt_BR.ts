@@ -10103,4 +10103,15 @@ Você realmente deseja sair do jogo?</translation>
         <translation>Não mostrar está mesagem novamente.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Escolha um servidor</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
 </TS>

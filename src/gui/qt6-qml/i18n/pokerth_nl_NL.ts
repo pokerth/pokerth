@@ -8271,4 +8271,15 @@ en teruggaan naar de lobby?</translation>
         <translation>Dit bericht niet opnieuw weergeven.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Kies een server</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuleren</translation>
+    </message>
+</context>
 </TS>

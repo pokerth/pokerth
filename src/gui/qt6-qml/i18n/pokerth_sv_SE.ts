@@ -10151,4 +10151,15 @@ Vill du verkligen lämna spelet?</translation>
         <translation>Visa inte det här meddelandet igen.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Välj en server</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Avbryt</translation>
+    </message>
+</context>
 </TS>

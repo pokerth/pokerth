@@ -10148,4 +10148,15 @@ Voulez-vous vraiment quitter la partie ?</translation>
         <translation>Ne plus montrer ce message.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Choisir un serveur</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annuler</translation>
+    </message>
+</context>
 </TS>

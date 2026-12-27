@@ -10150,4 +10150,15 @@ Möchtest du das Spiel wirklich verlassen?</translation>
         <translation>Diese Meldung nicht mehr anzeigen.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Server auswählen</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Abbrechen</translation>
+    </message>
+</context>
 </TS>

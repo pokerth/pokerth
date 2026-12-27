@@ -5784,4 +5784,15 @@ and disconnect from the server?</source>
         <translation>Переклад</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Виберіть сервер</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Скасувати</translation>
+    </message>
+</context>
 </TS>

@@ -10175,4 +10175,15 @@ PokerTH при этом НЕ завершится.
         <translation>Больше не показывать это сообщение.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Выберите сервер</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отмена</translation>
+    </message>
+</context>
 </TS>

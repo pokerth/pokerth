@@ -8285,4 +8285,15 @@ Naozaj chcete opustiť hru?</translation>
         <translation>Túto správu už nezobrazovať.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Vyberte server</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušiť</translation>
+    </message>
+</context>
 </TS>

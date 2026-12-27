@@ -9388,4 +9388,15 @@ và quay lại phòng chờ của hệ thống không?</translation>
         <translation>Không hiển thị thông báo này nữa.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Chọn máy chủ</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Hủy bỏ</translation>
+    </message>
+</context>
 </TS>

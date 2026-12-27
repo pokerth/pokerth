@@ -10155,4 +10155,15 @@ PokerTH en sí NO se cerrará.
         <translation>No volver a mostrar este mensaje.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Elige un servidor</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+</context>
 </TS>

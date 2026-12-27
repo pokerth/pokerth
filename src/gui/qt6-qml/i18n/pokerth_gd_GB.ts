@@ -9951,4 +9951,15 @@ is tilleadh dhan lobaidh?</translation>
         <translation>Na seall an teachdaireachd seo a-rithist.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Tagh frithealaiche</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Sguir dheth</translation>
+    </message>
+</context>
 </TS>

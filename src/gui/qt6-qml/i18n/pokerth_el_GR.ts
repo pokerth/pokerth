@@ -6900,4 +6900,15 @@ Would you like to overwrite it?</source>
         <translation>MessageText</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Επιλέξτε διακομιστή</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Ακύρωση</translation>
+    </message>
+</context>
 </TS>

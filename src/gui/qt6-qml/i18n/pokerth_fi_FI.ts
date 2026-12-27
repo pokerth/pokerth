@@ -8614,4 +8614,15 @@ Haluatko todella poistua pelistä?</translation>
         <translation>Älä näytä tätä viestiä uudestaan.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Valitse palvelin</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Peruuta</translation>
+    </message>
+</context>
 </TS>

@@ -66,6 +66,7 @@ void ServerConnectionHandler::startConnection(const QString &username, const QSt
 	m_pendingPassword = password;
 	m_pendingIsGuest = isGuest;
 	m_retryCount = 0;
+	m_selectedServerId = -1;
 
 	// Manual login: a reconnect that may still be running is thereby
 	// finished, and a rejoin offer belongs to the player again from here on -
@@ -119,7 +120,9 @@ void ServerConnectionHandler::cancelConnection()
 	emit isConnectingChanged(false);
 	updateProgress(0, tr("Connection canceled"));
 
-	// TODO: Implement actual cancellation logic with Session
+	// The network thread would otherwise go on connecting (or waiting for the
+	// choice of a server) and could still end up in the lobby.
+	m_session->terminateNetworkClient();
 }
 
 bool ServerConnectionHandler::openExternalUrl(const QUrl &url) const
@@ -484,13 +487,24 @@ void ServerConnectionHandler::onServerListClear()
 
 void ServerConnectionHandler::onServerListShow()
 {
+	// A retry or an automatic reconnect goes to the server chosen before.
+	if (m_selectedServerId >= 0 && (m_retryCount > 0 || m_reconnecting)) {
+		for (const QVariant &server : std::as_const(m_serverList)) {
+			if (server.toMap().value(QStringLiteral("serverId")).toInt() == m_selectedServerId) {
+				selectServer(m_selectedServerId);
+				return;
+			}
+		}
+	}
 	emit serverSelectionRequested(m_serverList);
 }
 
 void ServerConnectionHandler::selectServer(int serverId)
 {
-	if (m_session)
-		m_session->selectServer(static_cast<unsigned>(serverId));
+	if (!m_session)
+		return;
+	m_selectedServerId = serverId;
+	m_session->selectServer(static_cast<unsigned>(serverId));
 }
 
 bool ServerConnectionHandler::isRecoverableTransportError(int errorID)

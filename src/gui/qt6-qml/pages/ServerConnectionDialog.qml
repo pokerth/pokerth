@@ -108,6 +108,7 @@ Rectangle {
 
         function onConnectionFailed(errorMessage) {
             // console.log("Connection failed:", errorMessage)
+            serverSelectPopup.dismiss()
             statusText.text = errorMessage
             statusText.color = Config.Theme.colorError
             // Couple the reading time to the message length: the detailed texts
@@ -117,10 +118,21 @@ Rectangle {
             errorResetTimer.restart()
         }
 
+        // Several servers in the server list: the connection waits for the choice.
+        function onServerSelectionRequested(servers) {
+            serverSelectPopup.openWith(servers)
+        }
+
         function onShowLobby() {
             // console.log("[NAV] onShowLobby → replace currentItem with LobbyPage.qml | depth before:", mainStackView.depth)
             mainStackView.replace(mainStackView.currentItem, "LobbyPage.qml")
         }
+    }
+
+    ServerSelectPopup {
+        id: serverSelectPopup
+        onServerSelected: (serverId) => ServerConnection.selectServer(serverId)
+        onCanceled: cancelButton.clicked()
     }
 
     Timer {

@@ -9660,4 +9660,15 @@ Vuoi davvero lasciare la partita?</translation>
         <translation>TestoMessaggio</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Scegli un server</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Annulla</translation>
+    </message>
+</context>
 </TS>

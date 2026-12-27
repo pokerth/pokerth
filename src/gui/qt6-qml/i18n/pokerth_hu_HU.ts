@@ -8218,4 +8218,15 @@ and go back to the lobby?</source>
         <translation>Nem mutasd többet ezt az üzenetet.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Válassz szervert</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Mégsem</translation>
+    </message>
+</context>
 </TS>

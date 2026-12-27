@@ -194,6 +194,7 @@ private:
 	int  m_reconnectAttempt = 0;
 	bool m_connectionStalled = false;
 	QVariantList m_serverList;
+	int m_selectedServerId = -1;  // the choice for this login, -1 = none yet
 };
 
 #endif // SERVERCONNECTIONHANDLER_H

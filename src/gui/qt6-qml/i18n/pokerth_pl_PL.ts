@@ -9595,4 +9595,15 @@ Czy naprawdę chcesz opuścić grę?</translation>
         <translation>Nie pokazuj ponownie tej informacji.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Wybierz serwer</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Anuluj</translation>
+    </message>
+</context>
 </TS>

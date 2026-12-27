@@ -6895,4 +6895,15 @@ Would you like to overwrite it?</source>
         <translation>ТекстНаСъобщението</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Изберете сървър</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Отказ</translation>
+    </message>
+</context>
 </TS>

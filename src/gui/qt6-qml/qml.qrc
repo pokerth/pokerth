@@ -74,6 +74,7 @@
         <file>components/CardImage.qml</file>
         <file>components/GameStatusBar.qml</file>
         <file>components/ConfirmPopup.qml</file>
+        <file>components/ServerSelectPopup.qml</file>
         <file>components/GlobalNoticePopup.qml</file>
         <file>components/GuideOverlay.qml</file>
         <file>components/guidecore.js</file>

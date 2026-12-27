@@ -113,6 +113,7 @@ set(QML_FILES
     components/CommunitySwitch.qml
     components/ConfigCheckBox.qml
     components/ConfirmPopup.qml
+    components/ServerSelectPopup.qml
     components/CustomButton.qml
     components/CustomCheckBox.qml
     components/CustomComboBox.qml

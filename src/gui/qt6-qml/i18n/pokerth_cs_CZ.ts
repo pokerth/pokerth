@@ -9980,4 +9980,15 @@ Opravdu chcete opustit hru?</translation>
         <translation>Tuto zprávu již nezobrazovat.</translation>
     </message>
 </context>
+<context>
+    <name>ServerSelectPopup</name>
+    <message>
+        <source>Choose a server</source>
+        <translation>Vyberte server</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Zrušit</translation>
+    </message>
+</context>
 </TS>
