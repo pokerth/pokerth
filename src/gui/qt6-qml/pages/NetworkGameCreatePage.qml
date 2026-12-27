@@ -449,6 +449,9 @@ Rectangle {
             onClicked: {
                 if (typeof ServerConnection !== "undefined" && ServerConnection)
                     ServerConnection.cancelConnection()
+                // the embedded server too, others could still join it
+                if (typeof NetworkGame !== "undefined" && NetworkGame)
+                    NetworkGame.stopHosting()
                 networkGameCreatePage.connecting = false
             }
         }

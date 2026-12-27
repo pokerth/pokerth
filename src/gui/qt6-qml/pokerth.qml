@@ -433,6 +433,10 @@ ApplicationWindow {
             ServerConnection.abortAutoReconnect()
         if (typeof Lobby !== "undefined" && Lobby)
             Lobby.leaveServer()
+        // The own network game ends with its host (as in the widgets client);
+        // the embedded server would otherwise keep running without them.
+        if (typeof NetworkGame !== "undefined" && NetworkGame)
+            NetworkGame.stopHosting()
         mainStackView.pop()
     }
 
