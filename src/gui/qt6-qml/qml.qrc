@@ -7,6 +7,7 @@
         <file>components/AppToolTip.qml</file>
         <file>components/BetChip.qml</file>
         <file>components/BlindButtonImage.qml</file>
+        <file>components/BlindsBadge.qml</file>
         <file>components/PlayerActionBadge.qml</file>
         <file>components/PlayerTimeoutBar.qml</file>
         <file>components/PlayerBetStrip.qml</file>

@@ -1459,6 +1459,10 @@
         <translation>Pokazuj oznaczenia małej i dużej ciemnej</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Pokazuj ciemne i ich następne podniesienie na pasku stanu</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Pokazuj przyciski procentu puli</translation>
@@ -9604,6 +9608,37 @@ Czy naprawdę chcesz opuścić grę?</translation>
     <message>
         <source>Cancel</source>
         <translation>Anuluj</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Ciemne: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Ciemne już nie rosną</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Następne ciemne: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Podniesienie w następnym rozdaniu</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Rozdania do podniesienia: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Czas do podniesienia: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Interwał podnoszenia ciemnych: %1 minut</translation>
     </message>
 </context>
 </TS>

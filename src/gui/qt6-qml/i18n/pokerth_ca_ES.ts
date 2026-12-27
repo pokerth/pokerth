@@ -1459,6 +1459,10 @@
         <translation>Mostra els símbols de la cega petita i la cega gran</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Mostra les cegues i la seva propera pujada a la barra d&apos;estat</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Mostra els botons de percentatge del pot</translation>
@@ -9424,6 +9428,37 @@ i tornar a la sala?</translation>
     <message>
         <source>Cancel</source>
         <translation>Cancel·la</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Cegues: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Les cegues ja no pugen més</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Properes cegues: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Pujada amb la propera mà</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Mans fins a la pujada: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Temps fins a la pujada: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Interval de pujada de cegues: %1 minuts</translation>
     </message>
 </context>
 </TS>

@@ -1459,6 +1459,10 @@
         <translation>Visa symboler för lilla och stora mörken</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Visa mörkarna och deras nästa höjning i statusfältet</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Visa knappar för procent av potten</translation>
@@ -10160,6 +10164,37 @@ Vill du verkligen lämna spelet?</translation>
     <message>
         <source>Cancel</source>
         <translation>Avbryt</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Mörkar: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Mörkarna höjs inte mer</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Nästa mörkar: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Höjning med nästa hand</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Händer till höjningen: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tid till höjningen: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Intervall för höjning av mörkar: %1 minuter</translation>
     </message>
 </context>
 </TS>

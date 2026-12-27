@@ -4,6 +4,7 @@
  *****************************************************************************/
 
 #include "gamehandler.h"
+#include "blindschedule.h"
 #include "livegamelog.h"
 #include "chattranslator.h"
 #include "chatemotes.h"
@@ -317,6 +318,7 @@ void GameHandler::setGame(boost::shared_ptr<Game> game)
 	m_gameId = m_game ? m_game->getMyGameID() : 0;
 	m_phaseText = "Preflop";
 	m_handNumber = 0;
+	resetBlinds();
 	m_myTurn = false;
 	m_myTurnWindowClosed = true;
 	m_engineTurnPointedAtMe = false;
@@ -1102,6 +1104,75 @@ void GameHandler::computeCallAndRaiseAmounts()
 	updateAwaitingMyAction();
 }
 
+void GameHandler::resetBlinds()
+{
+	m_smallBlind = 0;
+	m_nextSmallBlind = 0;
+	m_blindsHandsLeft = 0;
+	m_blindsRaiseMinutes = 0;
+	m_blindsHand = 0;
+	m_blindsSeenFromStart = true;
+	m_blindsBeforeHand = 0;
+	m_blindsHandStartSeconds = 0;
+	m_blindsRaisedSeconds = 0;
+	m_blindsRaisedBeforeHand = 0;
+	emit blindsChanged();
+}
+
+void GameHandler::updateBlinds()
+{
+	if (!m_game) return;
+	auto hand = m_game->getCurrentHand();
+	if (!hand) return;
+
+	const GameData &data = m_game->getGameData();
+	const int handNumber = hand->getMyID();
+	const int smallBlind = hand->getSmallBlind();
+	const bool byTime = data.raiseIntervalMode == RAISE_ON_MINUTES;
+
+	if (handNumber != m_blindsHand) {
+		if (m_blindsHand == 0) {
+			m_blindsSeenFromStart = handNumber <= 1;
+			m_blindsRaisedSeconds = m_blindsSeenFromStart ? 0 : -1;
+		}
+		m_blindsBeforeHand = m_smallBlind;
+		m_blindsRaisedBeforeHand = m_blindsRaisedSeconds;
+		m_blindsHandStartSeconds = m_game->getBlindsTimerSeconds();
+		m_blindsHand = handNumber;
+	}
+	// Always compared with the hand before: at the start of a hand a network
+	// client briefly has a blind of its own until the one of the server is set.
+	const bool raised = m_blindsBeforeHand > 0 && smallBlind != m_blindsBeforeHand;
+	m_blindsRaisedSeconds = raised ? m_blindsHandStartSeconds : m_blindsRaisedBeforeHand;
+
+	const auto next = BlindSchedule::nextRaise(data, smallBlind, handNumber,
+					  m_game->getStartQuantityPlayers() * m_game->getStartCash() / 2);
+	int handsLeft = 0;
+	int minutes = 0;
+	if (next.steps > 0) {
+		if (byTime)
+			minutes = data.raiseSmallBlindEveryMinutesValue * next.steps;
+		else
+			handsLeft = BlindSchedule::handsUntilRaise(data, handNumber)
+						+ (next.steps - 1) * data.raiseSmallBlindEveryHandsValue;
+	}
+	m_smallBlind = smallBlind;
+	m_nextSmallBlind = next.smallBlind;
+	m_blindsHandsLeft = handsLeft;
+	m_blindsRaiseMinutes = minutes;
+	emit blindsChanged();
+}
+
+int GameHandler::blindsSecondsLeft() const
+{
+	if (!m_game || m_blindsRaiseMinutes <= 0 || m_blindsRaisedSeconds < 0)
+		return -1;
+	// The engine counts whole minutes of the game time from the last raise.
+	const int raised = m_blindsSeenFromStart ? m_blindsRaisedSeconds / 60 * 60
+					   : m_blindsRaisedSeconds;
+	return std::max(0, raised + m_blindsRaiseMinutes * 60 - m_game->getBlindsTimerSeconds());
+}
+
 bool GameHandler::humanCanAct() const
 {
 	// As a spectator there is no seat of your own. Without this guard the function
@@ -1385,6 +1456,7 @@ void GameHandler::onRefreshGameLabels(int gameState)
 	// again (it only clamps to [min,max]). The consequence: the default raise stuck e.g. at the
 	// preflop minimum (2×BB) instead of following the BB at the flop.
 	computeCallAndRaiseAmounts();
+	updateBlinds();
 	if (phaseChanged)
 		emit phaseTextChanged();
 	if (handChanged)

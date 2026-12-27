@@ -1459,6 +1459,10 @@
         <translation>A kis és a nagy vak jelölésének megjelenítése</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>A vaktétek és következő emelésük megjelenítése az állapotsorban</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Kassza-százalék gombok megjelenítése</translation>
@@ -8227,6 +8231,37 @@ and go back to the lobby?</source>
     <message>
         <source>Cancel</source>
         <translation>Mégsem</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Vaktétek: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>A vakok már nem emelkednek</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Következő vaktétek: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Emelés a következő leosztással</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Leosztások az emelésig: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Idő az emelésig: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Vakemelés gyakorisága: %1 perc</translation>
     </message>
 </context>
 </TS>

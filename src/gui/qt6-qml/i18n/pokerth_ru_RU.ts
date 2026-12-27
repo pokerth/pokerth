@@ -1459,6 +1459,10 @@
         <translation>Показывать значки малого и большого блайнда</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Показывать блайнды и их следующее повышение в строке состояния</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Показывать кнопки процента от банка</translation>
@@ -10184,6 +10188,37 @@ PokerTH при этом НЕ завершится.
     <message>
         <source>Cancel</source>
         <translation>Отмена</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Блайнды: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Блайнды больше не повышаются</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Следующие блайнды: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Повышение со следующей раздачей</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Раздач до повышения: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Время до повышения: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Интервал повышения блайндов: %1 мин.</translation>
     </message>
 </context>
 </TS>

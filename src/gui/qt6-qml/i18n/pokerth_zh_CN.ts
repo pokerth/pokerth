@@ -1459,6 +1459,10 @@
         <translation>显示小盲注和大盲注标记</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>在状态栏显示盲注及下一次提升</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>显示底池百分比按钮</translation>
@@ -9126,6 +9130,37 @@ and go back to the lobby?</source>
     <message>
         <source>Cancel</source>
         <translation>取消</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>盲注：%1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>盲注不再提升</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>下一级盲注：%1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>下一手提升</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>距提升手数：%1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>距提升时间：%1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>盲注提升间隔：%1 分钟</translation>
     </message>
 </context>
 </TS>

@@ -57,10 +57,14 @@ Rectangle {
     AppText {
         id: tableNameLabel
         z: 1
+        // Together with the blinds: above them, in the low bar to the left of them.
+        readonly property bool besideBlinds: blindsBadge.inBar && Config.Responsive.landscapeCompact
         anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: besideBlinds ? -(blindsBadge.width + 8) / 2 : 0
         anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: blindsBadge.inBar && !besideBlinds ? -10 : 0
         // Do not stick into the pot/phase columns at the edges.
-        width: Math.min(implicitWidth, parent.width * 0.5)
+        width: Math.min(implicitWidth, parent.width * 0.5 - (besideBlinds ? blindsBadge.width + 8 : 0))
         elide: Text.ElideRight
         horizontalAlignment: Text.AlignHCenter
         visible: text !== ""
@@ -71,6 +75,26 @@ Rectangle {
         font.letterSpacing: 0.5
         readonly property bool clickable: tableStatsUrl !== ""
         font.underline: clickable && nameMouse.containsMouse
+    }
+
+    // In the middle like the table name, but never over the columns at the edges.
+    // Without enough room between them (a spectator on a phone) just below the bar.
+    BlindsBadge {
+        id: blindsBadge
+        objectName: "blindsBadge"
+        z: 3
+        readonly property real leftEdge: columns.x + freeSpace.x + 6
+        readonly property real rightEdge: columns.x + freeSpace.x + freeSpace.width - 6
+        readonly property bool belowBar: rightEdge - leftEdge < fullWidth * 0.75
+        readonly property bool inBar: visible && !belowBar
+        readonly property real centered: tableNameLabel.besideBlinds && tableNameLabel.visible
+                                         ? tableNameLabel.x + tableNameLabel.width + 8
+                                         : (parent.width - width) / 2
+        maximumWidth: belowBar ? parent.width : rightEdge - leftEdge
+        x: belowBar ? centered : Math.max(leftEdge, Math.min(centered, rightEdge - width))
+        y: belowBar ? parent.height + 2
+                    : (parent.height - height) / 2
+                      + (tableNameLabel.visible && !tableNameLabel.besideBlinds ? 9 : 0)
     }
 
     // Click area as a SIBLING of the label (not as a child of the Text) and with
@@ -108,6 +132,7 @@ Rectangle {
     }
 
     RowLayout {
+        id: columns
         anchors { fill: parent; leftMargin: 16; rightMargin: 16 }
         spacing: 0
 
@@ -148,7 +173,10 @@ Rectangle {
             }
         }
 
-        Item { Layout.fillWidth: true }
+        Item {
+            id: freeSpace
+            Layout.fillWidth: true
+        }
 
         // A clear hint that we are only spectating: otherwise the table looks
         // (apart from the missing action bar) like a normal game.

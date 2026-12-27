@@ -1459,6 +1459,10 @@
         <translation>Näytä pienen ja ison sokon merkit</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Näytä sokkopanokset ja niiden seuraava korotus tilarivillä</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Näytä potin prosenttiosuuspainikkeet</translation>
@@ -8623,6 +8627,37 @@ Haluatko todella poistua pelistä?</translation>
     <message>
         <source>Cancel</source>
         <translation>Peruuta</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Sokkopanokset: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Sokkopanokset eivät enää nouse</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Seuraavat sokkopanokset: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Korotus seuraavassa jaossa</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Jakoja korotukseen: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Aikaa korotukseen: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Sokkopanosten korotusväli: %1 minuuttia</translation>
     </message>
 </context>
 </TS>

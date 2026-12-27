@@ -1459,6 +1459,10 @@
         <translation>Amosar os símbolos das apostas obrigatorias pequena e grande</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Amosar as apostas obrigatorias e a súa próxima subida na barra de estado</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Amosar os botóns de porcentaxe do bote</translation>
@@ -9989,6 +9993,37 @@ and go back to the lobby?</source>
     <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Apostas obrigatorias: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>As apostas obrigatorias xa non soben máis</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Próximas apostas obrigatorias: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Subida coa próxima man</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Mans ata a subida: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tempo ata a subida: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Intervalo de subida das apostas obrigatorias: %1 minutos</translation>
     </message>
 </context>
 </TS>

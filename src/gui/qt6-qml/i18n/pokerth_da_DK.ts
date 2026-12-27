@@ -1459,6 +1459,10 @@
         <translation>Vis symboler for lille og stor blind</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Vis blinds og deres næste forhøjelse i statuslinjen</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Vis knapper for procent af puljen</translation>
@@ -7759,6 +7763,37 @@ og gå tilbage til lobby&apos;en?</translation>
     <message>
         <source>Cancel</source>
         <translation>Annuller</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blinds: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Blinds stiger ikke mere</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Næste blinds: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Forhøjelse med næste hånd</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Hænder til forhøjelsen: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tid til forhøjelsen: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Interval for forhøjelse af blinds: %1 minutter</translation>
     </message>
 </context>
 </TS>

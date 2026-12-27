@@ -25,6 +25,7 @@ set(POKERTH_QML_CLIENT_SRC ../../pokerth.cpp
     cpp/serverconnectionhandler.cpp
     cpp/lobbyhandler.cpp
     cpp/gamehandler.cpp
+    cpp/blindschedule.h
     cpp/livegamelog.h
     cpp/chattranslator.cpp
     cpp/texttranslator.cpp
@@ -104,6 +105,7 @@ set(QML_FILES
     components/SafeAreaInsets.qml
     components/BetChip.qml
     components/BlindButtonImage.qml
+    components/BlindsBadge.qml
     components/BrandHeader.qml
     components/CardImage.qml
     components/ChatBox.qml

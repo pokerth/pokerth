@@ -202,6 +202,13 @@ Rectangle {
                         configKey: "ShowBlindButtons"
                     }
 
+                    AppCheckBox {
+                        objectName: "showBlindsBadgeCheckbox"
+                        text: qsTr("Show the blinds and their next raise in the status bar")
+                        checked: Config.Parameters.showBlindsBadge
+                        onCheckedChanged: Config.Parameters.showBlindsBadge = checked
+                    }
+
                     ConfigCheckBox {
                         objectName: "showPotPercentButtonsCheckbox"
                         text: qsTr("Show pot percent buttons")

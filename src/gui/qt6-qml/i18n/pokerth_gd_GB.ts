@@ -1459,6 +1459,10 @@
         <translation>Seall samhlaidhean airson a&apos; bhlind bhig is mhòir</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Seall na blinds agus an ath àrdachadh aca air bàr na staide</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Seall putanan ceudad na poite</translation>
@@ -9960,6 +9964,37 @@ is tilleadh dhan lobaidh?</translation>
     <message>
         <source>Cancel</source>
         <translation>Sguir dheth</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blinds: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Chan èirich na blinds tuilleadh</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Na h-ath bhlinds: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Àrdachadh leis an ath làimh</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Làmhan gus an àrdachadh: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Ùine gus an àrdachadh: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Eadaramh àrdachadh nam blinds: %1 mionaidean</translation>
     </message>
 </context>
 </TS>

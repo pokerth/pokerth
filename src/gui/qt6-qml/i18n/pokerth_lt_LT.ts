@@ -1459,6 +1459,10 @@
         <translation>Rodyti mažojo ir didžiojo blaindo žymes</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Rodyti blaindus ir kitą jų didinimą būsenos juostoje</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Rodyti banko procentų mygtukus</translation>
@@ -8294,6 +8298,37 @@ ir grįžti į fojė?</translation>
     <message>
         <source>Cancel</source>
         <translation>Atšaukti</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blaindai: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Blaindai daugiau nebedidėja</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Kiti blaindai: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Didinimas su kitu dalijimu</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Dalijimų iki didinimo: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Laikas iki didinimo: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Blaindų didinimo intervalas: %1 minučių</translation>
     </message>
 </context>
 </TS>

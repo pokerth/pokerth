@@ -1459,6 +1459,10 @@
         <translation>Mostra i simboli di buio piccolo e buio grande</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Mostra i blind e il loro prossimo aumento nella barra di stato</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Mostra i pulsanti percentuale del piatto</translation>
@@ -9669,6 +9673,37 @@ Vuoi davvero lasciare la partita?</translation>
     <message>
         <source>Cancel</source>
         <translation>Annulla</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blind: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>I blind non aumentano più</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Prossimi blind: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Aumento con la prossima mano</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Mani all&apos;aumento: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tempo all&apos;aumento: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Intervallo aumento buio: %1 minuti</translation>
     </message>
 </context>
 </TS>

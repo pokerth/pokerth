@@ -126,6 +126,17 @@ public:
 		return currentHandID;
 	}
 
+	const GameData &getGameData() const
+	{
+		return myGameData;
+	}
+
+	// Seconds since the start of the game, as used for raising the blinds.
+	int getBlindsTimerSeconds() const
+	{
+		return static_cast<int>(blindsTimer.elapsed().total_seconds());
+	}
+
 	unsigned getDealerPosition() const
 	{
 		return dealerPosition;

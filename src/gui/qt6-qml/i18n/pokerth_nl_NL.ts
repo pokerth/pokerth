@@ -1459,6 +1459,10 @@
         <translation>Symbolen voor kleine en grote blind tonen</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Blinds en hun volgende verhoging in de statusbalk tonen</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Knoppen voor potpercentage tonen</translation>
@@ -8280,6 +8284,37 @@ en teruggaan naar de lobby?</translation>
     <message>
         <source>Cancel</source>
         <translation>Annuleren</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blinds: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>De blinds stijgen niet meer</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Volgende blinds: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Verhoging met de volgende hand</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Handen tot de verhoging: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tijd tot de verhoging: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Interval blindverhoging: %1 minuten</translation>
     </message>
 </context>
 </TS>

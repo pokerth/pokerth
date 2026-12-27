@@ -1459,6 +1459,10 @@
         <translation>スモールブラインドとビッグブラインドの記号を表示する</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>ブラインドと次の上昇をステータスバーに表示する</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>ポット割合のボタンを表示する</translation>
@@ -8053,6 +8057,37 @@ and go back to the lobby?</source>
     <message>
         <source>Cancel</source>
         <translation>キャンセル</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>ブラインド: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>ブラインドはこれ以上上昇しません</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>次のブラインド: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>次のハンドで上昇</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>上昇までのハンド数: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>上昇までの時間: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>ブラインド上昇間隔: %1 分</translation>
     </message>
 </context>
 </TS>

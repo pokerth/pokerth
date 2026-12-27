@@ -37,6 +37,9 @@ Settings {
     // are only interested in the community rankings.
     property bool showCommunitySuggest: false
 
+    // The blinds and when they rise, in the status bar of the table (BlindsBadge).
+    property bool showBlindsBadge: true
+
     // Tooltips on icon buttons (desktop only – on touch there is no hover).
     property bool showTooltips: true
 

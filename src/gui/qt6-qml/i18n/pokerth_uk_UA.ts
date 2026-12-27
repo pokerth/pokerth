@@ -1459,6 +1459,10 @@
         <translation>Показувати позначки малого й великого блайндів</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Показувати блайнди та їх наступне підвищення в рядку стану</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Показувати кнопки ставки у відсотках банку</translation>
@@ -5793,6 +5797,37 @@ and disconnect from the server?</source>
     <message>
         <source>Cancel</source>
         <translation>Скасувати</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Блайнди: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Блайнди більше не підвищуються</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Наступні блайнди: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Підвищення з наступною роздачею</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Роздач до підвищення: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Час до підвищення: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Інтервал підвищення блайндів: %1 хв</translation>
     </message>
 </context>
 </TS>

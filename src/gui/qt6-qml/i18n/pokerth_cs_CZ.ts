@@ -1459,6 +1459,10 @@
         <translation>Zobrazovat symboly malého a velkého blindu</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Zobrazovat blindy a jejich příští zvýšení ve stavovém řádku</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Zobrazovat tlačítka procent z banku</translation>
@@ -9989,6 +9993,37 @@ Opravdu chcete opustit hru?</translation>
     <message>
         <source>Cancel</source>
         <translation>Zrušit</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blindy: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Blindy se už nezvyšují</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Další blindy: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Zvýšení s příštím rozdáním</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Rozdání do zvýšení: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Čas do zvýšení: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Interval zvyšování blindů: %1 minut</translation>
     </message>
 </context>
 </TS>

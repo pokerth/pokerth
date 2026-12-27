@@ -1459,6 +1459,10 @@
         <translation>Εμφάνιση συμβόλων για το μικρό και το μεγάλο τυφλό</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Εμφάνιση των τυφλών και της επόμενης αύξησής τους στη γραμμή κατάστασης</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Εμφάνιση κουμπιών ποσοστού του πότ</translation>
@@ -6909,6 +6913,37 @@ Would you like to overwrite it?</source>
     <message>
         <source>Cancel</source>
         <translation>Ακύρωση</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Τυφλά: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Τα τυφλά δεν αυξάνονται άλλο</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Επόμενα τυφλά: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Αύξηση με το επόμενο χέρι</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Χέρια μέχρι την αύξηση: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Χρόνος μέχρι την αύξηση: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Μεσοδιάστημα αύξησης τυφλών: %1 λεπτά</translation>
     </message>
 </context>
 </TS>

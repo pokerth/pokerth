@@ -1459,6 +1459,10 @@
         <translation>Mostrar iconos de ciega pequeña y ciega grande</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Mostrar las ciegas y su próxima subida en la barra de estado</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Mostrar botones de porcentaje del bote</translation>
@@ -10164,6 +10168,37 @@ PokerTH en sí NO se cerrará.
     <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Ciegas: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Las ciegas ya no suben más</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Próximas ciegas: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Subida con la próxima mano</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Manos hasta la subida: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tiempo hasta la subida: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Intervalo de subida de ciegas: %1 minutos</translation>
     </message>
 </context>
 </TS>

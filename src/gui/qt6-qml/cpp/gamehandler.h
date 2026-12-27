@@ -158,6 +158,15 @@ class GameHandler : public QObject
 	Q_PROPERTY(int minRaiseAmount READ minRaiseAmount NOTIFY minRaiseAmountChanged)
 	// the big blind of the running hand: one mouse wheel step of the bet amount
 	Q_PROPERTY(int bigBlind READ bigBlind NOTIFY bigBlindChanged)
+	// Blinds of the running hand and their next raise (0: they do not rise any
+	// more). blindsHandsLeft: 1 = with the next hand, 0 = the blinds rise by time;
+	// then blindsRaiseMinutes is the interval, see blindsSecondsLeft().
+	Q_PROPERTY(int smallBlind READ smallBlind NOTIFY blindsChanged)
+	Q_PROPERTY(int nextSmallBlind READ nextSmallBlind NOTIFY blindsChanged)
+	Q_PROPERTY(int blindsHandsLeft READ blindsHandsLeft NOTIFY blindsChanged)
+	Q_PROPERTY(int blindsRaiseMinutes READ blindsRaiseMinutes NOTIFY blindsChanged)
+	// We joined the running game: when the last raise was is only known roughly.
+	Q_PROPERTY(bool blindsTimeEstimated READ blindsTimeEstimated NOTIFY blindsChanged)
 	Q_PROPERTY(int maxRaiseAmount READ maxRaiseAmount NOTIFY maxRaiseAmountChanged)
 	Q_PROPERTY(int totalPot READ totalPot NOTIFY totalPotChanged)
 	Q_PROPERTY(int boardCardCount READ boardCardCount NOTIFY boardCardCountChanged)
@@ -324,6 +333,29 @@ public:
 	{
 		return m_bigBlind;
 	}
+	int smallBlind() const
+	{
+		return m_smallBlind;
+	}
+	int nextSmallBlind() const
+	{
+		return m_nextSmallBlind;
+	}
+	int blindsHandsLeft() const
+	{
+		return m_blindsHandsLeft;
+	}
+	int blindsRaiseMinutes() const
+	{
+		return m_blindsRaiseMinutes;
+	}
+	bool blindsTimeEstimated() const
+	{
+		return !m_blindsSeenFromStart;
+	}
+	// Seconds until the blinds may rise, 0 = with the next hand, -1 = unknown
+	// (or they do not rise by time).
+	Q_INVOKABLE int blindsSecondsLeft() const;
 	int maxRaiseAmount() const
 	{
 		return m_maxRaiseAmount;
@@ -576,6 +608,7 @@ signals:
 	void callAmountChanged();
 	void minRaiseAmountChanged();
 	void bigBlindChanged();
+	void blindsChanged();
 	void maxRaiseAmountChanged();
 	void totalPotChanged();
 	void boardCardCountChanged();
@@ -728,6 +761,18 @@ private:
 	int m_callAmount = 0;
 	int m_minRaiseAmount = 0;
 	int m_bigBlind = 0;
+	void updateBlinds();
+	void resetBlinds();
+	int m_smallBlind = 0;
+	int m_nextSmallBlind = 0;
+	int m_blindsHandsLeft = 0;
+	int m_blindsRaiseMinutes = 0;
+	int m_blindsHand = 0;              // the hand the values belong to
+	bool m_blindsSeenFromStart = true;
+	int m_blindsBeforeHand = 0;        // small blind of the hand before
+	int m_blindsHandStartSeconds = 0;  // game time when this hand started
+	int m_blindsRaisedSeconds = 0;     // game time of the last raise, -1 = unknown
+	int m_blindsRaisedBeforeHand = 0;  // the same as of the hand before
 	int m_maxRaiseAmount = 0;
 	int m_totalPot = 0;
 	int m_boardCardCount = 0;

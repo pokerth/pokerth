@@ -64,6 +64,7 @@ SettingsPage {
         comboBox_darkMode.currentIndex = Config.StaticData.darkModeChoice()
         comboBox_layout.currentIndex = 1
         checkBox_reduceEffects.checked = SettingsManager.readConfigInt("QmlReduceEffects") !== 0
+        checkBox_blindsBadge.checked = Config.Parameters.showBlindsBadge
         checkBox_tooltips.checked = Config.Parameters.showTooltips
         checkBox_guide.checked = Config.Parameters.guideOn
         checkBox_keepSeats.checked = Config.Parameters.keepEmptySeats
@@ -280,7 +281,7 @@ SettingsPage {
             }
             WGroupBox {
                 id: groupBox_modernOnly; objectName: "groupBox_modernOnly"
-                x: 9; y: 64; width: 527; height: 188
+                x: 9; y: 64; width: 527; height: 214
                 title: qsTranslate("GuiSettings", "Modern layout only:")
                 parentColor: tabPaneColor
                 enabled: false
@@ -296,6 +297,8 @@ SettingsPage {
                             text: qsTranslate("GuiSettings", "Show forum news") }
                 WCheckBox { id: checkBox_communitySuggest; x: 12; y: 155; width: 503; height: 20
                             text: qsTranslate("GuiSettings", "Suggest players in your own community games") }
+                WCheckBox { id: checkBox_blindsBadge; x: 12; y: 181; width: 503; height: 20
+                            text: qsTranslate("GuiSettings", "Show the blinds and their next raise in the status bar") }
             }
         }
     }

@@ -1459,6 +1459,10 @@
         <translation>சிறிய மற்றும் பெரிய பந்தயத்தொகைக்கான குறியீடுகளைக் காட்டு</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>பந்தயத்தொகையையும் அதன் அடுத்த உயர்வையும் நிலைப்பட்டியில் காட்டு</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>மொத்தத் தொகையின் சதவீத பொத்தான்களைக் காட்டு</translation>
@@ -7856,6 +7860,37 @@ and go back to the lobby?</source>
     <message>
         <source>Cancel</source>
         <translation>நிறுத்திவிடு</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>பந்தயத்தொகை: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>பந்தயத்தொகை இனி உயராது</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>அடுத்த பந்தயத்தொகை: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>அடுத்த கையில் உயர்வு</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>உயர்வு வரை உள்ள கைகள்: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>உயர்வு வரை உள்ள நேரம்: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>பந்தயத்தொகை உயர்வு இடைவெளி: %1 நிமிடங்கள்</translation>
     </message>
 </context>
 </TS>

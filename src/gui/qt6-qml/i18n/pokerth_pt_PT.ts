@@ -1459,6 +1459,10 @@
         <translation>Mostrar ícones de Small Blind e Big Blind</translation>
     </message>
     <message>
+        <source>Show the blinds and their next raise in the status bar</source>
+        <translation>Mostrar os Blinds e o próximo aumento na barra de estado</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Show pot percent buttons</source>
         <translation>Mostrar botões de percentagem do pot</translation>
@@ -8478,6 +8482,37 @@ voltar para a sala?</translation>
     <message>
         <source>Cancel</source>
         <translation>Cancelar</translation>
+    </message>
+</context>
+<context>
+    <name>BlindsBadge</name>
+    <message>
+        <source>Blinds: %1</source>
+        <translation>Blinds: %1</translation>
+    </message>
+    <message>
+        <source>The blinds do not rise any more</source>
+        <translation>Os Blinds já não aumentam mais</translation>
+    </message>
+    <message>
+        <source>Next blinds: %1</source>
+        <translation>Próximos Blinds: %1</translation>
+    </message>
+    <message>
+        <source>Raise with the next hand</source>
+        <translation>Aumento na próxima mão</translation>
+    </message>
+    <message>
+        <source>Hands until the raise: %1</source>
+        <translation>Mãos até ao aumento: %1</translation>
+    </message>
+    <message>
+        <source>Time until the raise: %1</source>
+        <translation>Tempo até ao aumento: %1</translation>
+    </message>
+    <message>
+        <source>Blinds raise interval: %1 minutes</source>
+        <translation>Intervalo de aumento dos Blinds: %1 minutos</translation>
     </message>
 </context>
 </TS>
