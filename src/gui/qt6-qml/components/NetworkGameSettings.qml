@@ -236,13 +236,11 @@ Rectangle {
                             }
                         }
 
-                        Button {
-                            Layout.leftMargin: 30
-                            text: qsTr("Edit Manual Blind Order...")
+                        ManualBlindsEditor {
+                            Layout.fillWidth: true
                             enabled: netManualBlindsOrder.checked
-                            onClicked: {
-                                // TODO: open dialog for the manual blind order
-                            }
+                            keyPrefix: "Net"
+                            firstSmallBlind: netFirstSmallBlind.value
                         }
                     }
                 }

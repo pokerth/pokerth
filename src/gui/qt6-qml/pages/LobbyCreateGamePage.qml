@@ -869,7 +869,11 @@ Rectangle {
                                 rMode,
                                 playerActionTimeoutSpinBox.value,
                                 delayBetweenHandsSpinBox.value,
-                                blinds
+                                blinds,
+                                // After the list of a template the blinds double
+                                // (BBC convention, applyCommunityTemplate); 0 = as
+                                // stored in the options.
+                                presetActive ? 1 : 0
                             )
                             // The navigation happens via onSelfJoinedGame in LobbyPage
                         }

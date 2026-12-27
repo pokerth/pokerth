@@ -39,6 +39,7 @@
         <file>components/blindslist.js</file>
         <file>components/textutils.js</file>
         <file>components/ChatInput.qml</file>
+        <file>components/ManualBlindsEditor.qml</file>
         <file>components/EmojiReactions.qml</file>
         <file>components/GameInvitation.qml</file>
         <file>components/PlayerActions.qml</file>

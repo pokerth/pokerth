@@ -128,6 +128,7 @@ set(QML_FILES
     components/blindslist.js
     components/textutils.js
     components/ChatInput.qml
+    components/ManualBlindsEditor.qml
     components/EmojiReactions.qml
     components/GameInvitation.qml
     components/PlayerActions.qml
