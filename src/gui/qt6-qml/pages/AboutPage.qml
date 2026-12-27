@@ -21,7 +21,11 @@ Rectangle {
     // The reading area gets the focus when opening, so that the page is
     // scrollable without a mouse click (Qt.callLater: during the stack animation
     // the focus does not take).
-    StackView.onActivated: Qt.callLater(panelScroll.forceActiveFocus)
+    StackView.onActivated: Qt.callLater(aboutPage.focusReadingArea)
+    function focusReadingArea() {
+        var tab = aboutTabs.children[aboutTabs.currentIndex]
+        ;(tab.readingArea || tab).forceActiveFocus()
+    }
 
     // ChangeLog (plain text from <AppDataDir>misc/ChangeLog) as rich text:
     // the version lines ("2026-08-13 version 2.1.7:") are set in bold,
@@ -51,6 +55,34 @@ Rectangle {
         return html
     }
 
+    // The scrollable content of a tab, also without a mouse: arrow up/down is
+    // handled by the ScrollView itself, page up/down and Home/End are added
+    // here. Deliberately a single Keys.onPressed instead of several individual
+    // handlers: as soon as an item has a special key handler, its onPressed no
+    // longer sees the key in question.
+    component ReadingArea: ScrollView {
+        id: area
+        clip: true
+        contentWidth: availableWidth
+        // The vertical scrollbar lies AS AN OVERLAY above the content and is not
+        // included in availableWidth. Without subtracting it, it cuts into the
+        // text in a narrow window (same reservation as in StyleSettings).
+        readonly property real scrollBarSpace: ScrollBar.vertical.visible ? 12 : 0
+
+        Keys.onPressed: (event) => {
+            var f = area.contentItem
+            var maxY = Math.max(0, f.contentHeight - f.height)
+            var y = ({ [Qt.Key_PageDown]: f.contentY + f.height * 0.9,
+                       [Qt.Key_PageUp]: f.contentY - f.height * 0.9,
+                       [Qt.Key_Home]: 0,
+                       [Qt.Key_End]: maxY })[event.key]
+            if (y === undefined)
+                return
+            f.contentY = Math.max(0, Math.min(maxY, y))
+            event.accepted = true
+        }
+    }
+
     // Scrollable text panel in the style of the logs preview. Links are – if
     // enabled – opened via TapHandler + linkAt(): onLinkActivated does not fire
     // reliably inside a Flickable (for details see ChatBox).
@@ -60,6 +92,8 @@ Rectangle {
         property alias text: panelText.text
         property alias textFormat: panelText.textFormat
         property bool linksEnabled: false
+        // gets the focus (focusReadingArea)
+        readonly property Item readingArea: panelScroll
 
         Layout.fillWidth: true
         Layout.fillHeight: true
@@ -68,42 +102,10 @@ Rectangle {
         border.width: 1
         radius: 4
 
-        ScrollView {
+        ReadingArea {
             id: panelScroll
             anchors.fill: parent
-            // Reading without a mouse: arrow up/down scrolls the Flickable
-            // itself, page up/down and Home/End are unknown to it – those are
-            // added here. Deliberately a single Keys.onPressed instead of several
-            // individual handlers: as soon as an item has a special key handler,
-            // its onPressed no longer sees the key in question.
-            Keys.onPressed: (event) => {
-                var f = panelScroll.contentItem
-                if (!f)
-                    return
-                var maxY = Math.max(0, f.contentHeight - f.height)
-                if (event.key === Qt.Key_PageDown) {
-                    f.contentY = Math.min(maxY, f.contentY + f.height * 0.9)
-                    event.accepted = true
-                } else if (event.key === Qt.Key_PageUp) {
-                    f.contentY = Math.max(0, f.contentY - f.height * 0.9)
-                    event.accepted = true
-                } else if (event.key === Qt.Key_Home) {
-                    f.contentY = 0
-                    event.accepted = true
-                } else if (event.key === Qt.Key_End) {
-                    f.contentY = maxY
-                    event.accepted = true
-                }
-            }
-
             anchors.margins: 8
-            clip: true
-            contentWidth: availableWidth
-            // The vertical scrollbar lies AS AN OVERLAY above the content and
-            // is not included in availableWidth. Without subtracting it, it cuts
-            // into the text in a narrow window (same reservation as in
-            // StyleSettings).
-            readonly property real scrollBarSpace: ScrollBar.vertical.visible ? 12 : 0
 
             TextEdit {
                 id: panelText
@@ -160,19 +162,18 @@ Rectangle {
         }
 
         StackLayout {
+            id: aboutTabs
             Layout.fillWidth: true
             Layout.fillHeight: true
             currentIndex: aboutTabBar.currentIndex
+            // Another tab was clicked. While the tab bar itself is operated with
+            // the keyboard, the focus stays there.
+            onCurrentIndexChanged: if (!aboutTabBar.activeFocus) Qt.callLater(aboutPage.focusReadingArea)
 
             // Tab: About – logo, version, feature list, copyright, project link
-            ScrollView {
+            ReadingArea {
                 id: aboutTab
-                clip: true
-                contentWidth: availableWidth
                 ScrollBar.horizontal.policy: ScrollBar.AlwaysOff
-                // Room for the overlaying scrollbar (see TextPanel),
-                // otherwise it lies on the right-aligned project link.
-                readonly property real scrollBarSpace: ScrollBar.vertical.visible ? 12 : 0
 
                 ColumnLayout {
                     width: aboutTab.availableWidth - aboutTab.scrollBarSpace
