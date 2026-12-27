@@ -871,6 +871,22 @@ ApplicationWindow {
             Layout.alignment: Qt.AlignTop
             initialItem: PreLoader {}
 
+            // The start and login pages take the focus once their animation is
+            // over. A popup opened together with the page change would lose it
+            // then, and Enter would press a button of the page behind it.
+            onBusyChanged: {
+                if (busy) return
+                const popups = [[connectionLostPopup, connectionLostOkButton],
+                                [networkMessagePopup, networkMessageCloseButton],
+                                [reconnectPopup, reconnectCancelButton]]
+                for (const [popup, button] of popups) {
+                    if (popup.visible) {
+                        Qt.callLater(button.forceActiveFocus)
+                        return
+                    }
+                }
+            }
+
             replaceEnter: Transition {
                 YAnimator {
                     from: (mainStackView.mirrored ? -1 : 1) * -mainStackView.height
