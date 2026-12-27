@@ -81,8 +81,9 @@ WDialog {
     function removeBlind() {
         if (list.currentRow < 0) return
         blinds = BlindsList.without(blinds, list.currentRow)
-        list.currentRow = -1
     }
+    // sortBlindsList() fills the list again: nothing is selected any more
+    onBlindsChanged: list.currentRow = -1
 
     WLabel { x: 11; y: 11; width: 213; height: 25; text: qsTranslate("changeCompleteBlindsDialog", "First small blind:") }
     WSpinBox { id: firstSB; objectName: "spinBox_firstSmallBlind"; x: 230; y: 11; width: 213; height: 25

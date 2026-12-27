@@ -87,8 +87,9 @@ WDialog {
     function removeBlind() {
         if (listWidget_blinds.currentRow < 0) return
         blinds = BlindsList.without(blinds, listWidget_blinds.currentRow)
-        listWidget_blinds.currentRow = -1
     }
+    // sortBlindsList() fills the list again: nothing is selected any more
+    onBlindsChanged: listWidget_blinds.currentRow = -1
 
     WListWidget { id: listWidget_blinds; objectName: "listWidget_blinds"; model: dlg.blinds }
     WPushButton { id: pushButton_delete; objectName: "pushButton_delete"
