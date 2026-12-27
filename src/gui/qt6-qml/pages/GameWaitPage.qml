@@ -611,18 +611,21 @@ Rectangle {
 
             // Main content column
             ColumnLayout {
+                id: mainColumn
+                // Phone in landscape: little height, but room side by side.
+                readonly property bool lowAndWide: height < 320 && width >= 400
                 SplitView.fillWidth: true
                 SplitView.minimumWidth: 300
                 spacing: Config.Theme.spacing
 
                 // The game info/player list and the chat are resizable vertically
                 // (a minimum height of 1/3 each). The action buttons stay fixed below them.
-                // With little height (phone in landscape) they are side by side instead.
+                // With little height they are side by side instead.
                 SplitView {
                     id: waitContentSplit
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    orientation: height < 260 && width >= 500 ? Qt.Horizontal : Qt.Vertical
+                    orientation: mainColumn.lowAndWide ? Qt.Horizontal : Qt.Vertical
                     handle: ResizeHandle { horizontal: waitContentSplit.orientation === Qt.Horizontal }
 
                 // ── Game details card (game info + player list) ────────────
@@ -991,52 +994,63 @@ Rectangle {
                 } // waitContentSplit
 
                 // ── Aktionen ──────────────────────────────────────────────
-                RowLayout {
-                    visible: gameWaitPage.isGameAdmin && !gameWaitPage.isRanking
+                // The checkbox above the buttons, or beside them to save height.
+                GridLayout {
+                    columns: mainColumn.lowAndWide ? 2 : 1
+                    rowSpacing: mainColumn.spacing
+                    columnSpacing: 8
                     Layout.fillWidth: true
-                    spacing: 8
 
-                    CheckBox {
-                        id: fillCpuCheck
-                        text: qsTr("Fill up with computer players")
-                        font.family: Config.StaticData.loadedFont.font.family
-                        font.pixelSize: 13
-                        checked: false
-                        contentItem: Text {
-                            text: fillCpuCheck.text
-                            font: fillCpuCheck.font
-                            color: Config.StaticData.palette.secondary.col200
-                            leftPadding: fillCpuCheck.indicator.width + fillCpuCheck.spacing
-                            verticalAlignment: Text.AlignVCenter
-                        }
-                    }
-                }
-
-                RowLayout {
-                    Layout.fillWidth: true
-                    spacing: 8
-
-                    CustomButton {
-                        // During the rejoin synchronization the server waits
-                        // for us; leaving in this window would block the
-                        // running hand (the widgets client locks the
-                        // leave button at the same place).
-                        enabled: !(Lobby && Lobby.rejoinWaiting)
-                        text: qsTr("Leave Game")
-                        Layout.fillWidth: true
-                        onClicked: {
-                            if (Lobby) Lobby.leaveGame()
-                        }
-                    }
-
-                    CustomButton {
-                        id: startGameButton
+                    RowLayout {
                         visible: gameWaitPage.isGameAdmin && !gameWaitPage.isRanking
-                        enabled: gameWaitPage.canStart
-                        text: qsTr("Start Game")
                         Layout.fillWidth: true
-                        onClicked: {
-                            if (Lobby) Lobby.startGame(fillCpuCheck.checked)
+                        spacing: 8
+
+                        CheckBox {
+                            id: fillCpuCheck
+                            objectName: "fillCpuCheck"
+                            text: qsTr("Fill up with computer players")
+                            font.family: Config.StaticData.loadedFont.font.family
+                            font.pixelSize: 13
+                            checked: false
+                            Layout.maximumWidth: mainColumn.width * (mainColumn.lowAndWide ? 0.4 : 1)
+                            contentItem: Text {
+                                text: fillCpuCheck.text
+                                font: fillCpuCheck.font
+                                color: Config.StaticData.palette.secondary.col200
+                                leftPadding: fillCpuCheck.indicator.width + fillCpuCheck.spacing
+                                verticalAlignment: Text.AlignVCenter
+                                wrapMode: Text.WordWrap
+                            }
+                        }
+                    }
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+
+                        CustomButton {
+                            // During the rejoin synchronization the server waits
+                            // for us; leaving in this window would block the
+                            // running hand (the widgets client locks the
+                            // leave button at the same place).
+                            enabled: !(Lobby && Lobby.rejoinWaiting)
+                            text: qsTr("Leave Game")
+                            Layout.fillWidth: true
+                            onClicked: {
+                                if (Lobby) Lobby.leaveGame()
+                            }
+                        }
+
+                        CustomButton {
+                            id: startGameButton
+                            visible: gameWaitPage.isGameAdmin && !gameWaitPage.isRanking
+                            enabled: gameWaitPage.canStart
+                            text: qsTr("Start Game")
+                            Layout.fillWidth: true
+                            onClicked: {
+                                if (Lobby) Lobby.startGame(fillCpuCheck.checked)
+                            }
                         }
                     }
                 }
