@@ -10,73 +10,43 @@ SettingsPage {
     id: page
     objectName: "page_2"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [spinBox_quantityPlayers, "value", "NumberOfPlayers", "int"],
-        [spinBox_startCash, "value", "StartCash", "int"],
-        [spinBox_firstSmallBlind, "value", "FirstSmallBlind", "int"],
-        [radioButton_raiseBlindsAtHands, "checked", "RaiseBlindsAtHands", "int"],
-        [spinBox_raiseSmallBlindEveryHands, "value", "RaiseSmallBlindEveryHands", "int"],
-        [radioButton_raiseBlindsAtMinutes, "checked", "RaiseBlindsAtMinutes", "int"],
-        [spinBox_raiseSmallBlindEveryMinutes, "value", "RaiseSmallBlindEveryMinutes", "int"],
-        [radioButton_alwaysDoubleBlinds, "checked", "AlwaysDoubleBlinds", "int"],
-        [radioButton_manualBlindsOrder, "checked", "ManualBlindsOrder", "int"],
-        [spinBox_gameSpeed, "value", "GameSpeed", "int"],
-        [checkBox_pauseBetweenHands, "checked", "PauseBetweenHands", "int"],
-        [checkBox_showGameSettingsDialogOnNewGame, "checked", "ShowGameSettingsDialogOnNewGame", "int"],
+        [spinBox_quantityPlayers, "value", "NumberOfPlayers"],
+        [spinBox_startCash, "value", "StartCash"],
+        [spinBox_firstSmallBlind, "value", "FirstSmallBlind"],
+        [radioButton_raiseBlindsAtHands, "checked", "RaiseBlindsAtHands"],
+        [spinBox_raiseSmallBlindEveryHands, "value", "RaiseSmallBlindEveryHands"],
+        [radioButton_raiseBlindsAtMinutes, "checked", "RaiseBlindsAtMinutes"],
+        [spinBox_raiseSmallBlindEveryMinutes, "value", "RaiseSmallBlindEveryMinutes"],
+        [radioButton_alwaysDoubleBlinds, "checked", "AlwaysDoubleBlinds"],
+        [radioButton_manualBlindsOrder, "checked", "ManualBlindsOrder"],
+        [spinBox_gameSpeed, "value", "GameSpeed"],
+        [checkBox_pauseBetweenHands, "checked", "PauseBetweenHands"],
+        [checkBox_showGameSettingsDialogOnNewGame, "checked", "ShowGameSettingsDialogOnNewGame"],
     ]
 
-    // the manual blinds of settingsDialogImpl (myManualBlindsList, myAfterMB*)
-    property var mb: ({ blinds: [], afterDouble: true, afterRaise: false, afterRaiseValue: 0, afterStay: false })
-    function loadManualBlinds() {
-        mb = { blinds: Array.from(SettingsManager.readConfigIntList("ManualBlindsList"), Number),
-               afterDouble: SettingsManager.readConfigInt("AfterMBAlwaysDoubleBlinds") !== 0,
-               afterRaise: SettingsManager.readConfigInt("AfterMBAlwaysRaiseAbout") !== 0,
-               afterRaiseValue: SettingsManager.readConfigInt("AfterMBAlwaysRaiseValue"),
-               afterStay: SettingsManager.readConfigInt("AfterMBStayAtLastBlind") !== 0 }
+    // the manual blinds list and what comes after it
+    ManualBlindsOrderDialog {
+        id: manualBlinds
+        firstSmallBlind: spinBox_firstSmallBlind
+        manualOrder: radioButton_manualBlindsOrder
     }
-    function saveManualBlinds() {
-        cs.writeIntList("ManualBlindsList", mb.blinds)
-        cs.writeInt("AfterMBAlwaysDoubleBlinds", mb.afterDouble ? 1 : 0)
-        cs.writeInt("AfterMBAlwaysRaiseAbout", mb.afterRaise ? 1 : 0)
-        cs.writeInt("AfterMBAlwaysRaiseValue", mb.afterRaiseValue)
-        cs.writeInt("AfterMBStayAtLastBlind", mb.afterStay ? 1 : 0)
-    }
-    // setFirstSmallBlindMargin(): with a manual list the first small blind
-    // must not exceed its first element
-    function firstSmallBlindMargin() {
-        if (radioButton_manualBlindsOrder.checked && mb.blinds.length > 0) {
-            var first = Math.min.apply(null, mb.blinds.map(Number))
-            if (spinBox_firstSmallBlind.value > first)
-                warning(qsTranslate("settingsDialogImpl", "Blinds Error"),
-                        qsTranslate("settingsDialogImpl", "The first element in your manual-blinds-list \nis smaller than current first-small-blind!\nThis first-small-blind-value will be set to maximum allowed value."))
-            spinBox_firstSmallBlind.to = first
-        } else {
-            spinBox_firstSmallBlind.to = 9999
-        }
-    }
-    function editManualBlinds() {
-        var v = Object.assign({}, mb); v.firstSmallBlind = spinBox_firstSmallBlind.value
-        manualBlindsDialog.edit(v, function(r) { page.mb = r; page.firstSmallBlindMargin() })
-    }
-    ManualBlindsOrderDialog { id: manualBlindsDialog }
     function load(inGame) {
         loadBindings()
         comboBox_botStrength.currentIndex = SettingsManager.readConfigInt("EngineVersion") >= 4 ? 1 : 0
-        loadManualBlinds()
-        firstSmallBlindMargin()
+        manualBlinds.load()
     }
     function save() {
         saveBindings()
         cs.writeInt("EngineVersion", comboBox_botStrength.currentIndex === 1 ? 4 : 0)
-        saveManualBlinds()
+        manualBlinds.save()
         return true
     }
     WLabel {
         id: label_5; objectName: "label_5"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Local Game Settings")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -87,7 +57,6 @@ SettingsPage {
         id: label_4; objectName: "label_4"
         x: 9; y: 38; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Number of players:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_quantityPlayers; objectName: "spinBox_quantityPlayers"
@@ -98,7 +67,6 @@ SettingsPage {
         id: label_2; objectName: "label_2"
         x: 9; y: 69; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Start Cash:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_startCash; objectName: "spinBox_startCash"
@@ -110,7 +78,6 @@ SettingsPage {
         id: label_3; objectName: "label_3"
         x: 9; y: 100; width: 272; height: 25
         text: qsTranslate("settingsDialog", "First small blind:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_firstSmallBlind; objectName: "spinBox_firstSmallBlind"
@@ -137,7 +104,6 @@ SettingsPage {
             id: label_47; objectName: "label_47"
             x: 136; y: 20; width: 124; height: 25
             text: qsTranslate("settingsDialog", "hands")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WRadioButton {
             id: radioButton_raiseBlindsAtMinutes; objectName: "radioButton_raiseBlindsAtMinutes"
@@ -153,7 +119,6 @@ SettingsPage {
             id: label_50; objectName: "label_50"
             x: 136; y: 51; width: 124; height: 25
             text: qsTranslate("settingsDialog", "minutes")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
     }
     WGroupBox {
@@ -168,14 +133,14 @@ SettingsPage {
         }
         WRadioButton {
             id: radioButton_manualBlindsOrder; objectName: "radioButton_manualBlindsOrder"
-            onToggled: page.firstSmallBlindMargin()
+            onToggled: manualBlinds.limitFirstSmallBlind()
             x: 12; y: 46; width: 247; height: 20
             text: qsTranslate("settingsDialog", "Manual blinds order:")
         }
         WPushButton {
             id: pushButton_editManualBlindsOrder; objectName: "pushButton_editManualBlindsOrder"
             enabled: radioButton_manualBlindsOrder.checked
-            onClicked: page.editManualBlinds()
+            onClicked: manualBlinds.edit()
             x: 12; y: 72; width: 247; height: 22
             text: qsTranslate("settingsDialog", "Edit ...")
         }
@@ -184,7 +149,6 @@ SettingsPage {
         id: label; objectName: "label"
         x: 9; y: 243; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Game Speed:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_gameSpeed; objectName: "spinBox_gameSpeed"
@@ -206,7 +170,6 @@ SettingsPage {
         id: label_botStrength; objectName: "label_botStrength"
         x: 9; y: 326; width: 272; height: 22
         text: qsTranslate("settingsDialog", "Computer player strength:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WComboBox {
         id: comboBox_botStrength; objectName: "comboBox_botStrength"
@@ -218,6 +181,5 @@ SettingsPage {
         x: 9; y: 354; width: 549; height: 28
         text: qsTranslate("settingsDialog", "Applies to local games. In network games the server decides how strong its computer players are.")
         wrapMode: Text.WordWrap
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
 }

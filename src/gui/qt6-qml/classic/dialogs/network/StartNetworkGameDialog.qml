@@ -107,10 +107,8 @@ WDialog {
             maximumLength: 120
             rightPadding: waitChatTools.actionsWidth
             onAccepted: {
-                if (text.trim() === "") return
-                Lobby.sendChatMessage(text)
-                waitChatTools.sent(text)
-                text = ""
+                var line = waitChatTools.take()
+                if (line !== "") Lobby.sendChatMessage(line)
             }
             Keys.onPressed: (event) => waitChatTools.handleKey(event)
             ChatEmojiTools {

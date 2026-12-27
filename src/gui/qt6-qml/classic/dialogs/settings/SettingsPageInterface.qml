@@ -10,30 +10,30 @@ SettingsPage {
     id: page
     objectName: "page"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [checkBox_showRightToolbox, "checked", "ShowRightToolBox", "int"],
-        [checkBox_showFadeOutCardsAnimation, "checked", "ShowFadeOutCardsAnimation", "int"],
-        [checkBox_alternateFKeysUserActionMode, "checked", "AlternateFKeysUserActionMode", "int"],
-        [checkBox_showBlindButtons, "checked", "ShowBlindButtons", "int"],
-        [checkBox_showPotPercentButtons, "checked", "ShowPotPercentButtons", "int"],
-        [checkBox_dontTranslatePokerStrings, "checked", "DontTranslateInternationalPokerStringsFromStyle", "int"],
-        [checkBox_cardsChanceMonitor, "checked", "ShowCardsChanceMonitor", "int"],
-        [checkBox_antiPeekMode, "checked", "AntiPeekMode", "int"],
-        [checkBox_showFlipCardsAnimation, "checked", "ShowFlipCardsAnimation", "int"],
-        [checkBox_showLeftToolbox, "checked", "ShowLeftToolBox", "int"],
-        [checkBox_disableSplashscreen, "checked", "DisableSplashScreenOnStartup", "int"],
-        [checkBox_showCountryFlagInAvatar, "checked", "ShowCountryFlagInAvatar", "int"],
-        [checkBox_UseLobbyChat, "checked", "UseLobbyChat", "int"],
-        [checkBox_enableBetInputFocusSwitch, "checked", "EnableBetInputFocusSwitch", "int"],
-        [checkBox_enableAccidentallyCallBlocker, "checked", "AccidentallyCallBlocker", "int"],
-        [checkBox_dontHideAvatarsOfIgnored, "checked", "DontHideAvatarsOfIgnored", "int"],
-        [checkBox_showPingStateInAvatar, "checked", "ShowPingStateInAvatar", "int"],
-        [checkBox_disableEmojiReactions, "checked", "DisableEmojiReactions", "int"],
-        [checkBox_allowChatTranslation, "checked", "AllowChatTranslation", "int"],
-        [checkBox_ShowCommunityContent, "checked", "ShowCommunityContent", "int"],
-        [checkBox_softwareRendering, "checked", "QmlSoftwareRendering", "int"],
-        [checkBox_chatTimestamp, "checked", "ShowChatTimestamp", "int"],
+        [checkBox_showRightToolbox, "checked", "ShowRightToolBox"],
+        [checkBox_showFadeOutCardsAnimation, "checked", "ShowFadeOutCardsAnimation"],
+        [checkBox_alternateFKeysUserActionMode, "checked", "AlternateFKeysUserActionMode"],
+        [checkBox_showBlindButtons, "checked", "ShowBlindButtons"],
+        [checkBox_showPotPercentButtons, "checked", "ShowPotPercentButtons"],
+        [checkBox_dontTranslatePokerStrings, "checked", "DontTranslateInternationalPokerStringsFromStyle"],
+        [checkBox_cardsChanceMonitor, "checked", "ShowCardsChanceMonitor"],
+        [checkBox_antiPeekMode, "checked", "AntiPeekMode"],
+        [checkBox_showFlipCardsAnimation, "checked", "ShowFlipCardsAnimation"],
+        [checkBox_showLeftToolbox, "checked", "ShowLeftToolBox"],
+        [checkBox_disableSplashscreen, "checked", "DisableSplashScreenOnStartup"],
+        [checkBox_showCountryFlagInAvatar, "checked", "ShowCountryFlagInAvatar"],
+        [checkBox_UseLobbyChat, "checked", "UseLobbyChat"],
+        [checkBox_enableBetInputFocusSwitch, "checked", "EnableBetInputFocusSwitch"],
+        [checkBox_enableAccidentallyCallBlocker, "checked", "AccidentallyCallBlocker"],
+        [checkBox_dontHideAvatarsOfIgnored, "checked", "DontHideAvatarsOfIgnored"],
+        [checkBox_showPingStateInAvatar, "checked", "ShowPingStateInAvatar"],
+        [checkBox_disableEmojiReactions, "checked", "DisableEmojiReactions"],
+        [checkBox_allowChatTranslation, "checked", "AllowChatTranslation"],
+        [checkBox_ShowCommunityContent, "checked", "ShowCommunityContent"],
+        [checkBox_softwareRendering, "checked", "QmlSoftwareRendering"],
+        [checkBox_chatTimestamp, "checked", "ShowChatTimestamp"],
     ]
     // One option set for both layouts: the QML client's options plus the
     // widget client's. The modern layout's own options are shown greyed out
@@ -61,9 +61,7 @@ SettingsPage {
             if (languages[i].code === cur) idx = i
         comboBox_switchLanguage.currentIndex = idx
         loadedLanguageIndex = idx
-        // DarkMode: config 0=Light, 1=Dark, 2=Auto -> index 0=Auto, 1=Light, 2=Dark
-        var dm = SettingsManager.readConfigInt("DarkMode")
-        comboBox_darkMode.currentIndex = (dm === 2) ? 0 : (dm === 0) ? 1 : 2
+        comboBox_darkMode.currentIndex = Config.StaticData.darkModeChoice()
         comboBox_layout.currentIndex = 1
         checkBox_reduceEffects.checked = SettingsManager.readConfigInt("QmlReduceEffects") !== 0
         checkBox_tooltips.checked = Config.Parameters.showTooltips
@@ -78,20 +76,10 @@ SettingsPage {
         // restart): QML retranslates the whole interface
         // only a selection the user changed is written
         var lang = languages[comboBox_switchLanguage.currentIndex]
-        if (lang && comboBox_switchLanguage.currentIndex !== loadedLanguageIndex) {
-            SettingsManager.language = lang.code
-            var locale = Config.StaticData.configLanguageToLocale(lang.code)
-            Config.Parameters.language = locale
-            LanguageManager.switchLanguage(locale)
-        }
-        var dmIdx = comboBox_darkMode.currentIndex
-        var dmCfg = (dmIdx === 0) ? 2 : (dmIdx === 1) ? 0 : 1
-        if (dmCfg !== SettingsManager.readConfigInt("DarkMode")) {
-            SettingsManager.writeConfigInt("DarkMode", dmCfg)
-            Config.StaticData.darkMode = dmCfg
-            Config.Theme.darkMode = dmCfg
+        if (lang && comboBox_switchLanguage.currentIndex !== loadedLanguageIndex)
+            Config.StaticData.chooseLanguage(Config.StaticData.configLanguageToLocale(lang.code), lang.code)
+        if (Config.StaticData.chooseDarkMode(comboBox_darkMode.currentIndex))
             ClassicMode.applyPalette()
-        }
         // the QML client keeps a runtime copy (Config.Parameters)
         Config.Parameters.showCommunityContent = checkBox_ShowCommunityContent.checked
         return true
@@ -106,7 +94,6 @@ SettingsPage {
         id: label_19; objectName: "label_19"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Interface")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -127,7 +114,6 @@ SettingsPage {
                 id: label_layout; objectName: "label_layout"
                 x: 9; y: 9; width: 64; height: 22
                 text: qsTranslate("GuiSettings", "Layout:")
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WComboBox {
                 id: comboBox_layout; objectName: "comboBox_layout"
@@ -142,7 +128,6 @@ SettingsPage {
                 id: label_14; objectName: "label_14"
                 x: 9; y: 9; width: 64; height: 22
                 text: qsTranslate("settingsDialog", "Language:")
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WComboBox {
                 id: comboBox_switchLanguage; objectName: "comboBox_switchLanguage"
@@ -153,7 +138,6 @@ SettingsPage {
                 id: label_darkMode; objectName: "label_darkMode"
                 x: 338; y: 9; width: 76; height: 22
                 text: qsTranslate("settingsDialog", "Appearance:")
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WComboBox {
                 id: comboBox_darkMode; objectName: "comboBox_darkMode"

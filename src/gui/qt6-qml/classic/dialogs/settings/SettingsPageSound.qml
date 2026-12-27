@@ -9,15 +9,15 @@ SettingsPage {
     id: page
     objectName: "page_6"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [groupBox_playSoundEffects, "checked", "PlaySoundEffects", "int"],
-        [horizontalSlider_soundVolume, "value", "SoundVolume", "int"],
-        [checkBox_playGameActions, "checked", "PlayGameActions", "int"],
-        [checkBox_playDealCardsSound, "checked", "PlayDealCardsNotification", "int"],
-        [checkBox_playLobbyChatNotification, "checked", "PlayLobbyChatNotification", "int"],
-        [checkBox_playNetworkGameNotification, "checked", "PlayNetworkGameNotification", "int"],
-        [checkBox_playBlindRaiseSound, "checked", "PlayBlindRaiseNotification", "int"],
+        [groupBox_playSoundEffects, "checked", "PlaySoundEffects"],
+        [horizontalSlider_soundVolume, "value", "SoundVolume"],
+        [checkBox_playGameActions, "checked", "PlayGameActions"],
+        [checkBox_playDealCardsSound, "checked", "PlayDealCardsNotification"],
+        [checkBox_playLobbyChatNotification, "checked", "PlayLobbyChatNotification"],
+        [checkBox_playNetworkGameNotification, "checked", "PlayNetworkGameNotification"],
+        [checkBox_playBlindRaiseSound, "checked", "PlayBlindRaiseNotification"],
     ]
     // the volume label shows the slider value (setNum connection in the .ui)
     function formState(st) { st["label_soundVolume"] = { text: label_soundVolume.text } }
@@ -25,7 +25,6 @@ SettingsPage {
         id: label_26; objectName: "label_26"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Sound")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -41,13 +40,11 @@ SettingsPage {
             id: label_25; objectName: "label_25"
             x: 12; y: 29; width: 91; height: 15
             text: qsTranslate("settingsDialog", "Sound Volume:")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WLabel {
             id: label_soundVolume; objectName: "label_soundVolume"
             x: 109; y: 29; width: 20; height: 15
             text: String(Math.round(horizontalSlider_soundVolume.value))
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WSlider {
             id: horizontalSlider_soundVolume; objectName: "horizontalSlider_soundVolume"

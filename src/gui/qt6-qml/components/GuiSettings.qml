@@ -97,27 +97,8 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.maximumWidth: 250
                             model: [qsTr("Automatic"), qsTr("Light"), qsTr("Dark")]
-                            // Config: 0=Hell, 1=Dunkel, 2=Auto → Index: 0=Auto, 1=Hell, 2=Dunkel
-                            Component.onCompleted: {
-                                if (SettingsManager) {
-                                    var v = SettingsManager.readConfigInt("DarkMode")
-                                    currentIndex = (v === 2) ? 0 : (v === 0) ? 1 : 2
-                                }
-                            }
-                            onActivated: {
-                                if (SettingsManager) {
-                                    var cfgVal = (currentIndex === 0) ? 2 : (currentIndex === 1) ? 0 : 1
-                                    SettingsManager.writeConfigInt("DarkMode", cfgVal)
-                                    Config.StaticData.darkMode = cfgVal
-                                    Config.Theme.darkMode = cfgVal
-                                    // The lobby chat history carries its colours as
-                                    // placeholders; without this signal it would stay in
-                                    // the colours of the old mode (light text on a light
-                                    // background).
-                                    if (typeof Lobby !== "undefined" && Lobby)
-                                        Lobby.refreshChatColors()
-                                }
-                            }
+                            Component.onCompleted: currentIndex = Config.StaticData.darkModeChoice()
+                            onActivated: Config.StaticData.chooseDarkMode(currentIndex)
                         }
                     }
 
@@ -143,26 +124,10 @@ Rectangle {
                             Layout.maximumWidth: 250
                             model: Config.StaticData.languages
                             textRole: "langName"
-                            Component.onCompleted: {
-                                var currentCode = Config.Parameters.language
-                                for (var i = 0; i < model.length; ++i) {
-                                    if (model[i].code === currentCode) {
-                                        currentIndex = i
-                                        return
-                                    }
-                                }
-                            }
-                            onActivated: {
-                                var code = model[currentIndex].code
-                                Config.Parameters.language = code
-                                LanguageManager.switchLanguage(code)   // user interface right away
-                                // Write the authoritative value into the ConfigFile (short
-                                // code, so that the widgets client finds its .qm).
-                                // The chat translation reads the key live -> takes effect immediately.
-                                if (typeof SettingsManager !== "undefined" && SettingsManager)
-                                    SettingsManager.language =
-                                        Config.StaticData.localeToConfigLanguage(code)
-                            }
+                            Component.onCompleted: currentIndex = Math.max(0, model.findIndex(function(l) {
+                                return l.code === Config.Parameters.language
+                            }))
+                            onActivated: Config.StaticData.chooseLanguage(model[currentIndex].code)
                         }
                     }
 

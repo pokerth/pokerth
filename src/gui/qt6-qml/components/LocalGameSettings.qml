@@ -4,6 +4,7 @@ import QtQuick.Controls.Universal
 import QtQuick.Layouts
 
 import "../config" as Config
+import "blindslist.js" as BlindsList
 
 Rectangle {
     id: localGameSettings
@@ -14,39 +15,22 @@ Rectangle {
     property var manualBlindsList: []
     property int selectedBlindIndex: -1
 
-    function loadManualBlindsList() {
-        if (!SettingsManager) return
-        var raw = SettingsManager.readConfigIntList("ManualBlindsList")
-        var arr = []
-        for (var i = 0; i < raw.length; i++) arr.push(raw[i])
-        arr.sort(function(a, b) { return a - b })
-        manualBlindsList = arr
-    }
-
-    function saveManualBlindsList() {
-        if (!SettingsManager) return
-        SettingsManager.writeConfigIntList("ManualBlindsList", manualBlindsList)
+    function setManualBlinds(list) {
+        manualBlindsList = list
+        SettingsManager.writeConfigIntList("ManualBlindsList", list)
     }
 
     function addBlind(val) {
-        var arr = manualBlindsList.slice()
-        if (arr.indexOf(val) === -1) {
-            arr.push(val)
-            arr.sort(function(a, b) { return a - b })
-        }
-        manualBlindsList = arr
-        saveManualBlindsList()
+        if (manualBlindsList.indexOf(val) === -1)
+            setManualBlinds(BlindsList.added(manualBlindsList, val))
     }
 
     function removeBlindAt(idx) {
-        var arr = manualBlindsList.slice()
-        arr.splice(idx, 1)
-        manualBlindsList = arr
+        setManualBlinds(BlindsList.without(manualBlindsList, idx))
         selectedBlindIndex = -1
-        saveManualBlindsList()
     }
 
-    Component.onCompleted: loadManualBlindsList()
+    Component.onCompleted: manualBlindsList = BlindsList.sorted(SettingsManager.readConfigIntList("ManualBlindsList"))
 
     ColumnLayout {
         id: localGameSettingsContent

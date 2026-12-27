@@ -10,12 +10,12 @@ SettingsPage {
     id: page
     objectName: "page_8"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [radioButton_flipsideTux, "checked", "FlipsideTux", "int"],
-        [radioButton_flipsideStyle, "checked", "FlipsideStyle", "int"],
-        [radioButton_flipsideOwn, "checked", "FlipsideOwn", "int"],
-        [lineEdit_OwnFlipsideFilename, "text", "FlipsideOwnFile", "string"],
+        [radioButton_flipsideTux, "checked", "FlipsideTux"],
+        [radioButton_flipsideStyle, "checked", "FlipsideStyle"],
+        [radioButton_flipsideOwn, "checked", "FlipsideOwn"],
+        [lineEdit_OwnFlipsideFilename, "text", "FlipsideOwnFile"],
     ]
 
     // settingsDialogImpl: style lists, the active entry carries rating.png
@@ -141,7 +141,6 @@ SettingsPage {
         id: label_28; objectName: "label_28"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Style")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -176,7 +175,6 @@ SettingsPage {
                 WLabel {
                     id: label_gameTableStylePreview; objectName: "label_gameTableStylePreview"
                     x: 12; y: 29; width: 160; height: 120
-                    horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
                     // the preview scaled into 160x120 when too large, else native size
                     Image {
                         anchors.verticalCenter: parent.verticalCenter
@@ -202,7 +200,6 @@ SettingsPage {
                 text: qsTranslate("settingsDialog", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><a href=\"https://gtstyles.pokerth.net/\"><span style=\" text-decoration: underline; color:#0000ff;\">Get new PokerTH game table styles ...</span></a></p></body></html>")
                 textFormat: Text.RichText
                 onLinkActivated: function(link) { ExtLink.open(link) }
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WTreeWidget {
                 id: treeWidget_gameTableStyles; objectName: "treeWidget_gameTableStyles"
@@ -239,7 +236,6 @@ SettingsPage {
                 WLabel {
                     id: label_cardDeckStylePreview; objectName: "label_cardDeckStylePreview"
                     x: 12; y: 29; width: 160; height: 120
-                    horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
                     // the preview scaled into 160x120 when too large, else native size
                     Image {
                         anchors.verticalCenter: parent.verticalCenter
@@ -264,7 +260,6 @@ SettingsPage {
                 text: qsTranslate("settingsDialog", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body>\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><a href=\"https://cdstyles.pokerth.net/\"><span style=\" text-decoration: underline; color:#0000ff;\">Get new PokerTH card deck styles ...</span></a></p></body></html>")
                 textFormat: Text.RichText
                 onLinkActivated: function(link) { ExtLink.open(link) }
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WTreeWidget {
                 id: treeWidget_cardDeckStyles; objectName: "treeWidget_cardDeckStyles"
@@ -337,7 +332,6 @@ SettingsPage {
                 text: qsTranslate("settingsDialog", "<!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.0//EN\" \"http://www.w3.org/TR/REC-html40/strict.dtd\">\n<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body style=\" font-family:'Nimbus Sans L'; font-size:8pt; font-weight:400; font-style:normal;\">\n<table style=\"-qt-table-type: root; margin-top:4px; margin-bottom:4px; margin-left:4px; margin-right:4px;\">\n<tr>\n<td style=\"border: none;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-style:italic;\">Note: Best quality with image ratio like </span><span style=\" font-weight:600; font-style:italic;\">width=48, height=76.</span></p></td></tr></table></body></html>")
                 textFormat: Text.RichText
                 wrapMode: Text.WordWrap
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
         }
     }

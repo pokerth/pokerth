@@ -29,7 +29,6 @@ SettingsPage {
         id: label_44; objectName: "label_44"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Factory Settings")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WPushButton {
@@ -47,7 +46,6 @@ SettingsPage {
         visible: false
         x: 0; y: 0; width: 100; height: 30
         text: qsTranslate("settingsDialog", "Note: You can not reset all settings to default during a running game!")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.italic: true
     }
 }

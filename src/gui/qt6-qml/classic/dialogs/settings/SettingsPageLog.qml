@@ -9,10 +9,10 @@ SettingsPage {
     id: page
     objectName: "page_5"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [groupBox_logOnOff, "checked", "LogOnOff", "int"],
-        [spinBox_logStoreDuration, "value", "LogStoreDuration", "int"],
+        [groupBox_logOnOff, "checked", "LogOnOff"],
+        [spinBox_logStoreDuration, "value", "LogStoreDuration"],
     ]
     function load(inGame) {
         loadBindings()
@@ -50,7 +50,6 @@ SettingsPage {
         id: label_6; objectName: "label_6"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Log Messages")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -66,7 +65,6 @@ SettingsPage {
             id: label_27; objectName: "label_27"
             x: 12; y: 29; width: 131; height: 25
             text: qsTranslate("settingsDialog", "Store log files for:")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WSpinBox {
             id: spinBox_logStoreDuration; objectName: "spinBox_logStoreDuration"
@@ -78,7 +76,6 @@ SettingsPage {
             id: label_39; objectName: "label_39"
             x: 12; y: 60; width: 131; height: 22
             text: qsTranslate("settingsDialog", "Write log after every: ")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WComboBox {
             id: comboBox_logInterval; objectName: "comboBox_logInterval"
@@ -89,7 +86,6 @@ SettingsPage {
             id: label_29; objectName: "label_29"
             x: 12; y: 88; width: 131; height: 26
             text: qsTranslate("settingsDialog", "Log File Directory: ")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WLineEdit {
             id: lineEdit_logDir; objectName: "lineEdit_logDir"

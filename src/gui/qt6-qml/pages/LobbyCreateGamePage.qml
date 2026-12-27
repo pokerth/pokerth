@@ -5,6 +5,7 @@ import QtQuick.Effects
 
 import "../config" as Config
 import "../components"
+import "../components/blindslist.js" as BlindsList
 
 Rectangle {
     id: lobbyCreateGamePage
@@ -126,13 +127,7 @@ Rectangle {
         raiseEveryHandsSpinBox.value   = SettingsManager.readConfigInt("NetRaiseSmallBlindEveryHands")
         raiseEveryMinutesSpinBox.value = SettingsManager.readConfigInt("NetRaiseSmallBlindEveryMinutes")
         savedManualBlindsOrder         = SettingsManager.readConfigInt("NetManualBlindsOrder") !== 0
-        // readConfigIntList() delivers a QList<int> sequence; as a real
-        // JS array it is stable and can be evaluated via join()/length.
-        var saved = SettingsManager.readConfigIntList("NetManualBlindsList")
-        var blinds = []
-        for (var i = 0; i < saved.length; ++i)
-            blinds.push(saved[i])
-        savedManualBlinds = blinds
+        savedManualBlinds              = BlindsList.sorted(SettingsManager.readConfigIntList("NetManualBlindsList"))
     }
 
     // Counterpart to createInternetGameDialogImpl::gameTypeChanged(): ranking
@@ -142,12 +137,13 @@ Rectangle {
         if (!passwordAllowed)
             passwordToggle.checked = false
         if (isRanking) {
-            maxPlayersSpinBox.value      = 10     // RANKING_GAME_NUMBER_OF_PLAYERS
-            startCashSpinBox.value       = 10000  // RANKING_GAME_START_CASH
-            firstBlindSpinBox.value      = 50     // RANKING_GAME_START_SBLIND
+            var ranking = Config.StaticData.rankingGame
+            maxPlayersSpinBox.value      = ranking.players
+            startCashSpinBox.value       = ranking.startCash
+            firstBlindSpinBox.value      = ranking.firstSmallBlind
             raiseByHandsRadio.checked    = true
             raiseByMinutesRadio.checked  = false
-            raiseEveryHandsSpinBox.value = 11     // RANKING_GAME_RAISE_EVERY_HAND
+            raiseEveryHandsSpinBox.value = ranking.raiseEveryHands
             spectatorsToggle.checked     = true
             return
         }
@@ -837,11 +833,12 @@ Rectangle {
 
                             // Ranking: the values are given by the server
                             var gType   = gameTypeCombo.currentIndex + 1  // 1 based
-                            var maxP    = isRanking ? 10    : maxPlayersSpinBox.value
-                            var sCash   = isRanking ? 10000 : startCashSpinBox.value
-                            var fBlind  = isRanking ? 50    : firstBlindSpinBox.value
+                            var ranking = Config.StaticData.rankingGame
+                            var maxP    = isRanking ? ranking.players : maxPlayersSpinBox.value
+                            var sCash   = isRanking ? ranking.startCash : startCashSpinBox.value
+                            var fBlind  = isRanking ? ranking.firstSmallBlind : firstBlindSpinBox.value
                             var riMode  = isRanking ? 1 : (raiseByHandsRadio.checked ? 1 : 2)
-                            var rHands  = isRanking ? 11   : raiseEveryHandsSpinBox.value
+                            var rHands  = isRanking ? ranking.raiseEveryHands : raiseEveryHandsSpinBox.value
                             var rMins   = raiseEveryMinutesSpinBox.value
                             // A fixed blind list (community template or the stored
                             // order) → a manual blind order, otherwise

@@ -41,7 +41,7 @@ WDialog {
             raiseEveryMinutes: b.RaiseSmallBlindEveryMinutes,
             manualOrder: b.ManualBlindsOrder !== 0,
             manualBlinds: b.ManualBlindsList,
-            afterMode: b.AfterMBAlwaysRaiseAbout ? 2 : b.AfterMBStayAtLastBlind ? 3 : 1,
+            afterMode: blindsDialog.afterMode(),
             afterRaiseValue: b.AfterMBAlwaysRaiseValue,
             playerActionTimeout: spinBox_netTimeOutPlayerAction.value,
             delayBetweenHands: spinBox_netDelayBetweenHands.value

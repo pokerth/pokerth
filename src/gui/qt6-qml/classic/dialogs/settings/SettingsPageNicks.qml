@@ -59,7 +59,6 @@ SettingsPage {
         id: label_7; objectName: "label_7"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Player Nicks/Avatars")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -248,6 +247,5 @@ SettingsPage {
         text: qsTranslate("settingsDialog", "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body style=\"font-weight:400; font-style:normal; text-decoration:none;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-style:italic;\">Note: Best avatar quality with image ratio like </span><span style=\" font-weight:600; font-style:italic;\">width=50, height=50.</span></p></body></html>")
         textFormat: Text.RichText
         wrapMode: Text.WordWrap
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
 }

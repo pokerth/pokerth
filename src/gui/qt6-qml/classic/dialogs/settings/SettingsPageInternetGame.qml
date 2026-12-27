@@ -10,20 +10,20 @@ SettingsPage {
     id: page
     objectName: "page_7"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [lineEdit_internetGameName, "text", "InternetGameName", "string"],
-        [comboBox_internetGameType, "currentIndex", "InternetGameType", "int"],
-        [checkBox_UseInternetGamePassword, "checked", "UseInternetGamePassword", "int"],
-        [checkBox_InetGame_AutoLeaveTheTableAfterGameFinished, "checked", "NetAutoLeaveGameAfterFinish", "int"],
-        [checkBox_allowSpectators, "checked", "InternetGameAllowSpectators", "int"],
-        [checkBox_InternetServerUseIpv6, "checked", "InternetServerUseIpv6", "int"],
-        [checkBox_InternetServerUseTls, "checked", "InternetServerUseTls", "int"],
-        [checkBox_InternetServerUseSctp, "checked", "InternetServerUseSctp", "int"],
-        [lineEdit_InternetServerListAddress, "text", "InternetServerListAddress", "string"],
-        [lineEdit_InternetServerAddress, "text", "InternetServerAddress", "string"],
-        [lineEdit_InternetServerPassword, "text", "ServerPassword", "string"],
-        [spinBox_InternetServerPort, "value", "InternetServerPort", "int"],
+        [lineEdit_internetGameName, "text", "InternetGameName"],
+        [comboBox_internetGameType, "currentIndex", "InternetGameType"],
+        [checkBox_UseInternetGamePassword, "checked", "UseInternetGamePassword"],
+        [checkBox_InetGame_AutoLeaveTheTableAfterGameFinished, "checked", "NetAutoLeaveGameAfterFinish"],
+        [checkBox_allowSpectators, "checked", "InternetGameAllowSpectators"],
+        [checkBox_InternetServerUseIpv6, "checked", "InternetServerUseIpv6"],
+        [checkBox_InternetServerUseTls, "checked", "InternetServerUseTls"],
+        [checkBox_InternetServerUseSctp, "checked", "InternetServerUseSctp"],
+        [lineEdit_InternetServerListAddress, "text", "InternetServerListAddress"],
+        [lineEdit_InternetServerAddress, "text", "InternetServerAddress"],
+        [lineEdit_InternetServerPassword, "text", "ServerPassword"],
+        [spinBox_InternetServerPort, "value", "InternetServerPort"],
     ]
     property var ignoreList: []
     // settingsDialogImpl::prepareDialog()
@@ -71,7 +71,6 @@ SettingsPage {
         id: label_30; objectName: "label_30"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Internet Game Settings")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -97,7 +96,6 @@ SettingsPage {
                     id: label_18; objectName: "label_18"
                     x: 12; y: 29; width: 113; height: 49
                     text: qsTranslate("settingsDialog", "Serverlist Address:")
-                    horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
                 }
                 WLineEdit {
                     id: lineEdit_InternetServerListAddress; objectName: "lineEdit_InternetServerListAddress"
@@ -115,13 +113,11 @@ SettingsPage {
                     id: label_37; objectName: "label_37"
                     x: 12; y: 88; width: 111; height: 22
                     text: qsTranslate("settingsDialog", "Server Password:")
-                    horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
                 }
                 WLabel {
                     id: label_41; objectName: "label_41"
                     x: 12; y: 29; width: 111; height: 22
                     text: qsTranslate("settingsDialog", "Server Address:")
-                    horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
                 }
                 WLineEdit {
                     id: lineEdit_InternetServerAddress; objectName: "lineEdit_InternetServerAddress"
@@ -136,7 +132,6 @@ SettingsPage {
                     id: label_31; objectName: "label_31"
                     x: 12; y: 57; width: 111; height: 25
                     text: qsTranslate("settingsDialog", "Server Port:")
-                    horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
                 }
                 WSpinBox {
                     id: spinBox_InternetServerPort; objectName: "spinBox_InternetServerPort"
@@ -164,13 +159,11 @@ SettingsPage {
                 text: qsTranslate("settingsDialog", "<html><head><meta name=\"qrichtext\" content=\"1\" /><style type=\"text/css\">\np, li { white-space: pre-wrap; }\n</style></head><body style=\"font-weight:400; font-style:normal;\">\n<p style=\" margin-top:0px; margin-bottom:0px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;\"><span style=\" font-style:italic;\">Note: Default </span><span style=\" font-weight:600; font-style:italic;\">Game Settings</span><span style=\" font-style:italic;\"> like \"Maximum number of players\", \"Start Cash\" and \"Small Blind\" will be used </span><span style=\" font-weight:600; font-style:italic;\">from Network Game Settings.</span></p></body></html>")
                 textFormat: Text.RichText
                 wrapMode: Text.WordWrap
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WLabel {
                 id: label_23; objectName: "label_23"
                 x: 9; y: 43; width: 124; height: 22
                 text: qsTranslate("settingsDialog", "Default game name:")
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WLineEdit {
                 id: lineEdit_internetGameName; objectName: "lineEdit_internetGameName"
@@ -180,7 +173,6 @@ SettingsPage {
                 id: label_17; objectName: "label_17"
                 x: 9; y: 71; width: 117; height: 24
                 text: qsTranslate("settingsDialog", "Default game type:")
-                horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
             }
             WComboBox {
                 id: comboBox_internetGameType; objectName: "comboBox_internetGameType"
@@ -248,7 +240,6 @@ SettingsPage {
         text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Ipv6\">What is this?</a>")
         textFormat: Text.RichText
         onLinkActivated: function(link) { ExtLink.open(link) }
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WCheckBox {
         id: checkBox_InternetServerUseTls; objectName: "checkBox_InternetServerUseTls"
@@ -261,7 +252,6 @@ SettingsPage {
         text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Transport_Layer_Security\">What is this?</a>")
         textFormat: Text.RichText
         onLinkActivated: function(link) { ExtLink.open(link) }
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WCheckBox {
         id: checkBox_InternetServerUseSctp; objectName: "checkBox_InternetServerUseSctp"
@@ -276,6 +266,5 @@ SettingsPage {
         text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol\">What is this?</a>")
         textFormat: Text.RichText
         onLinkActivated: function(link) { ExtLink.open(link) }
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
 }

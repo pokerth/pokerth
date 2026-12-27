@@ -3,7 +3,7 @@ import QtQuick
 import "../../widgets"
 
 // One page of the classic settings dialog. bindings: the plain config
-// values of the page, [item, property, key, "int"|"string"] – loaded and
+// values of the page, [item, property, key] ("text" is a string) – loaded and
 // saved generically; pages override load()/save() for everything else.
 Item {
     id: sp
@@ -15,7 +15,7 @@ Item {
     function loadBindings() {
         for (var i = 0; i < bindings.length; ++i) {
             var b = bindings[i]
-            if (b[3] === "string") b[0][b[1]] = SettingsManager.readConfigString(b[2])
+            if (b[1] === "text") b[0][b[1]] = SettingsManager.readConfigString(b[2])
             else if (b[1] === "checked") b[0].checked = SettingsManager.readConfigInt(b[2]) !== 0
             else b[0][b[1]] = SettingsManager.readConfigInt(b[2])
         }
@@ -23,7 +23,7 @@ Item {
     function saveBindings() {
         for (var i = 0; i < bindings.length; ++i) {
             var b = bindings[i]
-            if (b[3] === "string") cs.writeString(b[2], b[0][b[1]])
+            if (b[1] === "text") cs.writeString(b[2], b[0][b[1]])
             else if (b[1] === "checked") cs.writeInt(b[2], b[0].checked ? 1 : 0)
             else cs.writeInt(b[2], b[0][b[1]])
         }

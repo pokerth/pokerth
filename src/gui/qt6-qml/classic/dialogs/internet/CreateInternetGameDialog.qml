@@ -19,11 +19,7 @@ WDialog {
     function tr(s) { return qsTranslate("createInternetGameDialog", s) }
     function trImpl(s) { return qsTranslate("createInternetGameDialogImpl", s) }
 
-    // RANKING_GAME_* (game_defs.h)
-    readonly property int rankingStartCash: 10000
-    readonly property int rankingPlayers: 10
-    readonly property int rankingStartSBlind: 50
-    readonly property int rankingRaiseEveryHand: 11
+    readonly property var rankingGame: Config.StaticData.rankingGame
 
     property bool guestMode: false
     property string playerName: ""
@@ -78,8 +74,8 @@ WDialog {
         checkBox_Password.enabled = !inviteOrRanking
         spinBox_startCash.enabled = !ranking
         spinBox_quantityPlayers.enabled = !ranking
-        spinBox_quantityPlayers.value = ranking ? rankingPlayers : SettingsManager.readConfigInt("NetNumberOfPlayers")
-        spinBox_startCash.value = ranking ? rankingStartCash : SettingsManager.readConfigInt("NetStartCash")
+        spinBox_quantityPlayers.value = ranking ? rankingGame.players : SettingsManager.readConfigInt("NetNumberOfPlayers")
+        spinBox_startCash.value = ranking ? rankingGame.startCash : SettingsManager.readConfigInt("NetStartCash")
         radioButton_useSavedBlindsSettings.visible = !ranking
         radioButton_changeBlindsSettings.visible = !ranking
         label_startBlind.visible = ranking
@@ -87,7 +83,7 @@ WDialog {
         checkBox_allowSpectators.enabled = !ranking
         checkBox_allowSpectators.checked = ranking || SettingsManager.readConfigInt("InternetGameAllowSpectators") !== 0
         if (ranking)
-            blindsDialog.apply({ firstSmallBlind: rankingStartSBlind, raiseOnHands: true, raiseEveryHands: rankingRaiseEveryHand, blinds: [] })
+            blindsDialog.apply({ firstSmallBlind: rankingGame.firstSmallBlind, raiseOnHands: true, raiseEveryHands: rankingGame.raiseEveryHands })
         else
             blindsDialog.load()
         comboBox_communityTemplate.currentIndex = 0
@@ -128,14 +124,13 @@ WDialog {
         nameError = false
         var b = blindsDialog.values()
         var manual = b.ManualBlindsOrder !== 0
-        var afterMode = b.AfterMBAlwaysRaiseAbout ? 2 : b.AfterMBStayAtLastBlind ? 3 : 1
         Config.BotSuggest.createdSuggestType = selectedSuggestType()
         var gameType = comboBox_gameType.currentIndex + 1
         Lobby.createGame(name, lineEdit_Password.text, gameType, checkBox_allowSpectators.checked,
                          spinBox_quantityPlayers.value, spinBox_startCash.value, b.FirstSmallBlind,
                          b.RaiseBlindsAtHands ? 1 : 2, b.RaiseSmallBlindEveryHands, b.RaiseSmallBlindEveryMinutes,
                          manual ? 2 : 1, spinBox_netTimeOutPlayerAction.value, spinBox_netDelayBetweenHands.value,
-                         manual ? b.ManualBlindsList : [], afterMode, b.AfterMBAlwaysRaiseValue)
+                         manual ? b.ManualBlindsList : [], blindsDialog.afterMode(), b.AfterMBAlwaysRaiseValue)
         created({ gameName: name, gameType: gameType, startMoney: spinBox_startCash.value,
                   firstSmallBlind: b.FirstSmallBlind, raiseIntervalMode: b.RaiseBlindsAtHands ? 1 : 2,
                   raiseEveryHands: b.RaiseSmallBlindEveryHands, raiseEveryMinutes: b.RaiseSmallBlindEveryMinutes,
@@ -194,10 +189,10 @@ WDialog {
                            onClicked: blindsDialog.open() }
             WLabel { id: label_startBlind; objectName: "label_startBlind"; visible: false
                      textFormat: Text.RichText
-                     text: "<i>" + dlg.trImpl("First small blind: $%1").arg(dlg.rankingStartSBlind) + "</i>" }
+                     text: "<i>" + dlg.trImpl("First small blind: $%1").arg(dlg.rankingGame.firstSmallBlind) + "</i>" }
             WLabel { id: label_raiseMode; objectName: "label_raiseMode"; visible: false
                      textFormat: Text.RichText
-                     text: "<i>" + dlg.trImpl("Double blinds every %1'th hand").arg(dlg.rankingRaiseEveryHand) + "</i>" }
+                     text: "<i>" + dlg.trImpl("Double blinds every %1'th hand").arg(dlg.rankingGame.raiseEveryHands) + "</i>" }
         }
         WLabel { id: label_6; objectName: "label_6"; text: dlg.tr("Timeout for player action:") }
         WSpinBox { id: spinBox_netTimeOutPlayerAction; objectName: "spinBox_netTimeOutPlayerAction"

@@ -11,75 +11,46 @@ SettingsPage {
     id: page
     objectName: "page_4"
     width: 567; height: 469
-    // config bindings: [item, property, key, type] (settingsDialogImpl)
+    // config bindings: [item, property, key] (settingsDialogImpl)
     bindings: [
-        [spinBox_netQuantityPlayers, "value", "NetNumberOfPlayers", "int"],
-        [spinBox_netStartCash, "value", "NetStartCash", "int"],
-        [spinBox_netFirstSmallBlind, "value", "NetFirstSmallBlind", "int"],
-        [radioButton_netRaiseBlindsAtHands, "checked", "NetRaiseBlindsAtHands", "int"],
-        [spinBox_netRaiseSmallBlindEveryHands, "value", "NetRaiseSmallBlindEveryHands", "int"],
-        [radioButton_netRaiseBlindsAtMinutes, "checked", "NetRaiseBlindsAtMinutes", "int"],
-        [spinBox_netRaiseSmallBlindEveryMinutes, "value", "NetRaiseSmallBlindEveryMinutes", "int"],
-        [radioButton_netAlwaysDoubleBlinds, "checked", "NetAlwaysDoubleBlinds", "int"],
-        [radioButton_netManualBlindsOrder, "checked", "NetManualBlindsOrder", "int"],
-        [spinBox_netDelayBetweenHands, "value", "NetDelayBetweenHands", "int"],
-        [spinBox_netTimeOutPlayerAction, "value", "NetTimeOutPlayerAction", "int"],
-        [spinBox_serverPort, "value", "ServerPort", "int"],
-        [checkBox_useIpv6, "checked", "ServerUseIpv6", "int"],
-        [checkBox_useSctp, "checked", "ServerUseSctp", "int"],
+        [spinBox_netQuantityPlayers, "value", "NetNumberOfPlayers"],
+        [spinBox_netStartCash, "value", "NetStartCash"],
+        [spinBox_netFirstSmallBlind, "value", "NetFirstSmallBlind"],
+        [radioButton_netRaiseBlindsAtHands, "checked", "NetRaiseBlindsAtHands"],
+        [spinBox_netRaiseSmallBlindEveryHands, "value", "NetRaiseSmallBlindEveryHands"],
+        [radioButton_netRaiseBlindsAtMinutes, "checked", "NetRaiseBlindsAtMinutes"],
+        [spinBox_netRaiseSmallBlindEveryMinutes, "value", "NetRaiseSmallBlindEveryMinutes"],
+        [radioButton_netAlwaysDoubleBlinds, "checked", "NetAlwaysDoubleBlinds"],
+        [radioButton_netManualBlindsOrder, "checked", "NetManualBlindsOrder"],
+        [spinBox_netDelayBetweenHands, "value", "NetDelayBetweenHands"],
+        [spinBox_netTimeOutPlayerAction, "value", "NetTimeOutPlayerAction"],
+        [spinBox_serverPort, "value", "ServerPort"],
+        [checkBox_useIpv6, "checked", "ServerUseIpv6"],
+        [checkBox_useSctp, "checked", "ServerUseSctp"],
     ]
 
-    // the manual blinds of settingsDialogImpl (myNetManualBlindsList, myNetAfterMB*)
-    property var mb: ({ blinds: [], afterDouble: true, afterRaise: false, afterRaiseValue: 0, afterStay: false })
-    function loadManualBlinds() {
-        mb = { blinds: Array.from(SettingsManager.readConfigIntList("NetManualBlindsList"), Number),
-               afterDouble: SettingsManager.readConfigInt("NetAfterMBAlwaysDoubleBlinds") !== 0,
-               afterRaise: SettingsManager.readConfigInt("NetAfterMBAlwaysRaiseAbout") !== 0,
-               afterRaiseValue: SettingsManager.readConfigInt("NetAfterMBAlwaysRaiseValue"),
-               afterStay: SettingsManager.readConfigInt("NetAfterMBStayAtLastBlind") !== 0 }
+    // the manual blinds list and what comes after it
+    ManualBlindsOrderDialog {
+        id: manualBlinds
+        keyPrefix: "Net"
+        firstSmallBlind: spinBox_netFirstSmallBlind
+        manualOrder: radioButton_netManualBlindsOrder
     }
-    function saveManualBlinds() {
-        cs.writeIntList("NetManualBlindsList", mb.blinds)
-        cs.writeInt("NetAfterMBAlwaysDoubleBlinds", mb.afterDouble ? 1 : 0)
-        cs.writeInt("NetAfterMBAlwaysRaiseAbout", mb.afterRaise ? 1 : 0)
-        cs.writeInt("NetAfterMBAlwaysRaiseValue", mb.afterRaiseValue)
-        cs.writeInt("NetAfterMBStayAtLastBlind", mb.afterStay ? 1 : 0)
-    }
-    // setFirstSmallBlindMargin(): with a manual list the first small blind
-    // must not exceed its first element
-    function firstSmallBlindMargin() {
-        if (radioButton_netManualBlindsOrder.checked && mb.blinds.length > 0) {
-            var first = Math.min.apply(null, mb.blinds.map(Number))
-            if (spinBox_netFirstSmallBlind.value > first)
-                warning(qsTranslate("settingsDialogImpl", "Blinds Error"),
-                        qsTranslate("settingsDialogImpl", "The first element in your manual-blinds-list \nis smaller than current first-small-blind!\nThis first-small-blind-value will be set to maximum allowed value."))
-            spinBox_netFirstSmallBlind.to = first
-        } else {
-            spinBox_netFirstSmallBlind.to = 9999
-        }
-    }
-    function editManualBlinds() {
-        var v = Object.assign({}, mb); v.firstSmallBlind = spinBox_netFirstSmallBlind.value
-        manualBlindsDialog.edit(v, function(r) { page.mb = r; page.firstSmallBlindMargin() })
-    }
-    ManualBlindsOrderDialog { id: manualBlindsDialog }
     function load(inGame) {
         loadBindings()
         checkBox_useIpv6.enabled = cs.hasIpv6()
         checkBox_useSctp.enabled = cs.hasSctp()
-        loadManualBlinds()
-        firstSmallBlindMargin()
+        manualBlinds.load()
     }
     function save() {
         saveBindings()
-        saveManualBlinds()
+        manualBlinds.save()
         return true
     }
     WLabel {
         id: label_34; objectName: "label_34"
         x: 9; y: 9; width: 549; height: 14
         text: qsTranslate("settingsDialog", "Network Game Settings")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         font.bold: true
     }
     WLine {
@@ -90,7 +61,6 @@ SettingsPage {
         id: label_15; objectName: "label_15"
         x: 9; y: 38; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Maximum number of players:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_netQuantityPlayers; objectName: "spinBox_netQuantityPlayers"
@@ -101,7 +71,6 @@ SettingsPage {
         id: label_13; objectName: "label_13"
         x: 9; y: 69; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Start Cash:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_netStartCash; objectName: "spinBox_netStartCash"
@@ -113,7 +82,6 @@ SettingsPage {
         id: label_35; objectName: "label_35"
         x: 9; y: 100; width: 272; height: 25
         text: qsTranslate("settingsDialog", "First small blind:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_netFirstSmallBlind; objectName: "spinBox_netFirstSmallBlind"
@@ -140,7 +108,6 @@ SettingsPage {
             id: label_51; objectName: "label_51"
             x: 133; y: 20; width: 130; height: 25
             text: qsTranslate("settingsDialog", "hands")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WRadioButton {
             id: radioButton_netRaiseBlindsAtMinutes; objectName: "radioButton_netRaiseBlindsAtMinutes"
@@ -156,7 +123,6 @@ SettingsPage {
             id: label_52; objectName: "label_52"
             x: 133; y: 49; width: 130; height: 25
             text: qsTranslate("settingsDialog", "minutes")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
     }
     WGroupBox {
@@ -171,14 +137,14 @@ SettingsPage {
         }
         WRadioButton {
             id: radioButton_netManualBlindsOrder; objectName: "radioButton_netManualBlindsOrder"
-            onToggled: page.firstSmallBlindMargin()
+            onToggled: manualBlinds.limitFirstSmallBlind()
             x: 9; y: 42; width: 253; height: 20
             text: qsTranslate("settingsDialog", "Manual blinds order:")
         }
         WPushButton {
             id: pushButton_netEditManualBlindsOrder; objectName: "pushButton_netEditManualBlindsOrder"
             enabled: radioButton_netManualBlindsOrder.checked
-            onClicked: page.editManualBlinds()
+            onClicked: manualBlinds.edit()
             x: 9; y: 64; width: 253; height: 22
             text: qsTranslate("settingsDialog", "Edit ...")
         }
@@ -187,7 +153,6 @@ SettingsPage {
         id: label_36; objectName: "label_36"
         x: 9; y: 230; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Delay between hands:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_netDelayBetweenHands; objectName: "spinBox_netDelayBetweenHands"
@@ -199,7 +164,6 @@ SettingsPage {
         id: label_40; objectName: "label_40"
         x: 9; y: 261; width: 272; height: 25
         text: qsTranslate("settingsDialog", "Timeout for player action:")
-        horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
     }
     WSpinBox {
         id: spinBox_netTimeOutPlayerAction; objectName: "spinBox_netTimeOutPlayerAction"
@@ -215,7 +179,6 @@ SettingsPage {
             id: label_16; objectName: "label_16"
             x: 12; y: 29; width: 71; height: 25
             text: qsTranslate("settingsDialog", "Server Port:")
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WSpinBox {
             id: spinBox_serverPort; objectName: "spinBox_serverPort"
@@ -233,7 +196,6 @@ SettingsPage {
             text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Ipv6\">What is this?</a>")
             textFormat: Text.RichText
             onLinkActivated: function(link) { ExtLink.open(link) }
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
         WCheckBox {
             id: checkBox_useSctp; objectName: "checkBox_useSctp"
@@ -246,7 +208,6 @@ SettingsPage {
             text: qsTranslate("settingsDialog", "<a href=\"http://en.wikipedia.org/wiki/Stream_Control_Transmission_Protocol\">What is this?</a>")
             textFormat: Text.RichText
             onLinkActivated: function(link) { ExtLink.open(link) }
-            horizontalAlignment: Text.AlignLeft; verticalAlignment: Text.AlignVCenter
         }
     }
 }

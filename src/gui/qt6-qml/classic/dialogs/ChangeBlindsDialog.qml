@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 
 import "../widgets"
+import "qrc:/components/blindslist.js" as BlindsList
 
 // changecompleteblindsdialog.ui / changeCompleteBlindsDialogImpl
 // (geometry from the widget client). Filled from the config by load(),
@@ -26,27 +27,28 @@ WDialog {
         if (p.raiseEveryMinutes !== undefined) everyMinutes.value = p.raiseEveryMinutes
         var bl = p.blinds || []
         alwaysDouble.checked = bl.length === 0; manualOrder.checked = bl.length > 0
-        blinds = sorted(bl)
+        blinds = BlindsList.sorted(bl)
         if (bl.length > 0) { afterDouble.checked = true; afterRaise.checked = false; afterStay.checked = false }
         input.from = firstSB.value + 1
     }
 
     // newGameDialogImpl::exec(): fill from the config
     function load() {
-        firstSB.value = SettingsManager.readConfigInt(keyPrefix + "FirstSmallBlind")
-        atHands.checked = SettingsManager.readConfigInt(keyPrefix + "RaiseBlindsAtHands") !== 0
-        atMinutes.checked = SettingsManager.readConfigInt(keyPrefix + "RaiseBlindsAtMinutes") !== 0
-        everyHands.value = SettingsManager.readConfigInt(keyPrefix + "RaiseSmallBlindEveryHands")
-        everyMinutes.value = SettingsManager.readConfigInt(keyPrefix + "RaiseSmallBlindEveryMinutes")
-        alwaysDouble.checked = SettingsManager.readConfigInt(keyPrefix + "AlwaysDoubleBlinds") !== 0
-        manualOrder.checked = SettingsManager.readConfigInt(keyPrefix + "ManualBlindsOrder") !== 0
-        blinds = sorted(SettingsManager.readConfigIntList(keyPrefix + "ManualBlindsList"))
+        var num = function(key) { return SettingsManager.readConfigInt(keyPrefix + key) }
+        firstSB.value = num("FirstSmallBlind")
+        atHands.checked = num("RaiseBlindsAtHands") !== 0
+        atMinutes.checked = num("RaiseBlindsAtMinutes") !== 0
+        everyHands.value = num("RaiseSmallBlindEveryHands")
+        everyMinutes.value = num("RaiseSmallBlindEveryMinutes")
+        alwaysDouble.checked = num("AlwaysDoubleBlinds") !== 0
+        manualOrder.checked = num("ManualBlindsOrder") !== 0
+        blinds = BlindsList.sorted(SettingsManager.readConfigIntList(keyPrefix + "ManualBlindsList"))
         list.currentRow = -1
         input.from = firstSB.value + 1
-        afterDouble.checked = SettingsManager.readConfigInt(keyPrefix + "AfterMBAlwaysDoubleBlinds") !== 0
-        afterRaise.checked = SettingsManager.readConfigInt(keyPrefix + "AfterMBAlwaysRaiseAbout") !== 0
-        afterRaiseValue.value = SettingsManager.readConfigInt(keyPrefix + "AfterMBAlwaysRaiseValue")
-        afterStay.checked = SettingsManager.readConfigInt(keyPrefix + "AfterMBStayAtLastBlind") !== 0
+        afterDouble.checked = num("AfterMBAlwaysDoubleBlinds") !== 0
+        afterRaise.checked = num("AfterMBAlwaysRaiseAbout") !== 0
+        afterRaiseValue.value = num("AfterMBAlwaysRaiseValue")
+        afterStay.checked = num("AfterMBStayAtLastBlind") !== 0
     }
     // QSpinBox::setValue() leaves the cursor at the start
     onVisibleChanged: if (visible) { firstSB.forceActiveFocus(); firstSB.contentItem.cursorPosition = 0 }
@@ -66,23 +68,19 @@ WDialog {
             AfterMBStayAtLastBlind: afterStay.checked ? 1 : 0
         }
     }
-    function sorted(l) {
-        var a = []
-        for (var i = 0; i < l.length; ++i) a.push(Number(l[i]))
-        return a.sort(function(x, y) { return x - y })
-    }
+    // what comes after the manual list: AFTER_MB_* of the GameData
+    function afterMode() { return afterRaise.checked ? 2 : afterStay.checked ? 3 : 1 }
     // addBlindValueToList / removeBlindFromList
     function addBlind() {
-        if (blinds.length === 30) {
+        if (blinds.length === 30)
             msg.warning(qsTranslate("changeCompleteBlindsDialogImpl", "Manual Blinds Order"),
                         qsTranslate("changeCompleteBlindsDialogImpl", "You cannot set more than 30 manual blinds."))
-            return
-        }
-        var a = blinds.slice(); a.push(input.value); blinds = sorted(a)
+        else
+            blinds = BlindsList.added(blinds, input.value)
     }
     function removeBlind() {
-        if (list.currentRow < 0 || list.currentRow >= blinds.length) return
-        var a = blinds.slice(); a.splice(list.currentRow, 1); blinds = a
+        if (list.currentRow < 0) return
+        blinds = BlindsList.without(blinds, list.currentRow)
         list.currentRow = -1
     }
 
