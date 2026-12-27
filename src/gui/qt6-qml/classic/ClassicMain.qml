@@ -247,6 +247,13 @@ ApplicationWindow {
         rejoinBox.answered = false
         rejoinBox.open()
     }
+    // The question is void: a network game takes the player back without waiting
+    // for the answer, and the box must not stay above the table.
+    function dropRejoinOffer() {
+        rejoinBox.answered = true
+        rejoinBox.close()
+        Lobby.declineRejoin()
+    }
     // timeoutMsgBoxImpl: countdown, OK resets the server's inactivity timer.
     // The backend plays the "yourturn" sound with the warning.
     WMessageBox {
@@ -297,7 +304,8 @@ ApplicationWindow {
         }
         function onRejoinOfferChanged() {
             if (Lobby.rejoinOfferGameId !== 0) {
-                if (startWindow.lobbyUp) startWindow.showRejoinBox()
+                if (startWindow.lobbyUp || (startNetworkLoader.item && startNetworkLoader.item.visible))
+                    startWindow.showRejoinBox()
             } else if (rejoinBox.visible) {
                 rejoinBox.answered = true
                 rejoinBox.close()
@@ -349,6 +357,7 @@ ApplicationWindow {
         function onGameStarted() {
             if (startWindow.lanGame) {
                 // startNetworkGameDialogImpl::refresh(MSG_NET_GAME_CLIENT_START)
+                startWindow.dropRejoinOffer()
                 var d = startWindow.dialog(startNetworkLoader)
                 d.gameStarting = true
                 d.accept()
@@ -372,6 +381,7 @@ ApplicationWindow {
         if (!lanGame) return
         lanGame = false
         lanHost = false
+        dropRejoinOffer()
         Lobby.leaveServer()
         NetworkGame.stopHosting()
     }
@@ -379,6 +389,8 @@ ApplicationWindow {
         connectDialog.close()
         var d = dialog(startNetworkLoader)
         if (!d.visible) d.start()
+        // as in showLobby(): the offer may have come before the window
+        if (Lobby.rejoinOfferGameId !== 0) Qt.callLater(startWindow.showRejoinBox)
     }
     Loader {
         id: createNetworkLoader

@@ -37,6 +37,7 @@ WDialog {
         refresh()
         formLayout.relayout()
         open()
+        showRejoinWait()
     }
     // addConnectedPlayer() / removePlayer() / gameCreated() / checkPlayerQuantity()
     function refresh() {
@@ -45,7 +46,7 @@ WDialog {
         treeWidget.rows = players.map(function(p) { return { cols: [p.playerName], playerId: p.playerId } })
         var info = id ? Lobby.currentGameInfo() : {}
         label_maxPlayerNumber.text = String(info.maxPlayers || 0)
-        pushButton_startGame.enabled = players.length >= 2
+        pushButton_startGame.enabled = players.length >= 2 && !Lobby.rejoinWaiting
         formLayout.relayoutLater()
     }
     Connections {
@@ -55,6 +56,12 @@ WDialog {
         function onPlayerListRevisionChanged() { dlg.refresh() }
         function onCurrentGameIdChanged() { dlg.refresh() }
         function onIsCurrentGameAdminChanged() { formLayout.relayoutLater() }
+        function onRejoinWaitingChanged() { dlg.showRejoinWait(); dlg.refresh() }
+    }
+    // back in the running game after a lost connection, until the next hand
+    function showRejoinWait() {
+        if (Lobby.rejoinWaiting && dlg.visible) waitRejoinBox.open()
+        else waitRejoinBox.close()
     }
 
     WTreeWidget {
@@ -127,5 +134,10 @@ WDialog {
         onClicked: dlg.reject()
     }
     WMessageBox { id: msg }
+    RejoinWaitBox { id: waitRejoinBox }
+    Connections {
+        target: dlg
+        function onVisibleChanged() { if (!dlg.visible) waitRejoinBox.close() }
+    }
     ConnectionStalledBanner { }
 }

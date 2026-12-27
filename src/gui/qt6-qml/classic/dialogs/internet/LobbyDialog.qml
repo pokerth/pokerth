@@ -356,13 +356,7 @@ ApplicationWindow {
         text: lobby.trImpl("Starting game. Please wait ...")
         buttons: []
     }
-    WMessageBox {
-        id: waitRejoinBox
-        modality: Qt.NonModal
-        title: "PokerTH"
-        text: qsTranslate("GameWaitPage", "Waiting for the start of the next hand to rejoin the game")
-        buttons: []
-    }
+    RejoinWaitBox { id: waitRejoinBox }
     WMessageBox {
         id: inviteInfoBox
         modality: Qt.NonModal

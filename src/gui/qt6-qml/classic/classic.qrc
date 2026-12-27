@@ -18,6 +18,7 @@
         <file>components/ChatLog.qml</file>
         <file>components/FormLayout.qml</file>
         <file>components/ConnectionStalledBanner.qml</file>
+        <file>components/RejoinWaitBox.qml</file>
         <file>pages/GameTableWindow.qml</file>
         <file>widgets/WDialog.qml</file>
         <file>widgets/WLabel.qml</file>
