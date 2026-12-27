@@ -1487,7 +1487,8 @@ bool LobbyHandler::openExternalUrl(const QString &url) const
 		return false;
 
 #ifdef Q_OS_LINUX
-	const QString targetString = target.toString();
+	// Fully encoded: toString() alone would decode %20 to a plain space.
+	const QString targetString = target.toString(QUrl::FullyEncoded);
 
 	// External host tools must not inherit bundled Qt libraries.
 	auto startDetachedHostTool = [](const QString &program, const QStringList &args) {

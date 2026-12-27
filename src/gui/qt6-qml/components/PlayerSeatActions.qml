@@ -49,6 +49,20 @@ QtObject {
         playerId !== 0 && !isComputer
         && (canIgnore || canUnignore || canShowStats || canReportAvatar || canEditNote)
 
+    // The nick is a link to pokerth.net (MyNameLabel): only in an internet
+    // game, not for guests and computer players.
+    readonly property bool hasNickLink:
+        playerName !== "" && !isGuest && !isComputer && _game && GameTable.isInternetGameRunning()
+    // The link target as in MyNameLabel: the table view with all active players
+    // in a ranking game, otherwise the player's profile. A function, so that
+    // the table view lists the players of the moment of the click.
+    function nickLink() {
+        if (!hasNickLink) return ""
+        var ranking = _lobby && Lobby.currentGameInfo().gameType === 4 // GAME_TYPE_RANKING
+        return ranking ? GameTable.tableStatsUrl()
+                       : "https://www.pokerth.net/redirect_user_profile.php?nick=" + encodeURIComponent(playerName)
+    }
+
     readonly property int rating: {
         var _rev = _settings ? SettingsManager.playerNotesRevision : 0
         return canEditNote && _settings ? SettingsManager.playerRating(playerName) : 0

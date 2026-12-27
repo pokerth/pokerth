@@ -242,6 +242,19 @@ ApplicationWindow {
             onTriggered: seatQuestion.ask(seatMenu.act, "report")
         }
     }
+    // QML has no clipboard API: an invisible TextEdit copies the link
+    TextEdit { id: nickLinkClip; visible: false }
+    // the context menu of a QLabel link (the nick at the seat)
+    Menu {
+        id: nickMenu
+        property string link: ""
+        margins: 0
+        MenuItem {
+            objectName: "nickCopyLink"
+            text: qsTranslate("ChatBox", "Copy link")
+            onTriggered: { nickLinkClip.text = nickMenu.link; nickLinkClip.selectAll(); nickLinkClip.copy(); nickLinkClip.text = "" }
+        }
+    }
     WMessageBox {
         id: seatQuestion
         property var act: null
@@ -854,6 +867,11 @@ ApplicationWindow {
                     table.openSeatMenu(actions, p.x, p.y)
                 }
                 onNoteEditRequested: (playerName) => table.editTip(playerName)
+                onNickMenuRequested: (link, mx, my) => {
+                    var p = mapToItem(table.contentItem, mx, my)
+                    nickMenu.link = link
+                    nickMenu.popup(table.contentItem, p.x, p.y)
+                }
             }
         }
 

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls.Fusion
 import "classic.js" as C
 import "qrc:/components" as Shared
+import "qrc:/components/externallink.js" as ExtLink
 
 // A player seat of the widget table (groupBox0..9 in gametable.ui) with the
 // geometry of the widget client: seats 0-2, 8, 9 are bottom seats (name at
@@ -27,6 +28,8 @@ Item {
     signal avatarMenuRequested(var actions, real x, real y)
     // MyAvatarLabel::startChangePlayerTip(): click on the "i"
     signal noteEditRequested(string playerName)
+    // right click on the nick link: the table opens the menu (copy link)
+    signal nickMenuRequested(string link, real x, real y)
 
     // what may be done with this player (shared with the modern layout)
     readonly property var actions: Shared.PlayerSeatActions {
@@ -252,8 +255,10 @@ Item {
               ? "$" + Number(player.stack).toLocaleString(Qt.locale("en_US"), "f", 0) : ""
     }
 
-    // nick (MyNameLabel)
+    // nick (MyNameLabel): in an internet game a link to the table view
+    // (ranking game) or to the player's profile
     Text {
+        id: nickText
         renderType: ClassicMode.tableTextRender
         x: g.name[0]; y: g.name[1]; width: 104; height: 14
         verticalAlignment: Text.AlignVCenter
@@ -263,6 +268,22 @@ Item {
         opacity: seat.faded ? 80 / 255 : 1.0
         text: seat.present ? player.name : ""
         visible: !seat.nameHidden
+        font.underline: seat.present && seat.actions.hasNickLink
+        MouseArea {
+            objectName: "nickLink" + seat.seatId
+            // only the text is the link, as in a QLabel
+            width: Math.min(nickText.implicitWidth, nickText.width); height: nickText.height
+            enabled: seat.present && seat.actions.hasNickLink
+            acceptedButtons: Qt.LeftButton | Qt.RightButton
+            cursorShape: enabled ? Qt.PointingHandCursor : Qt.ArrowCursor
+            onClicked: (mouse) => {
+                var link = seat.actions.nickLink()
+                if (mouse.button === Qt.RightButton)
+                    seat.nickMenuRequested(link, nickText.x + mouse.x, nickText.y + mouse.y)
+                else
+                    ExtLink.open(link)
+            }
+        }
     }
 
     // action picture (MyStatusLabel), centred in 111x40
