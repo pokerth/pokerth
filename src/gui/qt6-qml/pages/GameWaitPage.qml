@@ -399,6 +399,7 @@ Rectangle {
 
         // ── Header ────────────────────────────────────────────────────────
         RowLayout {
+            id: headerRow
             Layout.fillWidth: true
             spacing: 6
 
@@ -438,44 +439,63 @@ Rectangle {
                 }
             }
 
-            AppLabel {
-                text: qsTr("Game Info")
-                font.bold: true
-                font.pixelSize: 16
-                color: Config.StaticData.palette.secondary.col200
+            // Title and waiting text side by side - or, where the screen is too
+            // narrow for both (phone in portrait), below each other.
+            GridLayout {
+                readonly property real buttonsWidth:
+                    Config.Responsive.compact ? 2 * (38 + headerRow.spacing) : 0
+                columns: gameInfoTitle.implicitWidth + columnSpacing + waitLabel.implicitWidth
+                         > headerRow.width - buttonsWidth ? 1 : 2
+                columnSpacing: headerRow.spacing
+                rowSpacing: 0
                 Layout.fillWidth: true
-            }
-
-            // As a spectator - and likewise after an accepted rejoin - the game is
-            // already running: the server only puts us at the table at the beginning of the
-            // next hand (then the GamePage is pushed).
-            // Until then we wait here.
-            //
-            // The travelling dots replace the earlier ellipsis "…" at the
-            // end of the text – both together would be redundant.
-            Column {
-                Layout.fillWidth: true
-                spacing: 2
 
                 AppLabel {
-                    id: waitLabel
-                    text: (Lobby && Lobby.rejoinWaiting)
-                          ? qsTr("Waiting for the start of the next hand to rejoin the game")
-                          : (Lobby && Lobby.isSpectating)
-                            ? qsTr("Spectating — waiting for the next hand")
-                            : qsTr("Waiting for players")
-                    color: Config.StaticData.palette.secondary.col300
-                    font.pixelSize: 12
+                    id: gameInfoTitle
+                    text: qsTr("Game Info")
+                    font.bold: true
+                    font.pixelSize: 16
+                    color: Config.StaticData.palette.secondary.col200
+                    Layout.fillWidth: true
+                    elide: Text.ElideRight
                 }
 
-                // The same "spinner" as in the splash (PreLoader): the universal
-                // ProgressBar draws travelling dots in indeterminate mode.
-                // Only as wide as the text above it, in its colour – that way it looks
-                // like a lively underline.
-                ProgressBar {
-                    indeterminate: true
-                    width: waitLabel.implicitWidth
-                    Universal.accent: Config.StaticData.palette.secondary.col300
+                // As a spectator - and likewise after an accepted rejoin - the game is
+                // already running: the server only puts us at the table at the beginning of the
+                // next hand (then the GamePage is pushed).
+                // Until then we wait here.
+                //
+                // The travelling dots replace the earlier ellipsis "…" at the
+                // end of the text – both together would be redundant.
+                Column {
+                    Layout.fillWidth: true
+                    // The one-line width, independent of the wrapped one below it.
+                    Layout.preferredWidth: waitLabel.implicitWidth
+                    spacing: 2
+
+                    AppLabel {
+                        id: waitLabel
+                        objectName: "waitLabel"
+                        width: Math.min(implicitWidth, parent.width)
+                        wrapMode: Text.Wrap
+                        text: (Lobby && Lobby.rejoinWaiting)
+                              ? qsTr("Waiting for the start of the next hand to rejoin the game")
+                              : (Lobby && Lobby.isSpectating)
+                                ? qsTr("Spectating — waiting for the next hand")
+                                : qsTr("Waiting for players")
+                        color: Config.StaticData.palette.secondary.col300
+                        font.pixelSize: 12
+                    }
+
+                    // The same "spinner" as in the splash (PreLoader): the universal
+                    // ProgressBar draws travelling dots in indeterminate mode.
+                    // Only as wide as the text above it, in its colour – that way it looks
+                    // like a lively underline.
+                    ProgressBar {
+                        indeterminate: true
+                        width: waitLabel.contentWidth
+                        Universal.accent: Config.StaticData.palette.secondary.col300
+                    }
                 }
             }
 
@@ -597,142 +617,171 @@ Rectangle {
 
                 // The game info/player list and the chat are resizable vertically
                 // (a minimum height of 1/3 each). The action buttons stay fixed below them.
+                // With little height (phone in landscape) they are side by side instead.
                 SplitView {
                     id: waitContentSplit
                     Layout.fillWidth: true
                     Layout.fillHeight: true
-                    orientation: Qt.Vertical
-                    handle: ResizeHandle { horizontal: false }
+                    orientation: height < 260 && width >= 500 ? Qt.Horizontal : Qt.Vertical
+                    handle: ResizeHandle { horizontal: waitContentSplit.orientation === Qt.Horizontal }
 
                 // ── Game details card (game info + player list) ────────────
                 // It can be shrunk in favour of the chat; minimum height 1/3.
                 Rectangle {
                     SplitView.fillHeight: true
+                    SplitView.fillWidth: true
                     SplitView.minimumHeight: waitContentSplit.height / 3
+                    SplitView.minimumWidth: waitContentSplit.width / 3
                     color: Config.Theme.colorPanel
                     radius: 6
 
-                    ColumnLayout {
+                    // Normally only the player list scrolls. Where not even two of its
+                    // rows would fit below the game info, everything scrolls together.
+                    Flickable {
+                        id: infoFlick
+                        objectName: "infoFlick"
+                        readonly property real fixedHeight: infoContent.height + infoContent.spacing
+                        readonly property bool scrolls: fixedHeight + 68 > height
                         anchors.fill: parent
                         anchors.margins: 14
-                        spacing: 10
-
-                        // Name
-                        AppLabel {
-                            text: info.name || ""
-                            font.bold: true
-                            font.pixelSize: 15
-                            color: Config.StaticData.palette.secondary.col100
-                            wrapMode: Text.WordWrap
-                            Layout.fillWidth: true
+                        contentWidth: width
+                        contentHeight: scrolls ? fixedHeight + playerList.contentHeight : height
+                        interactive: scrolls
+                        clip: true
+                        boundsBehavior: Flickable.StopAtBounds
+                        ScrollBar.vertical: ScrollBar {
+                            policy: infoFlick.scrolls ? ScrollBar.AsNeeded : ScrollBar.AlwaysOff
                         }
 
-                        // 2-column info grid
-                        GridLayout {
-                            columns: 2
-                            rowSpacing: 6
-                            columnSpacing: 14
-                            Layout.fillWidth: true
+                        ColumnLayout {
+                            id: infoContent
+                            width: infoFlick.width
+                            spacing: 10
 
-                            // Players | Type
+                            // Name
                             AppLabel {
-                                id: waitPlayersLabel
-                                text: qsTr("Players: %1 / %2")
-                                      .arg(players.length).arg(info.maxPlayers || 0)
-                                font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
-                                Layout.fillWidth: true
+                                text: info.name || ""
+                                font.bold: true
+                                font.pixelSize: 15
+                                color: Config.StaticData.palette.secondary.col100
                                 wrapMode: Text.WordWrap
-                            }
-                            RowLayout {
-                                spacing: 5
                                 Layout.fillWidth: true
-                                Image {
-                                    Layout.preferredWidth: 14
-                                    Layout.preferredHeight: 14
-                                    source: gameWaitPage.gameTypeIconSource(info.gameType || 1)
-                                    sourceSize: Qt.size(28, 28)
-                                    smooth: true; antialiasing: true
-                                    layer.enabled: true
-                                    layer.effect: MultiEffect {
-                                        colorization: 1.0
-                                        colorizationColor: Config.StaticData.palette.secondary.col300
-                                    }
-                                }
+                            }
+
+                            // 2-column info grid
+                            GridLayout {
+                                columns: infoFlick.width < 290 ? 1 : 2
+                                rowSpacing: 6
+                                columnSpacing: 14
+                                Layout.fillWidth: true
+
+                                // Players | Type
                                 AppLabel {
-                                    text: qsTr("Type: %1").arg(Lobby ? Lobby.gameTypeText(info.gameType || 1) : "")
+                                    id: waitPlayersLabel
+                                    text: qsTr("Players: %1 / %2")
+                                          .arg(players.length).arg(info.maxPlayers || 0)
                                     font.pixelSize: 13
                                     color: Config.StaticData.palette.secondary.col200
                                     Layout.fillWidth: true
-                                    elide: Text.ElideRight
+                                    wrapMode: Text.Wrap
+                                }
+                                RowLayout {
+                                    spacing: 5
+                                    Layout.fillWidth: true
+                                    Image {
+                                        Layout.preferredWidth: 14
+                                        Layout.preferredHeight: 14
+                                        source: gameWaitPage.gameTypeIconSource(info.gameType || 1)
+                                        sourceSize: Qt.size(28, 28)
+                                        smooth: true; antialiasing: true
+                                        layer.enabled: true
+                                        layer.effect: MultiEffect {
+                                            colorization: 1.0
+                                            colorizationColor: Config.StaticData.palette.secondary.col300
+                                        }
+                                    }
+                                    AppLabel {
+                                        text: qsTr("Type: %1").arg(Lobby ? Lobby.gameTypeText(info.gameType || 1) : "")
+                                        font.pixelSize: 13
+                                        color: Config.StaticData.palette.secondary.col200
+                                        Layout.fillWidth: true
+                                        elide: Text.ElideRight
+                                    }
+                                }
+
+                                // Small blind | Start cash
+                                AppLabel {
+                                    text: qsTr("Small blind: %1").arg(info.firstSmallBlind || 0)
+                                    font.pixelSize: 13
+                                    color: Config.StaticData.palette.secondary.col200
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                }
+                                AppLabel {
+                                    text: qsTr("Start cash: %1").arg(info.startMoney || 0)
+                                    font.pixelSize: 13
+                                    color: Config.StaticData.palette.secondary.col200
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                }
+
+                                // Blinds interval | Blinds raise mode
+                                AppLabel {
+                                    text: {
+                                        var mode = info.raiseIntervalMode || 1
+                                        if (mode === 1)
+                                            return qsTr("Blinds raise interval: %1 hands").arg(info.raiseEveryHands || 0)
+                                        return qsTr("Blinds raise interval: %1 minutes").arg(info.raiseEveryMinutes || 0)
+                                    }
+                                    font.pixelSize: 13
+                                    color: Config.StaticData.palette.secondary.col200
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                }
+                                AppLabel {
+                                    text: qsTr("Blinds raise mode: %1").arg((info.raiseMode || 1) === 1
+                                          ? qsTr("double blinds") : qsTr("manual blinds order"))
+                                    font.pixelSize: 13
+                                    color: Config.StaticData.palette.secondary.col200
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                }
+
+                                // Action timeout | Hand delay
+                                AppLabel {
+                                    text: qsTr("Action time: %1 sec").arg(info.playerActionTimeoutSec || 0)
+                                    font.pixelSize: 13
+                                    color: Config.StaticData.palette.secondary.col200
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
+                                }
+                                AppLabel {
+                                    text: qsTr("Hand delay: %1 sec").arg(info.delayBetweenHandsSec || 0)
+                                    font.pixelSize: 13
+                                    color: Config.StaticData.palette.secondary.col200
+                                    Layout.fillWidth: true
+                                    wrapMode: Text.Wrap
                                 }
                             }
 
-                            // Small blind | Start cash
+                            // ── Spielerliste ─────────────────────────────────
                             AppLabel {
-                                text: qsTr("Small blind: %1").arg(info.firstSmallBlind || 0)
+                                text: qsTr("Players in game (%1)").arg(players.length)
+                                font.bold: true
                                 font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
-                                Layout.fillWidth: true
-                            }
-                            AppLabel {
-                                text: qsTr("Start cash: %1").arg(info.startMoney || 0)
-                                font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
-                                Layout.fillWidth: true
-                            }
-
-                            // Blinds interval | Blinds raise mode
-                            AppLabel {
-                                text: {
-                                    var mode = info.raiseIntervalMode || 1
-                                    if (mode === 1)
-                                        return qsTr("Blinds raise interval: %1 hands").arg(info.raiseEveryHands || 0)
-                                    return qsTr("Blinds raise interval: %1 minutes").arg(info.raiseEveryMinutes || 0)
-                                }
-                                font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
-                                Layout.fillWidth: true
+                                color: Config.StaticData.palette.secondary.col100
                                 wrapMode: Text.WordWrap
-                            }
-                            AppLabel {
-                                text: qsTr("Blinds raise mode: %1").arg((info.raiseMode || 1) === 1
-                                      ? qsTr("double blinds") : qsTr("manual blinds order"))
-                                font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
-                                Layout.fillWidth: true
-                                wrapMode: Text.WordWrap
-                            }
-
-                            // Action timeout | Hand delay
-                            AppLabel {
-                                text: qsTr("Action time: %1 sec").arg(info.playerActionTimeoutSec || 0)
-                                font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
                                 Layout.fillWidth: true
                             }
-                            AppLabel {
-                                text: qsTr("Hand delay: %1 sec").arg(info.delayBetweenHandsSec || 0)
-                                font.pixelSize: 13
-                                color: Config.StaticData.palette.secondary.col200
-                                Layout.fillWidth: true
-                            }
-                        }
-
-                        // ── Spielerliste ─────────────────────────────────
-                        AppLabel {
-                            text: qsTr("Players in game (%1)").arg(players.length)
-                            font.bold: true
-                            font.pixelSize: 13
-                            color: Config.StaticData.palette.secondary.col100
                         }
 
                         ListView {
                             id: playerList
-                            Layout.fillWidth: true
-                            Layout.fillHeight: true
-                            Layout.minimumHeight: 0
+                            y: infoFlick.fixedHeight
+                            width: infoFlick.width
+                            height: Math.max(0, infoFlick.contentHeight - y)
                             clip: true
+                            interactive: !infoFlick.scrolls
                             model: gameWaitPage.players
                             spacing: 4
                             boundsBehavior: Flickable.StopAtBounds
@@ -744,6 +793,13 @@ Rectangle {
                             delegate: Rectangle {
                                 required property var modelData
                                 readonly property bool gameAdmin: !!modelData.isGameAdmin
+                                // When everything scrolls together the list shows all its rows
+                                // at full height and does not cull them itself. The software
+                                // renderer paints vector icons outside the clip area, so hide
+                                // the rows that are scrolled out of view.
+                                readonly property real viewY: playerList.y + y - infoFlick.contentY
+                                visible: !infoFlick.scrolls
+                                         || (viewY + height > 0 && viewY < infoFlick.height)
                                 width: playerList.width
                                 height: 32
                                 radius: 4
@@ -832,6 +888,8 @@ Rectangle {
                 Rectangle {
                     SplitView.preferredHeight: waitContentSplit.height / 3
                     SplitView.minimumHeight: waitContentSplit.height / 3
+                    SplitView.preferredWidth: waitContentSplit.width / 2
+                    SplitView.minimumWidth: waitContentSplit.width / 3
                     color: Config.Theme.colorPanel
                     radius: 5
                     clip: true
