@@ -127,6 +127,14 @@ Item {
         (typeof StyleProvider !== "undefined" && StyleProvider && StyleProvider.cardDeckDir !== "")
     property bool _styledFrontFailed: false
 
+    // Called later, not from onStatusChanged itself: a local file fails while
+    // frontSource is still being evaluated, and QML drops a change of the same
+    // binding then (binding loop) – the card would stay invisible.
+    function _checkStyledFront() {
+        if (frontImage.status === Image.Error && _styledDeck)
+            _styledFrontFailed = true
+    }
+
     // Style change at runtime: reset the per-card fallback flag so that
     // a new (working) deck does not wrongly stay at the default.
     Connections {
@@ -167,6 +175,7 @@ Item {
 
     // ── Front side (style SVG or the bundled cards-simple, via the image rasterizer) ─
     Image {
+        id: frontImage
         visible: !root.isBack && !root._showFlipBack
         anchors.fill: parent
         fillMode: Image.Stretch
@@ -179,7 +188,7 @@ Item {
         onStatusChanged: {
             // If an individual style card is missing, fall back to the bundled set.
             if (status === Image.Error && root._styledDeck && !root._styledFrontFailed)
-                root._styledFrontFailed = true
+                Qt.callLater(root._checkStyledFront)
         }
     }
 }
