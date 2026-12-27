@@ -648,6 +648,13 @@ void
 ServerGameStateInit::TimerAutoStart(const boost::system::error_code &ec, boost::shared_ptr<ServerGame> server)
 {
 	if (!ec && &server->GetState() == this) {
+		// A player may have left just as the timer expired: cancel() has no
+		// effect on a handler which is already queued. Do not start then, the
+		// timer is registered again as soon as the game is full.
+		if (server->GetCurNumberOfPlayers() < server->GetGameData().maxNumberOfPlayers) {
+			LOG_MSG("Game " << server->GetId() << " - no longer full when the autostart timer expired, not starting.");
+			return;
+		}
 		SendStartEvent(*server, false);
 	}
 }
