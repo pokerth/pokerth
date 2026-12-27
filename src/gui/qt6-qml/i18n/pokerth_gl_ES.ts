@@ -9950,4 +9950,34 @@ and go back to the lobby?</source>
         <translation>Pechar sen gardar</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Lista de servidores</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nome do servidor</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>País ou rexión</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diálogo</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Texto da mensaxe.</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Non volver amosar esta mensaxe.</translation>
+    </message>
+</context>
 </TS>

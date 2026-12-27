@@ -62,6 +62,8 @@ ApplicationWindow {
     }
     function startNewLocalGame(values) {
         GameTable.startLocalGameWith(values)
+        // localGameModification(): a new game starts with manual actions
+        if (gameTableLoader.item) gameTableLoader.item.playingMode = 0
         gameTableLoader.active = true
         startWindow.hide()
     }
@@ -100,6 +102,7 @@ ApplicationWindow {
             transientParent: null
             visible: true
             netMode: startWindow.lanGame ? 1 : GameTable.isInternetGameRunning() ? 2 : 0
+            lanHost: startWindow.lanHost
             onCloseRequested: startWindow.closeGameTable()
             onSettingsRequested: settingsDialog.openDialog(true)
             onNewGameRequested: startWindow.startLocalGame()
@@ -144,14 +147,25 @@ ApplicationWindow {
         }
         onRejected: if (!startWindow.lobbyUp) { connectDialog.close(); ServerConnection.cancelConnection() }
     }
+    // several servers in the server list; without a choice the connection ends
+    Loader {
+        id: serverListLoader
+        active: false
+        sourceComponent: ServerListDialog {
+            onServerSelected: (serverId) => ServerConnection.selectServer(serverId)
+            onRejected: { connectDialog.close(); ServerConnection.cancelConnection() }
+        }
+    }
     property bool lobbyUp: false
     Connections {
         target: ServerConnection
         function onLoginRequested() { loginDialog.start() }
+        function onServerSelectionRequested(servers) { startWindow.dialog(serverListLoader).start(servers) }
         function onShowLobby() { startWindow.lanGame ? startWindow.showLanWaitingRoom() : startWindow.showLobby() }
         function onConnectionSucceeded() { startWindow.lanGame ? startWindow.showLanWaitingRoom() : startWindow.showLobby() }
         function onConnectionFailed(message) {
             connectDialog.close(); loginDialog.close()
+            if (serverListLoader.item) serverListLoader.item.dismiss()
             if (startWindow.lanGame) {
                 startWindow.leaveLanGame()
                 if (startNetworkLoader.item) startNetworkLoader.item.close()
@@ -350,12 +364,14 @@ ApplicationWindow {
     // ---- Network (LAN) game (callCreateNetworkGameDialog / callJoinNetworkGameDialog)
     // These dialogs (and about/logs) are created when first needed.
     property bool lanGame: false
+    property bool lanHost: false        // the embedded server runs here
     function dialog(loader) { loader.active = true; return loader.item }
     function createNetworkGame() { dialog(createNetworkLoader).start() }
     function joinNetworkGame() { dialog(joinNetworkLoader).start() }
     function leaveLanGame() {
         if (!lanGame) return
         lanGame = false
+        lanHost = false
         Lobby.leaveServer()
         NetworkGame.stopHosting()
     }
@@ -370,6 +386,7 @@ ApplicationWindow {
         sourceComponent: CreateNetworkGameDialog {
             onAccepted: {
                 startWindow.lanGame = true
+                startWindow.lanHost = true
                 NetworkGame.hostGame(values())
                 startWindow.showLanWaitingRoom()
             }
@@ -382,6 +399,7 @@ ApplicationWindow {
             onAccepted: {
                 var v = values()
                 startWindow.lanGame = true
+                startWindow.lanHost = false
                 NetworkGame.stopHosting()
                 NetworkGame.joinGame(v.address, v.port, v.ipv6, v.sctp)
                 connectDialog.start()

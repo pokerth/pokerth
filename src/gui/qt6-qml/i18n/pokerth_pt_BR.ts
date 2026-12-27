@@ -10073,4 +10073,34 @@ Você realmente deseja sair do jogo?</translation>
         <translation>Ignorar</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Lista de Servidores</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nome do servidor</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Páis/Região</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diálogo</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Mensagem de Texto</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Não mostrar está mesagem novamente.</translation>
+    </message>
+</context>
 </TS>

@@ -8584,4 +8584,34 @@ Haluatko todella poistua pelistä?</translation>
         <translation>Ohita</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Palvelinlista</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Palvelimen nimi</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Maa/alue</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Keskustelu</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>ViestiTeksti</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Älä näytä tätä viestiä uudestaan.</translation>
+    </message>
+</context>
 </TS>

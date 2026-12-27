@@ -9921,4 +9921,34 @@ is tilleadh dhan lobaidh?</translation>
         <translation>Leig seachad</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Liosta nam frithealaichean</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Anin an fhrithealaiche</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Dùthaich/Roinn-dùthcha</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Còmhradh</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Teacsa na teachdaireachd</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Na seall an teachdaireachd seo a-rithist.</translation>
+    </message>
+</context>
 </TS>

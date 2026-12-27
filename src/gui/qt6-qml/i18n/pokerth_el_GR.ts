@@ -6889,4 +6889,15 @@ Would you like to overwrite it?</source>
         <translation>Παράβλεψη</translation>
     </message>
 </context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialog</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>MessageText</translation>
+    </message>
+</context>
 </TS>

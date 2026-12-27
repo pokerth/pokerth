@@ -2,6 +2,7 @@
     <qresource prefix="/classic">
         <file>ClassicMain.qml</file>
         <file>components/classic.js</file>
+        <file>components/countries.js</file>
         <file>components/StartButton.qml</file>
         <file>components/StartMenuBar.qml</file>
         <file>components/tablelogic.js</file>
@@ -54,6 +55,7 @@
         <file>dialogs/internet/ConnectToServerDialog.qml</file>
         <file>dialogs/internet/InternetLoginDialog.qml</file>
         <file>dialogs/internet/LobbyDialog.qml</file>
+        <file>dialogs/internet/ServerListDialog.qml</file>
         <file>dialogs/ManualBlindsOrderDialog.qml</file>
         <file>dialogs/SelectAvatarDialog.qml</file>
         <file>dialogs/AboutDialog.qml</file>

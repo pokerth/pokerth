@@ -1670,9 +1670,10 @@ void LobbyHandler::onGamePlayerJoined()
 		return;
 	const GameInfo info = m_session->getClientGameInfo(m_currentGameId);
 	if (info.data.maxNumberOfPlayers > 0
-			&& static_cast<int>(info.players.size()) >= info.data.maxNumberOfPlayers)
+			&& static_cast<int>(info.players.size()) >= info.data.maxNumberOfPlayers) {
 		m_soundEvents->playSound("onlinegameready", 0);
-	else
+		emit gameFull();
+	} else
 		m_soundEvents->playSound("playerconnected", 0);
 }
 

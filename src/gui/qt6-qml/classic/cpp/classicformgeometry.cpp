@@ -30,6 +30,7 @@
 #include "ui_createnetworkgamedialog.h"
 #include "ui_joinnetworkgamedialog.h"
 #include "ui_startnetworkgamedialog.h"
+#include "ui_serverlistdialog.h"
 #include "qt/qttools/appstylesheet.h"
 
 #include <QComboBox>
@@ -214,6 +215,8 @@ QDialog *ClassicFormGeometry::form(const QString &name)
 		d = new AboutForm;
 	else if (name == QLatin1String("LogFileDialog"))
 		d = new UiForm<Ui::LogFileDialog>;
+	else if (name == QLatin1String("ServerListDialog"))
+		d = new UiForm<Ui::ServerListDialog>;
 	else if (name == QLatin1String("createNetworkGameDialog"))
 		d = new UiForm<Ui::createNetworkGameDialog>;
 	else if (name == QLatin1String("joinNetworkGameDialog"))

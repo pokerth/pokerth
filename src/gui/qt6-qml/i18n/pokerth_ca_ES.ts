@@ -9385,4 +9385,34 @@ i tornar a la sala?</translation>
         <translation>Ignora</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Llista de servidors</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nom del servidor</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>País/Regió</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diàleg</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>TextDelMissatge</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>No mostris més aquest missatge.</translation>
+    </message>
+</context>
 </TS>

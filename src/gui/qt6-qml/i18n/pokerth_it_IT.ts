@@ -9630,4 +9630,34 @@ Vuoi davvero lasciare la partita?</translation>
         <translation>Ignora</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Lista dei server</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nome del server</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Paese/regione</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Messaggio</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Non mostrare più questo messaggio.</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>TestoMessaggio</translation>
+    </message>
+</context>
 </TS>

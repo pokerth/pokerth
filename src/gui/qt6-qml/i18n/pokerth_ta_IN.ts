@@ -7821,4 +7821,30 @@ and go back to the lobby?</source>
         <translation>புறக்கணி</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>விளையாட்டு வழங்கிகளின் பட்டியல்</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>விளையாட்டு வழங்கியின் பெயர்</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>நாடு/வட்டாரம்</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>உரையாடல்</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>செய்தியுரை</translation>
+    </message>
+</context>
 </TS>

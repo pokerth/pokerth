@@ -87,6 +87,13 @@ void QmlGuiInterface::SignalNetClientGameInfo(int actionID)
 			m_lobbyHandler->onRejoinSyncWait();
 		}, Qt::QueuedConnection);
 	}
+	// MSG_NET_GAME_CLIENT_SYNCSTART: the game starts, the server waits for all
+	// players (waitStartGameMsgBox of the widgets client).
+	if (m_lobbyHandler && actionID == MSG_NET_GAME_CLIENT_SYNCSTART) {
+		QMetaObject::invokeMethod(m_lobbyHandler, [this]() {
+			emit m_lobbyHandler->gameStartSyncing();
+		}, Qt::QueuedConnection);
+	}
 }
 
 void QmlGuiInterface::SignalNetServerError(int errorID, int osErrorID)
@@ -229,6 +236,35 @@ void QmlGuiInterface::SignalNetClientPingUpdate(unsigned minPing, unsigned avgPi
 								  Q_ARG(int, static_cast<int>(minPing)),
 								  Q_ARG(int, static_cast<int>(avgPing)),
 								  Q_ARG(int, static_cast<int>(maxPing)));
+	}
+}
+
+// Several servers in the server list: the network thread waits until one is
+// selected (ClientStateWaitChooseServer).
+void QmlGuiInterface::SignalNetClientServerListAdd(unsigned serverId)
+{
+	if (m_handler) {
+		QMetaObject::invokeMethod(m_handler, [this, serverId]() {
+			m_handler->onServerListAdd(serverId);
+		}, Qt::QueuedConnection);
+	}
+}
+
+void QmlGuiInterface::SignalNetClientServerListClear()
+{
+	if (m_handler) {
+		QMetaObject::invokeMethod(m_handler, [this]() {
+			m_handler->onServerListClear();
+		}, Qt::QueuedConnection);
+	}
+}
+
+void QmlGuiInterface::SignalNetClientServerListShow()
+{
+	if (m_handler) {
+		QMetaObject::invokeMethod(m_handler, [this]() {
+			m_handler->onServerListShow();
+		}, Qt::QueuedConnection);
 	}
 }
 

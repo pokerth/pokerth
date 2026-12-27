@@ -7724,4 +7724,30 @@ og gå tilbage til lobby&apos;en?</translation>
         <translation>Ignorer</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Serverliste</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Servernavn</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Land/region</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialog</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>BeskedTekst</translation>
+    </message>
+</context>
 </TS>

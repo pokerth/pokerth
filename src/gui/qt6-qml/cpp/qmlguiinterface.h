@@ -154,9 +154,9 @@ public:
 	virtual void SignalNetClientMsgBox(unsigned msgId) override;
 	virtual void SignalNetClientWaitDialog() override;
 
-	virtual void SignalNetClientServerListAdd(unsigned serverId) override {}
-	virtual void SignalNetClientServerListClear() override {}
-	virtual void SignalNetClientServerListShow() override {}
+	virtual void SignalNetClientServerListAdd(unsigned serverId) override;
+	virtual void SignalNetClientServerListClear() override;
+	virtual void SignalNetClientServerListShow() override;
 
 	virtual void SignalNetClientRejoinPossible(unsigned gameId) override;
 	virtual void SignalNetClientPostRiverShowCards(unsigned playerId) override;

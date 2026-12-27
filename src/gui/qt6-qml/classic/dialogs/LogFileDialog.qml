@@ -35,6 +35,7 @@ WDialog {
         formLayout.relayout()
         open()
         refreshList()
+        treeWidget_logFiles.forceActiveFocus()
     }
     readonly property var selected: treeWidget_logFiles.currentRow >= 0 ? files[treeWidget_logFiles.currentRow] : null
 
@@ -48,9 +49,14 @@ WDialog {
                 ? LogStore.previewHtml(selected.path, comboBox.currentIndex >= 0 ? parseInt(comboBox.currentText) : 0) : ""
     }
 
+    // deleteLogFile(): all selected logs but the current one
+    function deletable() {
+        return treeWidget_logFiles.selectedRows.map(function(r) { return files[r] })
+                                               .filter(function(f) { return !!f && !f.current })
+                                               .map(function(f) { return f.path })
+    }
     function deleteLog() {
-        if (!selected || selected.current) return
-        confirmDelete.open()
+        if (deletable().length > 0) confirmDelete.open()
     }
 
     WLabel { id: label; objectName: "label"; text: dlg.tr("Game:") }
@@ -62,7 +68,9 @@ WDialog {
         id: treeWidget_logFiles; objectName: "treeWidget_logFiles"
         headers: [dlg.tr("Log File")]
         sortIndicator: false
+        extendedSelection: true
         onCurrentRowChanged: dlg.showPreview(true)
+        onActivated: forceActiveFocus()     // the Delete key
         Keys.onDeletePressed: dlg.deleteLog()
     }
     WLabel { id: label_37; objectName: "label_37"; text: dlg.tr("Preview:") }
@@ -121,7 +129,7 @@ WDialog {
         iconSource: "image://classicicon/warning"
         buttons: ["yes", "no"]
         onAccepted: {
-            if (!LogStore.deleteFiles([dlg.selected.path]))
+            if (!LogStore.deleteFiles(dlg.deletable()))
                 msg.warning(qsTranslate("LogFileDialog", "Remove log file"),
                             qsTranslate("LogFileDialog", "PokerTH cannot remove this log file, please verify that you have write access to this file!"))
             dlg.refreshList()

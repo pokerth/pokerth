@@ -10145,4 +10145,34 @@ PokerTH при этом НЕ завершится.
         <translation>Закрыть без сохранения</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Список серверов</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Имя сервера</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Страна/Регион</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Диалог</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Текст сообщения</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Больше не показывать это сообщение.</translation>
+    </message>
+</context>
 </TS>

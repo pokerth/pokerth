@@ -5,6 +5,7 @@ import QtQuick.Controls.Fusion
 import "../../widgets"
 import "../../components"
 import "../../components/classic.js" as C
+import "../../components/countries.js" as Countries
 import "qrc:/components" as Shared
 import "qrc:/components/externallink.js" as ExtLink
 import "qrc:/config" as Config
@@ -94,6 +95,8 @@ ApplicationWindow {
         formLayout.relayout()
         show(); raise(); requestActivate()
         lineEdit_ChatInput.forceActiveFocus()
+        showRejoinWait()
+        Qt.callLater(checkMyAvatar)
     }
     onClosing: function(close) { lobby.closed() }
 
@@ -200,7 +203,8 @@ ApplicationWindow {
             // (undefined.png is blank and only keeps the names aligned)
             var flag = (p.isGuest || !p.countryCode) ? "qrc:/cflags/cflags/undefined.png"
                                                      : "qrc:/resources/cflags/" + p.countryCode + ".svg"
-            return { cols: [p.playerName], icons: [flag] }
+            return { cols: [p.playerName], icons: [flag],
+                     tip: p.isGuest ? "" : Countries.fullName(p.countryCode) }
         })
         connectedPlayers = all.length
     }
@@ -269,7 +273,8 @@ ApplicationWindow {
         var sp = show ? Lobby.gameSpectatorsInGame(infoGameId) : []
         var green = "#7f00ff00"
         treeWidget_connectedPlayers.rows = pl.map(function(p) {
-            return { cols: [p.playerName], icons: [p.avatarUrl || ""], bg: p.isGameAdmin ? green : undefined, playerId: p.playerId }
+            return { cols: [p.playerName], icons: [p.avatarUrl || ""], bg: p.isGameAdmin ? green : undefined, playerId: p.playerId,
+                     isGuest: p.isGuest }
         })
         treeWidget_connectedSpectators.rows = sp.map(function(p) { return { cols: [p.playerName], playerId: p.playerId } })
         tabWidget_playerSpectators.tabs = [lobby.trImpl("Players (%1)").arg(pl.length), lobby.trImpl("Spectators (%1)").arg(sp.length)]
@@ -278,7 +283,9 @@ ApplicationWindow {
         pushButton_Kick.visible = adminControls
         pushButton_StartGame.visible = adminControls
         checkBox_fillUpWithComputerOpponents.visible = adminControls
-        pushButton_StartGame.enabled = pl.length >= 2
+        pushButton_StartGame.enabled = pl.length >= 2 && !Lobby.rejoinWaiting
+        gameIsFull = show && pl.length >= g.maxPlayers
+        if (!gameIsFull) autoStartTimer.stop()
         pushButton_Leave.visible = inGame
         pushButton_CreateGame.visible = !inGame
         pushButton_JoinGame.visible = !inGame
@@ -290,9 +297,101 @@ ApplicationWindow {
         target: Lobby
         function onGameListRevisionChanged() { lobby.rebuildGames(); lobby.refreshGameInfo() }
         function onPlayerListRevisionChanged() { lobby.rebuildPlayers() }
-        function onIsInGameChanged() { lobby.selectedGameId = 0; lobby.rebuildGames(); lobby.refreshGameInfo() }
+        function onIsInGameChanged() {
+            lobby.endStartWait()
+            lobby.selectedGameId = 0; lobby.rebuildGames(); lobby.refreshGameInfo()
+        }
         function onIsCurrentGameAdminChanged() { lobby.refreshGameInfo() }
         function onCurrentGameIdChanged() { lobby.refreshGameInfo() }
+    }
+
+    // ---- the way to the start of the game ---------------------------------
+    // The countdown of a full game (showAutoStartTimer()), "Starting game" when
+    // the start takes longer than two seconds, the wait after a rejoin and the
+    // hint of an invite-only game; the notes do not block the lobby.
+    property bool gameIsFull: false
+    property bool startPending: false       // locks "Leave Game" as the note is up
+    function endStartWait() {
+        autoStartTimer.stop(); waitStartTimer.stop(); inviteInfoTimer.stop()
+        waitStartBox.close(); inviteInfoBox.close()
+        startPending = false
+    }
+    function showRejoinWait() {
+        if (Lobby.rejoinWaiting && lobby.visible) { autoStartTimer.stop(); waitRejoinBox.open() }
+        else waitRejoinBox.close()
+    }
+    onVisibleChanged: if (!visible) { endStartWait(); waitRejoinBox.close() }
+    Connections {
+        target: Lobby
+        function onGameFull() { if (lobby.visible && lobby.inGame) autoStartTimer.begin() }
+        function onGameStartSyncing() { if (lobby.visible) waitStartTimer.restart() }
+        function onGameStarted() { lobby.endStartWait() }
+        function onReturnToWaitRoom() { lobby.endStartWait() }
+        function onRejoinWaitingChanged() { lobby.showRejoinWait(); lobby.refreshGameInfo() }
+        function onSelfJoinedGame() {
+            if (Lobby.currentGameInfo().gameType === 3) inviteInfoTimer.restart()
+        }
+    }
+    Timer {
+        id: autoStartTimer
+        property int counter: 0
+        interval: 1000; repeat: true
+        function begin() { counter = 6; restart() }
+        onTriggered: if (--counter <= 0) stop()
+    }
+    Timer {
+        id: waitStartTimer
+        interval: 2000
+        onTriggered: { lobby.startPending = true; waitStartBox.open() }
+    }
+    Timer {
+        id: inviteInfoTimer
+        interval: 1000
+        onTriggered: if (lobby.visible && lobby.inGame && inviteInfoBox.wanted()) inviteInfoBox.open()
+    }
+    WMessageBox {
+        id: waitStartBox
+        modality: Qt.NonModal
+        title: "PokerTH"
+        text: lobby.trImpl("Starting game. Please wait ...")
+        buttons: []
+    }
+    WMessageBox {
+        id: waitRejoinBox
+        modality: Qt.NonModal
+        title: "PokerTH"
+        text: qsTranslate("GameWaitPage", "Waiting for the start of the next hand to rejoin the game")
+        buttons: []
+    }
+    WMessageBox {
+        id: inviteInfoBox
+        modality: Qt.NonModal
+        messageId: 2        // INFO_AFTER_JOIN_INVITE_GAME
+        title: lobby.trImpl("PokerTH - Info Message")
+        text: qsTranslate("gameLobbyDialogImpl", "You have entered a game with type \"invite-only\".\nFeel free to invite other players by right-clicking on their nick in the available players list.")
+        iconSource: "qrc:/gfx/ktip.png"; iconSize: 50
+        buttons: ["ok"]
+    }
+
+    // checkMyAvatar(): the server no longer delivers the own avatar; asked once
+    // per program run, not on top of a rejoin offer
+    function checkMyAvatar() {
+        if (visible && Lobby.rejoinOfferGameId === 0 && SettingsManager.takeMyAvatarWarning()) avatarQuestion.open()
+    }
+    WMessageBox {
+        id: avatarQuestion
+        title: qsTranslate("gameLobbyDialogImpl", "Your avatar is no longer shown")
+        text: qsTranslate("gameLobbyDialogImpl", "Other players do not see your avatar any more: the image exceeds what the server accepts - either in file size or in image dimensions.\n\nShall PokerTH scale it down for you? The new avatar becomes active the next time you log in.")
+        iconSource: "image://classicicon/question"
+        buttons: ["yes", "no"]
+        onAccepted: {
+            if (SettingsManager.fixMyAvatar())
+                msg.information(qsTranslate("gameLobbyDialogImpl", "Avatar adjusted"),
+                                qsTranslate("gameLobbyDialogImpl", "Your avatar has been scaled down. Other players will see it again after your next login."))
+            else
+                msg.warning(qsTranslate("gameLobbyDialogImpl", "Avatar File Error"),
+                            qsTranslate("gameLobbyDialogImpl", "The picture could not be converted.\nPlease choose a different avatar in the settings!"))
+        }
     }
 
     // joinGame(): a private game asks for the password
@@ -520,6 +619,25 @@ ApplicationWindow {
                 InfoLabel { id: label_GameTiming; objectName: "label_GameTiming"; color: palette.link }
             }
         }
+        // autoStartTimerOverlay: centred over the game infos
+        Rectangle {
+            objectName: "autoStartOverlay"
+            visible: autoStartTimer.running
+            z: 1
+            anchors.centerIn: scrollArea_gameInfos
+            width: Math.round(190 * lobby.zoom); height: Math.round(50 * lobby.zoom)
+            color: Qt.rgba(1, 1, 1, 210 / 255)
+            border.color: Qt.darker(lobby.palette.window, 1.4)
+            WLabel {
+                anchors.fill: parent
+                horizontalAlignment: Text.AlignHCenter; verticalAlignment: Text.AlignVCenter
+                wrapMode: Text.WordWrap
+                textFormat: Text.RichText
+                font.pixelSize: Math.round(11 * lobby.zoom)
+                color: "#008B00"
+                text: lobby.trImpl("The game will start in<br><b>%1</b> seconds.").arg(autoStartTimer.counter)
+            }
+        }
         WCheckBox {
             id: checkBox_fillUpWithComputerOpponents; objectName: "checkBox_fillUpWithComputerOpponents"
             visible: false
@@ -532,6 +650,16 @@ ApplicationWindow {
             label: lobby.tr("&Start Game")
             icon.source: "qrc:/gfx/dialog_ok_apply.png"
             onClicked: Lobby.startGame(checkBox_fillUpWithComputerOpponents.checked)
+            // blinkingStartButtonAnimation(): a full game waits for the admin
+            property bool blink: false
+            Timer {
+                interval: 1000; repeat: true
+                running: lobby.visible && lobby.gameIsFull && pushButton_StartGame.visible && pushButton_StartGame.enabled
+                onRunningChanged: pushButton_StartGame.blink = false
+                onTriggered: pushButton_StartGame.blink = !pushButton_StartGame.blink
+            }
+            palette.button: blink ? "#ff0000" : lobby.palette.button
+            palette.buttonText: blink ? "#ffffff" : enabled ? lobby.palette.buttonText : lobby.palette.disabled.buttonText
         }
         WPushButton {
             id: pushButton_Kick; objectName: "pushButton_Kick"
@@ -551,6 +679,7 @@ ApplicationWindow {
             visible: false
             label: lobby.tr("&Leave Game")
             icon.source: "qrc:/gfx/go-previous-view.png"
+            enabled: !lobby.startPending && !Lobby.rejoinWaiting
             onClicked: Lobby.leaveGame()
         }
     }
@@ -666,7 +795,8 @@ ApplicationWindow {
             enabled: can
             text: can ? qsTranslate("gameLobbyDialogImpl", "Ignore %1").arg(nickMenu.player.playerName)
                       : qsTranslate("gameLobbyDialogImpl", "Ignore player ...")
-            onTriggered: Lobby.ignorePlayer(nickMenu.player.playerId)
+            onTriggered: confirmBox.ask(qsTranslate("PlayerListItem", "Are you sure you want to ignore \"%1\"?").arg(nickMenu.player.playerName),
+                                        function(id) { Lobby.ignorePlayer(id) }, nickMenu.player.playerId)
         }
         MenuItem {
             icon.source: "qrc:/gfx/dialog_ok_apply.png"; icon.color: "transparent"
@@ -674,7 +804,8 @@ ApplicationWindow {
             enabled: can
             text: can ? qsTranslate("gameLobbyDialogImpl", "Unignore %1").arg(nickMenu.player.playerName)
                       : qsTranslate("gameLobbyDialogImpl", "Unignore player ...")
-            onTriggered: Lobby.unignorePlayer(nickMenu.player.playerId)
+            onTriggered: confirmBox.ask(qsTranslate("PlayerListItem", "Are you sure you want to unignore \"%1\"?").arg(nickMenu.player.playerName),
+                                        function(id) { Lobby.unignorePlayer(id) }, nickMenu.player.playerId)
         }
         // nickListPlayerInfoSubMenu: where the player sits right now
         Menu {
@@ -696,8 +827,7 @@ ApplicationWindow {
             icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
             enabled: !!nickMenu.player && !nickMenu.player.isGuest
             text: qsTranslate("PlayerListItem", "Show player stats")
-            onTriggered: ExtLink.open("https://www.pokerth.net/redirect_user_profile.php?nick="
-                                              + encodeURIComponent(nickMenu.player.playerName))
+            onTriggered: lobby.openPlayerStats(nickMenu.player.playerName)
         }
         // nickListAdminSubMenu: server admins only, never on oneself
         Menu {
@@ -711,6 +841,31 @@ ApplicationWindow {
                                             function(id) { Lobby.adminBanPlayer(id) }, nickMenu.player.playerId)
             }
         }
+    }
+    // gameLobbyDialogImpl::showConnectedPlayersContextMenu(): not for guests
+    Menu {
+        id: connectedMenu
+        property string playerName: ""
+        width: connectedStatsItem.implicitWidth + leftPadding + rightPadding
+        MenuItem {
+            id: connectedStatsItem; objectName: "connectedStatsItem"
+            icon.source: "qrc:/gfx/view-statistics.png"; icon.color: "transparent"
+            text: qsTranslate("PlayerListItem", "Show player stats")
+            onTriggered: lobby.openPlayerStats(connectedMenu.playerName)
+        }
+    }
+    Connections {
+        target: treeWidget_connectedPlayers
+        function onContextMenuRequested(row, x, y) {
+            var r = treeWidget_connectedPlayers.rows[row]
+            if (!r || r.isGuest) return
+            connectedMenu.playerName = r.cols[0]
+            var p = treeWidget_connectedPlayers.mapToItem(lobby.contentItem, x + 5, y)
+            connectedMenu.popup(p.x, p.y)
+        }
+    }
+    function openPlayerStats(nick) {
+        ExtLink.open("https://www.pokerth.net/redirect_user_profile.php?nick=" + encodeURIComponent(nick))
     }
     // gameLobbyDialogImpl::showGameListContextMenu()
     Menu {

@@ -10125,4 +10125,34 @@ PokerTH en sí NO se cerrará.
         <translation>Ignorar</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Lista de servidores</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nombre del servidor</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Pais/Región</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diálogo</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Texto del mensaje</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>No volver a mostrar este mensaje.</translation>
+    </message>
+</context>
 </TS>

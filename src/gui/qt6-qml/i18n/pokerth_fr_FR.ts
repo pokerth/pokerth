@@ -10118,4 +10118,34 @@ Voulez-vous vraiment quitter la partie ?</translation>
         <translation>Ignorer</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Liste de serveurs</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nom du serveur</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Pays/Région</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialogue</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Message Texte</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Ne plus montrer ce message.</translation>
+    </message>
+</context>
 </TS>

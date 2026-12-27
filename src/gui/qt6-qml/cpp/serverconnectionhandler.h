@@ -22,6 +22,7 @@
 #include <QObject>
 #include <QString>
 #include <QUrl>
+#include <QVariantList>
 #include <boost/shared_ptr.hpp>
 
 // Forward declarations
@@ -110,6 +111,8 @@ public slots:
 	// credentials over with submitLogin().
 	void connectAskingLogin();
 	void submitLogin(const QString &username, const QString &password, bool isGuest, bool rememberPassword);
+	// The answer to serverSelectionRequested (serverListDialogImpl).
+	void selectServer(int serverId);
 	void loadCredentials();
 	void saveCredentials(const QString &username, const QString &password, bool rememberPassword);
 
@@ -122,6 +125,9 @@ signals:
 	void showLobby();
 	// connectAskingLogin(): the server wants a login (internetGameLoginDialog)
 	void loginRequested();
+	// The server list names several servers, the connection waits for
+	// selectServer(). Entries: { serverId, name, country }
+	void serverSelectionRequested(const QVariantList &servers);
 	// every MSG_SOCK_* step of the connection (connectToServerDialogImpl::refresh)
 	void connectStep(int actionID);
 	void savedUsernameChanged();
@@ -144,6 +150,9 @@ public slots:
 	// this path an occupied port when hosting went unnoticed, for example.
 	void onNetServerError(int errorID, int osErrorID);
 	void onConnectionStalled(bool stalled);
+	void onServerListAdd(unsigned serverId);
+	void onServerListClear();
+	void onServerListShow();
 
 private:
 	// connectToServer() without saving the credentials
@@ -184,6 +193,7 @@ private:
 	bool m_reconnecting = false;
 	int  m_reconnectAttempt = 0;
 	bool m_connectionStalled = false;
+	QVariantList m_serverList;
 };
 
 #endif // SERVERCONNECTIONHANDLER_H

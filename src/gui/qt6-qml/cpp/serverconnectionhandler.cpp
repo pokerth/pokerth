@@ -465,6 +465,34 @@ void ServerConnectionHandler::onConnectionStalled(bool stalled)
 	emit connectionStalledChanged();
 }
 
+void ServerConnectionHandler::onServerListAdd(unsigned serverId)
+{
+	if (!m_session)
+		return;
+	const ServerInfo info = m_session->getClientServerInfo(serverId);
+	m_serverList.append(QVariantMap {
+		{ QStringLiteral("serverId"), static_cast<int>(serverId) },
+		{ QStringLiteral("name"), QString::fromUtf8(info.name.c_str()) },
+		{ QStringLiteral("country"), QString::fromUtf8(info.country.c_str()) },
+	});
+}
+
+void ServerConnectionHandler::onServerListClear()
+{
+	m_serverList.clear();
+}
+
+void ServerConnectionHandler::onServerListShow()
+{
+	emit serverSelectionRequested(m_serverList);
+}
+
+void ServerConnectionHandler::selectServer(int serverId)
+{
+	if (m_session)
+		m_session->selectServer(static_cast<unsigned>(serverId));
+}
+
 bool ServerConnectionHandler::isRecoverableTransportError(int errorID)
 {
 	switch (errorID) {

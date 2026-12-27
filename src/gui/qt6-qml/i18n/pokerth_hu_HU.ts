@@ -8188,4 +8188,34 @@ and go back to the lobby?</source>
         <translation>Mellőzés</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Kiszolgáló lista</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Kiszolgáló név</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Ország/Régió</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Párbeszéd</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Üzenet szövege</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Nem mutasd többet ezt az üzenetet.</translation>
+    </message>
+</context>
 </TS>

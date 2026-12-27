@@ -9087,4 +9087,34 @@ and go back to the lobby?</source>
         <translation>忽略</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>服务器列表</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>服务器名</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>国家 / 地区</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>对话</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>消息文本</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>不再显示此消息.</translation>
+    </message>
+</context>
 </TS>

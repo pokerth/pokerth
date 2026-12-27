@@ -8014,4 +8014,34 @@ and go back to the lobby?</source>
         <translation>無視</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>サーバーリスト</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>サーバーネーム</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>国/地域</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>ダイアログ</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>メッセージテキスト</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>このメッセージを再度表示しない</translation>
+    </message>
+</context>
 </TS>

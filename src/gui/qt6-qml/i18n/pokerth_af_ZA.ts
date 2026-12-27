@@ -9889,4 +9889,34 @@ and go back to the lobby?</source>
         <translation>Ignoreer</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Bedienerlys</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Bedienernaam</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Land/streek</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialoog</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>MessageText</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Moenie hierdie boodskap weer wys nie.</translation>
+    </message>
+</context>
 </TS>

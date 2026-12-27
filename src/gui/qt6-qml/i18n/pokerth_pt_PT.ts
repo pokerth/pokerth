@@ -8439,4 +8439,34 @@ voltar para a sala?</translation>
         <translation>Ignorar</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Lista de servidor(es)</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Nome do servidor(es)</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>País/Região</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diálogo</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Mensagem</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Não mostrar novamente.</translation>
+    </message>
+</context>
 </TS>

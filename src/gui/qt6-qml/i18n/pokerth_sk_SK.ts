@@ -8255,4 +8255,34 @@ Naozaj chcete opustiť hru?</translation>
         <translation>Ignorovať</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Zoznam serverov</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Meno serveru</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Krajina/oblasť</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialóg</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>TextSprávy</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Túto správu už nezobrazovať.</translation>
+    </message>
+</context>
 </TS>

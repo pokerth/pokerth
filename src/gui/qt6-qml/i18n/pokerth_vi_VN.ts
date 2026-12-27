@@ -9358,4 +9358,34 @@ và quay lại phòng chờ của hệ thống không?</translation>
         <translation>Bỏ qua</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Danh sách Máy Chủ</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Tên Máy Chủ</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Quốc Gia/Vùng Miền</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Thông báo</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Nội dung thông báo</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Không hiển thị thông báo này nữa.</translation>
+    </message>
+</context>
 </TS>

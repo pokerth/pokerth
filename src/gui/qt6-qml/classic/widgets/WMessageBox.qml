@@ -10,10 +10,33 @@ WDialog {
     property string informativeText: ""
     property url iconSource: ""     // QMessageBox takes it from the style (todo)
     property int iconSize: 32       // myMessageDialogImpl uses 64 px pictures
-    // ["close"] (default), ["ok"] or ["yes", "no"] (QMessageBox::question)
+    // ["close"] (default), ["ok"], ["yes", "no"] (QMessageBox::question) or
+    // [] (QMessageBox::NoButton)
     property var buttons: ["close"]
     readonly property bool question: buttons.indexOf("yes") >= 0
     readonly property bool okButton: buttons.indexOf("ok") >= 0
+    // myMessageDialogImpl: a message with a MESSAGE_CONTENT id has the check box
+    // "Do not show this message again." and asks wanted() before it opens. The
+    // answers are shared with the widget client (IfInfoMessageShowList, "0,<id>").
+    property int messageId: 0
+    function wanted() {
+        var l = SettingsManager.readConfigStringList("IfInfoMessageShowList")
+        for (var i = 0; i < l.length; ++i) {
+            var p = l[i].split(",")
+            if (p[1] === String(messageId)) return p[0] !== "0"
+        }
+        return true
+    }
+    // writeConfig(): with every answer, also when the window is just closed
+    onClosing: {
+        if (messageId === 0 || !hideBox.checked) return
+        var l = SettingsManager.readConfigStringList("IfInfoMessageShowList")
+                    .filter(function(e) { return e.split(",")[1] !== String(messageId) })
+        l.push("0," + messageId)
+        ClassicMode.settings.writeStringList("IfInfoMessageShowList", l)
+        SettingsManager.saveConfig()
+    }
+    onVisibleChanged: if (visible) hideBox.checked = false
     // the OK button of the timeout box is disabled once the countdown expired
     property bool buttonsEnabled: true
     // fixed size from the content (separate values: min/max bound to the
@@ -57,6 +80,11 @@ WDialog {
             width: Math.min(unwrappedInfo.implicitWidth, 460)
             WLabel { id: unwrappedInfo; visible: false; text: mb.informativeText; textFormat: Text.AutoText }
         }
+        WCheckBox {
+            id: hideBox
+            visible: mb.messageId !== 0
+            text: qsTranslate("myMessageDialog", "Do not show this message again.")
+        }
         }
     }
     Row {
@@ -70,7 +98,7 @@ WDialog {
                       onClicked: mb.reject() }
     }
     WPushButton {
-        visible: !mb.question && !mb.okButton
+        visible: mb.buttons.indexOf("close") >= 0
         anchors.right: parent.right; anchors.bottom: parent.bottom
         anchors.margins: 11
         width: 80; height: 24

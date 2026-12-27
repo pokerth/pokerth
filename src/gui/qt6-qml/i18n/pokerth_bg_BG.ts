@@ -6884,4 +6884,15 @@ Would you like to overwrite it?</source>
         <translation>Пренебрегване</translation>
     </message>
 </context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Прозорец</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>ТекстНаСъобщението</translation>
+    </message>
+</context>
 </TS>

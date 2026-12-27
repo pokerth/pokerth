@@ -58,7 +58,36 @@ Rectangle {
         if (top < view.contentY) view.contentY = top
         else if (top + rowHeight > view.contentY + h) view.contentY = top + rowHeight - h
     }
-    onCurrentRowChanged: Qt.callLater(ensureCurrentVisible)
+    onCurrentRowChanged: {
+        Qt.callLater(ensureCurrentVisible)
+        selectOnly(currentRow)
+    }
+
+    // QAbstractItemView::ExtendedSelection: Ctrl+click adds or removes a row,
+    // Shift+click selects up to it; a plain click or a new current row selects
+    // only that one
+    property bool extendedSelection: false
+    property var selectedRows: []
+    property int anchorRow: -1
+    function selectOnly(row) {
+        if (!extendedSelection) return
+        anchorRow = row
+        selectedRows = row >= 0 ? [row] : []
+    }
+    function clickSelect(row, modifiers) {
+        if (!extendedSelection) return
+        if (modifiers & Qt.ShiftModifier && anchorRow >= 0) {
+            var l = []
+            for (var i = Math.min(anchorRow, row); i <= Math.max(anchorRow, row); ++i) l.push(i)
+            selectedRows = l
+        } else if (modifiers & Qt.ControlModifier) {
+            var at = selectedRows.indexOf(row)
+            selectedRows = at < 0 ? selectedRows.concat([row]) : selectedRows.filter(function(r) { return r !== row })
+            anchorRow = row
+        } else {
+            selectOnly(row)
+        }
+    }
     onHeadersChanged: if (resizeToContents) fitColumns()
 
     function iconOf(row, c) {
@@ -145,7 +174,12 @@ Rectangle {
             // (ListView places its delegates at x 0: the indentation moves the
             // first cell's content; the row background spans the full width)
             width: view.contentWidth; height: tv.rowHeight
-            readonly property bool sel: index === tv.currentRow
+            readonly property bool sel: tv.extendedSelection ? tv.selectedRows.indexOf(index) >= 0 : index === tv.currentRow
+            // QStandardItem::setToolTip()
+            HoverHandler { id: rowHover; enabled: !!rowItem.modelData.tip }
+            ToolTip.visible: rowHover.hovered && !!rowItem.modelData.tip
+            ToolTip.text: rowItem.modelData.tip || ""
+            ToolTip.delay: 500
             color: sel ? (tv.enabled ? tv.palette.highlight : tv.palette.disabled.highlight) : (modelData.bg || "transparent")
             // The text of a row: the palette's text on a selection or a row colour
             // as long as it stays readable there; otherwise black or white by
@@ -198,7 +232,12 @@ Rectangle {
                 anchors.fill: parent
                 acceptedButtons: Qt.LeftButton | Qt.RightButton
                 onClicked: function(mouse) {
-                    tv.currentRow = rowItem.index; tv.activated(rowItem.index)
+                    // (a new current row selects only itself: apply the click to the selection before)
+                    var before = tv.selectedRows, anchor = tv.anchorRow
+                    tv.currentRow = rowItem.index
+                    tv.selectedRows = before; tv.anchorRow = anchor
+                    tv.clickSelect(rowItem.index, mouse.modifiers)
+                    tv.activated(rowItem.index)
                     if (mouse.button === Qt.RightButton) {
                         var p = mapToItem(tv, mouse.x, mouse.y)
                         tv.contextMenuRequested(rowItem.index, p.x, p.y)

@@ -10121,4 +10121,34 @@ Vill du verkligen lämna spelet?</translation>
         <translation>Ignorera</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Serverlista</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Servernamn</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Land/region</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialogruta</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Meddelandetext</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Visa inte det här meddelandet igen.</translation>
+    </message>
+</context>
 </TS>

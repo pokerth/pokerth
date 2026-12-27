@@ -45,6 +45,14 @@ ApplicationWindow {
         } else {
             leftTabs.currentIndex = i
         }
+        if (leftToolBox.visible) tabSwitchAction()
+    }
+    // gameTableImpl::tabSwitchAction(): the chat tab puts the cursor into the
+    // chat line. Only when the player switches, not as the table opens: a
+    // focused chat line keeps the focus from the bet field (focusBetField).
+    function tabSwitchAction() {
+        if (netMode && leftTabs.currentIndex === 1) chatInput.forceActiveFocus()
+        else if (chatInput.activeFocus) canvas.forceActiveFocus()
     }
     // the focus is in a text control (chat line, bet field, note): Ctrl+A /
     // Ctrl+C / Ctrl+X are select all / copy / cut there, as QLineEdit's
@@ -146,6 +154,36 @@ ApplicationWindow {
 
     signal closeRequested()
     signal settingsRequested()
+    // this client hosts the network game
+    property bool lanHost: false
+    // gameTableImpl::closeGameTable() (window, menu) and
+    // leaveCurrentNetworkGame() (the "Lobby" button): a network game asks first
+    function askClose(lobbyButton) {
+        if (netMode === 1 && lanHost) { hostQuestion.open(); return }
+        if (netMode !== 0) {
+            leaveQuestion.messageId = lobbyButton ? 1 : 13     // MESSAGE_CONTENT
+            if (leaveQuestion.wanted()) { leaveQuestion.open(); return }
+        }
+        closeRequested()
+    }
+    WMessageBox {
+        id: hostQuestion
+        title: qsTranslate("gameTableImpl", "Closing PokerTH during network game")
+        text: qsTranslate("gameTableImpl", "You are the hosting server. Do you want to close PokerTH anyway?")
+        iconSource: "image://classicicon/warning"
+        buttons: ["yes", "no"]
+        onAccepted: table.closeRequested()
+    }
+    WMessageBox {
+        id: leaveQuestion
+        title: messageId === 1 ? qsTranslate("gameTableImpl", "PokerTH - Internet Game Message")
+                               : qsTranslate("gameTableImpl", "PokerTH - Leave Game?")
+        text: messageId === 1 ? qsTranslate("pokerth", "Attention! Do you really want to leave the current game\nand go back to the lobby?")
+                              : qsTranslate("gameTableImpl", "Note: Closing this window will leave the current game and return you to the lobby.\nPokerTH itself will NOT be closed.\n\nDo you really want to leave the game?")
+        iconSource: "qrc:/gfx/logoChip3D.png"; iconSize: 50
+        buttons: ["yes", "no"]
+        onAccepted: table.closeRequested()
+    }
 
     // gameTableImpl::networkGameModification(): 0 local, 1 network (LAN),
     // 2 internet game: the chat tab, the break button (hidden / "Lobby")
@@ -469,7 +507,7 @@ ApplicationWindow {
     property bool currentGameOver: false
     signal newGameRequested()
     function breakButtonClicked() {
-        if (netMode === 2) { closeRequested(); return }
+        if (netMode === 2) { askClose(true); return }
         if (breakState === 0) {
             breakState = 1
             GameTable.setBreakAfterCurrentHand(true)
@@ -742,7 +780,7 @@ ApplicationWindow {
             Action { text: qsTranslate("gameTable", "Show/Hide Chance Window"); shortcut: table.textFocus ? "" : "Ctrl+C"
                      onTriggered: table.switchRightTab(2) }
             Action { text: qsTranslate("gameTable", "Close"); icon.source: "qrc:/gfx/application_exit.png"; shortcut: table.textFocus ? "" : "Ctrl+X"
-                     onTriggered: table.closeRequested() }
+                     onTriggered: table.askClose(false) }
         }
         Menu {
             title: qsTranslate("gameTable", "&Settings")
@@ -751,7 +789,7 @@ ApplicationWindow {
         }
     }
 
-    onClosing: function(close) { close.accepted = false; table.closeRequested() }
+    onClosing: function(close) { close.accepted = false; table.askClose(false) }
 
     // F-keys (keyPressEvent, AlternateFKeysUserActionMode 0)
     Shortcut { sequence: "F1"; onActivated: table.cfg("AlternateFKeysUserActionMode") ? table.press(allInBtn) : table.press(foldBtn) }
@@ -972,6 +1010,7 @@ ApplicationWindow {
                                       .concat(table.tipPlayer !== "" ? [table.tipPlayer] : [])
                                     : [qsTranslate("gameTable", "Hands")]
                 currentIndex: table.netMode ? 1 : 0
+                onTabClicked: table.tabSwitchAction()
                 Item {
                     // QLabel centring rounds up (measured)
                     Image { id: handRank; source: table.st.HandRanking || ""

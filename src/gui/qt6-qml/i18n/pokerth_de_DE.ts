@@ -10120,4 +10120,34 @@ Möchtest du das Spiel wirklich verlassen?</translation>
         <translation>Ignorieren</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Serverliste</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Servername</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Land/Region</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialog</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Nachrichtentext</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Diese Meldung nicht mehr anzeigen.</translation>
+    </message>
+</context>
 </TS>

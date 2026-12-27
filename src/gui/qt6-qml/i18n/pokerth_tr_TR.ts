@@ -7425,4 +7425,15 @@ ve lobiye dönmek istiyor musunuz?</translation>
         <translation>Yok Say</translation>
     </message>
 </context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Diyalog</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>MesajYazısı</translation>
+    </message>
+</context>
 </TS>

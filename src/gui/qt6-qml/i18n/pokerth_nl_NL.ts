@@ -8241,4 +8241,34 @@ en teruggaan naar de lobby?</translation>
         <translation>Sluiten zonder op te slaan</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Serverlijst</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Servernaam</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Land/regio</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialoog</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>Tekst van bericht</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Dit bericht niet opnieuw weergeven.</translation>
+    </message>
+</context>
 </TS>

@@ -561,6 +561,11 @@ signals:
 	void gameCreated(unsigned gameId);
 	void gameJoined(unsigned gameId);
 	void selfJoinedGame();
+	// The last free seat of the waiting game is taken: the server starts it
+	// after a countdown (gameLobbyDialogImpl::showAutoStartTimer).
+	void gameFull();
+	// The server starts the game and waits for all players to be ready.
+	void gameStartSyncing();
 	void gameStarted();
 	void removedFromGame(int reason);
 	// Close the game table and go back into the waiting room (see onWaitGameDialog).

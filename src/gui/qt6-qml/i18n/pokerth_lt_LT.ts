@@ -8255,4 +8255,34 @@ ir grįžti į fojė?</translation>
         <translation>Uždaryti be išsaugojimo</translation>
     </message>
 </context>
+<context>
+    <name>ServerListDialog</name>
+    <message>
+        <source>Server List</source>
+        <translation>Serverio sąrašas</translation>
+    </message>
+    <message>
+        <source>Server Name</source>
+        <translation>Serverio pavadinimas</translation>
+    </message>
+    <message>
+        <source>Country/Region</source>
+        <translation>Šalis/Regionas</translation>
+    </message>
+</context>
+<context>
+    <name>myMessageDialog</name>
+    <message>
+        <source>Dialog</source>
+        <translation>Dialogas</translation>
+    </message>
+    <message>
+        <source>MessageText</source>
+        <translation>PranešimoTekstas</translation>
+    </message>
+    <message>
+        <source>Do not show this message again.</source>
+        <translation>Daugiau neberodyti šio pranešimo.</translation>
+    </message>
+</context>
 </TS>
