@@ -1796,6 +1796,11 @@ Rectangle {
                 rejoinGamePopup.open()
             }
         }
+        // A network (LAN) game takes the player back without waiting for the
+        // answer: the open question would lie above the table and block it.
+        function onGameStarted() {
+            rejoinGamePopup.close()
+        }
     }
 
     Component.onCompleted: {
