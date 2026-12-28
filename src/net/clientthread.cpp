@@ -750,7 +750,7 @@ ClientThread::ClearAuthContext()
 }
 
 void
-ClientThread::InitGame()
+ClientThread::InitGame(bool rejoin)
 {
 	// Store current session guid, in case we need to rejoin the game.
 	WriteSessionGuidToFile();
@@ -763,7 +763,33 @@ ClientThread::InitGame()
 	//if (GetPlayerDataList().size() != (unsigned)GetStartData().numberOfPlayers)
 	//	throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_PLAYER_COUNT, 0);
 	m_startData.numberOfPlayers = (int)GetPlayerDataList().size();
+	// Back in a game after a lost connection: the log continues its entry, and
+	// the game keeps its number (this client thread counts from 1 again).
+	int resumedGameNum = 0;
+	if (m_clientLog) {
+		vector<string> seatNames;
+		BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, GetPlayerDataList()) {
+			// "#<id>": name not known yet, see CreatePlayerData().
+			ostringstream unknownName;
+			unknownName << "#" << player->GetUniqueId();
+			seatNames.push_back(player->GetName() == unknownName.str() ? string() : player->GetName());
+		}
+		// Spectators record nothing, and they get the rejoin message as well.
+		resumedGameNum = m_clientLog->prepareNetworkGame(IsSpectating() ? 0 : GetGameId(), rejoin, seatNames);
+		if (resumedGameNum > 0) {
+			// Players who are gone meanwhile are known from the old entry.
+			vector<string>::const_iterator name = seatNames.begin();
+			BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, GetPlayerDataList()) {
+				if (!name->empty())
+					player->SetName(*name);
+				++name;
+			}
+		}
+	}
+	if (resumedGameNum > 0)
+		m_curGameNum = resumedGameNum;
 	m_game.reset(new Game(&m_gui, factory, GetPlayerDataList(), GetGameData(), GetStartData(), m_curGameNum++, m_clientLog.get()));
+	m_game->setResumed(resumedGameNum > 0);
 	// Initialize Minimum GUI speed.
 	int minimumGuiSpeed = 1;
 	if(GetGameData().delayBetweenHandsSec < 11) {
@@ -1477,7 +1503,7 @@ ClientThread::RemovePlayerData(unsigned playerId, int removeReason)
 		}
 		GetCallback().SignalNetClientPlayerLeft(tmpData->GetUniqueId(), tmpData->GetName(), removeReason);
 
-		if(m_game) {
+		if(m_game && removeReason != NTF_NET_PLAYER_ALREADY_GONE) {
 			if(removeReason == NTF_NET_REMOVED_KICKED) {
 				m_clientLog->logPlayerAction(tmpData->GetName(),LOG_ACTION_KICKED);
 			} else {

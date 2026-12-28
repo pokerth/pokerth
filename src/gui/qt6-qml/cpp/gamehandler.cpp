@@ -336,7 +336,15 @@ void GameHandler::setGame(boost::shared_ptr<Game> game)
 	m_holeFadeAll.clear();
 	m_boardCardFade = QVariantList{false, false, false, false, false};
 	setShowdownActive(false);
-	m_gameLogModel.clear();
+	// Back at the table after a lost connection: the history of this game stays
+	// and goes on with the next hand.
+	const unsigned serverGameId = m_session && m_session->isNetworkClientRunning()
+								  ? m_session->getClientCurrentGameId() : 0;
+	const bool resumed = m_game && m_game->isResumed()
+						 && serverGameId != 0 && serverGameId == m_gameLogServerGameId;
+	m_gameLogServerGameId = serverGameId;
+	if (!resumed)
+		m_gameLogModel.clear();
 	m_chatLog.clear();
 	emit chatReset();
 	notifyChatLogChanged();
@@ -1675,8 +1683,9 @@ void GameHandler::onPingUpdate(int minPing, int avgPing, int maxPing)
 void GameHandler::onNetClientPlayerLeft(unsigned uniquePlayerId, const QString &playerName, int removeReason)
 {
 	// Note in the game history whether the player left voluntarily, was kicked
-	// or lost the connection (removeReason from clientstate.cpp).
-	if (!playerName.isEmpty())
+	// or lost the connection (removeReason from clientstate.cpp). Whoever was
+	// gone before we came (back) to the table is no news.
+	if (!playerName.isEmpty() && removeReason != NTF_NET_PLAYER_ALREADY_GONE)
 		appendGameLog(LiveGameLog::playerLeft(playerName, removeReason), LogSitOut);
 
 	m_leftPlayers.insert(uniquePlayerId);

@@ -2178,11 +2178,11 @@ ClientStateWaitStart::InternalHandlePacket(boost::shared_ptr<ClientThread> clien
 			} else
 				throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_PLAYER_COUNT, 0);
 		}
-		client->InitGame();
+		client->InitGame(tmpPacket->GetMsg()->messagetype() == PokerTHMessage::Type_GameStartRejoinMessage);
 		client->GetGame()->setCurrentHandID(tmpHandId);
 		// We need to remove the temporary player data objects after creating the game.
 		BOOST_FOREACH(unsigned tmpPlayerId, tmpPlayerList) {
-			client->RemovePlayerData(tmpPlayerId, NTF_NET_REMOVED_ON_REQUEST);
+			client->RemovePlayerData(tmpPlayerId, NTF_NET_PLAYER_ALREADY_GONE);
 		}
 		client->GetCallback().SignalNetClientGameInfo(MSG_NET_GAME_CLIENT_START);
 		client->SetState(ClientStateWaitHand::Instance());

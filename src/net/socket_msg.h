@@ -119,6 +119,7 @@
 #define NTF_NET_REMOVED_TIMEOUT			206
 #define NTF_NET_REMOVED_START_FAILED	207
 #define NTF_NET_REMOVED_GAME_CLOSED		208
+#define NTF_NET_PLAYER_ALREADY_GONE		209	// client only: was gone before we came (back) to the table
 
 // Notifications - join failed
 #define NTF_NET_JOIN_GAME_INVALID		210

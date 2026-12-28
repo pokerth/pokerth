@@ -108,6 +108,17 @@ public:
 		return myGameID;
 	}
 
+	// Network client: we are back at the table of this game after a lost
+	// connection, and the log already holds its earlier hands.
+	void setResumed(bool theValue)
+	{
+		resumed = theValue;
+	}
+	bool isResumed() const
+	{
+		return resumed;
+	}
+
 	void setCurrentSmallBlind(int theValue)
 	{
 		currentSmallBlind = theValue;
@@ -186,6 +197,7 @@ private:
 	int startCash;
 	int startSmallBlind;
 	int myGameID;
+	bool resumed = false;
 
 	// running variables
 	int currentSmallBlind;

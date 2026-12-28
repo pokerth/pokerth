@@ -219,7 +219,7 @@ protected:
 
 	void InitAuthContext();
 	void ClearAuthContext();
-	void InitGame();
+	void InitGame(bool rejoin);
 
 	void SendSessionPacket(boost::shared_ptr<NetPacket> packet);
 	void SendQueuedPackets();

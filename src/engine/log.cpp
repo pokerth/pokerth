@@ -25,7 +25,7 @@
 
 using namespace std;
 
-Log::Log(ConfigFile *c) : myConnectionName(), mySqliteLogFileName(""), myConfig(c), uniqueGameID(0), currentHandID(0), currentRound(GAME_STATE_PREFLOP), sql("")
+Log::Log(ConfigFile *c) : myConnectionName(), mySqliteLogFileName(""), myConfig(c), uniqueGameID(0), lastUniqueGameID(0), currentHandID(0), currentRound(GAME_STATE_PREFLOP), sql(""), nextServerGameId(0), resumeNextGame(false)
 {
 }
 
@@ -321,12 +321,63 @@ Log::createLogDb()
 	return true;
 }
 
+int
+Log::prepareNetworkGame(unsigned serverGameId, bool rejoin, std::vector<std::string> &seatNames)
+{
+	std::lock_guard<std::recursive_mutex> sqlLock(sqlMutex);
+
+	nextServerGameId = serverGameId;
+	resumeNextGame = false;
+	if (serverGameId == 0)
+		return 0;
+
+	if (rejoin) {
+		std::map<unsigned, NetworkGame>::const_iterator pos = networkGames.find(serverGameId);
+		if (pos != networkGames.end() && pos->second.seatNames.size() == seatNames.size()) {
+			// Another server may use the same id: the players have to match.
+			bool samePlayers = true;
+			for (size_t i = 0; i < seatNames.size(); i++) {
+				if (!seatNames[i].empty() && !pos->second.seatNames[i].empty() && seatNames[i] != pos->second.seatNames[i])
+					samePlayers = false;
+			}
+			if (samePlayers) {
+				for (size_t i = 0; i < seatNames.size(); i++) {
+					if (seatNames[i].empty())
+						seatNames[i] = pos->second.seatNames[i];
+				}
+				resumeNextGame = true;
+				return pos->second.gameID;
+			}
+		}
+	}
+
+	NetworkGame newGame;
+	newGame.seatNames = seatNames;
+	networkGames[serverGameId] = newGame;
+	return 0;
+}
+
 void
 Log::logNewGameMsg(int gameID, int startCash, int startSmallBlind, unsigned dealerPosition, PlayerList seatsList)
 {
 	std::lock_guard<std::recursive_mutex> sqlLock(sqlMutex);
-	uniqueGameID++;
-	loggedSitsOut.clear();  // Reset sits out tracking for new game
+
+	NetworkGame *networkGame = nextServerGameId != 0 ? &networkGames[nextServerGameId] : nullptr;
+	const bool resume = networkGame && resumeNextGame;
+	nextServerGameId = 0;
+	resumeNextGame = false;
+
+	if (resume) {
+		uniqueGameID = networkGame->uniqueGameID;
+		if (networkGame->stored)
+			return;
+	} else {
+		uniqueGameID = ++lastUniqueGameID;
+		if (networkGame) {
+			networkGame->uniqueGameID = uniqueGameID;
+			networkGame->gameID = gameID;
+		}
+	}
 
 	if(SQLITE_LOG) {
 
@@ -365,6 +416,8 @@ Log::logNewGameMsg(int gameID, int startCash, int startSmallBlind, unsigned deal
 				}
 
 				exec_transaction();
+				if (networkGame)
+					networkGame->stored = true;
 			}
 		}
 	}
@@ -846,9 +899,8 @@ Log::logPlayerSitsOut(PlayerList activePlayerList)
 
 		if((*it_c)->getMyCash() == 0) {
 			// Only log if not already logged as "sits out" in this game
-			if(loggedSitsOut.find((*it_c)->getMyName()) == loggedSitsOut.end()) {
+			if(loggedSitsOut[uniqueGameID].insert((*it_c)->getMyID()).second) {
 				logPlayerAction((*it_c)->getMyName(), LOG_ACTION_SIT_OUT);
-				loggedSitsOut.insert((*it_c)->getMyName());
 			}
 		}
 	}

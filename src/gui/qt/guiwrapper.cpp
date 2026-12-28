@@ -366,7 +366,7 @@ void GuiWrapper::SignalNetClientPlayerLeft(unsigned playerId, const string &play
 	QString tmpName(QString::fromUtf8(playerName.c_str()));
 	myStartWindow->signalNetClientPlayerLeft(playerId, tmpName);
 	myW->signalNetClientPlayerLeft(playerId);
-	if (!playerName.empty() && playerName[0] != '#' && myW->isVisible())
+	if (!playerName.empty() && playerName[0] != '#' && removeReason != NTF_NET_PLAYER_ALREADY_GONE && myW->isVisible())
 		myGuiLog->signalLogPlayerLeftMsg(tmpName, removeReason);
 }
 void GuiWrapper::SignalNetClientSpectatorJoined(unsigned playerId, const string &playerName)

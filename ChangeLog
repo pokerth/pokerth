@@ -6,6 +6,7 @@
 - new: the mouse wheel on the bet amount changes it by half a big blind (QML)
 - improvement: local games are paced by the game speed setting like in the widget client (QML)
 - improvement: the game log keeps 2000 lines, and the game log and the chats grow line by line instead of being rebuilt with every line (QML)
+- improvement: after a lost connection and the return to a running game the log database continues the entry of the game instead of starting a second one, and the game log at the table keeps the earlier hands; hands played in the meantime are missing (QML)
 - improvement: the docked game chat and info panel keep their state, height and tab for the next game (QML)
 - improvement: the live game log and the new table and lobby texts are translated and follow the poker terms setting (QML, by NickWick13); the German translation addresses the user with "du"
 - bugfix: the all-in marker of a player disappeared at the next betting round in network games (QML & widget)

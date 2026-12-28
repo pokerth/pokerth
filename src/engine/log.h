@@ -6,6 +6,7 @@
 #define LOG_H
 
 #include <string>
+#include <map>
 #include <set>
 #include <vector>
 #include <atomic>
@@ -32,6 +33,12 @@ public:
 	// first real log entry (createLogDb()) - so whoever does not play leaves
 	// no empty .pdb file behind.
 	void init();
+	// Announces the network game whose logNewGameMsg() follows next. If it is a
+	// rejoin of a game this log already holds, the game goes on in its old
+	// entry instead of getting a second one. seatNames: the names by seat, empty
+	// if not known (yet); such gaps are filled from the old entry. Returns the
+	// number (GameID) of the old entry, 0 if there is none.
+	int prepareNetworkGame(unsigned serverGameId, bool rejoin, std::vector<std::string> &seatNames);
 	void logNewGameMsg(int gameID, int startCash, int startSmallBlind, unsigned dealerPosition, PlayerList seatsList);
 	void logNewHandMsg(int handID, unsigned dealerPosition, int smallBlind, unsigned smallBlindPosition, int bigBlind, unsigned bigBlindPosition, PlayerList seatsList);
 	void logPlayerAction(std::string playerName, PlayerActionLog action, int amount = 0);
@@ -78,6 +85,14 @@ private:
 		std::string name;
 	};
 
+	// A network game of this program run, by the id the server gave it.
+	struct NetworkGame {
+		int uniqueGameID = 0;
+		int gameID = 0;
+		std::vector<std::string> seatNames;
+		bool stored = false; // the Game and Player records are in the log file
+	};
+
 	void exec_transaction();
 	QSqlDatabase getDatabase() const; // connection to the already created log file (creates nothing)
 	QSqlDatabase getOrCreateDatabase(); // like getDatabase(), creates the log file on the first entry
@@ -89,11 +104,15 @@ private:
 	boost::filesystem::path mySqliteLogFileName;
 	ConfigFile *myConfig;
 	int uniqueGameID;
+	int lastUniqueGameID; // the highest one given so far
 	int currentHandID;
 	GameState currentRound;
 	std::string sql;
 	std::vector<PendingPlayerLog> pendingPlayerLogs;
-	std::set<std::string> loggedSitsOut;  // Track players already logged as "sits out"
+	std::map<int, std::set<int> > loggedSitsOut;  // Seats already logged as "sits out", by uniqueGameID
+	std::map<unsigned, NetworkGame> networkGames;
+	unsigned nextServerGameId; // see prepareNetworkGame(), 0 = no network game
+	bool resumeNextGame;
 
 	// Set while we are only spectating (see setRecordingSuspended()). Set by
 	// the network thread and read in getOrCreateDatabase() -> atomic.

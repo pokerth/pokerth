@@ -793,6 +793,7 @@ private:
 	int m_timeoutSeatId = -1;   // The seat with a running action timeout (−1 = none)
 	int m_timeoutSec = 0;       // The duration of the action timeout in seconds
 	GameLogModel m_gameLogModel; // The live action log (game history) for the overlay
+	unsigned m_gameLogServerGameId = 0; // The network game it belongs to (0 = local game)
 	QStringList m_chatLog;      // The in-game chat history (raw, with colour roles)
 	// The table theme that delivers the colours of the chat and the history. The StyleProvider
 	// lives in main() and can die before this handler → QPointer.
