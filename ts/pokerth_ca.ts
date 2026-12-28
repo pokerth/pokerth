@@ -6666,8 +6666,8 @@ Si us plau, comproveu el vostre nom d&apos;usuari i la contrasenya.</translation
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>No podeu entrar ara. Si us plau, torneu-ho a provar en uns segons.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Massa intents d&apos;inici de sessió. Espereu i torneu-ho a provar - després de diverses contrasenyes incorrectes pot trigar fins a una hora.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

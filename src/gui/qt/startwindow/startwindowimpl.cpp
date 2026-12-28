@@ -1259,7 +1259,7 @@ void startWindowImpl::networkError(int errorID, int /*osErrorID*/)
 	break;
 	case ERR_NET_INIT_BLOCKED: {
 		MyMessageBox::warning(this, tr("Network Error"),
-							  tr("You cannot log in at this time. Please try again in a few seconds."),
+							  tr("Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour."),
 							  QMessageBox::Close);
 	}
 	break;

@@ -7163,8 +7163,8 @@ Tarkista käyttäjänimesi ja salasanasi.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Et voi nyt kirjautua. Yritä hetken kuluttua uudestaan.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Liian monta kirjautumisyritystä. Odota ja yritä uudelleen - usean väärän salasanan jälkeen tämä voi kestää jopa tunnin.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

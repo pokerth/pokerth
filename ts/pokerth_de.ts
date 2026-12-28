@@ -8681,8 +8681,8 @@ Bitte prüfen Sie Ihren Benutzernamen und Ihr Kennwort.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Im Moment können Sie sich nicht anmelden. Bitte versuchen Sie es in wenigen Sekunden erneut.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Zu viele Anmeldeversuche. Bitte warten Sie und versuchen Sie es dann erneut - nach mehreren falschen Passwörtern kann das bis zu einer Stunde dauern.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

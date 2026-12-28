@@ -376,7 +376,7 @@ QString ServerConnectionHandler::networkErrorMessage(int errorID)
 	case ERR_NET_DEALER_NOT_FOUND:
 		return tr("Internal error: The dealer could not be found.");
 	case ERR_NET_INIT_BLOCKED:
-		return tr("You cannot log in at this time. Please try again in a few seconds.");
+		return tr("Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.");
 	case ERR_NET_GSASL_INIT_FAILED:
 		return tr("Internal error: The authentication could not be initialized.");
 	case ERR_NET_GSASL_NO_SCRAM:

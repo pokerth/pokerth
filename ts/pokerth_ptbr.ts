@@ -8587,8 +8587,8 @@ Por favor cheque seu usuário e senha.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Você não pode entrar no momento. Por favor tente em alguns instantes.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Muitas tentativas de login. Por favor, aguarde e tente novamente - após várias senhas incorretas isso pode levar até uma hora.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1353"/>

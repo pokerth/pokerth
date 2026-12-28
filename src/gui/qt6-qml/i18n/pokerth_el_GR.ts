@@ -4889,8 +4889,8 @@ Please check your username and password.</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Δεν μπορείτε να συνδεθείτε αυτή τη στιγμή. Δοκιμάστε ξανά σε λίγα δευτερόλεπτα.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Πάρα πολλές προσπάθειες σύνδεσης. Περιμένετε και δοκιμάστε ξανά - μετά από αρκετούς λανθασμένους κωδικούς αυτό μπορεί να διαρκέσει έως και μία ώρα.</translation>
     </message>
     <message>
         <location line="+2"/>

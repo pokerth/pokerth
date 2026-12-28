@@ -4889,8 +4889,8 @@ Please check your username and password.</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>現在ログインできません。数秒後にもう一度お試しください。</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>ログインの試行回数が多すぎます。しばらく待ってからもう一度お試しください。パスワードを何度も間違えた場合は、最大1時間かかることがあります。</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -6858,8 +6858,8 @@ Please check your username and password.</source>
 ユーザー名とパスワードを確認して下さい。</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>現在ログインできません。数秒後にもう一度お試しください。</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>ログインの試行回数が多すぎます。しばらく待ってからもう一度お試しください。パスワードを何度も間違えた場合は、最大1時間かかることがあります。</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

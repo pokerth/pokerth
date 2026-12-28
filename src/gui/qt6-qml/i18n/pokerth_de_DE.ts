@@ -4889,8 +4889,8 @@ Bitte prüfe deinen Benutzernamen und dein Kennwort.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Im Moment kannst du dich nicht anmelden. Bitte versuche es in wenigen Sekunden erneut.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Zu viele Anmeldeversuche. Bitte warte und versuche es dann erneut - nach mehreren falschen Passwörtern kann das bis zu einer Stunde dauern.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7367,8 +7367,8 @@ Bitte prüfe deinen Benutzernamen und dein Kennwort.</translation>
         <translation>Dein Konto wurde unbefristet gesperrt.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Im Moment kannst du dich nicht anmelden. Bitte versuche es in wenigen Sekunden erneut.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Zu viele Anmeldeversuche. Bitte warte und versuche es dann erneut - nach mehreren falschen Passwörtern kann das bis zu einer Stunde dauern.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

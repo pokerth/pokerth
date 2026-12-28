@@ -4889,8 +4889,8 @@ Kontroller brukernavnet og passordet ditt.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Du kan ikke logge inn akkurat nå. Prøv igjen om noen sekunder.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>For mange innloggingsforsøk. Vent litt og prøv igjen - etter flere feil passord kan dette ta opptil en time.</translation>
     </message>
     <message>
         <location line="+2"/>

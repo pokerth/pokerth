@@ -4889,8 +4889,8 @@ Controleer de gebruikersnaam en het wachtwoord.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Er kan nu niet worden ingelogd. Wacht enkele momenten en probeer het opnieuw.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Te veel inlogpogingen. Wacht even en probeer het opnieuw - na meerdere verkeerde wachtwoorden kan dit tot een uur duren.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7028,8 +7028,8 @@ Controleer de gebruikersnaam en het wachtwoord.</translation>
         <translation>Deze account is voor onbepaalde tijd geblokkeerd.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Er kan nu niet worden ingelogd. Wacht enkele momenten en probeer het opnieuw.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Te veel inlogpogingen. Wacht even en probeer het opnieuw - na meerdere verkeerde wachtwoorden kan dit tot een uur duren.</translation>
     </message>
     <message>
         <source>This game is of type invite-only. You cannot join this game without being invited.</source>

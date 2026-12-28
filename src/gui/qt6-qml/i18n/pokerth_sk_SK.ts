@@ -4889,8 +4889,8 @@ Prosím, skontrolujte meno užívateľa a heslo.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Prihlásenie nie je v tejto chvíli možné. Skúste to, prosím, znovu o niekoľko sekúnd.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Príliš veľa pokusov o prihlásenie. Počkajte, prosím, a skúste to znovu - po viacerých nesprávnych heslách to môže trvať až hodinu.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7028,8 +7028,8 @@ Prosím, skontrolujte meno užívateľa a heslo.</translation>
         <translation>Váš účet je blokovaný na neurčito.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Prihlásenie nie je v tejto chvíli možné. Skúste to, prosím, znovu o niekoľko sekúnd.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Príliš veľa pokusov o prihlásenie. Počkajte, prosím, a skúste to znovu - po viacerých nesprávnych heslách to môže trvať až hodinu.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

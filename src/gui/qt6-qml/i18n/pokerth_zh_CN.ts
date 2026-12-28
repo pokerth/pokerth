@@ -4889,8 +4889,8 @@ Please check your username and password.</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>你目前无法登录。请几秒钟后重试。</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>登录尝试次数过多。请稍候再试 - 多次输入错误密码后，最长可能需要等待一小时。</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -6904,8 +6904,8 @@ Please check your username and password.</source>
         <translation>你的玩家名被无限期封禁.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>目前你无法登录. 请稍后再试试看.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>登录尝试次数过多。请稍候再试 - 多次输入错误密码后，最长可能需要等待一小时。</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

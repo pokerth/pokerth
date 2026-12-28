@@ -4889,8 +4889,8 @@ Please check your username and password.</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Зараз увійти неможливо. Спробуйте ще раз за кілька секунд.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Забагато спроб входу. Зачекайте та спробуйте ще раз - після кількох неправильних паролів це може тривати до години.</translation>
     </message>
     <message>
         <location line="+2"/>

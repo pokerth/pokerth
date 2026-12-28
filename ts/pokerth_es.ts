@@ -9062,8 +9062,8 @@ Compruebe el nombre de usuario y contraseña.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>No puede acceder en este momento. Inténtelo pasados unos segundos.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Demasiados intentos de inicio de sesión. Espere y vuelva a intentarlo - tras varias contraseñas incorrectas puede tardar hasta una hora.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

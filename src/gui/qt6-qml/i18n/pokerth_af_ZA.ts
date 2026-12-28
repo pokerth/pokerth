@@ -4889,8 +4889,8 @@ Kontroleer asseblief jou gebruikernaam en wagwoord.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Jy kan nie nou aanmeld nie. Probeer asseblief weer oor &apos;n paar sekondes.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Te veel aanmeldpogings. Wag asseblief en probeer weer - ná verskeie verkeerde wagwoorde kan dit tot &apos;n uur duur.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7216,8 +7216,8 @@ Kontroleer asseblief jou gebruikernaam en wagwoord.</translation>
         <translation>Jou rekening is onbepaald geblokkeer.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Jy kan nie nou aanmeld nie. Probeer asseblief weer oor &apos;n paar sekondes.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Te veel aanmeldpogings. Wag asseblief en probeer weer - ná verskeie verkeerde wagwoorde kan dit tot &apos;n uur duur.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

@@ -6457,8 +6457,8 @@ Kontrollera ditt användarnamn och lösenord.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Du kan inte logga in just nu. Försök igen om några sekunder.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>För många inloggningsförsök. Vänta och försök igen - efter flera felaktiga lösenord kan det ta upp till en timme.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

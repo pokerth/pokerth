@@ -4889,8 +4889,8 @@ Please check your username and password.</source>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Вы не можете войти сейчас. Повторите попытку через несколько секунд.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Слишком много попыток входа. Подождите и повторите попытку - после нескольких неверных паролей это может занять до часа.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7368,8 +7368,8 @@ Please check your username and password.</source>
         <translation>Ваша учетная запись заблокирована на неопределенный срок.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Вы не можете войти сейчас. Повторите попытку через несколько секунд.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Слишком много попыток входа. Подождите и повторите попытку - после нескольких неверных паролей это может занять до часа.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

@@ -4889,8 +4889,8 @@ Ellenőrizd a felhasználónevet és a jelszót.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Most nem tudsz bejelentkezni. Kérlek próbáld újra néhány másodperc múlva.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Túl sok bejelentkezési kísérlet. Kérlek várj, majd próbáld újra - több hibás jelszó után ez akár egy óráig is eltarthat.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7012,8 +7012,8 @@ Please check your username and password.</source>
 Ellenőrizd a felhasználónevet és a jelszót.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Most nem jelentkezhetsz be. Próbáld meg kicsit később.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Túl sok bejelentkezési kísérlet. Kérlek várj, majd próbáld újra - több hibás jelszó után ez akár egy óráig is eltarthat.</translation>
     </message>
     <message>
         <source>This game is of type invite-only. You cannot join this game without being invited.</source>

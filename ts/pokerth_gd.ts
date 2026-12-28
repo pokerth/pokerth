@@ -6354,8 +6354,8 @@ Feuch an dearbhaich thu an t-ainm cleachdaiche is am facal-faire agad.</translat
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Chan urrainn dhut logadh a-steach an-dràsta. Am feuch thu ris a-rithist an ceann greis?</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Cus oidhirpean clàraidh a-steach. Fuirich greis is feuch ris a-rithist - an dèidh grunn fhaclan-faire cearra, faodaidh seo suas ri uair a thìde a thoirt.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

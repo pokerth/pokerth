@@ -4889,8 +4889,8 @@ Prašome patikrinti vartotojo vardą ir slaptažodį.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Jūs negalite šiuo metu prisijungti. Prašome pamėginti vėl po kelių sekundžių.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Per daug bandymų prisijungti. Palaukite ir pamėginkite vėl - po kelių neteisingų slaptažodžių tai gali užtrukti iki valandos.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -6992,8 +6992,8 @@ Prašome patikrinti vartotojo vardą ir slaptažodį.</translation>
         <translation>Jūsų paskyra yra užblokuota neribotam laikui.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Jūs negalite šiuo metu prisijungti. Prašome pamėginti vėl po kelių sekundžių.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Per daug bandymų prisijungti. Palaukite ir pamėginkite vėl - po kelių neteisingų slaptažodžių tai gali užtrukti iki valandos.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

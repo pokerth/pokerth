@@ -6110,8 +6110,8 @@ Please check your username and password.</source>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>தற்சமயம் உங்களால் நுழைய முடியாது. தயவு செய்து சிறிது வினாடிகள் கழித்து முயற்ச்சி செய்து பார்க்கவும்.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>அதிகமான உள்நுழைவு முயற்சிகள். காத்திருந்து மீண்டும் முயற்சிக்கவும் - பல தவறான கடவுச்சொற்களுக்குப் பிறகு இதற்கு ஒரு மணி நேரம் வரை ஆகலாம்.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>

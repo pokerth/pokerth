@@ -4889,8 +4889,8 @@ Prosím, zkontrolujte své uživatelské jméno a heslo.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Nyní se nemůžete přihlásit. Prosím, zkuste to za chvíli znovu.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Příliš mnoho pokusů o přihlášení. Počkejte prosím a zkuste to znovu - po několika chybných heslech to může trvat až hodinu.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7341,8 +7341,8 @@ Please check your username and password.</source>
 Prosím, zkontrolujte své uživatelské jméno a heslo.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Nyní se nemůžete přihlásit. Prosím, zkuste to za chvíli znovu.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Příliš mnoho pokusů o přihlášení. Počkejte prosím a zkuste to znovu - po několika chybných heslech to může trvat až hodinu.</translation>
     </message>
     <message>
         <source>You cannot join this type of game as guest.</source>

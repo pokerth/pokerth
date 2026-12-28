@@ -4889,8 +4889,8 @@ Veuillez vérifier votre nom d&apos;utilisateur et mot de passe.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Vous ne pouvez pas vous connecter pour l&apos;instant. Veuillez réessayer dans quelques secondes.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Trop de tentatives de connexion. Veuillez patienter et réessayer - après plusieurs mots de passe erronés, cela peut prendre jusqu&apos;à une heure.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7362,8 +7362,8 @@ Veuillez vérifier votre nom d&apos;utilisateur et mot de passe.</translation>
         <translation>Votre compte a été bloqué indéfiniment.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Vous ne pouvez pas vous connecter pour l&apos;instant. Veuillez réessayer dans quelques secondes.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Trop de tentatives de connexion. Veuillez patienter et réessayer - après plusieurs mots de passe erronés, cela peut prendre jusqu&apos;à une heure.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

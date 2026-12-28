@@ -4889,8 +4889,8 @@ Sprawdź nazwę użytkownika i hasło.</translation>
     </message>
     <message>
         <location line="+2"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Nie możesz się teraz zalogować. Spróbuj ponownie za kilka sekund.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Zbyt wiele prób logowania. Poczekaj i spróbuj ponownie - po kilku błędnych hasłach może to potrwać do godziny.</translation>
     </message>
     <message>
         <location line="+2"/>
@@ -7251,8 +7251,8 @@ Proszę sprawdź nazwę użytkownika i hasło.</translation>
         <translation>Twoje konto jest zablokowane.</translation>
     </message>
     <message>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Nie udało się zalogować. Proszę spróbuj ponownie za chwilę.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Zbyt wiele prób logowania. Poczekaj i spróbuj ponownie - po kilku błędnych hasłach może to potrwać do godziny.</translation>
     </message>
     <message>
         <source>You cannot join this game, because another player in that game has your network address.</source>

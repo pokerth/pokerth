@@ -6293,8 +6293,8 @@ Vui lòng kiểm tra tên đăng nhập và mật khẩu lần nữa.</translati
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1258"/>
-        <source>You cannot log in at this time. Please try again in a few seconds.</source>
-        <translation>Bạn không thể đăng nhập lúc này. Xin vui lòng thử lại trong vài giây nữa.</translation>
+        <source>Too many login attempts. Please wait and try again - after several wrong passwords this can take up to an hour.</source>
+        <translation>Quá nhiều lần thử đăng nhập. Vui lòng đợi rồi thử lại - sau nhiều lần nhập sai mật khẩu, việc này có thể mất tới một giờ.</translation>
     </message>
     <message>
         <location filename="../src/gui/qt/startwindow/startwindowimpl.cpp" line="1318"/>
