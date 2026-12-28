@@ -34,7 +34,7 @@ WDialog {
         }
         formLayout.relayout()
         open()
-        if (groupBox_reguser.checked && !checkBox_rememberPassword.checked && lineEdit_password.text === "")
+        if (groupBox_reguser.checked && lineEdit_password.text === "")
             lineEdit_password.forceActiveFocus()
         else lineEdit_username.forceActiveFocus()
     }
@@ -116,6 +116,16 @@ WDialog {
             x: 95; y: 54; width: 278; height: 22
             enabled: groupBox_reguser.checked
             echoMode: TextInput.Password
+            // A stored password is selected when the field gets the focus: typing
+            // replaces it instead of adding to it. Not when the window or a menu
+            // gives the focus back - that would select a half-typed password.
+            // callLater: a mouse press places the cursor after the focus change.
+            onActiveFocusChanged: if (activeFocus) Qt.callLater(selectOnFocus)
+            function selectOnFocus() {
+                if (activeFocus && focusReason !== Qt.ActiveWindowFocusReason
+                        && focusReason !== Qt.PopupFocusReason)
+                    selectAll()
+            }
             onAccepted: dlg.doLogin()
         }
         WCheckBox {

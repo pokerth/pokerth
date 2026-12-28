@@ -114,7 +114,6 @@ public slots:
 	// The answer to serverSelectionRequested (serverListDialogImpl).
 	void selectServer(int serverId);
 	void loadCredentials();
-	void saveCredentials(const QString &username, const QString &password, bool rememberPassword);
 
 signals:
 	void connectionProgressChanged(int progress);
@@ -155,6 +154,10 @@ public slots:
 	void onServerListShow();
 
 private:
+	// Name and "remember password" as chosen in the login form, saved right away.
+	void saveLoginChoice(const QString &username, bool rememberPassword);
+	// The password itself, saved after a successful login.
+	void savePassword(const QString &password);
 	// connectToServer() without saving the credentials
 	void startConnection(const QString &username, const QString &password, bool isGuest);
 	void updateProgress(int progress, const QString &message);
@@ -179,6 +182,7 @@ private:
 	QString m_pendingUsername;
 	QString m_pendingPassword;
 	bool m_pendingIsGuest;
+	bool m_savePasswordOnLogin = false;  // "remember password", waits for the login
 
 	QString m_savedUsername;
 	QString m_savedPassword;

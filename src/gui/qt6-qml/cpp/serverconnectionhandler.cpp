@@ -54,8 +54,9 @@ void ServerConnectionHandler::connectToServer(const QString &username, const QSt
 
 	// Guest login must not overwrite persisted user credentials.
 	if (!isGuest) {
-		saveCredentials(username, password, rememberPassword);
+		saveLoginChoice(username, rememberPassword);
 	}
+	m_savePasswordOnLogin = !isGuest && rememberPassword;
 	startConnection(username, password, isGuest);
 }
 
@@ -95,6 +96,7 @@ void ServerConnectionHandler::connectAskingLogin()
 		emit connectionFailed(tr("No session available"));
 		return;
 	}
+	m_savePasswordOnLogin = false;
 	startConnection(QString(), QString(), false);
 }
 
@@ -103,7 +105,8 @@ void ServerConnectionHandler::submitLogin(const QString &username, const QString
 	if (!m_session)
 		return;
 	if (!isGuest)
-		saveCredentials(username, password, rememberPassword);
+		saveLoginChoice(username, rememberPassword);
+	m_savePasswordOnLogin = !isGuest && rememberPassword;
 	m_pendingUsername = username;
 	m_pendingPassword = password;
 	m_pendingIsGuest = isGuest;
@@ -117,6 +120,7 @@ void ServerConnectionHandler::cancelConnection()
 	}
 
 	m_isConnecting = false;
+	m_savePasswordOnLogin = false;
 	emit isConnectingChanged(false);
 	updateProgress(0, tr("Connection canceled"));
 
@@ -228,6 +232,11 @@ void ServerConnectionHandler::onNetClientConnect(int actionID)
 		// automatic reconnect.
 		m_loggedIn = true;
 		m_retryCount = 0;
+		// Only now the server has accepted the password. This step also ends
+		// the connection to a network (LAN) game, which knows no login.
+		if (m_savePasswordOnLogin && m_session && m_session->getGameType() == Session::GAME_TYPE_INTERNET)
+			savePassword(m_pendingPassword);
+		m_savePasswordOnLogin = false;
 		// The rejoin flag deliberately stays armed: InitAck can deliver the
 		// offer shortly after this point as well. It is disarmed
 		// by the LobbyHandler after use or on a manual login.
@@ -643,36 +652,45 @@ void ServerConnectionHandler::loadCredentials()
 	}
 }
 
-void ServerConnectionHandler::saveCredentials(const QString &username, const QString &password, bool rememberPassword)
+void ServerConnectionHandler::saveLoginChoice(const QString &username, bool rememberPassword)
 {
 	if (!m_config) {
-		qWarning() << "ServerConnectionHandler::saveCredentials - No config available";
+		qWarning() << "ServerConnectionHandler::saveLoginChoice - No config available";
 		return;
 	}
 
-	// Always save username
+	// Always save username; the network client reads it from the config.
 	m_config->writeConfigString("MyName", username.toUtf8().constData());
 	m_savedUsername = username;
 	emit savedUsernameChanged();
 
-	// Save remember password flag
-	m_config->writeConfigInt("InternetSavePassword", rememberPassword ? 1 : 0);
-	m_rememberPassword = rememberPassword;
-	emit rememberPasswordChanged();
-
-	// Save password Base64-encoded only if remember me is checked
-	if (rememberPassword) {
-		QByteArray encodedPassword = password.toUtf8().toBase64();
-		m_config->writeConfigString("InternetLoginPassword", encodedPassword.constData());
-		m_savedPassword = password;
-		emit savedPasswordChanged();
-	} else {
-		// Clear saved password
+	// The password is stored by savePassword() once the server has accepted it:
+	// a mistyped one would otherwise be filled in on every further login. Until
+	// then an already remembered password stays; forgetting it does not wait.
+	if (!rememberPassword || !m_config->readConfigInt("InternetSavePassword")) {
 		m_config->writeConfigString("InternetLoginPassword", "");
 		m_savedPassword = "";
 		emit savedPasswordChanged();
 	}
+	m_config->writeConfigInt("InternetSavePassword", rememberPassword ? 1 : 0);
+	m_rememberPassword = rememberPassword;
+	emit rememberPasswordChanged();
 
 	// Persist to disk; writeConfigString() only updates the in-memory buffer.
+	m_config->writeBuffer();
+}
+
+void ServerConnectionHandler::savePassword(const QString &password)
+{
+	if (!m_config) {
+		qWarning() << "ServerConnectionHandler::savePassword - No config available";
+		return;
+	}
+
+	// The password is stored Base64-encoded.
+	m_config->writeConfigString("InternetLoginPassword", password.toUtf8().toBase64().constData());
+	m_savedPassword = password;
+	emit savedPasswordChanged();
+
 	m_config->writeBuffer();
 }

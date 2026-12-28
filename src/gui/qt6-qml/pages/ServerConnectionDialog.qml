@@ -332,6 +332,16 @@ Rectangle {
                         id: passwordInput
                         placeholderText: qsTr("Password")
                         echoMode: TextInput.Password
+                        // A stored password is selected when the field gets the focus: typing
+                        // replaces it instead of adding to it. Not when the window or a menu
+                        // gives the focus back - that would select a half-typed password.
+                        // callLater: a mouse press places the cursor after the focus change.
+                        onActiveFocusChanged: if (activeFocus) Qt.callLater(selectOnFocus)
+                        function selectOnFocus() {
+                            if (activeFocus && focusReason !== Qt.ActiveWindowFocusReason
+                                    && focusReason !== Qt.PopupFocusReason)
+                                selectAll()
+                        }
                         Layout.fillWidth: true
                         Layout.preferredHeight: Config.Theme.touchTarget
                         font.family: Config.StaticData.loadedFont.font.family
