@@ -89,7 +89,7 @@ system:
 | Linux | Flatpak (`net.pokerth.PokerTH`), Snap (`pokerth`), AppImage, `.deb`, portable ZIP |
 | Windows | Installer (contains both clients) |
 | macOS | DMG (contains both clients) |
-| Android | APK from the PokerTH F-Droid repo: `https://www.pokerth.net/fdroid/repo` |
+| Android | [Google Play](https://play.google.com/store/apps/details?id=net.pokerth.PokerTH_QML) |
 | iOS | see [build_ios_qml.sh](build_ios_qml.sh) — no App Store build yet |
 
 ## The two clients
