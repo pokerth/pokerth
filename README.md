@@ -227,7 +227,7 @@ For pull requests:
 
 Free code signing provided by [SignPath.io](https://about.signpath.io),
 certificate by [SignPath Foundation](https://signpath.org). Only the Windows
-clients and installer built from this repository by GitHub Actions are signed;
+client and installer built from this repository by GitHub Actions are signed;
 roles, scope and privacy statement are in
 [docs/code_signing_policy.md](docs/code_signing_policy.md).
 
