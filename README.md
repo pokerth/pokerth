@@ -13,7 +13,9 @@
 
 [Website & Forum](https://www.pokerth.net) · [Download](https://www.pokerth.net/app.php/download) · [Issues](https://github.com/pokerth/pokerth/issues) · [ChangeLog](ChangeLog)
 
-<img src="data/gfx/qml/table/mile_high_club/preview.png" alt="PokerTH table" width="820">
+[Features](#features) · [Modern or Classic](#modern-or-classic) · [Themes](#themes-and-styles) · [Build](#building-from-source) · [Run a server](#running-a-dedicated-server) · [Contribute](#contributing)
+
+<img src="data/gfx/qml/table/mile_high_club/preview.png" alt="PokerTH table, Modern layout with the Mile High Club theme" width="820">
 
 </div>
 
@@ -36,16 +38,45 @@ carries no ads, no real-money gambling and no tracking.
 - **Public, registered-only, invite-only and ranking games**, with optional spectators
 - **Lobby** with player list, game list, chat, emoji reactions and private messages that persist per account
 - **Chat translation** on demand (opt-in, see [docs/third_party_services.md](docs/third_party_services.md))
-- **Looks** — 20 table themes, 11 card decks, several card backsides, import/export of themes as ZIP
+- **Two layouts on the desktop** — Modern, or [Classic](#modern-or-classic) with the look of the old Qt Widgets client
+- **Looks** — 20 table themes, 11 card decks, several card backsides, import/export of themes as ZIP; Classic mode has its own set of more than 20 tables and card decks
 - **29 languages**, with the full UI translated
 - **Cross-platform** — Linux, Windows, macOS, Android and iOS
 - **Own server** — a dedicated server binary you can run anywhere ([docs/server_setup_howto.txt](docs/server_setup_howto.txt))
 
+## Modern or Classic
+
+One client, two layouts. On Linux, Windows and macOS you choose under
+**Settings → User Interface → Layout**; Android and iOS always use Modern.
+
+### Modern
+
+The default layout. It adapts to everything from a phone to a desktop screen.
+
 <div align="center">
-<img src="data/gfx/qml/table/default/preview.png" alt="Default theme" width="270">
-<img src="data/gfx/qml/table/saloon/preview.png" alt="Saloon theme" width="270">
-<img src="data/gfx/qml/table/disco/preview.png" alt="Disco theme" width="270">
+<img src="data/gfx/qml/table/default/preview.png" alt="Modern layout, default theme" width="270">
+<img src="data/gfx/qml/table/saloon/preview.png" alt="Modern layout, Saloon theme" width="270">
+<img src="data/gfx/qml/table/disco/preview.png" alt="Modern layout, Disco theme" width="270">
 </div>
+
+### Classic
+
+For everyone who grew up with the old PokerTH: the familiar look of the Qt
+Widgets client, inside the current client.
+
+<div align="center">
+<a href="preview/classic/default.jpg"><img src="preview/classic/default.jpg" alt="Classic mode, default green table" width="405"></a>
+<a href="preview/classic/nick_k_red.jpg"><img src="preview/classic/nick_k_red.jpg" alt="Classic mode, Nick K. Red table" width="405"></a>
+<br>
+<sub>Left: the default table. Right: “Nick K. Red” by Nick K.</sub>
+</div>
+
+- **The whole program, not just the table** — start window, internet lobby with private messages, LAN games, settings and all other dialogs
+- **A table that scales** with its window, up to full screen
+- **The old keyboard shortcuts** — see [Modern and Classic shortcuts](docs/qml_client_keyboard_shortcuts.md)
+- **Tables and decks from the pokerth.net style gallery** included
+- **Easy on old hardware** — optional software rendering for old graphics hardware
+- **Switch without a restart** — even in the middle of a local or internet game (only during a LAN game the layout is locked)
 
 ## Download
 
@@ -68,7 +99,7 @@ share the whole engine, networking and database layer below the GUI:
 
 | Target | GUI | Status |
 | --- | --- | --- |
-| `pokerth_qml-client` | Qt Quick / QML ([src/gui/qt6-qml](src/gui/qt6-qml)) | current client, all platforms, scales from phone to desktop; on the desktop its **Classic mode** (Settings → User Interface → Layout) shows the familiar Qt Widgets look, with that client's keyboard shortcuts ([Modern and Classic shortcuts](docs/qml_client_keyboard_shortcuts.md)) |
+| `pokerth_qml-client` | Qt Quick / QML ([src/gui/qt6-qml](src/gui/qt6-qml)) | current client, all platforms, with the [Modern and Classic](#modern-or-classic) layouts |
 | `pokerth_client` | Qt Widgets ([src/gui/qt](src/gui/qt)) | the old desktop client; discontinued and superseded by the QML client's Classic mode, 2.1.9 is its final version (last bugfix build 2.1.9.4); since 2.2.0 the official server no longer accepts its logins; other servers, LAN and local games still work |
 
 On the server side, there are two server binaries: `pokerth_dedicated_server` for
