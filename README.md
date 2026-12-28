@@ -87,15 +87,17 @@ system:
 | Platform | Package |
 | --- | --- |
 | Linux | Flatpak (`net.pokerth.PokerTH`), Snap (`pokerth`), AppImage, `.deb`, portable ZIP |
-| Windows | Installer (contains both clients) |
-| macOS | DMG (contains both clients) |
+| Windows | Installer |
+| macOS | DMG |
 | Android | [Google Play](https://play.google.com/store/apps/details?id=net.pokerth.PokerTH_QML) |
 | iOS | see [build_ios_qml.sh](build_ios_qml.sh) — no App Store build yet |
 
-## The two clients
+## The client
 
-This repository builds **two desktop clients** that speak the same protocol and
-share the whole engine, networking and database layer below the GUI:
+PokerTH has **one client** for all platforms, the QML client. The source of the
+old Qt Widgets client is still in this repository and can be built, but it is
+discontinued. Both share the whole engine, networking and database layer below
+the GUI:
 
 | Target | GUI | Status |
 | --- | --- | --- |
@@ -153,7 +155,7 @@ Every one of these also exists as a manually triggered workflow in
 | [src/engine](src/engine) | poker engine — hands, betting rounds, bot logic (local and network variant) |
 | [src/net](src/net) | client and server networking (Boost.Asio, TLS, WebSocket for the browser client) |
 | [src/db](src/db), [src/dbofficial](src/dbofficial) | server database interface and the asynchronous MySQL backend of the official server |
-| [src/gui/qt](src/gui/qt) | Qt Widgets client |
+| [src/gui/qt](src/gui/qt) | the discontinued Qt Widgets client |
 | [src/gui/qt6-qml](src/gui/qt6-qml) | QML client (`pages/`, `components/`, C++ backend in `cpp/`, translations in `i18n/`) |
 | [src/core](src/core), [src/config](src/config) | logging, crypto, avatar handling, configuration files |
 | [src/chatcleaner](src/chatcleaner) | chat filter service used by the official server |
