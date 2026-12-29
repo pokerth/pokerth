@@ -540,6 +540,8 @@ message AllInShowCardsMessage {
 message EndOfHandShowCardsMessage {
 	required	uint32			gameId = 1;
 	repeated	PlayerResult	playerResults = 2;
+	// Results contain only players whose cards must be revealed.
+	optional	bool			playerResultsFiltered = 3 [default = false];
 }
 
 message EndOfHandHideCardsMessage {

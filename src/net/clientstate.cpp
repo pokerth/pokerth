@@ -2861,11 +2861,16 @@ ClientStateRunHand::InternalHandlePacket(boost::shared_ptr<ClientThread> client,
 
 		// End of Hand, show cards.
 		list<unsigned> winnerList;
+		list<unsigned> showList;
+		// Filtered results omit losing players, including former winners.
+		for (const auto &player : *curGame->getActivePlayerList())
+			player->setLastMoneyWon(0);
 		int highestValueOfCards = 0;
 		unsigned numResults = showCards.playerresults_size();
 		// Request player info for players if needed.
 		for (unsigned i = 0; i < numResults; i++) {
 			const PlayerResult &r = showCards.playerresults(i);
+			showList.push_back(r.playerid());
 
 			boost::shared_ptr<PlayerInterface> tmpPlayer = curGame->getPlayerByUniqueId(r.playerid());
 			if (!tmpPlayer)
@@ -2896,10 +2901,12 @@ ClientStateRunHand::InternalHandlePacket(boost::shared_ptr<ClientThread> client,
 				winnerList.push_back(r.playerid());
 		}
 
-		// Let the client determine which players need to show cards based on poker rules
-		// (instead of showing all players from playerresults)
-		curGame->getCurrentHand()->getBoard()->determinePlayerNeedToShowCards();
-		std::list<unsigned> showList = curGame->getCurrentHand()->getBoard()->getPlayerNeedToShowCards();
+		// Older servers send every hand. With filtered results, use the
+		// server's reveal list without needing the concealed hand values.
+		if (!showCards.playerresultsfiltered()) {
+			curGame->getCurrentHand()->getBoard()->determinePlayerNeedToShowCards();
+			showList = curGame->getCurrentHand()->getBoard()->getPlayerNeedToShowCards();
+		}
 
 		// NOTE: Do NOT call ResetPlayerActions here!
 		// The GUI needs the FOLD actions intact to decide which cards to show in postRiverRunAnimation2().

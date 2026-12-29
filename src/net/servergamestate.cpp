@@ -1255,17 +1255,19 @@ ServerGameStateHand::EngineLoop(boost::shared_ptr<ServerGame> server)
 				endHand->GetMsg()->set_messagetype(PokerTHMessage::Type_EndOfHandShowCardsMessage);
 				EndOfHandShowCardsMessage *netEndHand = endHand->GetMsg()->mutable_endofhandshowcardsmessage();
 				netEndHand->set_gameid(server->GetId());
+				netEndHand->set_playerresultsfiltered(true);
 
-
-				// CRITICAL: Send PlayerResults for ALL active players, not just showList
-				// This ensures clients get correct cash updates for all players including those who folded or went all-in
+				// Results expose hole cards. Only send required reveals and pot
+				// winners, including any recipient of the carry-over fallback.
+				// Other players' cash is already synchronized by their actions.
 				PlayerListIterator allPlayers = curGame.getActivePlayerList()->begin();
 				PlayerListIterator allPlayersEnd = curGame.getActivePlayerList()->end();
 
 				while (allPlayers != allPlayersEnd) {
 					boost::shared_ptr<PlayerInterface> tmpPlayer = *allPlayers;
-					if (tmpPlayer) {
-						bool inShowList = std::find(showList.begin(), showList.end(), tmpPlayer->getMyUniqueID()) != showList.end();
+					if (tmpPlayer && tmpPlayer->getMyAction() != PLAYER_ACTION_FOLD
+							&& (std::find(showList.begin(), showList.end(), tmpPlayer->getMyUniqueID()) != showList.end()
+								|| tmpPlayer->getLastMoneyWon() > 0)) {
 						PlayerResult *playerResult = netEndHand->add_playerresults();
 						SetPlayerResult(*playerResult, tmpPlayer, GAME_STATE_RIVER);
 					}
