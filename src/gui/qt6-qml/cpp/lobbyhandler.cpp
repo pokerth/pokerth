@@ -915,7 +915,7 @@ void LobbyHandler::setMyPlayerInfo(unsigned playerId, const QString &playerName)
 
 bool LobbyHandler::canInviteFromCurrentGame() const
 {
-	if (!m_session)
+	if (!m_session || m_session->isClientSpectating())
 		return false;
 
 	const unsigned gameId = m_session->getClientCurrentGameId();

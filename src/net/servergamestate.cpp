@@ -747,6 +747,9 @@ ServerGameStateInit::InternalProcessPacket(boost::shared_ptr<ServerGame> server,
 			server->MoveSessionToLobby(session, NTF_NET_REMOVED_START_FAILED);
 		}
 	} else if (packet->GetMsg()->messagetype() == PokerTHMessage::Type_InvitePlayerToGameMessage) {
+		// Watching a table does not grant permission to invite players.
+		if (session->GetState() != SessionData::Game)
+			return;
 		const InvitePlayerToGameMessage &netInvite = packet->GetMsg()->inviteplayertogamemessage();
 
 		// Only invite players which are not already within the group.
