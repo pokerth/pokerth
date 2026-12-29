@@ -304,8 +304,7 @@ SessionManager::ForEach(boost::function<void (boost::shared_ptr<SessionData>)> f
 	SessionMap::iterator end = m_sessionMap.end();
 
 	while (i != end) {
-		SessionMap::iterator next = i;
-		++next;
+		const SessionId id = i->first;
 		try {
 			func((*i).second);
 		} catch (const std::exception& e) {
@@ -313,7 +312,8 @@ SessionManager::ForEach(boost::function<void (boost::shared_ptr<SessionData>)> f
 		} catch (...) {
 			LOG_ERROR("Unknown exception in SessionManager::ForEach");
 		}
-		i = next;
+		// A callback can remove this session and later entries.
+		i = m_sessionMap.upper_bound(id);
 	}
 }
 
@@ -426,8 +426,7 @@ SessionManager::SendToAllSessions(SenderHelper &sender, boost::shared_ptr<NetPac
 	SessionMap::iterator end = m_sessionMap.end();
 
 	while (i != end) {
-		SessionMap::iterator next = i;
-		++next;  // Save the next position before a possible modification
+		const SessionId id = i->first;
 
 		try {
 			if (i->second.get()) {
@@ -438,12 +437,13 @@ SessionManager::SendToAllSessions(SenderHelper &sender, boost::shared_ptr<NetPac
 				}
 			}
 		} catch (const std::exception& e) {
-			LOG_ERROR("Exception in SendToAllSessions for session " << i->first << ": " << e.what());
+			LOG_ERROR("Exception in SendToAllSessions for session " << id << ": " << e.what());
 		} catch (...) {
-			LOG_ERROR("Unknown exception in SendToAllSessions for session " << i->first);
+			LOG_ERROR("Unknown exception in SendToAllSessions for session " << id);
 		}
 
-		i = next;
+		// A callback can remove this session and later entries.
+		i = m_sessionMap.upper_bound(id);
 	}
 }
 
@@ -456,8 +456,7 @@ SessionManager::SendLobbyMsgToAllSessions(SenderHelper &sender, boost::shared_pt
 	SessionMap::iterator end = m_sessionMap.end();
 
 	while (i != end) {
-		SessionMap::iterator next = i;
-		++next;  // Save the next position before a possible modification
+		const SessionId id = i->first;
 
 		try {
 			if (i->second.get()) {
@@ -468,12 +467,13 @@ SessionManager::SendLobbyMsgToAllSessions(SenderHelper &sender, boost::shared_pt
 				}
 			}
 		} catch (const std::exception& e) {
-			LOG_ERROR("Exception in SendLobbyMsgToAllSessions for session " << i->first << ": " << e.what());
+			LOG_ERROR("Exception in SendLobbyMsgToAllSessions for session " << id << ": " << e.what());
 		} catch (...) {
-			LOG_ERROR("Unknown exception in SendLobbyMsgToAllSessions for session " << i->first);
+			LOG_ERROR("Unknown exception in SendLobbyMsgToAllSessions for session " << id);
 		}
 
-		i = next;
+		// A callback can remove this session and later entries.
+		i = m_sessionMap.upper_bound(id);
 	}
 }
 
@@ -486,8 +486,7 @@ SessionManager::SendToAllButOneSessions(SenderHelper &sender, boost::shared_ptr<
 	SessionMap::iterator end = m_sessionMap.end();
 
 	while (i != end) {
-		SessionMap::iterator next = i;
-		++next;  // Save the next position before a possible modification
+		const SessionId id = i->first;
 
 		try {
 			if (i->second.get() && i->first != except) {
@@ -498,12 +497,13 @@ SessionManager::SendToAllButOneSessions(SenderHelper &sender, boost::shared_ptr<
 				}
 			}
 		} catch (const std::exception& e) {
-			LOG_ERROR("Exception in SendToAllButOneSessions for session " << i->first << ": " << e.what());
+			LOG_ERROR("Exception in SendToAllButOneSessions for session " << id << ": " << e.what());
 		} catch (...) {
-			LOG_ERROR("Unknown exception in SendToAllButOneSessions for session " << i->first);
+			LOG_ERROR("Unknown exception in SendToAllButOneSessions for session " << id);
 		}
 
-		i = next;
+		// A callback can remove this session and later entries.
+		i = m_sessionMap.upper_bound(id);
 	}
 }
 
