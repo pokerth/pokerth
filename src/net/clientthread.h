@@ -204,6 +204,7 @@ protected:
 	typedef std::list<boost::shared_ptr<NetPacket> > NetPacketList;
 	typedef std::map<unsigned, PlayerInfo> PlayerInfoMap;
 	typedef std::map<unsigned, boost::shared_ptr<AvatarFile> > AvatarFileMap;
+	typedef std::map<unsigned, boost::asio::steady_timer::time_point> AvatarRequestMap;
 	typedef std::map<unsigned, ServerInfo> ServerInfoMap;
 	struct LoginData {
 		LoginData() : isGuest(false) {}
@@ -369,6 +370,7 @@ private:
 
 
 	AvatarFileMap m_tempAvatarMap;
+	AvatarRequestMap m_pendingAvatarRequests;
 
 	unsigned m_curGameNum;
 	unsigned m_guiPlayerId;
