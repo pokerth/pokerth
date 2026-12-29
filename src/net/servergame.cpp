@@ -695,8 +695,12 @@ ServerGame::GetAndResetRejoinPlayers()
 void
 ServerGame::AddReactivatePlayer(unsigned playerId)
 {
+	// Spectators are not engine players and must not grow this queue.
+	if (!GetPlayerInterfaceFromGame(playerId))
+		return;
 	boost::mutex::scoped_lock lock(m_reactivatePlayerListMutex);
-	m_reactivatePlayerList.push_back(playerId);
+	if (find(m_reactivatePlayerList.begin(), m_reactivatePlayerList.end(), playerId) == m_reactivatePlayerList.end())
+		m_reactivatePlayerList.push_back(playerId);
 }
 
 PlayerIdList
