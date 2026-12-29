@@ -1270,7 +1270,9 @@ int LocalPlayer::checkMyAction(int targetAction, int targetBet, int highestSet, 
 	}
 	break;
 	case PLAYER_ACTION_RAISE: {
-		if(highestSet > 0 && targetBet >= minimumRaise && targetBet <= getMyCash()) {
+		// The relative payment must cover both the call and the raise.
+		const long long minimumBet = static_cast<long long>(highestSet) - getMySet() + minimumRaise;
+		if(highestSet > 0 && targetBet >= minimumBet && targetBet <= getMyCash()) {
 			return 0;
 		}
 	}
