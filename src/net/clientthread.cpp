@@ -66,6 +66,9 @@
 #define TEMP_GUID_FILENAME		"guid.tmp"
 #define CLIENT_GUID_SIZE		16
 #define CLIENT_AVATAR_LOOP_MSEC	100
+// Together with MAX_AVATAR_FILE_SIZE, this bounds transfer data to 1920 KiB.
+#define CLIENT_MAX_PENDING_AVATARS	64
+#define CLIENT_AVATAR_TIMEOUT_SEC	60
 #define CLIENT_SEND_LOOP_MSEC	50
 // Connection watchdog: without a packet from the server for PROBE seconds
 // a probe is sent, after STALLED seconds the GUI shows a notice, after DEAD
@@ -707,6 +710,8 @@ ClientThread::Main()
 	// Cancel timers.
 	GetStateTimer().cancel();
 	CancelTimers();
+	m_tempAvatarMap.clear();
+	m_pendingAvatarRequests.clear();
 	// Terminate sub-threads.
 	m_avatarDownloader->SignalTermination();
 	m_avatarDownloader->Join(DOWNLOADER_THREAD_TERMINATE_TIMEOUT);
@@ -971,11 +976,13 @@ ClientThread::RetrieveAvatarIfNeeded(unsigned id, const PlayerInfo &info)
 {
 	if (find(m_avatarHasRequestedList.begin(), m_avatarHasRequestedList.end(), id) == m_avatarHasRequestedList.end()) {
 		if (info.hasAvatar && !info.avatar.IsZero() && !GetAvatarManager().HasAvatar(info.avatar)) {
-			m_avatarHasRequestedList.push_back(id); // Never remove from this list. Only request once.
-
 			// Download from avatar server if applicable.
 			string avatarServerAddress(GetContext().GetAvatarServerAddr());
-			if (!avatarServerAddress.empty() && m_avatarDownloader) {
+			const bool useAvatarServer = !avatarServerAddress.empty() && m_avatarDownloader;
+			if (!useAvatarServer && m_pendingAvatarRequests.size() >= CLIENT_MAX_PENDING_AVATARS)
+				return;
+			m_avatarHasRequestedList.push_back(id); // Never remove from this list. Only request once.
+			if (useAvatarServer) {
 				string serverFileName(info.avatar.ToString() + AvatarManager::GetAvatarFileExtension(info.avatarType));
 				m_avatarDownloader->QueueDownload(
 					id, avatarServerAddress + serverFileName, GetContext().GetCacheDir() + TEMP_AVATAR_FILENAME);
@@ -985,6 +992,7 @@ ClientThread::RetrieveAvatarIfNeeded(unsigned id, const PlayerInfo &info)
 				AvatarRequestMessage *netAvatar = packet->GetMsg()->mutable_avatarrequestmessage();
 				netAvatar->set_requestid(id);
 				netAvatar->set_avatarhash(info.avatar.GetData(), MD5_DATA_SIZE);
+				m_pendingAvatarRequests[id] = boost::asio::steady_timer::clock_type::now();
 				GetSender().Send(GetContext().GetSessionData(), packet);
 			}
 		}
@@ -1008,6 +1016,12 @@ ClientThread::GetPlayerName(unsigned id)
 void
 ClientThread::AddTempAvatarFile(unsigned playerId, unsigned avatarSize, AvatarFileType type)
 {
+	// Ignore unsolicited, expired, and duplicate headers before allocating.
+	if (m_pendingAvatarRequests.find(playerId) == m_pendingAvatarRequests.end()
+			|| m_tempAvatarMap.find(playerId) != m_tempAvatarMap.end())
+		return;
+	if (avatarSize < MIN_AVATAR_FILE_SIZE || avatarSize > MAX_AVATAR_FILE_SIZE)
+		throw ClientException(__FILE__, __LINE__, ERR_NET_WRONG_AVATAR_SIZE, 0);
 	boost::shared_ptr<AvatarFile> tmpAvatar(new AvatarFile);
 	tmpAvatar->fileData.reserve(avatarSize);
 	tmpAvatar->fileType = type;
@@ -1021,13 +1035,14 @@ ClientThread::StoreInTempAvatarFile(unsigned playerId, const vector<unsigned cha
 {
 	AvatarFileMap::iterator pos = m_tempAvatarMap.find(playerId);
 	if (pos == m_tempAvatarMap.end())
-		throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_REQUEST_ID, 0);
+		return; // A response may arrive after its request expired.
 	AvatarFile &avatarFile = *pos->second;
 	if (avatarFile.fileData.size() > avatarFile.reportedSize
 			|| data.size() > avatarFile.reportedSize - avatarFile.fileData.size()) {
 		// Drop the partial transfer before rejecting the peer so an invalid
 		// stream cannot retain any accumulated data.
 		m_tempAvatarMap.erase(pos);
+		m_pendingAvatarRequests.erase(playerId);
 		throw ClientException(__FILE__, __LINE__, ERR_NET_WRONG_AVATAR_SIZE, 0);
 	}
 	std::copy(data.begin(), data.end(), back_inserter(avatarFile.fileData));
@@ -1036,9 +1051,10 @@ ClientThread::StoreInTempAvatarFile(unsigned playerId, const vector<unsigned cha
 void
 ClientThread::CompleteTempAvatarFile(unsigned playerId)
 {
+	m_pendingAvatarRequests.erase(playerId);
 	AvatarFileMap::iterator pos = m_tempAvatarMap.find(playerId);
 	if (pos == m_tempAvatarMap.end())
-		throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_REQUEST_ID, 0);
+		return; // A response may arrive after its request expired.
 	boost::shared_ptr<AvatarFile> tmpAvatar = pos->second;
 	unsigned avatarSize = (unsigned)tmpAvatar->fileData.size();
 	if (avatarSize != tmpAvatar->reportedSize)
@@ -1076,6 +1092,7 @@ ClientThread::PassAvatarFileToManager(unsigned playerId, boost::shared_ptr<Avata
 void
 ClientThread::SetUnknownAvatar(unsigned playerId)
 {
+	m_pendingAvatarRequests.erase(playerId);
 	m_tempAvatarMap.erase(playerId);
 	LOG_ERROR("Server reported unknown avatar for player: " << playerId);
 }
@@ -1084,6 +1101,15 @@ void
 ClientThread::TimerCheckAvatarDownloads(const boost::system::error_code& ec)
 {
 	if (!ec) {
+		const auto now = boost::asio::steady_timer::clock_type::now();
+		for (auto i = m_pendingAvatarRequests.begin(); i != m_pendingAvatarRequests.end();) {
+			if (now - i->second >= seconds(CLIENT_AVATAR_TIMEOUT_SEC)) {
+				m_tempAvatarMap.erase(i->first);
+				i = m_pendingAvatarRequests.erase(i);
+			} else {
+				++i;
+			}
+		}
 		if (m_avatarDownloader && m_avatarDownloader->HasDownloadResult()) {
 			unsigned playerId;
 			boost::shared_ptr<AvatarFile> tmpAvatar(new AvatarFile);
