@@ -1582,12 +1582,19 @@ ServerGameStateHand::InitRejoiningPlayers(boost::shared_ptr<ServerGame> server)
 	PlayerIdList rejoinIdList(server->GetAndResetRejoinPlayers());
 	PlayerIdList::iterator i = rejoinIdList.begin();
 	PlayerIdList::iterator end = rejoinIdList.end();
+	// Update the ids of all rejoining players before sending any seat list.
+	// Otherwise the list would contain outdated ids of the players who are
+	// rejoining in the same hand, and the client would add them twice.
+	std::list<boost::shared_ptr<SessionData> > rejoinedSessions;
 	while (i != end) {
 		boost::shared_ptr<SessionData> session(server->GetSessionManager().GetSessionByUniquePlayerId(*i));
-		if (session && session->GetPlayerData()) {
-			PerformRejoin(server, session);
+		if (session && session->GetPlayerData() && PerformRejoin(server, session)) {
+			rejoinedSessions.push_back(session);
 		}
 		++i;
+	}
+	for (const boost::shared_ptr<SessionData> &session : rejoinedSessions) {
+		SendGameData(server, session);
 	}
 }
 
@@ -1607,7 +1614,7 @@ ServerGameStateHand::InitNewSpectators(boost::shared_ptr<ServerGame> server)
 	}
 }
 
-void
+bool
 ServerGameStateHand::PerformRejoin(boost::shared_ptr<ServerGame> server, boost::shared_ptr<SessionData> session)
 {
 	Game &curGame = server->GetGame();
@@ -1631,10 +1638,10 @@ ServerGameStateHand::PerformRejoin(boost::shared_ptr<ServerGame> server, boost::
 		rejoinPlayer->setMyGuid(session->GetPlayerData()->GetGuid());
 		rejoinPlayer->markRemoteAction();
 		rejoinPlayer->setIsSessionActive(true);
-		SendGameData(server, session);
-	} else {
-		server->SessionError(session, ERR_SOCK_INVALID_STATE);
+		return true;
 	}
+	server->SessionError(session, ERR_SOCK_INVALID_STATE);
+	return false;
 }
 
 void
