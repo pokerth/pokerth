@@ -1242,7 +1242,6 @@ ServerGameStateHand::EngineLoop(boost::shared_ptr<ServerGame> server)
 				server->SendToAllPlayers(endHand, SessionData::Game | SessionData::Spectating);
 			} else {
 				// End of Hand - show cards.
-				const PlayerIdList showList(curGame.getCurrentHand()->getBoard()->getPlayerNeedToShowCards());
 
 				// Double-check: Ensure all-in losers are set to 0 cash (defensive programming for race conditions)
 				PlayerListIterator pit = curGame.getSeatsList()->begin();
@@ -1259,16 +1258,15 @@ ServerGameStateHand::EngineLoop(boost::shared_ptr<ServerGame> server)
 				EndOfHandShowCardsMessage *netEndHand = endHand->GetMsg()->mutable_endofhandshowcardsmessage();
 				netEndHand->set_gameid(server->GetId());
 
-
-				// CRITICAL: Send PlayerResults for ALL active players, not just showList
-				// This ensures clients get correct cash updates for all players including those who folded or went all-in
+				// Clients need all non-folded hands to determine who must show.
+				// Keep folded payout recipients for the carry-over fallback.
 				PlayerListIterator allPlayers = curGame.getActivePlayerList()->begin();
 				PlayerListIterator allPlayersEnd = curGame.getActivePlayerList()->end();
 
 				while (allPlayers != allPlayersEnd) {
 					boost::shared_ptr<PlayerInterface> tmpPlayer = *allPlayers;
-					if (tmpPlayer) {
-						bool inShowList = std::find(showList.begin(), showList.end(), tmpPlayer->getMyUniqueID()) != showList.end();
+					if (tmpPlayer && (tmpPlayer->getMyAction() != PLAYER_ACTION_FOLD
+							|| tmpPlayer->getLastMoneyWon() > 0)) {
 						PlayerResult *playerResult = netEndHand->add_playerresults();
 						SetPlayerResult(*playerResult, tmpPlayer, GAME_STATE_RIVER);
 					}
