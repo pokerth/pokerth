@@ -220,7 +220,7 @@ protected:
 
 	void InitAuthContext();
 	void ClearAuthContext();
-	void InitGame(bool rejoin);
+	void InitGame(bool rejoin, const PlayerIdList &seatIds);
 
 	void SendSessionPacket(boost::shared_ptr<NetPacket> packet);
 	void SendQueuedPackets();

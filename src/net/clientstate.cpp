@@ -2124,6 +2124,7 @@ ClientStateWaitStart::InternalHandlePacket(boost::shared_ptr<ClientThread> clien
 	if (tmpPacket->GetMsg()->messagetype() == PokerTHMessage::Type_GameStartInitialMessage
 			|| tmpPacket->GetMsg()->messagetype() == PokerTHMessage::Type_GameStartRejoinMessage) {
 		PlayerIdList tmpPlayerList;
+		PlayerIdList seatIds;
 		unsigned tmpHandId = 0;
 
 		if (tmpPacket->GetMsg()->messagetype() == PokerTHMessage::Type_GameStartInitialMessage) {
@@ -2145,6 +2146,7 @@ ClientStateWaitStart::InternalHandlePacket(boost::shared_ptr<ClientThread> clien
 					if (!tmpPlayer)
 						throw ClientException(__FILE__, __LINE__, ERR_NET_UNKNOWN_PLAYER_ID, 0);
 					tmpPlayer->SetNumber(i);
+					seatIds.push_back(playerId);
 				}
 			} else {
 				throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_PLAYER_COUNT, 0);
@@ -2174,11 +2176,12 @@ ClientStateWaitStart::InternalHandlePacket(boost::shared_ptr<ClientThread> clien
 					}
 					tmpPlayer->SetNumber(i);
 					tmpPlayer->SetStartCash(playerData.playermoney());
+					seatIds.push_back(playerData.playerid());
 				}
 			} else
 				throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_PLAYER_COUNT, 0);
 		}
-		client->InitGame(tmpPacket->GetMsg()->messagetype() == PokerTHMessage::Type_GameStartRejoinMessage);
+		client->InitGame(tmpPacket->GetMsg()->messagetype() == PokerTHMessage::Type_GameStartRejoinMessage, seatIds);
 		client->GetGame()->setCurrentHandID(tmpHandId);
 		// We need to remove the temporary player data objects after creating the game.
 		BOOST_FOREACH(unsigned tmpPlayerId, tmpPlayerList) {

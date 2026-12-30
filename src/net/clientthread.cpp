@@ -755,7 +755,7 @@ ClientThread::ClearAuthContext()
 }
 
 void
-ClientThread::InitGame(bool rejoin)
+ClientThread::InitGame(bool rejoin, const PlayerIdList &seatIds)
 {
 	// Store current session guid, in case we need to rejoin the game.
 	WriteSessionGuidToFile();
@@ -764,16 +764,21 @@ ClientThread::InitGame(bool rejoin)
 	boost::shared_ptr<EngineFactory> factory(new ClientEngineFactory); // LocalEngine erstellen
 
 	MapPlayerDataList();
-	// TODO
-	//if (GetPlayerDataList().size() != (unsigned)GetStartData().numberOfPlayers)
-	//	throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_PLAYER_COUNT, 0);
-	m_startData.numberOfPlayers = (int)GetPlayerDataList().size();
+	// Only players with a seat take part in the game. The list may contain more
+	// players, e.g. somebody who is rejoining and still has the old id at the table.
+	PlayerDataList seatedPlayers;
+	BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, GetPlayerDataList()) {
+		if (find(seatIds.begin(), seatIds.end(), player->GetUniqueId()) != seatIds.end())
+			seatedPlayers.push_back(player);
+	}
+	if (seatedPlayers.size() != (unsigned)GetStartData().numberOfPlayers)
+		throw ClientException(__FILE__, __LINE__, ERR_NET_INVALID_PLAYER_COUNT, 0);
 	// Back in a game after a lost connection: the log continues its entry, and
 	// the game keeps its number (this client thread counts from 1 again).
 	int resumedGameNum = 0;
 	if (m_clientLog) {
 		vector<string> seatNames;
-		BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, GetPlayerDataList()) {
+		BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, seatedPlayers) {
 			// "#<id>": name not known yet, see CreatePlayerData().
 			ostringstream unknownName;
 			unknownName << "#" << player->GetUniqueId();
@@ -784,7 +789,7 @@ ClientThread::InitGame(bool rejoin)
 		if (resumedGameNum > 0) {
 			// Players who are gone meanwhile are known from the old entry.
 			vector<string>::const_iterator name = seatNames.begin();
-			BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, GetPlayerDataList()) {
+			BOOST_FOREACH(const boost::shared_ptr<PlayerData> &player, seatedPlayers) {
 				if (!name->empty())
 					player->SetName(*name);
 				++name;
@@ -793,7 +798,7 @@ ClientThread::InitGame(bool rejoin)
 	}
 	if (resumedGameNum > 0)
 		m_curGameNum = resumedGameNum;
-	m_game.reset(new Game(&m_gui, factory, GetPlayerDataList(), GetGameData(), GetStartData(), m_curGameNum++, m_clientLog.get()));
+	m_game.reset(new Game(&m_gui, factory, seatedPlayers, GetGameData(), GetStartData(), m_curGameNum++, m_clientLog.get()));
 	m_game->setResumed(resumedGameNum > 0);
 	// Initialize Minimum GUI speed.
 	int minimumGuiSpeed = 1;
