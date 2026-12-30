@@ -993,9 +993,11 @@ Rectangle {
             // Seat 0 (the human) sits at the bottom in the middle; the other occupied seats
             // are distributed left/right in a balanced way according to slotSeq.
             Repeater {
+                id: seatRepeater
                 model: 10
                 delegate: Item {
                     id: seatSlot
+                    readonly property alias box: playerBox
                     required property int index
                     // Bring the winner seat to the front, so that its WINNER badge
                     // (and the golden frame) ALWAYS lies above the neighbouring
@@ -1121,8 +1123,10 @@ Rectangle {
                     y: tableZone.height * slot[1] - height / 2 + seatNudge
 
                     GamePlayerBox {
+                        id: playerBox
                         anchors.fill: parent
                         seatIndex: seatSlot.index
+                        dealtCards: dealFx.dealt[seatSlot.index]
                         // Rasterize the cards in the real screen size (oppScale × zoom).
                         cardRenderScale: tableZone.oppScale * tableZone.zoomRenderMul
                         // Only the topmost box (player 5, the TC slot) shows the
@@ -1176,6 +1180,21 @@ Rectangle {
                 maxAvatarSize: tableZone.wide ? 60 : 54
                 // Rasterize the cards in the real screen size (boxScale × zoom).
                 cardRenderScale: tableZone.boxScale * tableZone.zoomRenderMul
+                dealtCards: dealFx.dealt[0]
+            }
+
+            // The hole cards flying to the seats at the start of a hand.
+            DealCardFx {
+                id: dealFx
+                anchors.fill: parent
+                z: 55
+                source: communityArea
+                boxForSeat: function(seat) {
+                    if (seat === 0 && !tableZone.spectating)
+                        return selfBox
+                    var slot = seatRepeater.itemAt(seat)
+                    return slot && slot.visible ? slot.box : null
+                }
             }
 
             // The emoji reaction animations – in the zoom layer, so that they scale

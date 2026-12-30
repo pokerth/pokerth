@@ -2031,7 +2031,12 @@ void GameHandler::onNextRoundCleanGui()
 void GameHandler::onDealHoleCards()
 {
 	if (localGameCallbacksBlocked()) return;
-	if (!m_game || !m_soundEventHandler) return;
+	if (!m_game) return;
+	// Local game: nextPlayerAnimation + preflopAnimation1 + beRoAnimation2
+	// (QmlGuiInterface) pass before the first player acts.
+	const bool networkGame = m_session && m_session->isNetworkClientRunning();
+	emit holeCardsDealt(networkGame ? -1 : localGameSpeedUnit() * 24);
+	if (!m_soundEventHandler) return;
 	if (!m_config || m_config->readConfigInt("PlayDealCardsNotification") == 0)
 		return;
 	// Only when the local player is dealt in: not while spectating (a foreign

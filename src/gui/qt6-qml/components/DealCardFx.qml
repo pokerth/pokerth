@@ -1,0 +1,157 @@
+import QtQuick
+
+import "../config" as Config
+
+// Dealing animation – after the web client (animateCardDeal): the hole cards
+// fly face down from the centre of the table to the seats, two rounds, starting
+// with the player after the dealer.
+//
+// Unlike in the web client the cards at a seat only appear once they have
+// landed: the seat boxes bind their dealtCards to `dealt`. The own cards are
+// turned over on landing (AvatarCardRow).
+//
+// It fills the zoom content of the table, so that it scales and pans with it.
+Item {
+    id: root
+
+    // The seat box (SeatBox) of a seat, null if nobody is drawn there.
+    property var boxForSeat: function(seat) { return null }
+    // Where the cards come from (the community cards).
+    property Item source: null
+
+    // Per seat: how many of the two hole cards lie there already.
+    readonly property var allDealt: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+    property var dealt: allDealt
+
+    readonly property int flightMs: 300
+    // The whole deal: long enough to follow it, short enough not to keep the
+    // first player waiting for the own cards.
+    readonly property int maxTotalMs: 1000
+    readonly property int maxStepMs: 90
+
+    property var _flights: []
+    property int _landed: 0
+
+    // maxMs: the time until the first player acts (local game, follows the game
+    // speed), -1 = no limit.
+    function deal(maxMs) {
+        finish()
+        if (!Config.Parameters.dealAnimation || !visible || !GameTable)
+            return
+        var total = maxMs < 0 ? maxTotalMs : Math.min(maxTotalMs, maxMs)
+        if (total < flightMs + 100)
+            return
+
+        var players = GameTable.players
+        var dealer = 0
+        for (var i = 0; i < players.length; i++)
+            if (players[i].button === 1) dealer = i
+        var seats = []
+        for (var k = 1; k <= players.length; k++) {
+            var seat = (dealer + k) % players.length
+            if (players[seat].name !== "" && players[seat].active && boxForSeat(seat))
+                seats.push(seat)
+        }
+        if (seats.length === 0)
+            return
+
+        var step = Math.min(maxStepMs, (total - flightMs) / (2 * seats.length))
+        var state = allDealt.slice()
+        var list = []
+        for (var card = 0; card < 2; card++) {
+            for (var s = 0; s < seats.length; s++) {
+                state[seats[s]] = 0
+                list.push({ seat: seats[s], card: card, delay: Math.round(list.length * step),
+                            tilt: Math.random() * 16 - 8 })
+            }
+        }
+        dealt = state
+        _flights = list
+    }
+
+    // Show all cards at once (the hand goes on, the page is left …).
+    function finish() {
+        _flights = []
+        _landed = 0
+        dealt = allDealt
+    }
+
+    function _land(seat, card) {
+        var state = dealt.slice()
+        state[seat] = card + 1
+        dealt = state
+        _landed++
+        // Not from within the animation of the card that would be deleted.
+        if (_landed === _flights.length)
+            Qt.callLater(_cleanUp)
+    }
+
+    function _cleanUp() {
+        if (_flights.length > 0 && _landed === _flights.length)
+            finish()
+    }
+
+    onVisibleChanged: if (!visible) finish()
+
+    Connections {
+        target: (typeof GameTable !== "undefined") ? GameTable : null
+        function onHoleCardsDealt(maxMs) { root.deal(maxMs) }
+        function onHoleCardsRevealed(seatId) { root.finish() }
+        function onBoardCardCountChanged() { if (GameTable.boardCardCount > 0) root.finish() }
+    }
+
+    Repeater {
+        model: root._flights
+        delegate: CardImage {
+            id: flight
+            required property var modelData
+            property rect from
+            property rect to
+            property real progress: 0
+
+            visible: false
+            // The size of the card at the seat and its render scale, so that
+            // both use the same raster of the card back.
+            cardIndex: -1
+            transformOrigin: Item.Center
+            x: from.x + (to.x - from.x) * progress + (to.width - width) / 2
+            y: from.y + (to.y - from.y) * progress + (to.height - height) / 2
+            scale: width > 0 ? to.width / width * (0.7 + 0.3 * progress) : 1
+            rotation: modelData.tilt * (1 - progress)
+
+            // The positions are read only now: at the first hand the page has
+            // just been opened and is not laid out yet when the cards are dealt.
+            function takeOff() {
+                var box = root.boxForSeat(modelData.seat)
+                if (!box || !root.source)
+                    return
+                var target = box.cardItem(modelData.card)
+                width = target.width
+                height = target.height
+                renderScale = box.cardRenderScale
+                to = target.mapToItem(root, 0, 0, target.width, target.height)
+                var c = root.source.mapToItem(root, root.source.width / 2, root.source.height / 2)
+                from = Qt.rect(c.x - to.width / 2, c.y - to.height / 2, to.width, to.height)
+                visible = true
+            }
+
+            SequentialAnimation {
+                running: true
+                PauseAnimation { duration: flight.modelData.delay }
+                ScriptAction { script: flight.takeOff() }
+                NumberAnimation {
+                    target: flight; property: "progress"
+                    from: 0; to: 1
+                    duration: root.flightMs
+                    easing.type: Easing.OutCubic
+                }
+                ScriptAction {
+                    script: {
+                        flight.visible = false
+                        root._land(flight.modelData.seat, flight.modelData.card)
+                    }
+                }
+            }
+        }
+    }
+}

@@ -24,6 +24,7 @@ SeatBox {
     readonly property int _cardW:   Math.round(_topRowH * 120 / 168)
     implicitWidth: 2 * 4 + _topRowH + 4 + 2 * _cardW + 4
     implicitHeight: 84 + betStripH
+    cards: cardRow
 
     // Knocked out (no money left) - a default of its own as opposed to the self box.
     readonly property bool isActive: seatData ? seatData.active : false
@@ -124,6 +125,7 @@ SeatBox {
             cardRenderScale: root.cardRenderScale
             card0: root.card0
             card1: root.card1
+            dealtCards: root.dealtCards
             fade0: root.fade0
             fade1: root.fade1
             avatarSource: root.avatarSource

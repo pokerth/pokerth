@@ -42,6 +42,12 @@ Item {
     // Only unfold the base when there is an actual bet.
     readonly property bool stripOpen: betInset && seatBox.bet > 0
 
+    // Dealing animation (DealCardFx): how many of the two hole cards lie here
+    // already. The boxes name their AvatarCardRow, the target of the flight.
+    property int dealtCards: 2
+    property AvatarCardRow cards: null
+    function cardItem(card) { return card === 0 ? cards.card0Item : cards.card1Item }
+
     // ── Player data from GameTable ───────────────────────────────────────────
     readonly property var seatData: (typeof GameTable !== "undefined" && GameTable && GameTable.players.length > seatIndex)
         ? GameTable.players[seatIndex] : null

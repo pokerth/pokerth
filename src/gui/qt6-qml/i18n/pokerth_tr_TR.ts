@@ -1444,6 +1444,10 @@
         <translation>Animasyonlu kartlar (açılış animasyonu)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Kart dağıtma animasyonu (uçan kartlar)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Grafik efektlerini azalt (gölge/parlama) – zayıf sistemler için</translation>

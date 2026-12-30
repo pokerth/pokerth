@@ -1444,6 +1444,10 @@
         <translation>Cairtean beòthaichte (beòthachadh nochdaidh)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Beòthachadh riarachaidh (cairtean ag itealaich)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Lùghdaich na h-èifeachdan grafaigeach (sgàilean/deàrrsadh) – dha shiostaman lag</translation>

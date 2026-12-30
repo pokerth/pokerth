@@ -1444,6 +1444,10 @@
         <translation>Animované karty (animace odkrývání)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Animace rozdávání (létající karty)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Omezit grafické efekty (stíny/záře) – pro slabší systémy</translation>

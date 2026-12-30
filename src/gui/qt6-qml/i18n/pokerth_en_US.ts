@@ -1444,6 +1444,10 @@
         <translation>Animated Cards (Flip Animation)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Card dealing animation (flying cards)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Reduce graphics effects (shadows/glow) – for low-end systems</translation>

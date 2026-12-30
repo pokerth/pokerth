@@ -1444,6 +1444,10 @@
         <translation>Animoidut kortit (kääntöanimaatio)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Jakoanimaatio (lentävät kortit)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Vähennä grafiikkatehosteita (varjot/hehku) – heikoille järjestelmille</translation>

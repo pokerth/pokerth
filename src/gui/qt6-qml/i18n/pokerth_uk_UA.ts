@@ -1444,6 +1444,10 @@
         <translation>Анімовані карти (анімація відкриття)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Анімація роздачі (летючі карти)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Зменшити графічні ефекти (тіні/світіння) — для слабких систем</translation>

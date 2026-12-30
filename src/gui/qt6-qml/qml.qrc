@@ -31,6 +31,7 @@
         <file>components/GamePlayerBox.qml</file>
         <file>components/GamePlayerSelfBox.qml</file>
         <file>components/SeatBox.qml</file>
+        <file>components/DealCardFx.qml</file>
         <file>components/GameReactionFx.qml</file>
         <file>components/EmojiPicker.qml</file>
         <file>components/EmoteCompleter.qml</file>

@@ -40,6 +40,9 @@ Settings {
     // The blinds and when they rise, in the status bar of the table (BlindsBadge).
     property bool showBlindsBadge: true
 
+    // The hole cards fly to the seats at the start of a hand (DealCardFx).
+    property bool dealAnimation: true
+
     // Tooltips on icon buttons (desktop only – on touch there is no hover).
     property bool showTooltips: true
 

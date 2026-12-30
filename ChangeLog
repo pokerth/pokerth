@@ -5,6 +5,7 @@
 - new: optional sound when new hole cards are dealt (QML & widget)
 - new: the mouse wheel on the bet amount changes it by half a big blind (QML)
 - new: the status bar shows the blinds and their next raise, can be switched off in the settings (QML)
+- new: the hole cards fly to the seats when they are dealt, can be switched off in the settings (QML, issue #39)
 - new: a choice of servers when the server list names several (QML)
 - improvement: local games are paced by the game speed setting like in the widget client (QML)
 - improvement: the game log keeps 2000 lines, and the game log and the chats grow line by line instead of being rebuilt with every line (QML)

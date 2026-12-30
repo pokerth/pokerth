@@ -9,6 +9,7 @@ SeatBox {
 
     // Your own seat is seat 0 - all derivations from it are delivered by SeatBox.
     seatIndex: 0
+    cards: cardRow
 
     // Anti-peek (config key AntiPeekMode): keep your own hole cards covered,
     // uncover them briefly only by hovering/pressing. readConfigInt is not reactive –
@@ -98,6 +99,7 @@ SeatBox {
                 cardRenderScale: root.cardRenderScale
                 card0: root.card0
                 card1: root.card1
+                dealtCards: root.dealtCards
                 fade0: root.fade0
                 fade1: root.fade1
                 antiPeek: root.antiPeek

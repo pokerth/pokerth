@@ -1444,6 +1444,10 @@
         <translation>卡牌动画（翻牌动画）</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>发牌动画（飞行的牌）</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>减少图形效果（阴影/光晕）– 适用于低配置系统</translation>

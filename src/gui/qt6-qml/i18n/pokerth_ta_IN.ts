@@ -1444,6 +1444,10 @@
         <translation>அசைவூட்டப்பட்ட சீட்டுகள் (திறக்கும் அசைவூட்டம்)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>சீட்டு வழங்கும் அசைவூட்டம் (பறக்கும் சீட்டுகள்)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>வரைகலை விளைவுகளைக் குறை (நிழல்/ஒளிர்வு) – குறைந்த திறன் அமைப்புகளுக்கு</translation>

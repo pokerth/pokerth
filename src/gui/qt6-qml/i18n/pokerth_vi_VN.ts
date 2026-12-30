@@ -1444,6 +1444,10 @@
         <translation>Lá bài động (hiệu ứng lật bài)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Hoạt ảnh chia bài (lá bài bay)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Giảm hiệu ứng đồ họa (bóng đổ/ánh sáng) – cho máy yếu</translation>

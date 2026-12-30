@@ -1444,6 +1444,10 @@
         <translation>Animierte Karten (Aufdeck-Animation)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Austeil-Animation (fliegende Karten)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Grafikeffekte reduzieren (Schatten/Glow) – für schwache Systeme</translation>

@@ -1444,6 +1444,10 @@
         <translation>Κινούμενα φύλλα (εφέ αποκάλυψης)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Κίνηση μοιράσματος (ιπτάμενα φύλλα)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Μείωση γραφικών εφέ (σκιές/λάμψη) – για αδύναμα συστήματα</translation>

@@ -1444,6 +1444,10 @@
         <translation>Cartas animadas (animación ao descubrir)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Animación do reparto (cartas voando)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Reducir os efectos gráficos (sombras/brillo) – para sistemas lentos</translation>

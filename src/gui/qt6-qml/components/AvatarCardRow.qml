@@ -20,6 +20,18 @@ Item {
     property bool folded: false
     property bool playerActive: true
 
+    // Dealing animation: how many of the two cards have landed here. A card that
+    // lands is turned over if it is known (your own cards).
+    property int dealtCards: 2
+    readonly property Item card0Item: card0Slot
+    readonly property Item card1Item: card1Slot
+    property int _dealtBefore: 2
+    onDealtCardsChanged: {
+        if (dealtCards === _dealtBefore + 1)
+            (dealtCards === 1 ? card0Img : card1Img).playDealFlip()
+        _dealtBefore = dealtCards
+    }
+
     // Anti-peek: keep your own hole cards covered (self box only, controlled via
     // the AntiPeekMode setting). They are only uncovered while the player "lifts"
     // the cards: hover (desktop) or press-and-hold (touch) – like the
@@ -150,6 +162,8 @@ Item {
         Behavior on opacity { NumberAnimation { duration: 250; easing.type: Easing.OutQuad } }
 
         Rectangle {
+            id: card0Slot
+            visible: root.dealtCards > 0
             x: 0; y: 0
             width: root.cardW
             height: root.cardH
@@ -171,6 +185,8 @@ Item {
         }
 
         Rectangle {
+            id: card1Slot
+            visible: root.dealtCards > 1
             x: root.cardW + 4; y: 0
             width: root.cardW
             height: root.cardH

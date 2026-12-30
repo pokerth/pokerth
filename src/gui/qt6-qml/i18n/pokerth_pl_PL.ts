@@ -1444,6 +1444,10 @@
         <translation>Animowane karty (animacja odkrywania)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Animacja rozdawania (latające karty)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Ogranicz efekty graficzne (cienie/poświata) – dla słabszych systemów</translation>

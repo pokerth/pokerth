@@ -180,6 +180,13 @@ Rectangle {
                     }
 
                     AppCheckBox {
+                        objectName: "dealAnimationCheckbox"
+                        text: qsTr("Card dealing animation (flying cards)")
+                        checked: Config.Parameters.dealAnimation
+                        onCheckedChanged: Config.Parameters.dealAnimation = checked
+                    }
+
+                    AppCheckBox {
                         objectName: "reduceEffectsCheckbox"
                         text: qsTr("Reduce graphics effects (shadows/glow) – for low-end systems")
                         checked: SettingsManager ? SettingsManager.readConfigInt("QmlReduceEffects") !== 0 : false

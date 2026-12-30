@@ -528,7 +528,7 @@ public:
 	// the next hand – or, with PauseBetweenHands, waits for continueToNextHand().
 	Q_INVOKABLE void onLocalHandFinished();
 	Q_INVOKABLE void onNextRoundCleanGui();
-	// A new hand has been dealt: plays the (optional) deal sound.
+	// A new hand has been dealt: reports holeCardsDealt, plays the (optional) deal sound.
 	Q_INVOKABLE void onDealHoleCards();
 	Q_INVOKABLE void onDealFlopCards();
 	Q_INVOKABLE void onDealTurnCard();
@@ -648,6 +648,10 @@ signals:
 	// The cards of this seat have just been turned over (showdown, all-in
 	// runout, shown voluntarily) – the classic table animates the flip.
 	void holeCardsRevealed(int seatId);
+	// The hole cards of a new hand have been dealt (the modern table lets them
+	// fly to the seats). maxMs: the time until the first player acts in a local
+	// game, which follows the game speed; -1 in network games.
+	void holeCardsDealt(int maxMs);
 
 protected:
 	// An app-wide filter: real user activity (mouse/keyboard) → a ResetTimeout

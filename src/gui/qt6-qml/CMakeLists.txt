@@ -122,6 +122,7 @@ set(QML_FILES
     components/CustomSpinBox.qml
     components/CustomTabBar.qml
     components/CustomToggle.qml
+    components/DealCardFx.qml
     components/EmojiPicker.qml
     components/EmoteCompleter.qml
     components/ChatTranslateHover.qml

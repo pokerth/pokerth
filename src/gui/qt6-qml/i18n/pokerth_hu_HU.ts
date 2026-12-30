@@ -1444,6 +1444,10 @@
         <translation>Animált lapok (felfordítási animáció)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Osztás animációja (repülő lapok)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Grafikus effektek csökkentése (árnyék/ragyogás) – gyenge rendszerekhez</translation>

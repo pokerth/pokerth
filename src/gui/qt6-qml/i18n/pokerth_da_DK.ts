@@ -1444,6 +1444,10 @@
         <translation>Animerede kort (vendeanimation)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>Animation af kortuddeling (flyvende kort)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>Reducér grafiske effekter (skygger/glød) – til svage systemer</translation>

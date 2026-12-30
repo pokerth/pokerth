@@ -1444,6 +1444,10 @@
         <translation>カードのアニメーション (めくる演出)</translation>
     </message>
     <message>
+        <source>Card dealing animation (flying cards)</source>
+        <translation>カード配りアニメーション (飛ぶカード)</translation>
+    </message>
+    <message>
         <location line="+6"/>
         <source>Reduce graphics effects (shadows/glow) – for low-end systems</source>
         <translation>グラフィック効果を減らす (影/グロー) – 低性能な環境向け</translation>

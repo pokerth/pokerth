@@ -94,6 +94,17 @@ Item {
         showFlipAnim.restart()
     }
 
+    // Dealing animation: the card has just landed face down and is turned over.
+    // The backside is there at once, not only after the flipDelay.
+    function playDealFlip() {
+        if (isBack || !flipAnimationEnabled)
+            return
+        flipAnim.stop()
+        _flipScale = 1.0
+        _showFlipBack = true
+        showFlipAnim.restart()
+    }
+
     SequentialAnimation {
         id: showFlipAnim
         PauseAnimation { duration: root.flipDelay }
