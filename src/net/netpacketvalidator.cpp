@@ -53,6 +53,13 @@ ValidateListIntRange(const ::google::protobuf::RepeatedField< ::google::protobuf
 	return retVal;
 }
 
+static bool
+ValidatePlayerResult(const PlayerResult &result)
+{
+	// Both hand-result handlers read all five positions unconditionally.
+	return result.besthandposition_size() == 5;
+}
+
 NetPacketValidator::NetPacketValidator()
 {
 	m_validationMap.insert(make_pair(PokerTHMessage_PokerTHMessageType_Type_AnnounceMessage, ValidateAnnounceMessage));
@@ -839,6 +846,10 @@ NetPacketValidator::ValidateEndOfHandShowCardsMessage(const NetPacket &packet)
 		if (msg.gameid() != 0
 				&& VALIDATE_LIST_SIZE(msg.playerresults(), 1, 10)) {
 
+			for (const PlayerResult &result : msg.playerresults()) {
+				if (!ValidatePlayerResult(result))
+					return false;
+			}
 			retVal = true;
 		}
 	}
@@ -875,8 +886,8 @@ NetPacketValidator::ValidateAfterHandShowCardsMessage(const NetPacket &packet)
 {
 	bool retVal = false;
 	if (packet.GetMsg()->has_afterhandshowcardsmessage()) {
-		//const AfterHandShowCardsMessage &msg = packet.GetMsg()->afterhandshowcardsmessage();
-		retVal = true;
+		const AfterHandShowCardsMessage &msg = packet.GetMsg()->afterhandshowcardsmessage();
+		retVal = ValidatePlayerResult(msg.playerresult());
 	}
 	return retVal;
 }
