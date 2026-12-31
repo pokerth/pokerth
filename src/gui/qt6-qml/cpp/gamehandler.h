@@ -649,9 +649,8 @@ signals:
 	// runout, shown voluntarily) – the classic table animates the flip.
 	void holeCardsRevealed(int seatId);
 	// The hole cards of a new hand have been dealt (the modern table lets them
-	// fly to the seats). maxMs: the time until the first player acts in a local
-	// game, which follows the game speed; -1 in network games.
-	void holeCardsDealt(int maxMs);
+	// fly to the seats). speedUnit: localGameSpeedUnit(), -1 in network games.
+	void holeCardsDealt(int speedUnit);
 
 protected:
 	// An app-wide filter: real user activity (mouse/keyboard) → a ResetTimeout

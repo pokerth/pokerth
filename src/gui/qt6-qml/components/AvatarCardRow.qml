@@ -27,8 +27,10 @@ Item {
     readonly property Item card1Item: card1Slot
     property int _dealtBefore: 2
     onDealtCardsChanged: {
-        if (dealtCards === _dealtBefore + 1)
-            (dealtCards === 1 ? card0Img : card1Img).playDealFlip()
+        if (_dealtBefore < 1 && dealtCards >= 1)
+            card0Img.playDealFlip()
+        if (_dealtBefore < 2 && dealtCards >= 2)
+            card1Img.playDealFlip()
         _dealtBefore = dealtCards
     }
 

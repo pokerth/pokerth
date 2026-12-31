@@ -23,24 +23,25 @@ Item {
     readonly property var allDealt: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
     property var dealt: allDealt
 
-    readonly property int flightMs: 300
-    // The whole deal: long enough to follow it, short enough not to keep the
-    // first player waiting for the own cards.
-    readonly property int maxTotalMs: 1000
-    readonly property int maxStepMs: 90
+    // The pace: one card after the other, so that the eye can follow them around
+    // the table. Local games deal faster if the game speed is above the default
+    // (speed unit 70 ms), with the same rhythm.
+    readonly property int stepMs: 150
+    readonly property int flightMs: 450
+    readonly property int defaultSpeedUnit: 70
+    property real _pace: 1.0
 
     property var _flights: []
+    property var _actionsAtDeal: []
     property int _landed: 0
 
-    // maxMs: the time until the first player acts (local game, follows the game
-    // speed), -1 = no limit.
-    function deal(maxMs) {
+    // speedUnit: the pacing unit of a local game (0 = no pauses at all), -1 in
+    // network games.
+    function deal(speedUnit) {
         finish()
-        if (!Config.Parameters.dealAnimation || !visible || !GameTable)
+        if (!Config.Parameters.dealAnimation || !visible || !GameTable || speedUnit === 0)
             return
-        var total = maxMs < 0 ? maxTotalMs : Math.min(maxTotalMs, maxMs)
-        if (total < flightMs + 100)
-            return
+        _pace = speedUnit < 0 ? 1.0 : Math.min(1.0, speedUnit / defaultSpeedUnit)
 
         var players = GameTable.players
         var dealer = 0
@@ -55,17 +56,17 @@ Item {
         if (seats.length === 0)
             return
 
-        var step = Math.min(maxStepMs, (total - flightMs) / (2 * seats.length))
         var state = allDealt.slice()
         var list = []
         for (var card = 0; card < 2; card++) {
             for (var s = 0; s < seats.length; s++) {
                 state[seats[s]] = 0
-                list.push({ seat: seats[s], card: card, delay: Math.round(list.length * step),
+                list.push({ seat: seats[s], card: card, delay: Math.round(list.length * stepMs * _pace),
                             tilt: Math.random() * 16 - 8 })
             }
         }
         dealt = state
+        _actionsAtDeal = players.map(function(p) { return p.action })
         _flights = list
     }
 
@@ -76,10 +77,30 @@ Item {
         dealt = allDealt
     }
 
-    function _land(seat, card) {
+    function _setDealt(seat, count) {
+        if (dealt[seat] >= count)
+            return
         var state = dealt.slice()
-        state[seat] = card + 1
+        state[seat] = count
         dealt = state
+    }
+
+    // The game does not wait for the animation: whoever has to act (me) or has
+    // acted already gets the cards at once.
+    function _catchUp() {
+        if (_flights.length === 0)
+            return
+        if (GameTable.myTurn || (GameTable.timeoutSeatId === 0 && !GameTable.spectating))
+            _setDealt(0, 2)
+        var players = GameTable.players
+        for (var i = 0; i < players.length; i++)
+            // (a blind can put a player all-in right at the start)
+            if (players[i].action > 0 && players[i].action !== _actionsAtDeal[i])
+                _setDealt(i, 2)
+    }
+
+    function _land(seat, card) {
+        _setDealt(seat, card + 1)
         _landed++
         // Not from within the animation of the card that would be deleted.
         if (_landed === _flights.length)
@@ -95,7 +116,10 @@ Item {
 
     Connections {
         target: (typeof GameTable !== "undefined") ? GameTable : null
-        function onHoleCardsDealt(maxMs) { root.deal(maxMs) }
+        function onHoleCardsDealt(speedUnit) { root.deal(speedUnit) }
+        function onMyTurnChanged() { root._catchUp() }
+        function onTimeoutChanged() { root._catchUp() }
+        function onPlayersChanged() { root._catchUp() }
         function onHoleCardsRevealed(seatId) { root.finish() }
         function onBoardCardCountChanged() { if (GameTable.boardCardCount > 0) root.finish() }
     }
@@ -108,8 +132,10 @@ Item {
             property rect from
             property rect to
             property real progress: 0
+            property bool flying: false
 
-            visible: false
+            // Not if the card lies at the seat already (_catchUp).
+            visible: flying && root.dealt[modelData.seat] <= modelData.card
             // The size of the card at the seat and its render scale, so that
             // both use the same raster of the card back.
             cardIndex: -1
@@ -132,7 +158,7 @@ Item {
                 to = target.mapToItem(root, 0, 0, target.width, target.height)
                 var c = root.source.mapToItem(root, root.source.width / 2, root.source.height / 2)
                 from = Qt.rect(c.x - to.width / 2, c.y - to.height / 2, to.width, to.height)
-                visible = true
+                flying = true
             }
 
             SequentialAnimation {
@@ -142,12 +168,12 @@ Item {
                 NumberAnimation {
                     target: flight; property: "progress"
                     from: 0; to: 1
-                    duration: root.flightMs
-                    easing.type: Easing.OutCubic
+                    duration: Math.round(root.flightMs * root._pace)
+                    easing.type: Easing.OutQuad
                 }
                 ScriptAction {
                     script: {
-                        flight.visible = false
+                        flight.flying = false
                         root._land(flight.modelData.seat, flight.modelData.card)
                     }
                 }
