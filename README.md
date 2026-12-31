@@ -81,7 +81,7 @@ Widgets client, inside the current client.
 ## Download
 
 The ready-made packages for every platform are linked from
-**[pokerth.net/download](https://www.pokerth.net/download)**. Depending on your
+**[pokerth.net/app.php/download](https://www.pokerth.net/app.php/download)**. Depending on your
 system:
 
 | Platform | Package |
