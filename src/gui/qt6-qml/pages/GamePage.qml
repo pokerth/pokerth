@@ -1189,6 +1189,7 @@ Rectangle {
                 anchors.fill: parent
                 z: 55
                 source: communityArea
+                ownBox: selfBox
                 boxForSeat: function(seat) {
                     if (seat === 0 && !tableZone.spectating)
                         return selfBox

@@ -16,6 +16,8 @@ Item {
 
     // The seat box (SeatBox) of a seat, null if nobody is drawn there.
     property var boxForSeat: function(seat) { return null }
+    // The box of my own seat: all cards fly in the size of its (large) cards.
+    property SeatBox ownBox: null
     // Where the cards come from (the community cards).
     property Item source: null
 
@@ -136,25 +138,30 @@ Item {
 
             // Not if the card lies at the seat already (_catchUp).
             visible: flying && root.dealt[modelData.seat] <= modelData.card
-            // The size of the card at the seat and its render scale, so that
-            // both use the same raster of the card back.
+            // The size of my own cards, shrinking to the size of the cards at the
+            // seat on the last part of the way. Size and render scale are those
+            // of my own cards, so that both use the same raster of the card back.
+            property real ownWidth: 0
+            readonly property real shrink: Math.max(0, (progress - 0.7) / 0.3)
             cardIndex: -1
             transformOrigin: Item.Center
             x: from.x + (to.x - from.x) * progress + (to.width - width) / 2
             y: from.y + (to.y - from.y) * progress + (to.height - height) / 2
-            scale: width > 0 ? to.width / width * (0.7 + 0.3 * progress) : 1
+            scale: width > 0 ? (ownWidth + (to.width - ownWidth) * shrink) / width : 1
             rotation: modelData.tilt * (1 - progress)
 
             // The positions are read only now: at the first hand the page has
             // just been opened and is not laid out yet when the cards are dealt.
             function takeOff() {
                 var box = root.boxForSeat(modelData.seat)
-                if (!box || !root.source)
+                if (!box || !root.source || !root.ownBox)
                     return
+                var own = root.ownBox.cardItem(0)
+                width = own.width
+                height = own.height
+                renderScale = root.ownBox.cardRenderScale
+                ownWidth = own.mapToItem(root, 0, 0, own.width, own.height).width
                 var target = box.cardItem(modelData.card)
-                width = target.width
-                height = target.height
-                renderScale = box.cardRenderScale
                 to = target.mapToItem(root, 0, 0, target.width, target.height)
                 var c = root.source.mapToItem(root, root.source.width / 2, root.source.height / 2)
                 from = Qt.rect(c.x - to.width / 2, c.y - to.height / 2, to.width, to.height)
