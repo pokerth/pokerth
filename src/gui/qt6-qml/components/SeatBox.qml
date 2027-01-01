@@ -100,7 +100,7 @@ Item {
     readonly property bool dontTranslatePokerTerms:
         (typeof SettingsManager !== "undefined" && SettingsManager && SettingsManager.configRevision >= 0)
             ? SettingsManager.readConfigInt("DontTranslateInternationalPokerStringsFromStyle") !== 0 : false
-    readonly property string actionText: Config.StaticData.pokerActionWord(seatBox.action, dontTranslatePokerTerms)
+    readonly property string actionText: Config.StaticData.pokerActionWord(seatBox.action, dontTranslatePokerTerms, true)
 
     // Country flag: directly from the seat data. In a network game the GameHandler
     // resolves it via the unique player id of the session (like the

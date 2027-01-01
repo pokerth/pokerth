@@ -5258,9 +5258,15 @@ Kontrollera ditt användarnamn och lösenord.</translation>
 <context>
     <name>StaticData</name>
     <message>
-        <location filename="../config/StaticData.qml" line="+125"/>
+        <location filename="../config/StaticData.qml" line="+126"/>
         <source>Fold</source>
         <translation>Lägg dig</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Fold</source>
+        <comment>Completed player action</comment>
+        <translation>Lade sig</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5268,9 +5274,21 @@ Kontrollera ditt användarnamn och lösenord.</translation>
         <translation>Passa</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>Check</source>
+        <comment>Completed player action</comment>
+        <translation>Passade</translation>
+    </message>
+    <message>
         <location line="+1"/>
         <source>Call</source>
         <translation>Syna</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Call</source>
+        <comment>Completed player action</comment>
+        <translation>Synade</translation>
     </message>
     <message>
         <location line="+1"/>
@@ -5278,9 +5296,21 @@ Kontrollera ditt användarnamn och lösenord.</translation>
         <translation>Satsa</translation>
     </message>
     <message>
+        <location line="+0"/>
+        <source>Bet</source>
+        <comment>Completed player action</comment>
+        <translation>Satsade</translation>
+    </message>
+    <message>
         <location line="+1"/>
         <source>Raise</source>
         <translation>Höj</translation>
+    </message>
+    <message>
+        <location line="+0"/>
+        <source>Raise</source>
+        <comment>Completed player action</comment>
+        <translation>Höjde</translation>
     </message>
     <message>
         <location line="+1"/>
