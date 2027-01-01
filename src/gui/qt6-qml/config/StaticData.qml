@@ -119,14 +119,15 @@ QtObject {
     // DontTranslateInternationalPokerStringsFromStyle) keeps the terms fixed in
     // English, otherwise they are localized. Centrally here, so that GamePlayerBox,
     // GamePlayerSelfBox and GameActionBar no longer duplicate the same switch.
-    // The qsTr() literals are kept for the lupdate extraction.
-    function pokerActionWord(action, dontTranslate) {
+    // Seat badges describe a completed action. The comment distinguishes them
+    // from buttons in languages that need different verb forms.
+    function pokerActionWord(action, dontTranslate, completed = false) {
         switch (action) {
-        case 1: return dontTranslate ? "Fold"   : qsTr("Fold")
-        case 2: return dontTranslate ? "Check"  : qsTr("Check")
-        case 3: return dontTranslate ? "Call"   : qsTr("Call")
-        case 4: return dontTranslate ? "Bet"    : qsTr("Bet")
-        case 5: return dontTranslate ? "Raise"  : qsTr("Raise")
+        case 1: return dontTranslate ? "Fold"   : (completed ? qsTr("Fold", "Completed player action") : qsTr("Fold"))
+        case 2: return dontTranslate ? "Check"  : (completed ? qsTr("Check", "Completed player action") : qsTr("Check"))
+        case 3: return dontTranslate ? "Call"   : (completed ? qsTr("Call", "Completed player action") : qsTr("Call"))
+        case 4: return dontTranslate ? "Bet"    : (completed ? qsTr("Bet", "Completed player action") : qsTr("Bet"))
+        case 5: return dontTranslate ? "Raise"  : (completed ? qsTr("Raise", "Completed player action") : qsTr("Raise"))
         case 6: return dontTranslate ? "All-In" : qsTr("All-In")
         default: return ""
         }
